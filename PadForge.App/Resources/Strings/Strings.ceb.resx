@@ -4440,7 +4440,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
     <value>Mga 3D model sa controller (Xbox 360, Steam Deck) ug ang code sa model ug animation sa 3D view, ni CasperH2O, Lesueur Benjamin, trippyone. Reperensya usab para sa Steam Deck report ug haptic decode, ang power-off report sa Steam Controller (2015), ang watch list sa handheld daemon, ang timing sa update check, ug ang hub port cycle, 500 ms ang gilay-on, nga magkonektar pag-usab sa natago nga USB controller aron mawala kini sa mga programa nga unang nag-abli niini.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Mga 2D schematic sa controller (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), ni AL2009man.</value>
+    <value>Mga 2D schematic sa controller (Xbox 360, Xbox Series, DualSense), ni AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Ang grammar sa command ug mga lagda sa pagpuli-puli sa row sa Twitch chat, gi-port sa C#, ug ang WLG finish sa web controller, ni Yuriy (KLAVIATURKIN).</value></data>
@@ -6318,7 +6318,6 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Mga espesyal nga edisyon</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Imong mga disenyo sa kolor</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Sa 3D view lang</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Dili disenyo sa kolor</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Nagkinahanglan og mas bag-ong PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Dili mapakita ang “{0}” karon.</value></data>

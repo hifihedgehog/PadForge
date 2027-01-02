@@ -195,6 +195,52 @@ namespace PadForge.Tests
             Assert.Equal("0123", CornersOf(BoundedBitmap.FromBytes(Photo(0), 200, 200, scaleUp: false)));
         }
 
+        /// <summary>A picture that is read into a block has the pixels it
+        /// has as a bitmap, whether it goes there right from the file or has
+        /// to be turned or made smaller first.</summary>
+        [Fact]
+        public void APictureInABlock_HasTheSamePixels()
+        {
+            var colors = new BitmapPalette(Enumerable.Range(0, 256).Select(i => Color.FromArgb((byte)(255 - i / 2), (byte)i, (byte)(i * 7), (byte)(i * 13))).ToList());
+            byte[] Saved(int width, int height, PixelFormat format)
+            {
+                int stride = (width * format.BitsPerPixel + 7) / 8;
+                var pixels = new byte[stride * height];
+                new Random(1).NextBytes(pixels);
+                var png = new PngBitmapEncoder();
+                png.Frames.Add(BitmapFrame.Create(BitmapSource.Create(width, height, 96, 96, format, format == PixelFormats.Indexed8 ? colors : null, pixels, stride)));
+                using var buffer = new MemoryStream();
+                png.Save(buffer);
+                return buffer.ToArray();
+            }
+
+            foreach (var (what, file) in new[]
+            {
+                ("a photo", Photo(1)),
+                ("a photo that is turned", Photo(6)),
+                ("one that can be seen through", Saved(120, 90, PixelFormats.Bgra32)),
+                ("one without that", Saved(120, 90, PixelFormats.Bgr24)),
+                ("one with a list of colors", Saved(120, 90, PixelFormats.Indexed8)),
+                ("one in gray", Saved(120, 90, PixelFormats.Gray8)),
+                ("one that is too wide", Saved(300, 90, PixelFormats.Bgra32)),
+                ("one that is too high", Saved(90, 300, PixelFormats.Bgra32)),
+            })
+            {
+                var wanted = new FormatConvertedBitmap(BoundedBitmap.FromBytes(file, 200, 200, scaleUp: false), PixelFormats.Bgra32, null, 0);
+                var pixels = new uint[wanted.PixelWidth * wanted.PixelHeight];
+                wanted.CopyPixels(pixels, wanted.PixelWidth * 4, 0);
+                var block = BoundedBitmap.BlockFromBytes(file, 200, 200, 1000, out int width, out int height);
+                Assert.Equal((what, wanted.PixelWidth, wanted.PixelHeight), (what, width, height));
+                Assert.True(block.Pixels.SequenceEqual(pixels), what);
+                block.Free();
+                Assert.Equal((0, 0), (block.Size, block.Pixels.Length));
+            }
+
+            Assert.Null(BoundedBitmap.BlockFromBytes(Png(300, 1), 200, 200, 250, out _, out _));
+            Assert.Null(BoundedBitmap.BlockFromBytes(new byte[] { 1, 2, 3, 4 }, 200, 200, 1000, out _, out _));
+            Assert.Null(BoundedBitmap.BlockFromBytes(null, 200, 200, 1000, out _, out _));
+        }
+
         /// <summary>The pictures on a controller's own screen are decoded
         /// without BoundedBitmap.</summary>
         [Fact]

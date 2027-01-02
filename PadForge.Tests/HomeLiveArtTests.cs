@@ -85,7 +85,7 @@ namespace PadForge.Tests
         {
             foreach (string folder in Folders)
             {
-                string first = StagePictures.FirstPath(folder);
+                string first = StagePictures.BasePath(folder);
                 var made = StagePictures.LiveArtFor(first);
                 Assert.True(made != null, folder + " made no layers");
                 Assert.Same(made.Still, StagePictures.Color(first));
@@ -172,13 +172,14 @@ namespace PadForge.Tests
             OnlyOn(new StagePose(short.MaxValue, 0, 0, 0, 0, 0, 0, LeftTouch: true), "LeftThumbButton", 2, "a finger on the tilted left stick", tilted, travel);
 
             // A trigger fills from the bottom: half a pull fills the lower
-            // half of its art.
+            // half of its art. A pixel that the art covers in part changes
+            // with it.
             stage.Pose = new StagePose(0, 0, 0, 0, 0, 0.5);
             var right = Px(marks.First(m => m.Role == StillMarks.RightTrigger).Box, 0);
             int half = 0;
             foreach (var (x, y) in Changed(rest, Draw(stage)))
             {
-                Assert.True(right.Contains(x + 0.5, y + 0.5), $"half a right pull changed a pixel at {x},{y}, off the trigger at {right}");
+                Assert.True(right.IntersectsWith(new Rect(x, y, 1, 1)), $"half a right pull changed a pixel at {x},{y}, off the trigger at {right}");
                 Assert.True(y + 1 >= right.Y + right.Height / 2, $"half a right pull changed a pixel at {x},{y}, in the upper half of {right}");
                 half++;
             }
@@ -233,7 +234,7 @@ namespace PadForge.Tests
                 foreach (string folder in Folders)
                 {
                     var view = new ControllerModel2DView();
-                    build.Invoke(view, new object[] { folder });
+                    build.Invoke(view, new object[] { folder, null });
                     var pictures = ((Canvas)view.FindName("ModelCanvas")).Children.OfType<Image>().ToList();
                     Transform[] Shifts(string target)
                     {

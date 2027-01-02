@@ -1,10 +1,9 @@
 """Draw the 2026 Steam Controller's 2D art from its own shapes.
 
-The pack the other controllers' art comes from (AL2009man's
-Gamepad-Asset-Pack) has no 2026 Steam Controller. PadForge's 3D model of it
-is Valve's own CAD, so every outline of the picture is taken from those
-meshes (3DModels/SteamController2) and painted in flat tones with the means
-of flat_art.py. Nothing is traced from a photo.
+PadForge's 3D model of this controller is Valve's own CAD, so every outline
+of the picture is taken from those meshes (3DModels/SteamController2) and
+painted in flat tones with the means of flat_art.py. Nothing is traced from
+a photo.
 
 Views. The body and everything on its front are drawn straight on, as in
 Valve's own front view. From there a bumper shows a sliver and a trigger
@@ -14,6 +13,12 @@ the upper edge.
 Tones. The shell's light edge and the recessed deck around the trackpads are
 read off the direction the surface faces. The line between the deck and the
 rest is the crease Valve's own drawing shows.
+
+Colorways. Every surface is painted in a tone of its region, the one the 3D
+model gives the part. The model has no atlas: a picture for the front lies on
+it by its place, so each pixel keeps which place of the front it shows. The
+gaps around the trackpads and the small buttons, the wells of the sticks and
+the light belong to no region and stay as they are.
 
 Mirrors. The shell, the sticks, the trackpads, the bumpers, the triggers
 and the rear buttons are drawn on the left and mirrored pixel by pixel. The
@@ -32,7 +37,7 @@ import sys
 
 import numpy as np
 from shapely import affinity
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -57,6 +62,26 @@ REAR_SCALE = 1.18               # the rear buttons beside the grips
 REAR_GAP = 4.2                  # between a rear button and the grip
 REAR_APART = 1.5                # each moves this far off the other, to keep a gap
 REAR_NAME = 4.3                 # height of their names
+
+# The real colors of the regions, as the 3D model has them.
+BLACK, GRAY, GLOSS, PRINT = (32, 34, 36), (38, 39, 42), (14, 15, 16), (212, 212, 212)
+COLORS = {"shell": BLACK, "touchpad": BLACK, "small": BLACK, "guide": BLACK, "bumpers": GRAY, "triggers": GRAY,
+          "sticks": (27, 28, 29), "buttons": GLOSS, "dpad": GLOSS, "signs": PRINT, "mark": PRINT,
+          "letterA": PRINT, "letterB": PRINT, "letterX": PRINT, "letterY": PRINT}
+
+# What the surfaces are painted in: the region, the tone in the controller's
+# own look, and how much lighter or darker than the region a colorway has it.
+BODY, EDGE, DECK = art.drawn("shell", art.BODY), art.drawn("shell", art.EDGE, 0.08), art.drawn("shell", art.DECK, -0.1)
+SEAM, COLLAR = art.drawn("shell", art.SEAM, -0.3), art.drawn("shell", art.COLLAR, 0.05)
+BUMPER_FRONT, BUMPER_TOP = art.drawn("bumpers", art.BUMPER, -0.14), art.drawn("bumpers", art.BUMPER_TOP)
+TRIGGER_FRONT, TRIGGER_TOP = art.drawn("triggers", art.TRIGGER, -0.2), art.drawn("triggers", art.TRIGGER_TOP, -0.06)
+REAR = art.drawn("bumpers", art.BUMPER)
+NAME = art.drawn("signs", art.SIGN, dark=("bumpers", (10, 10, 11)))     # a rear button's name. On a light button it is dark, as on the model
+PAD, PAD_RIM = art.drawn("touchpad", art.PAD), art.drawn("touchpad", art.PAD_RIM, 0.08)
+SMALL, GUIDE = art.drawn("small", art.DULL), art.drawn("guide", art.DULL)
+CROSS, BUTTON = art.drawn("dpad", art.GLOSS), art.drawn("buttons", art.GLOSS)
+RUBBER, KNURL, DISH = art.drawn("sticks", art.RUBBER), art.drawn("sticks", art.KNURL, -0.14), art.drawn("sticks", art.DISH, -0.1)
+SIGNS = {"B1-Symbol": "letterA", "B2-Symbol": "letterB", "B3-Symbol": "letterX", "B4-Symbol": "letterY", "SpecialIcon": "mark"}
 
 
 def shell(openings):
@@ -128,7 +153,8 @@ def shoulder(name, project, limit):
 
 
 def rear_buttons(body):
-    """L4 and L5, beside the left grip."""
+    """L4 and L5, beside the left grip, each with the projection that puts it
+    there."""
     out = {}
     for name, apart in (("L4", REAR_APART), ("L5", -REAR_APART)):
         shape = art.outline(MESHES, name)
@@ -138,8 +164,14 @@ def rear_buttons(body):
         # Out to the left until the gap to the grip is right.
         while shape.distance(body) < REAR_GAP:
             shape = affinity.translate(shape, -0.02 - 0.5 * max(0, REAR_GAP - shape.distance(body)))
-        out[name] = shape
+        out[name] = shape, moved(middle, shape.envelope.centroid)
     return out
+
+
+def moved(middle, to):
+    """Seen straight from the front, drawn REAR_SCALE times as large and
+    moved from one point to another."""
+    return lambda p: np.stack([(p[:, 0] - middle.x) * REAR_SCALE + to.x, (p[:, 2] - middle.y) * REAR_SCALE + to.y], 1)
 
 
 def touch_frame(face, sheet):
@@ -158,11 +190,22 @@ def touch_frame(face, sheet):
 
 def cap(sheet, x, y):
     """A stick from above: the knurled rubber ring and the dished cap."""
-    sheet.part(art.disc(x, y, CAP_R), art.RUBBER)
+    sheet.part(art.disc(x, y, CAP_R), RUBBER)
     ticks = [LineString([(x + c * 6.95, y + s * 6.95), (x + c * 7.95, y + s * 7.95)]).buffer(0.12, cap_style=2)
              for c, s in ((np.cos(a), np.sin(a)) for a in np.arange(72) * np.pi / 36)]
-    sheet.paint(unary_union(ticks), art.KNURL)
-    sheet.part(art.disc(x, y, DISH_R), art.DISH)
+    sheet.paint(unary_union(ticks), KNURL)
+    sheet.part(art.disc(x, y, DISH_R), DISH, ink=art.drawn("sticks", art.INK, -0.5))
+
+
+def places(sheet, front, body, bumper, trigger, rear):
+    """Which place of the front each pixel shows. The left half is mirrored,
+    but a front picture runs on, so the right side has views of its own."""
+    line, parts = art.LINE / 2, []
+    for name, side, seen in (("L1", lambda shape: shape, lambda project: project), ("R1", art.flip, art.flipped)):
+        parts.append((front, None, seen(TRIGGER), "front", side(trigger).buffer(line)))
+        parts.append((front, name, BUMPER, "front", side(bumper).buffer(line)))
+        parts += [(front, None, seen(project), "front", side(shape).buffer(line)) for shape, project in rear.values()]
+    return art.where_on(sheet, [*parts, (front, None, art.straight, "front", body.buffer(line))])
 
 
 def build(out_dir):
@@ -178,45 +221,59 @@ def build(out_dir):
     bumper, bumper_top = shoulder("L1", BUMPER, 0.5)
     trigger, trigger_top = shoulder("Shoulder-Left-Trigger", TRIGGER, 0.1)
     rear = rear_buttons(body)
+    behind = {name: shape for name, (shape, _) in rear.items()}
 
-    left, low, _, _ = unary_union([body, *rear.values()]).buffer(art.LINE / 2).bounds
+    left, low, _, _ = unary_union([body, *behind.values()]).buffer(art.LINE / 2).bounds
     high = trigger.buffer(art.LINE / 2).bounds[3]
     half, above = (int(np.ceil(v * SCALE)) + MARGIN for v in (-left, high))
     height = above + int(np.ceil(-low * SCALE)) + MARGIN
-    sheet = art.Sheet(2 * half, height, (half, above), SCALE)
+    sheet = art.Sheet(2 * half, height, (half, above), SCALE, COLORS)
 
-    inside = sheet.part(trigger, art.TRIGGER)
-    sheet.paint(trigger_top.intersection(inside), art.TRIGGER_TOP)
-    inside = sheet.part(bumper, art.BUMPER)
-    sheet.paint(bumper_top.intersection(inside), art.BUMPER_TOP)
-    inside = sheet.part(body, art.BODY)
-    sheet.paint(edge.intersection(inside), art.EDGE)
-    sheet.paint(deck.intersection(inside), art.DECK)
-    sheet.paint(art.disc(*STICK, COLLAR_R), art.SEAM)
-    sheet.paint(art.disc(*STICK, COLLAR_R - 0.2), art.COLLAR)
+    inside = sheet.part(trigger, TRIGGER_FRONT)
+    sheet.paint(trigger_top.intersection(inside), TRIGGER_TOP)
+    inside = sheet.part(bumper, BUMPER_FRONT)
+    sheet.paint(bumper_top.intersection(inside), BUMPER_TOP)
+    inside = sheet.part(body, BODY)
+    sheet.paint(edge.intersection(inside), EDGE)
+    sheet.paint(deck.intersection(inside), DECK)
+    sheet.paint(art.disc(*STICK, COLLAR_R), SEAM)
+    sheet.paint(art.disc(*STICK, COLLAR_R - 0.2), COLLAR)
     sheet.part(art.disc(*STICK, WELL_R), art.WELL)
-    sheet.part(pad, art.PAD_RIM)
-    sheet.paint(face, art.PAD)
-    for name in ("Back", "Special", "ThreeDots"):
-        sheet.part(control[name], art.DULL)
+    sheet.part(pad, PAD_RIM, ink=art.INK)
+    sheet.paint(face, PAD)
+    for name, paint in (("Back", SMALL), ("Special", GUIDE), ("ThreeDots", SMALL)):
+        sheet.part(control[name], paint, ink=art.INK)
     sheet.paint(art.disc(*LAMP, 0.95), art.INK)
     sheet.paint(art.disc(*LAMP, 0.55), art.LAMP)
-    for shape in rear.values():
-        sheet.part(shape, art.BUMPER)
+    for shape in behind.values():
+        sheet.part(shape, REAR)
     sheet.mirror()
 
-    sheet.part(cross, art.GLOSS)
+    sheet.part(cross, CROSS)
     for name in ("B1", "B2", "B3", "B4"):
-        sheet.part(control[name], art.GLOSS)
+        sheet.part(control[name], BUTTON)
     for name in ("B1-Symbol", "B2-Symbol", "B3-Symbol", "B4-Symbol",
                  "BackIcon", "StartIcon", "SpecialIcon", "ThreeDotsIcon"):
-        sheet.paint(art.sign(MESHES, name), art.SIGN)
-    for name, at in (("L4", rear["L4"]), ("L5", rear["L5"]),
-                     ("R4", art.flip(rear["L4"])), ("R5", art.flip(rear["L5"]))):
+        sheet.paint(art.sign(MESHES, name), art.drawn(SIGNS.get(name, "signs"), art.SIGN))
+    for name, at in (("L4", behind["L4"]), ("L5", behind["L5"]),
+                     ("R4", art.flip(behind["L4"])), ("R5", art.flip(behind["L5"]))):
         middle = at.envelope.centroid
         sheet.paint(art.place(art.sign(MESHES, name + "-Symbol", art.face_on),
-                              middle.x, middle.y, REAR_NAME), art.SIGN)
+                              middle.x, middle.y, REAR_NAME), NAME)
     art.write(os.path.join(out_dir, "SC2_base.png"), sheet.image())
+
+    # The sticks at rest stand over their wells. They move, so they are
+    # pictures of their own.
+    stick = art.Sheet(sheet.width, sheet.height, sheet.origin, SCALE, COLORS)
+    cap(stick, *STICK)
+    stick.mirror()
+    caps = {"LeftThumbRing": stick.cut(0, half), "RightThumbRing": stick.cut(half)}
+
+    front, everywhere = art.front_of(MESHES), box(-half, -height, half, height)
+    pictures = {"SC2_base": (sheet, places(sheet, front, body, bumper, trigger, rear), None)}
+    for name, (one, _, _) in caps.items():
+        pictures["SC2_" + name] = one, art.where_on(one, [(front, None, art.straight, "front", everywhere)]), None
+    art.keep(out_dir, pictures, COLORS)
 
     results = []
 
@@ -239,8 +296,8 @@ def build(out_dir):
             ("LeftShoulder", "RightShoulder", "Button", seen["bumper"].difference(seen["body"])),
             ("LeftTouchpadClick", "RightTouchpadClick", "Button", pad.buffer(art.LINE / 2)),
             ("ButtonBack", "ButtonStart", "Button", control["Back"].buffer(art.LINE / 2)),
-            ("Paddle2", "Paddle1", "Button", rear["L4"].buffer(art.LINE / 2)),
-            ("Paddle4", "Paddle3", "Button", rear["L5"].buffer(art.LINE / 2))):
+            ("Paddle2", "Paddle1", "Button", behind["L4"].buffer(art.LINE / 2)),
+            ("Paddle4", "Paddle3", "Button", behind["L5"].buffer(art.LINE / 2))):
         pair(left_name, right_name, kind, *sheet.press(art.solid(shape)))
 
     pressed = {"ButtonGuide": art.whole(control["Special"]), "ButtonQuickAccess": art.whole(control["ThreeDots"]),
@@ -257,11 +314,8 @@ def build(out_dir):
         sector = affinity.translate(sector, middle.x, middle.y)
         put(name, "Button", *sheet.press(cross.buffer(art.LINE / 2).intersection(sector)))
 
-    # The sticks at rest stand over their wells. They move, so they are
-    # pictures of their own.
-    stick = art.Sheet(sheet.width, sheet.height, sheet.origin, SCALE)
-    cap(stick, *STICK)
-    pair("LeftThumbRing", "RightThumbRing", "StickRing", *art.crop(stick.image()))
+    for name, (one, x, y) in caps.items():
+        put(name, "StickRing", one.image(), x, y)
     pair("LeftThumbButton", "RightThumbButton", "StickClick",
          *sheet.press(art.disc(*STICK, DISH_R + art.LINE / 2)))
 

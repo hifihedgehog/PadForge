@@ -354,9 +354,13 @@ namespace PadForge.Tests
             Assert.False(model.ClickMap.ContainsKey(model.MainBody));
 
             var logo = Triangles(print);
-            LikeTheFlatPicture(Drawn(logo, 66), "2DModels/SWITCHPRO/NSwitchPro_base.png", green => green > 130, 652.7, 111.7, 169.9, 181.1, 80);
             LiesOn(logo, Part(model.MainBody));
             double left = logo.SelectMany(t => t).Min(c => c.At.X), right = logo.SelectMany(t => t).Max(c => c.At.X);
+            double low = logo.SelectMany(t => t).Min(c => c.At.Z), high = logo.SelectMany(t => t).Max(c => c.At.Z);
+            // The picture has 9.6 pixels to a millimeter, and the model's
+            // middle stands 737 from its left and 610 from its top.
+            LikeTheFlatPicture(Drawn(logo, 66), "2DModels/SWITCHPRO/NSwitchPro_base.png", green => green < 60,
+                737 + 9.6 * left, 610 - 9.6 * high, 9.6 * (right - left), 9.6 * (high - low), 60);
             Assert.InRange(left + right, -1.5, 1.5);
             Assert.True(left > model.ButtonMap["ButtonBack"][0].Bounds.X && right < model.ButtonMap["ButtonStart"][0].Bounds.X, "the logo stands between minus and plus");
         }

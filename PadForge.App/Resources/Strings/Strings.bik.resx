@@ -2803,7 +2803,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   </data>
   <data name="About_LibinputDesc" xml:space="preserve"><value>Curve kan acceleration kan pointer kan trackpad para sa output na touchpad pa-mouse. C# port kan touchpad accel profile kan libinput.</value></data>
   <data name="About_HandheldCompanionDesc" xml:space="preserve"><value>Mga 3D model kan controller (Xbox 360, Steam Deck) asin an code kan model asin animation kan 3D view, ninda CasperH2O, Lesueur Benjamin, trippyone. Iyo man an reperensya para sa decode kan report asin haptic kan Steam Deck, an power-off report kan Steam Controller (2015), an watch list kan handheld daemon, an timing kan update check, asin an hub port cycle, na 500 ms an layo kan kada saro, na nagkokonektar giraray sa nakatagong USB controller tanganing mawara ini sa mga program na enot na nagbukas kaini.</value></data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Mga 2D schematic kan controller (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), ni AL2009man.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Mga 2D schematic kan controller (Xbox 360, Xbox Series, DualSense), ni AL2009man.</value></data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>An grammar kan command asin mga patakaran sa pagturno kan row kan Chat sa Twitch, na dinara sa C#, asin an WLG finish kan web controller, ni Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve"><value>Dokumentasyon kan audio protocol kan DualShock 4: mga parameter kan SBC asin layout kan packet, ni khallmark. Dokumentasyon sana.</value></data>
@@ -4625,7 +4625,6 @@ Dai naisurat kan PadForge an mga detalye sa crash.log sa lado kan PadForge.exe. 
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Mga espesyal na edisyon</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Mga colorway mo</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Sa 3D view sana</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Bakong colorway</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Kaipuhan nin mas bagong PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Dai puedeng ipahiling ngunyan an “{0}”.</value></data>

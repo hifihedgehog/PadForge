@@ -675,7 +675,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Sondereditionen</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Ihre Farbvarianten</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Nur in der 3D-Ansicht</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Keine Farbvariante</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Benötigt ein neueres PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>„{0}“ kann gerade nicht angezeigt werden.</value></data>
@@ -5705,7 +5704,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
     <value>3D-Controller-Modelle (Xbox 360, Steam Deck) sowie der Modell- und Animationscode der 3D-Ansicht, von CasperH2O, Lesueur Benjamin, trippyone. Außerdem die Referenz für die Report- und Haptik-Dekodierung des Steam Deck, den Ausschalt-Report des Steam Controller (2015), die Liste der überwachten Handheld-Dienste, das Timing der Update-Prüfung und den Hub-Port-Neustart im Abstand von 500 ms, der einen verborgenen USB-Controller neu verbindet, sodass Programme, die ihn zuvor geöffnet hatten, ihn verlieren.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D-Controller-Schemata (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), von AL2009man.</value>
+    <value>2D-Controller-Schemata (Xbox 360, Xbox Series, DualSense), von AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Die Befehlsgrammatik und die Rundenregeln der Zeile Twitch-Chat, nach C# portiert, und das WLG-Finish des Web-Controllers, von Yuriy (KLAVIATURKIN).</value></data>

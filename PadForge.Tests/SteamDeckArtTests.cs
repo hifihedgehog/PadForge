@@ -75,12 +75,15 @@ namespace PadForge.Tests
         }
 
         /// <summary>The folder holds the picture at rest and the pictures the
-        /// layout names, and nothing else.</summary>
+        /// layout names, and nothing else. What these bring for colorways
+        /// lies beside them, in files with a second ending or in look.json
+        /// (FlatArtFileTests).</summary>
         [Fact]
         public void EveryPictureInTheFolderIsUsed()
         {
             var used = SteamDeckLayout.Overlays.Select(o => o.ImageFile).Where(f => f != "").Append(Path.GetFileName(SteamDeckLayout.BasePath));
-            var there = Directory.GetFiles(Path.GetDirectoryName(ArtPath("x"))!).Select(f => Path.GetFileName(f)!);
+            var there = Directory.GetFiles(Path.GetDirectoryName(ArtPath("x"))!).Select(f => Path.GetFileName(f)!)
+                .Where(f => f != "look.json" && f.IndexOf('.') == f.LastIndexOf('.'));
             Assert.Equal(used.Distinct().Order(StringComparer.Ordinal), there.Order(StringComparer.Ordinal));
         }
 

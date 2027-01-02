@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>rItlh HaSreHmey le'</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>rItlh HaSreHmeylIj</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>motlh</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D HaSta neH</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>rItlh HaSreH 'oHbe'</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>PadForge chu' poQ</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>DaH “{0}” 'anglaHbe' PadForge.</value></data>
@@ -5782,7 +5781,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
     <value>3D SeHjan velqa'mey (Xbox 360, Steam Deck), 3D leghmeH vol velqa' vIHmoHmeH ngoq je, CasperH2O, Lesueur Benjamin, trippyone ghItlhpu'. Hal De' 'oH je: Steam Deck De' walmoHghach ngoq poSmoHlu'ghach je, Steam Controller (2015) chu'Ha'meH De', ghop De'wI' ghochwI' tetlh, De' chu' nejmeH poH, USB SeHjan So'lu'pu'bogh rarqa'meH vergh mIw (500 ms chuq), vaj chIl nIqHommey wa'DIch poSmoHbogh.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D SeHjan wIymey (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), AL2009man chenmoHpu'.</value>
+    <value>2D SeHjan wIymey (Xbox 360, Xbox Series, DualSense), AL2009man chenmoHpu'.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch Chat wev ra'meH pab jopmeH chutmey je, C# Daq mughlu'pu'bogh, SIr'o' SeHjan WLG rItlh je, Yuriy (KLAVIATURKIN) chenmoHpu'.</value></data>

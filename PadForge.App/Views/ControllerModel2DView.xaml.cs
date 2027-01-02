@@ -39,13 +39,25 @@ namespace PadForge.Views
         // ─────────────────────────────────────────────
 
         private PadViewModel _vm;
-        private string _loadedModel; // "XBOX360" or "DS4"
         private bool _dirty;
 
-        // 2D colorway state: the resolved id for the loaded model, null when
-        // the folder ships a single colorway. The store is
-        // PadViewModel.Model3DAppearances, shared with the 3D picker.
-        private string _loadedColorway;
+        // What the canvas shows: the folder of the art and the recipe of its
+        // colorway (FlatPicture), or null where the files show the colorway
+        // as they are. A file the user changed is read into another recipe.
+        // The store is PadViewModel.Model3DAppearances, shared with the 3D
+        // picker.
+        private string _loadedModel;
+        private ShellDefinition _loadedShell;
+
+        // The art that is put together for the canvas, or null when the
+        // canvas shows what it should. A recipe that gave no picture is not
+        // tried again.
+        private (string Folder, ShellDefinition Shell)? _coming;
+        private bool _isMaking;
+        private ShellDefinition _failedShell;
+
+        // The images whose picture changes with the recipe, and its file.
+        private readonly List<(Image Image, string File)> _painted = new();
 
         // Visual overlay elements
         private Image _baseImage;
@@ -117,7 +129,7 @@ namespace PadForge.Views
                 ShellCatalog.Changed += OnShellsChanged;
                 Strings.CultureChanged -= OnCultureChanged;
                 Strings.CultureChanged += OnCultureChanged;
-                ShellsChanged();
+                EnsureModel();
             };
             Unloaded += (s, e) =>
             {
@@ -207,6 +219,7 @@ namespace PadForge.Views
             if (_vm != null)
                 _vm.PropertyChanged -= OnVmPropertyChanged;
             TeardownAnnotations();
+            _coming = null;
             _vm = null;
         }
 
@@ -247,51 +260,87 @@ namespace PadForge.Views
                 _vm.ProfileId, _vm.OutputType);
 
             // Colorway rides the same guard: a change in the pad's stored
-            // appearance rebuilds the canvas on the recolored assets.
-            var (famKey, set) = Controller2DColorways.For(needed);
-            string colorway = null;
-            if (set != null)
-            {
-                colorway = set[0].Id;
-                string chosen = ColorwayChoices.DrawnId(needed, _vm.GetModelAppearance(famKey));
-                foreach (var c in set)
-                    if (c.Id == chosen) { colorway = c.Id; break; }
-            }
+            // appearance puts the recolored pictures on the canvas.
+            string family = ColorwayChoices.FamilyOf(needed), chosen = ColorwayChoices.DrawnId(needed, _vm.GetModelAppearance(family));
+            var shell = FlatPicture.ShellOf(family, chosen);
+            if (ReferenceEquals(shell, _failedShell)) shell = null;
 
-            if (_loadedModel != needed || _loadedColorway != colorway)
-            {
-                _loadedModel = needed;
-                _loadedColorway = colorway;
-                BuildCanvas(needed);
-                _dirty = true;
-            }
-            UpdateAppearancePicker();
+            if (_loadedModel == needed && ReferenceEquals(_loadedShell, shell)) _coming = null;
+            else if (shell != null) Prepare(needed, shell);
+            else Show(needed, null, null);
+            UpdateAppearancePicker(needed);
         }
 
-        /// <summary>The 2D colorway picker, twin of the 3D view's: what this
-        /// view can draw, and the pad's own choice when only the 3D view
-        /// can. A pick writes the pad's shared appearance store, whose
-        /// PropertyChanged comes back to EnsureModel.</summary>
-        private void UpdateAppearancePicker()
+        /// <summary>Puts the art of a folder together in a colorway on a
+        /// thread of its own, and then on the canvas. What is there stays
+        /// until it is ready. One colorway is made at a time, and of those
+        /// that are picked meanwhile the last one alone.</summary>
+        private async void Prepare(string folder, ShellDefinition shell)
+        {
+            _coming = (folder, shell);
+            if (_isMaking) return;
+            _isMaking = true;
+            try
+            {
+                while (_coming is { } next)
+                {
+                    var pictures = await FlatPicture.Prepare(next.Folder, next.Shell.Family, next.Shell.Id);
+                    if (_coming != next) continue;
+                    if (pictures.Count > 0)
+                    {
+                        Show(next.Folder, next.Shell, pictures);
+                        continue;
+                    }
+                    _coming = null;
+                    _failedShell = next.Shell;
+                    EnsureModel();
+                }
+            }
+            finally { _isMaking = false; }
+        }
+
+        /// <summary>Shows a folder's art in a colorway.
+        /// <paramref name="pictures"/> are those that were put together, by
+        /// file. Where the canvas has that controller already it stays, and
+        /// its pictures alone are changed.</summary>
+        private void Show(string folder, ShellDefinition shell, Dictionary<string, BitmapSource> pictures)
+        {
+            _coming = null;
+            bool stands = _loadedModel == folder;
+            _loadedModel = folder;
+            _loadedShell = shell;
+            if (stands)
+            {
+                foreach (var (image, file) in _painted) image.Source = PictureOf(folder, file, pictures);
+                return;
+            }
+            BuildCanvas(folder, pictures);
+            _dirty = true;
+        }
+
+        private static BitmapSource PictureOf(string folder, string file, Dictionary<string, BitmapSource> pictures)
+            => pictures != null && pictures.TryGetValue(file, out var made) ? made : EmbeddedBitmaps.Load($"2DModels/{folder}/{file}");
+
+        /// <summary>The 2D colorway picker, twin of the 3D view's. A pick
+        /// writes the pad's shared appearance store, whose PropertyChanged
+        /// comes back to EnsureModel.</summary>
+        private void UpdateAppearancePicker(string folder)
         {
             var (_, family) = PadForge.Common.Input.HMaestroProfileCatalog.ResolveAssetFolders(_vm.ProfileId, _vm.OutputType);
-            string chosen = _vm.GetModelAppearance(family);
-            Colorways.Show(family, ColorwayChoices.For2D(family, _loadedModel, chosen), chosen);
+            string chosen = ColorwayChoices.DrawnId(folder, _vm.GetModelAppearance(family));
+            Colorways.Show(family, ColorwayChoices.For2D(family, folder), chosen, folder);
         }
 
         // The list raises it on whatever thread changed it.
-        private void OnShellsChanged(object sender, EventArgs e) => Dispatcher.BeginInvoke(new Action(ShellsChanged));
+        private void OnShellsChanged(object sender, EventArgs e) => Dispatcher.BeginInvoke(new Action(EnsureModel));
 
-        private void OnCultureChanged() => Dispatcher.BeginInvoke(new Action(ShellsChanged));
+        // The list is made again in the language.
+        private void OnCultureChanged() => Dispatcher.BeginInvoke(new Action(EnsureModel));
 
-        private void ShellsChanged()
-        {
-            if (_vm != null && _loadedModel != null) UpdateAppearancePicker();
-        }
-
-        private void BuildCanvas(string modelName)
+        private void BuildCanvas(string modelName, Dictionary<string, BitmapSource> pictures)
         {
             ModelCanvas.Children.Clear();
+            _painted.Clear();
             _overlayImages.Clear();
             _stickTransforms.Clear();
             _triggerClips.Clear();
@@ -370,21 +419,7 @@ namespace PadForge.Views
                     break;
             }
             string folder = modelName;
-
-            // Colorway resolution: swap the base render and any rest-art
-            // sprite the chosen colorway recolors (trigger silhouettes,
-            // stick rings); press-highlight art is shared across colorways.
-            var (_, set) = Controller2DColorways.For(modelName);
-            Colorway2D chosen = null;
-            if (set != null)
-            {
-                chosen = set[0];
-                foreach (var c in set)
-                    if (c.Id == _loadedColorway) { chosen = c; break; }
-                basePath = $"2DModels/{folder}/{chosen.BaseFile}";
-            }
-            string Resolve(string file)
-                => chosen != null && chosen.Overrides.TryGetValue(file, out var v) ? v : file;
+            string baseFile = System.IO.Path.GetFileName(basePath);
 
             // Annotation overlay (#175): the layout table is also the anchor
             // position source, so the chips point at exactly what the model
@@ -396,17 +431,17 @@ namespace PadForge.Views
 
             // Base image (Z=1) — sits ABOVE TriggerBase/Trigger (Z=0,0)
             // so the controller body silhouette covers the lower
-            // portion of the trigger PNG (matches asset pack canonicals
-            // where the body is rendered in front of the triggers).
-            _baseImage = CreateImage(basePath, 0, 0, baseW, baseH);
+            // portion of the trigger PNG.
+            _baseImage = CreateImage(PictureOf(folder, baseFile, pictures), 0, 0, baseW, baseH);
+            if (FlatPicture.Has(folder, baseFile)) _painted.Add((_baseImage, baseFile));
             Panel.SetZIndex(_baseImage, 1);
             ModelCanvas.Children.Add(_baseImage);
 
             // Overlay images (Z=1) + hit-test rectangles (Z=10)
             foreach (var ov in overlays)
             {
-                string imgPath = $"2DModels/{folder}/{Resolve(ov.ImageFile)}";
-                var img = CreateImage(imgPath, ov.X, ov.Y, ov.Width, ov.Height);
+                var img = CreateImage(PictureOf(folder, ov.ImageFile, pictures), ov.X, ov.Y, ov.Width, ov.Height);
+                if (FlatPicture.Has(folder, ov.ImageFile)) _painted.Add((img, ov.ImageFile));
                 img.IsHitTestVisible = false; // Hit rect handles clicks
                 _elementTypes[ov.TargetName] = ov.ElementType;
 
@@ -547,7 +582,7 @@ namespace PadForge.Views
                         if (c.TargetName != want) continue;
                         _padClickTarget[ov.TargetName] = want;
                         _padAreas[ov.TargetName] = PadTouchArea.Measure(
-                            EmbeddedBitmaps.Load($"2DModels/{folder}/{Resolve(c.ImageFile)}"));
+                            EmbeddedBitmaps.Load($"2DModels/{folder}/{c.ImageFile}"));
                         break;
                     }
                 }
@@ -557,7 +592,7 @@ namespace PadForge.Views
                 if (_touchpadOverlay != null)
                 {
                     // Click highlight visual uses TouchpadClick bounds (sized to
-                    // the asset pack's click PNG); finger dots use Touchpad
+                    // the click PNG); finger dots use Touchpad
                     // bounds (the smaller actual touchpad surface). The
                     // highlight is a one-pad affordance: a two-pad layout
                     // gives each click its own button art, which lights
@@ -574,8 +609,7 @@ namespace PadForge.Views
                 // Map stick click target to its ring target
                 string ringTarget = ov.TargetName == "LeftThumbButton" ? "LeftThumbRing" : "RightThumbRing";
 
-                string clickImgPath = $"2DModels/{folder}/{Resolve(ov.ImageFile)}";
-                var highlight = CreateImage(clickImgPath, ov.X, ov.Y, ov.Width, ov.Height);
+                var highlight = CreateImage(EmbeddedBitmaps.Load($"2DModels/{folder}/{ov.ImageFile}"), ov.X, ov.Y, ov.Width, ov.Height);
                 highlight.IsHitTestVisible = false;
                 highlight.Opacity = 0.4;
                 highlight.Visibility = Visibility.Collapsed;
@@ -640,7 +674,7 @@ namespace PadForge.Views
         {
             // Full-zone touchpad-click highlight, hidden by default. Shown when
             // the TouchpadClick button is held, on hover (lower opacity), and
-            // during the Map All flash. Uses the asset pack's touchpad-click
+            // during the Map All flash. Uses the folder's touchpad-click
             // PNG at the layout-defined Touchpad rectangle so it lines up with
             // the visible touchpad surface on the rendered controller body.
             //
@@ -657,7 +691,7 @@ namespace PadForge.Views
             if (stem != null)
             {
                 string clickPng = $"2DModels/{modelName}/{stem}";
-                _touchpadClickHighlight = CreateImage(clickPng, ov.X, ov.Y, ov.Width, ov.Height);
+                _touchpadClickHighlight = CreateImage(EmbeddedBitmaps.Load(clickPng), ov.X, ov.Y, ov.Width, ov.Height);
                 _touchpadClickHighlight.IsHitTestVisible = false;
                 _touchpadClickHighlight.Visibility = Visibility.Collapsed;
                 Panel.SetZIndex(_touchpadClickHighlight, 6);
@@ -789,12 +823,11 @@ namespace PadForge.Views
             return sg;
         }
 
-        private static Image CreateImage(string resourcePath, double x, double y, double w, double h)
+        // Bitmap loading lives in EmbeddedBitmaps (shared with the PadPage
+        // lightbar preview, #175): assembly .g.resources stream, never
+        // pack:// URIs, which crash on .NET 10 single-file publish.
+        private static Image CreateImage(BitmapSource bitmap, double x, double y, double w, double h)
         {
-            // Bitmap loading lives in EmbeddedBitmaps (shared with the PadPage
-            // lightbar preview, #175): assembly .g.resources stream, never
-            // pack:// URIs, which crash on .NET 10 single-file publish.
-            var bitmap = EmbeddedBitmaps.Load(resourcePath);
             if (bitmap == null)
             {
                 // Resource not found. Return an empty placeholder to avoid a crash.

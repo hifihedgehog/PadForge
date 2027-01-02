@@ -2842,7 +2842,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
     <value>ds4mac</value>
   </data>
   <data name="About_LibinputDesc" xml:space="preserve"><value>Touchpadmanta mouseman lluqsiypaq trackpad puntero aceleración curva. libinput-pa touchpad accel perfilninpa C# portan.</value></data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>2D control esquemakuna (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), AL2009man ruwasqan.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>2D control esquemakuna (Xbox 360, Xbox Series, DualSense), AL2009man ruwasqan.</value></data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve"><value>DualShock 4 audio protocolopa documentacionnin: SBC parámetrokuna paquete layoutkunapas, khallmark ruwasqan. Documentación nisqalla.</value></data>
   <data name="Starter_Desktop_Name" xml:space="preserve"><value>Escritorio</value></data>
@@ -4113,7 +4113,6 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Especial edicionkuna</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Llimp'i diseñoykikuna</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Estándar</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D qhawayllapi</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Mana llimp'i diseñochu</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Aswan musuq PadForge nisqata munan</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” nisqaqa kunan mana rikuchiyta atikunchu.</value></data>

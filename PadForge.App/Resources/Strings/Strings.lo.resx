@@ -5311,7 +5311,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
     <value>ໂມເດລ 3D ຂອງຕົວຄວບຄຸມ (Xbox 360, Steam Deck) ແລະ ໂຄດໂມເດລ ແລະ ອະນິເມຊັນຂອງມຸມມອງ 3D ໂດຍ CasperH2O, Lesueur Benjamin, trippyone ຍັງເປັນແຫຼ່ງອ້າງອີງສຳລັບການຖອດລະຫັດລາຍງານ ແລະ ແຮັບຕິກຂອງ Steam Deck, ລາຍງານປິດເຄື່ອງຂອງ Steam Controller (2015), ລາຍຊື່ daemon ທີ່ຕ້ອງຕິດຕາມຂອງເຄື່ອງພົກພາ, ຈັງຫວະການກວດອັບເດດ ແລະ ການປິດເປີດພອດຂອງ hub ທີ່ຫ່າງກັນ 500 ms ເຊິ່ງເຊື່ອມຕໍ່ຕົວຄວບຄຸມ USB ທີ່ຖືກເຊື່ອງຄືນໃໝ່ ເພື່ອໃຫ້ໂປຣແກຣມທີ່ເປີດມັນກ່ອນເສຍມັນໄປ</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>ແຜນຜັງຕົວຄວບຄຸມ 2D (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense) ໂດຍ AL2009man</value>
+    <value>ແຜນຜັງຕົວຄວບຄຸມ 2D (Xbox 360, Xbox Series, DualSense) ໂດຍ AL2009man</value>
   </data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>ໄວຍາກອນຄຳສັ່ງ ແລະ ກົດການຜັດປ່ຽນກັນຂອງແຖວ ແຊັດ Twitch ພອດເປັນ C# ແລະ ການຕົກແຕ່ງ WLG ຂອງຕົວຄວບຄຸມເວັບ ໂດຍ Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
@@ -6469,7 +6469,6 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>ລຸ້ນພິເສດ</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>ຊຸດສີຂອງທ່ານ</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>ມາດຕະຖານ</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>ສະເພາະມຸມມອງ 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>ບໍ່ແມ່ນຊຸດສີ</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>ຕ້ອງໃຊ້ PadForge ລຸ້ນໃໝ່ກວ່ານີ້</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>ບໍ່ສາມາດສະແດງ “{0}” ໄດ້ໃນຕອນນີ້.</value></data>

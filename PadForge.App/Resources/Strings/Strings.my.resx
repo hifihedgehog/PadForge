@@ -5322,7 +5322,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
     <value>3D ကွန်ထရိုလာမော်ဒယ်များ (Xbox 360၊ Steam Deck) နှင့် 3D မြင်ကွင်း၏ မော်ဒယ်နှင့် လှုပ်ရှားပုံကုဒ်၊ ရေးသားသူများ CasperH2O၊ Lesueur Benjamin၊ trippyone။ Steam Deck report နှင့် ဟက်ပတစ် decode၊ Steam Controller (2015) ပါဝါပိတ် report၊ လက်ကိုင်စက် daemon စောင့်ကြည့်စာရင်း၊ အပ်ဒိတ်စစ်ဆေးချိန်နှင့် 500 ms ခြား၍ hub ပေါ့တ်ကို ပြန်စတင်ခြင်းအတွက်လည်း ကိုးကားချက် ဖြစ်သည်။ ထိုပြန်စတင်ခြင်းက ဝှက်ထားသော USB ကွန်ထရိုလာကို ပြန်ချိတ်ဆက်ပေးသောကြောင့် ၎င်းကို အရင်ဖွင့်ထားသော ပရိုဂရမ်များ ဆုံးရှုံးသွားသည်။</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D ကွန်ထရိုလာပုံကြမ်းများ (Xbox 360၊ Xbox One S၊ Xbox Series၊ DualShock 4၊ DualSense)၊ ရေးဆွဲသူ AL2009man။</value>
+    <value>2D ကွန်ထရိုလာပုံကြမ်းများ (Xbox 360၊ Xbox Series၊ DualSense)၊ ရေးဆွဲသူ AL2009man။</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch ချတ် အတန်း၏ အမိန့် သဒ္ဒါနှင့် အလှည့်ကျ စည်းမျဉ်းများကို C# သို့ ပြောင်းရေးထားပြီး ဝဘ်ကွန်ထရိုလာ၏ WLG အပြီးသတ်ပုံစံ၊ ရေးသားသူ Yuriy (KLAVIATURKIN)။</value></data>
@@ -6484,7 +6484,6 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>အထူးထုတ်ဝေမှုများ</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>သင့် အရောင်ပုံစံများ</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>ပုံမှန်</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D မြင်ကွင်းတွင်သာ</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>အရောင်ပုံစံ မဟုတ်ပါ</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>ပိုသစ်သော PadForge လိုအပ်သည်</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” ကို ယခု ပြသ၍ မရပါ။</value></data>

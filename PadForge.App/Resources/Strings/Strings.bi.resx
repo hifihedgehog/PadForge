@@ -3838,7 +3838,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="About_Ds4Mac" xml:space="preserve">
     <value>ds4mac</value>
   </data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Ol 2D pikja blong kontrola (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), blong AL2009man.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Ol 2D pikja blong kontrola (Xbox 360, Xbox Series, DualSense), blong AL2009man.</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve"><value>Dokumentesen blong audio protokol blong DualShock 4: ol paramita blong SBC mo ol layout blong paket, blong khallmark. Dokumentesen nomo.</value></data>
   <data name="Starter_Desktop_Description" xml:space="preserve"><value>Ronem Windows long sofa. Kosa, skrol, mo klik long ol triga.</value></data>
   <data name="Starter_Wasd_Name" xml:space="preserve"><value>WASD mo maos</value></data>
@@ -5715,7 +5715,6 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Ol spesel edisen</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Ol set blong kala blong yu</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standed</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Long 3D nomo</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>I no wan set blong ol kala</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>I nidim wan PadForge we i niu moa</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>I no save soem “{0}” naoia.</value></data>

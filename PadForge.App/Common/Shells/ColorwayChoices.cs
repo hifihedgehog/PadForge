@@ -4,7 +4,6 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Media;
-using PadForge.Models2D;
 using PadForge.Models3D;
 using PadForge.Resources.Strings;
 
@@ -48,8 +47,8 @@ namespace PadForge.Common.Shells
             _ => Strings.Instance.ThemeBuilder_Colors,
         };
 
-        /// <summary>The line under the name: why it cannot be shown, or
-        /// that only the 3D view shows it. Null for none.</summary>
+        /// <summary>The line under the name: why it cannot be shown. Null
+        /// for none.</summary>
         public string Note { get; }
         public bool HasNote => !string.IsNullOrEmpty(Note);
 
@@ -98,6 +97,11 @@ namespace PadForge.Common.Shells
         /// views share one choice.</summary>
         internal static string KeyOf(string family) => ShellRegions.FamilyKey(family) ?? family;
 
+        /// <summary>The same name for a folder of the 2D art. The one of the
+        /// Xbox One controller shares its choice with the controller of the
+        /// Series consoles.</summary>
+        internal static string FamilyOf(string folder) => folder == "XBOXONE" ? "XboxSeries" : KeyOf(folder);
+
         /// <summary>Whether PadForge can paint this controller in other
         /// colors: its parts take a color each, or the maps of its layout
         /// are inside PadForge.</summary>
@@ -128,51 +132,85 @@ namespace PadForge.Common.Shells
             => new(ControllerModelBase.FirstAppearance(family).Id, Strings.Instance.Colorway_Standard, ColorwayGroup.Colors,
                 tip: StoryOf(KeyOf(family), ControllerModelBase.FirstAppearance(family).Id), isOwn: true);
 
-        /// <summary>The id of the 2D art that shows a slot's colorway. The
-        /// blue of 2016 and the red of 2017 stand in the art of the Xbox One
-        /// controller under the ids of two later colors, and the 3D view has
-        /// both under ids of their own.</summary>
-        internal static string DrawnId(string folder, string id) => folder != "XBOXONE" ? id : id switch
+        // The colors the Xbox One S controller came in, by their ids, with its
+        // own names for them. PadForge 7.1 stored its blue of 2016 and its red
+        // of 2017 under the ids of two colors of the Series controller, and
+        // the four stories stand under the ids of then.
+        private static readonly (string Id, string Name, string Before)[] OfXboxOne =
         {
-            "Blue" => "ShockBlue",
-            "Red" => "PulseRed",
-            _ => id,
+            ("Robot", "White", "Robot"), ("Carbon", "Black", "Carbon"), ("Blue", "Blue", "ShockBlue"), ("Red", "Red", "PulseRed"),
         };
 
-        /// <summary>What the 2D view offers: the colorways it has art for,
-        /// and the one the slot wears when only the 3D view can show it. The
-        /// line of the one it wears has the id the slot stores.
-        /// <paramref name="folder"/> is the folder of that art.</summary>
-        internal static List<ColorwayChoice> For2D(string family, string folder, string chosen)
+        /// <summary>The colorway that a folder of the 2D art shows for the one
+        /// a slot stores. For Shock Blue and Pulse Red of the Series
+        /// controller the Xbox One S controller has a blue and a red of its
+        /// own.</summary>
+        internal static string DrawnId(string folder, string id)
+            => folder == "XBOXONE" && Array.Find(OfXboxOne, own => own.Before == id).Id is { } drawn ? drawn : id;
+
+        // The colors of the DualSense that the 2D view has for the Edge too.
+        private const string Edge = "DualSenseEdge";
+        private static readonly string[] Lent = { "CosmicRed", "GalacticPurple", "NovaPink", "StarlightBlue" };
+
+        /// <summary>The controller whose recipe the 2D view takes for a
+        /// colorway: the DualSense for the four of its colors that it lends
+        /// the Edge, and else the controller itself.</summary>
+        internal static string LentBy(string family, string id) => family == Edge && Array.IndexOf(Lent, id) >= 0 ? "DualSense" : family;
+
+        /// <summary>What the 2D view offers for a controller: what the 3D
+        /// view offers (<see cref="FlatPicture"/>), and for the Edge four
+        /// colors of the DualSense beside that. <paramref name="folder"/> is
+        /// the folder of the art.</summary>
+        internal static List<ColorwayChoice> For2D(string family, string folder)
+            => folder is "XBOXSERIES" or "XBOXONE" ? ForXbox(folder)
+                : InOrder(For(family).Concat(KeyOf(family) == Edge ? For("DualSense").Where(c => Lent.Contains(c.Id)) : Array.Empty<ColorwayChoice>()));
+
+        /// <summary>What the 2D view offers for the two Xbox controllers that
+        /// share their colorways. Their pictures are white, and so is the look
+        /// they have here without a choice. The Xbox One S controller has its
+        /// own four colors under their names and with their stories.</summary>
+        private static List<ColorwayChoice> ForXbox(string folder)
+            => InOrder(For(FamilyOf(folder)).Where(c => DrawnId(folder, c.Id) == c.Id).Select(c =>
+            {
+                var own = folder == "XBOXONE" ? Array.Find(OfXboxOne, color => color.Id == c.Id) : default;
+                return new ColorwayChoice(c.Id, own.Name ?? c.Name, c.Kind, c.Note, c.Fault,
+                    own.Id == null ? c.Tip : Told("XboxOne", own.Before), isOwn: c.Id == "Robot");
+            }));
+
+        /// <summary>What the pages of the web controller offer for a
+        /// controller's flat picture: what the 2D view offers, with
+        /// <paramref name="more"/> among it, named and ordered as an English
+        /// PadForge has them. The pages are English, whatever language
+        /// PadForge shows.</summary>
+        internal static List<ColorwayChoice> ForPages(string family, string folder, params ColorwayChoice[] more)
         {
-            // The look the 3D view gives the controller without a choice can
-            // have another id here. It is the first one that is drawn.
-            string first = ControllerModelBase.FirstAppearance(family).Id;
-            // The 3D view shows the Xbox One S controller as the one of the
-            // Series consoles. Its art here is its own, and so is its story.
-            string told = folder == "XBOXONE" ? "XboxOne" : KeyOf(family), worn = DrawnId(folder, chosen);
-            var choices = (Controller2DColorways.For(folder).Set ?? Array.Empty<Colorway2D>())
-                .Select((drawn, i) => new ColorwayChoice(drawn.Id == worn ? chosen : drawn.Id, drawn.Name, KindOf(drawn.Id, Array.Empty<ShellCatalog.Listing>()),
-                    tip: (i == 0 ? Told(told, drawn.Id) ?? Told(told, first) : null) ?? StoryOf(told, drawn.Id), isOwn: i == 0)).ToList();
-            if (choices.Count == 0) choices.Add(Standard(family));
-            if (!string.IsNullOrEmpty(chosen) && chosen != first && choices.All(c => c.Id != chosen)
-                && For(family).FirstOrDefault(c => c.Id == chosen) is { } other)
-                choices.Add(new ColorwayChoice(other.Id, other.Name, other.Kind,
-                    other.Fault == ShellFault.None ? Strings.Instance.Colorway_In3DOnly : other.Note, other.Fault, other.Tip));
-            return InOrder(choices);
+            string shown = Strings.Instance.Colorway_Standard, standard = InEnglish("Colorway_Standard");
+            return InOrder(For2D(family, folder).Concat(more).Select(c => c.IsOwn && c.Name == shown ? new ColorwayChoice(c.Id, standard, c.Kind, isOwn: true) : c),
+                standard, CultureInfo.GetCultureInfo("en-US"));
         }
+
+        /// <summary>The words of a heading as an English PadForge has
+        /// them.</summary>
+        internal static string HeadingInEnglish(ColorwayGroup kind) => InEnglish(kind switch
+        {
+            ColorwayGroup.Editions => "Colorway_GroupEditions",
+            ColorwayGroup.Yours => "Colorway_GroupYours",
+            _ => "ThemeBuilder_Colors",
+        });
+
+        private static string InEnglish(string key) => Strings.ResourceManager.GetString(key, CultureInfo.InvariantCulture);
 
         /// <summary>The headings in their order, and under each the names
         /// from A to Z. A controller's own look without a name of its own
         /// stands first. Signs do not count, so that "Halo: Reach" comes after
         /// "Halo 5", and a number counts as a number.</summary>
-        private static List<ColorwayChoice> InOrder(IEnumerable<ColorwayChoice> choices)
+        private static List<ColorwayChoice> InOrder(IEnumerable<ColorwayChoice> choices, string standard = null, CultureInfo culture = null)
         {
-            string standard = Strings.Instance.Colorway_Standard;
+            standard ??= Strings.Instance.Colorway_Standard;
             return choices.OrderBy(c => c.Kind)
                 .ThenBy(c => c.IsOwn && c.Name == standard ? 0 : 1)
                 .ThenBy(c => string.Concat(c.Name.Where(sign => !char.IsPunctuation(sign))),
-                    StringComparer.Create(CultureInfo.CurrentCulture, CompareOptions.IgnoreCase | CompareOptions.NumericOrdering))
+                    StringComparer.Create(culture ?? CultureInfo.CurrentCulture, CompareOptions.IgnoreCase | CompareOptions.NumericOrdering))
                 .ToList();
         }
 
@@ -188,16 +226,6 @@ namespace PadForge.Common.Shells
             string name = "ColorwayStory_" + family + "_" + id, words = Strings.Get(name);
             return words == name ? null : words;
         }
-
-        /// <summary>The controller that the picture beside a line shows. The
-        /// 2D view draws the Edge in colors only the DualSense came in, and
-        /// the 3D view has those on the DualSense alone.</summary>
-        internal static string PicturedOn(string family, ColorwayChoice choice)
-            => family == "DualSenseEdge" && !choice.IsOwn && !Has(family, choice.Id) && Has("DualSense", choice.Id)
-                ? "DualSense" : family;
-
-        private static bool Has(string family, string id)
-            => ControllerModelBase.Appearances(family).Ids is { } ids && Array.IndexOf(ids, id) >= 0;
 
         private static ColorwayGroup KindOf(string id, IReadOnlyList<ShellCatalog.Listing> listed)
         {

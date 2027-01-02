@@ -675,7 +675,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Edizioni speciali</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Le tue colorazioni</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Solo vista 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Non è una colorazione</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Richiede un PadForge più recente</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Ora non è possibile mostrare «{0}».</value></data>
@@ -5727,7 +5726,7 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
     <value>Modelli 3D dei controller (Xbox 360, Steam Deck) e il codice di modello e animazione della vista 3D, di CasperH2O, Lesueur Benjamin, trippyone. Anche il riferimento per la decodifica dei report e dell'aptica dello Steam Deck, il report di spegnimento dello Steam Controller (2015), l'elenco dei servizi dei PC portatili monitorati, la cadenza del controllo degli aggiornamenti e il riavvio della porta dell'hub, a 500 ms l'uno dall'altro, che ricollega un controller USB nascosto così che chi lo aveva aperto prima lo perda.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Schemi 2D dei controller (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), di AL2009man.</value>
+    <value>Schemi 2D dei controller (Xbox 360, Xbox Series, DualSense), di AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>La grammatica dei comandi e le regole di alternanza dei turni della riga Chat di Twitch, portate in C#, e la finitura WLG del controller Web, di Yuriy (KLAVIATURKIN).</value></data>

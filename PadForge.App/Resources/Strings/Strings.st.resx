@@ -4348,7 +4348,6 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Dikgatiso tse ikgethang</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Mebala ya hao</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>E tlwaelehileng</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Pono ya 3D feela</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Hase mebala</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>E hloka PadForge e ntjha ho feta</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” e ke ke ya bontshwa hona jwale.</value></data>

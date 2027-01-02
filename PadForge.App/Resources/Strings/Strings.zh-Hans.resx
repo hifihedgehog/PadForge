@@ -675,7 +675,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>特别版</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>你的配色</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>标准</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>仅限 3D 视图</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>不是配色</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>需要更新版本的 PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>目前无法显示“{0}”。</value></data>
@@ -5705,7 +5704,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
     <value>3D 控制器模型（Xbox 360、Steam Deck）及 3D 视图的模型与动画代码，由 CasperH2O、Lesueur Benjamin、trippyone 提供。也是 Steam Deck 报告与触觉解码、Steam Controller (2015) 关机报告、掌机守护进程监视列表、更新检查时机，以及重新连接已隐藏的 USB 手柄、使先前打开它的程序失去它的集线器端口重启（间隔 500 毫秒）的参考来源。</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D 手柄示意图（Xbox 360、Xbox One S、Xbox Series、DualShock 4、DualSense），作者 AL2009man。</value>
+    <value>2D 手柄示意图（Xbox 360、Xbox Series、DualSense），作者 AL2009man。</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>“Twitch 聊天”行的命令语法和轮流规则，已移植为 C#，以及网页控制器的 WLG 外观，由 Yuriy (KLAVIATURKIN) 提供。</value></data>

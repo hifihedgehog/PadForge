@@ -11,9 +11,9 @@ PadForge is a controller mapping utility (fork of [x360ce](https://github.com/x3
 - **[OpenXInput](https://github.com/hifihedgehog/OpenXinput)** XInput shim, embedded in the single-file build
 - **[SDL3](https://github.com/libsdl-org/SDL)** (custom fork under `SDL3-build/SDL/` with HIDMaestro filtering) for all device input
 
-2D controller schematics from **[Gamepad-Asset-Pack](https://github.com/AL2009man/Gamepad-Asset-Pack)** by AL2009man (MIT). The Switch 2 Pro Controller's two-dimensional art is drawn from its own 3D model by `tools/switch_2_pro_art.py`.
+The 2D controller pictures are PadForge's own. Each controller has an art script (`tools/*_art.py`) that draws them, most from the 3D models below, and `tools/overlay_positions.py` runs the scripts. The web controller's WLG finish, by Yuriy (KLAVIATURKIN) from **[ForgePlay](https://github.com/KLAVIATURKIN/ForgePlay)** (ISC), is drawn over pictures of **[Gamepad-Asset-Pack](https://github.com/AL2009man/Gamepad-Asset-Pack)** by AL2009man (MIT). The Nintendo Switch icon comes from that pack too.
 3D controller models adapted from **[Handheld Companion](https://github.com/Valkirie/HandheldCompanion)** (CC BY-NC-SA 4.0). The 3D model of the first Switch Pro Controller is PadForge's own. `tools/switch_pro_model.py` builds it from numbers measured in Nintendo's patent drawings and in photos.
-Steam Controller hardware art derives from **Valve's own published CAD** (CC BY-NC-SA 4.0): the 2015 controller from the STEP file in its March 2016 release, the 2026 controller from the solid model and reference drawing shipped with the hardware. The Steam Deck body is Handheld Companion's own mesh, and `tools/steam_deck_art.py` draws the Deck's two-dimensional art from it. `tools/steam_controller_2015_mesh.py` and `tools/steam_controller_2026_mesh.py` do the conversion, and `tools/steam_controller_2015_art.py` and `tools/steam_controller_2026_art.py` draw the two-dimensional art from the converted models. The DualShock 3 model is a mesh bought on CGTrader from 3doverstock, split by `tools/dualshock3_mesh.py`, and `tools/dualshock3_art.py` draws its two-dimensional art in the DualShock 4 set's style from a measured front photograph.
+Steam Controller hardware art derives from **Valve's own published CAD** (CC BY-NC-SA 4.0): the 2015 controller from the STEP file in its March 2016 release, the 2026 controller from the solid model and reference drawing shipped with the hardware. The Steam Deck body is Handheld Companion's own mesh, and `tools/steam_deck_art.py` draws the Deck's two-dimensional art from it. `tools/steam_controller_2015_mesh.py` and `tools/steam_controller_2026_mesh.py` do the conversion, and `tools/steam_controller_2015_art.py` and `tools/steam_controller_2026_art.py` draw the two-dimensional art from the converted models. The DualShock 3 model is a mesh bought on CGTrader from 3doverstock, split by `tools/dualshock3_mesh.py`, and `tools/dualshock3_art.py` draws its two-dimensional art from a measured front photograph.
 
 ## Solution Structure
 
@@ -104,8 +104,8 @@ PadForge.sln
 │   │   └── (generated position data)
 │   │
 │   ├── 2DModels/
-│   │   ├── DS4/                         DualShock 4 PNG overlays (29 images)
-│   │   ├── XBOX360/                     Xbox 360 PNG overlays (28 images)
+│   │   ├── DS4/                         DualShock 4 pictures and the maps that color them
+│   │   ├── XBOX360/                     Xbox 360 pictures and the maps that color them
 │   │   └── (twelve more families)
 │   │
 │   ├── ViewModels/
@@ -177,7 +177,7 @@ PadForge.sln
     ├── Ds4InputDump/             Raw DualShock 4 input dump for the PlayStation VC path
     │   ├── Ds4InputDump.csproj
     │   └── Program.cs
-    └── overlay_positions.py      Extract 2D overlay positions from SVG assets
+    └── overlay_positions.py      Draw the 2D pictures and write where each one lies
 ```
 
 ## Prerequisites
@@ -334,7 +334,7 @@ String format: `"[I][H]{Type} {Index} [{Direction}]"`
 ### Controller Visualization
 - **3D View** (`ControllerModelView`): HelixToolkit.WPF viewport with per-part OBJ meshes for eleven
   controller families (the `Models3D/` classes). Mouse/touch rotation, zoom, pan.
-- **2D View** (`ControllerModel2DView`): Canvas with PNG overlays from Gamepad-Asset-Pack.
+- **2D View** (`ControllerModel2DView`): Canvas with the pictures of `2DModels/`, put together in the slot's colorway (`FlatPicture`).
   Button/stick/trigger state shown via opacity toggling on overlay images.
 
 ### Settings File (PadForge.xml)

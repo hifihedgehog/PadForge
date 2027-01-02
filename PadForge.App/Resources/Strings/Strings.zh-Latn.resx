@@ -5313,7 +5313,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
     <value>3D kòngzhìqì móxíng (Xbox 360, Steam Deck) yǐjí 3D shìtú de móxíng hé dònghuà dàimǎ, yóu CasperH2O, Lesueur Benjamin, trippyone tígōng. Yě shì Steam Deck bàogào yǔ chùgǎn jiěmǎ, Steam Controller (2015) guānjī bàogào, zhǎngjī shǒuhù jìnchéng guānchá lièbiǎo, gēngxīn jiǎnchá shíjī, yǐjí jíxiànqì duānkǒu xúnhuán (jiàngé 500 ms) de cānkǎo láiyuán. Zhè yī xúnhuán huì chóngxīn liánjiē yǐ yǐncáng de USB kòngzhìqì, shǐ xiān dǎkāi tā de chéngxù shīqù tā.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D kòngzhìqì shìyìtú (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), zuòzhě AL2009man.</value>
+    <value>2D kòngzhìqì shìyìtú (Xbox 360, Xbox Series, DualSense), zuòzhě AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>“Twitch liáotiān” xíng de mìnglìng yǔfǎ hé lúnliú guīzé (yízhí dào C#), yǐjí wǎngyè kòngzhìqì de WLG wàiguān, zuòzhě Yuriy (KLAVIATURKIN).</value></data>
@@ -6467,7 +6467,6 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Tèbié bǎn</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Nín de pèisè</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Biāozhǔn</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Jǐn xiàn 3D shìtú</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Bú shì pèisè</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Xūyào gèng xīn bǎnběn de PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” xiànzài wúfǎ xiǎnshì.</value></data>

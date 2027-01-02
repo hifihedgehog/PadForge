@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Özel sürümler</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Renk seçenekleriniz</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standart</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Yalnızca 3D görünümde</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Renk seçeneği değil</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Daha yeni bir PadForge gerekiyor</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” şu anda gösterilemiyor.</value></data>
@@ -5761,7 +5760,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
     <value>3D kontrolcü modelleri (Xbox 360, Steam Deck) ve 3D görünümün model ve animasyon kodu. Geliştirenler: CasperH2O, Lesueur Benjamin, trippyone. Ayrıca Steam Deck raporu ve haptik çözümlemesi, Steam Controller (2015) kapatma raporu, el tipi bilgisayar arka plan hizmeti izleme listesi, güncelleme denetimi zamanlaması ve gizlenmiş bir USB kontrolcüyü yeniden bağlayarak onu ilk açan programların onu kaybetmesini sağlayan, 500 ms arayla yapılan hub port kapatıp açma işlemi için referanstır.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D kontrolcü şemaları (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense). Geliştiren: AL2009man.</value>
+    <value>2D kontrolcü şemaları (Xbox 360, Xbox Series, DualSense). Geliştiren: AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch sohbeti satırının komut dilbilgisi ve sıra alma kuralları, C# diline uyarlandı, ayrıca web kontrolcüsünün WLG kaplaması. Geliştiren: Yuriy (KLAVIATURKIN).</value></data>

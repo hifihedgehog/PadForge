@@ -4300,7 +4300,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="About_Ds4Mac" xml:space="preserve">
     <value>ds4mac</value>
   </data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Imidwebo yezilawuli ye-2D (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), eyenziwe ngu-AL2009man.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Imidwebo yezilawuli ye-2D (Xbox 360, Xbox Series, DualSense), eyenziwe ngu-AL2009man.</value></data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve"><value>Imibhalo yephrothokholi yomsindo ye-DualShock 4: amapharamitha e-SBC nokuhlelwa kwamaphakethe, eyenziwe ngu-khallmark. Imibhalo kuphela.</value></data>
   <data name="Starter_Desktop_Name" xml:space="preserve"><value>Ideskithophu</value></data>
@@ -5540,7 +5540,6 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Izinguqulo ezikhethekile</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Ukuhlanganiswa kwemibala kwakho</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Okujwayelekile</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Ukubuka kwe-3D kuphela</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Akukhona ukuhlanganiswa</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Lidinga i-PadForge entsha</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” akukwazi ukuboniswa manje.</value></data>

@@ -5326,7 +5326,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
     <value>Modelau 3D o reolyddion (Xbox 360, Steam Deck) a chod model ac animeiddio'r olwg 3D, gan CasperH2O, Lesueur Benjamin, trippyone. Hefyd y cyfeirnod ar gyfer adroddiad Steam Deck a dadgodio haptig, adroddiad diffodd y Steam Controller (2015), rhestr wylio'r daemon llaw, amseriad y gwiriad diweddaru, a'r cylch porth canolbwynt, 500 ms rhwng pob cam, sy'n ailgysylltu rheolydd USB cudd fel bod rhaglenni a'i agorodd gyntaf yn ei golli.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Sgematigau 2D o reolyddion (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), gan AL2009man.</value>
+    <value>Sgematigau 2D o reolyddion (Xbox 360, Xbox Series, DualSense), gan AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Gramadeg gorchmynion a rheolau cymryd tro rhes Sgwrs Twitch, wedi'u porthi i C#, a gorffeniad WLG y rheolydd gwe, gan Yuriy (KLAVIATURKIN).</value></data>
@@ -6490,7 +6490,6 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Argraffiadau Arbennig</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Eich Cynlluniau Lliw</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Safonol</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Golwg 3D yn unig</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Nid cynllun lliw</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Angen PadForge mwy newydd</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Does dim modd dangos “{0}” ar hyn o bryd.</value></data>

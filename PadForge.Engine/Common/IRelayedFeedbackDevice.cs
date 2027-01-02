@@ -20,9 +20,10 @@ namespace PadForge.Engine
         /// group then lets the user set.</summary>
         bool HasLightbar { get; }
 
-        /// <summary>Whether that bar is a DualShock 4's, which the Lighting
-        /// group previews with its own art.</summary>
-        bool LightbarIsDs4 { get; }
+        /// <summary>The controller whose picture shows that bar in the
+        /// Lighting group, as the layout key "ds4", "dualsense" or
+        /// "dualsenseedge".</summary>
+        string LightbarLayout { get; }
 
         /// <summary>Whether the device shows a DualSense's player row and
         /// microphone light.</summary>

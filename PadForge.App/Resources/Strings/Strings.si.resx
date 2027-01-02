@@ -5311,7 +5311,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
     <value>3D පාලක මාදිලි (Xbox 360, Steam Deck) සහ 3D දසුනේ මාදිලි හා සජීවිකරණ කේතය, CasperH2O, Lesueur Benjamin, trippyone විසින්. Steam Deck වාර්තාව සහ හැප්ටික් විකේතනය, Steam Controller (2015) බලය අක්‍රිය කිරීමේ වාර්තාව, අතේ ගෙන යා හැකි පරිගණක daemon නිරීක්ෂණ ලැයිස්තුව, යාවත්කාලීන පරීක්ෂාවේ කාල නිර්ණය, සහ 500 ms පරතරයෙන් කෙරෙන හබ් තොට චක්‍රය සඳහාද මූලාශ්‍රය මෙයයි. එම චක්‍රය සැඟවූ USB පාලකයක් නැවත සම්බන්ධ කරන බැවින්, එය මුලින් විවෘත කළ වැඩසටහන්වලට එය අහිමි වේ.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D පාලක සැලසුම් රූප (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), AL2009man විසින්.</value>
+    <value>2D පාලක සැලසුම් රූප (Xbox 360, Xbox Series, DualSense), AL2009man විසින්.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch කතාබහ පේළියේ විධාන ව්‍යාකරණය සහ වාරයෙන් වාරය ගැනීමේ නීති, C# වෙත පෝට් කරන ලදී, සහ වෙබ් පාලකයේ WLG නිමාව, Yuriy (KLAVIATURKIN) විසින්.</value></data>
@@ -6473,7 +6473,6 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>විශේෂ සංස්කරණ</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>ඔබේ වර්ණ සංයෝජන</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>සම්මත</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D දසුනේ පමණි</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>වර්ණ සංයෝජනයක් නොවේ</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>වඩාත් නව PadForge අනුවාදයක් අවශ්‍යයි</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” දැන් පෙන්විය නොහැක.</value></data>

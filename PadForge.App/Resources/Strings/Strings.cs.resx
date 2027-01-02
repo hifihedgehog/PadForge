@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Speciální edice</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Vaše barevná provedení</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standardní</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Jen ve 3D zobrazení</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Není barevné provedení</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Vyžaduje novější PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Barevné provedení „{0}“ teď nelze zobrazit.</value></data>
@@ -5761,7 +5760,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
     <value>3D modely ovladačů (Xbox 360, Steam Deck) a kód modelů a animací 3D zobrazení, autoři CasperH2O, Lesueur Benjamin, trippyone. Také předloha pro dekódování reportu a haptiky Steam Decku, pro report vypnutí ovladače Steam Controller (2015), pro seznam sledovaných démonů handheldů, pro časování kontroly aktualizací a pro restart portu rozbočovače s odstupem 500 ms, který znovu připojí skrytý ovladač USB, takže o něj programy, které ho otevřely dřív, přijdou.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D schémata ovladačů (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), autor AL2009man.</value>
+    <value>2D schémata ovladačů (Xbox 360, Xbox Series, DualSense), autor AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Gramatika příkazů a pravidla střídání na řádku Twitch Chat, portované do C#, a povrchová úprava WLG webového ovladače, autor Yuriy (KLAVIATURKIN).</value></data>

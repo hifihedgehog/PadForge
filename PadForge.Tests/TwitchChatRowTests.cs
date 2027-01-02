@@ -1245,14 +1245,16 @@ namespace PadForge.Tests
             => Assert.Equal(layout, InputService.WebLayoutFor(folder));
 
         /// <summary>The picture page is told a slot's colorway by the id its
-        /// 2D art has. The art of the Xbox One controller has the blue and the
-        /// red of the 3D view under other ids than the slot stores.</summary>
+        /// 2D art has. The Xbox One controller has a blue and a red of its own
+        /// for those of the Series controller.</summary>
         [Theory]
-        [InlineData("xbox-one-s", "Blue", "xboxone", "ShockBlue")]
-        [InlineData("xbox-one-s", "Red", "xboxone", "PulseRed")]
+        [InlineData("xbox-one-s", "Blue", "xboxone", "Blue")]
+        [InlineData("xbox-one-s", "Red", "xboxone", "Red")]
+        [InlineData("xbox-one-s", "ShockBlue", "xboxone", "Blue")]
+        [InlineData("xbox-one-s", "PulseRed", "xboxone", "Red")]
         [InlineData("xbox-one-s", "Carbon", "xboxone", "Carbon")]
         [InlineData("xbox-one-s", null, "xboxone", "")]
-        [InlineData("xbox-series-xs", "Blue", "xboxseries", "Blue")]
+        [InlineData("xbox-series-xs", "ShockBlue", "xboxseries", "ShockBlue")]
         public void ThePicturePageIsToldTheColorwayItsArtHas(string preset, string chosen, string layout, string finish)
             => WithSlots(() =>
             {
@@ -1267,7 +1269,8 @@ namespace PadForge.Tests
                 try
                 {
                     var frame = service.DisplayFrameFor(0);
-                    Assert.Equal((layout, finish), (frame?.Layout, frame?.Finish));
+                    Assert.Equal((layout, chosen ?? string.Empty), (frame?.Layout, frame?.Finish));
+                    Assert.Equal(finish, WebControllerServer.PageFinishOf(layout, frame?.Finish));
                 }
                 finally { engine.SetValue(service, null); }
             }, new[] { 0 }, Array.Empty<int>());
@@ -1613,7 +1616,8 @@ namespace PadForge.Tests
             string index = Web("index.html");
             Assert.DoesNotContain("img class=\"preview\"", index);
             Assert.Equal(12, System.Text.RegularExpressions.Regex.Matches(index, "class=\"preview\" data-layout=").Count);
-            Assert.Contains("/js/layout_view.js", index);
+            // The server draws the cards' pictures
+            // (WebColorwayTests.EachColorwayHasASmallPictureOfTheWholeController).
             string view = Web(Path.Combine("js", "layout_view.js"));
             // The rest silhouette for a trigger with no base of its own, the
             // controller page's rule (controller_client.js buildController).
@@ -1644,25 +1648,16 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void EveryWlgDrawingShipsBesideTheStockArt()
+        public void EveryWlgDrawingHasItsPlace()
         {
             string models = Path.Combine(RepoRoot(), "PadForge.App", "2DModels");
-            foreach (var (folder, basePath, layout) in new (string, string, OverlayElement[])[]
-                     {
-                         ("DualSense", DualSenseLayout.BasePath, DualSenseLayout.Overlays),
-                         ("XBOX360", Xbox360Layout.BasePath, Xbox360Layout.Overlays),
-                         ("XBOXSERIES", XboxSeriesXLayout.BasePath, XboxSeriesXLayout.Overlays),
-                     })
-            {
-                var files = layout.Where(o => !string.IsNullOrEmpty(o.ImageFile)).Select(o => o.ImageFile)
-                    .Append(Path.GetFileName(basePath));
-                foreach (string file in files)
-                {
-                    if (!File.Exists(Path.Combine(models, folder, file))) continue;
-                    string wlg = Path.Combine(models, folder, Path.GetFileNameWithoutExtension(file) + "_WLG.png");
-                    Assert.True(File.Exists(wlg), wlg);
-                }
-            }
+            var placed = WlgLayouts.ByFolder.SelectMany(wlg => wlg.Value.Overlays.Select(o => o.ImageFile).Where(file => !string.IsNullOrEmpty(file))
+                .Append(Path.GetFileName(wlg.Value.BasePath)).Select(file => Path.Combine(models, wlg.Key, file))).ToList();
+            // The light of the DualSense has a mask. Both sticks share the
+            // picture of their click.
+            placed.Add(Path.Combine(models, "DualSense", "DualSense_Lightbar_WLG.png"));
+            Assert.Equal(Directory.GetFiles(models, "*_WLG.png", SearchOption.AllDirectories).OrderBy(file => file, StringComparer.OrdinalIgnoreCase),
+                placed.Distinct().OrderBy(file => file, StringComparer.OrdinalIgnoreCase));
         }
     }
 }

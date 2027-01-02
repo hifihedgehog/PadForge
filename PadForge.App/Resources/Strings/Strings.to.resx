@@ -1610,7 +1610,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="About_Ds4Mac" xml:space="preserve">
     <value>ds4mac</value>
   </data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Ngaahi fakatātā 2D ʻo e controller (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), ʻe AL2009man.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Ngaahi fakatātā 2D ʻo e controller (Xbox 360, Xbox Series, DualSense), ʻe AL2009man.</value></data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="Starter_Wasd_Name" xml:space="preserve"><value>WASD mo e mouse</value></data>
   <data name="Starter_OutputKeyboardMouse" xml:space="preserve"><value>Keyboard mo e mouse</value></data>
@@ -2490,7 +2490,6 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Ngaahi faʻahinga makehe</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Hoʻo ngaahi fokotuʻutuʻu lanu</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Angamaheni</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Ko e vakai 3D pē</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>ʻIkai ko ha fokotuʻutuʻu lanu</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>ʻOku fiemaʻu ha PadForge foʻou ange</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>ʻOku ʻikai lava ʻo fakaʻaliʻali ʻa e “{0}” he taimi ni.</value></data>

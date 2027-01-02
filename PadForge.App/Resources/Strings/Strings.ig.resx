@@ -4661,7 +4661,6 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Mbipụta pụrụ iche</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Ụdị agba gị</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Nke nkịtị</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Naanị na nlele 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ọ bụghị ụdị agba</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Chọrọ PadForge ka ọhụrụ</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Enweghị ike igosi “{0}” ugbu a.</value></data>

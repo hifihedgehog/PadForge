@@ -5314,7 +5314,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
     <value>3D valdiklių modeliai („Xbox 360“, „Steam Deck“) ir 3D rodinio modelio bei animacijos kodas, autoriai CasperH2O, Lesueur Benjamin, trippyone. Taip pat etalonas „Steam Deck“ ataskaitų ir haptikos dekodavimui, „Steam Controller“ (2015) išjungimo ataskaitai, rankinių kompiuterių tarnybų stebėjimo sąrašui, naujinimų tikrinimo laikui ir šakotuvo prievado perjungimui iš naujo 500 ms intervalu, kuris iš naujo prijungia paslėptą USB valdiklį, kad jį anksčiau atidariusios programos jį prarastų.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D valdiklių schemos („Xbox 360“, „Xbox One S“, „Xbox Series“, „DualShock 4“, „DualSense“), autorius AL2009man.</value>
+    <value>2D valdiklių schemos („Xbox 360“, „Xbox Series“, „DualSense“), autorius AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Eilutės „Twitch“ pokalbis komandų gramatika ir eiliškumo taisyklės, perkeltos į C#, ir žiniatinklio valdiklio WLG užbaigimas, autorius Yuriy (KLAVIATURKIN).</value></data>
@@ -6481,7 +6481,6 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Specialūs leidimai</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Jūsų spalvų deriniai</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standartinis</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Tik 3D rodinyje</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ne spalvų derinys</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Reikia naujesnės „PadForge“ versijos</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Spalvų derinio „{0}“ dabar nepavyksta parodyti.</value></data>

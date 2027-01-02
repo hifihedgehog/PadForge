@@ -1,0 +1,20 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "DeepEarthSterling",
+  "colors": {
+    "shell": "#A4ACBF",
+    "back": "#737E9B",
+    "buttons": "#9197AD",
+    "dpad": "#9197AD",
+    "touchpad": "#A1ACBE",
+    "small": "#8691A3",
+    "signs": "#DBE0F0",
+    "letterA": "#D8DFF0",
+    "letterB": "#D8DFF0",
+    "letterX": "#D8DFF0",
+    "letterY": "#D8DFF0",
+    "backsigns": "#BEC4D4",
+    "mute": "#7E8B9E"
+  }
+}

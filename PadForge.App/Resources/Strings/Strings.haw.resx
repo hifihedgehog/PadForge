@@ -2499,7 +2499,6 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Nā paʻi kūikawā</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Kāu mau ʻano waihoʻoluʻu</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Maʻamau</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Ma ka nānā 3D wale nō</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>ʻAʻole he ʻano waihoʻoluʻu</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Pono i kahi PadForge hou aʻe</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>ʻAʻole hiki ke hōʻike ʻia ʻo “{0}” i kēia manawa.</value></data>

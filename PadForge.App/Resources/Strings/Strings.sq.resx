@@ -5287,7 +5287,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
     <value>Modele 3D të kontrolluesve (Xbox 360, Steam Deck) dhe kodi i modelit dhe animacionit të pamjes 3D, nga CasperH2O, Lesueur Benjamin, trippyone. Gjithashtu referenca për raportin e Steam Deck dhe dekodimin e haptikës, raportin e fikjes së Steam Controller (2015), listën e vëzhgimit të daemon-it handheld, kohën e kontrollit të përditësimit dhe ciklin e portës së hub-it, 500 ms larg njëri-tjetrit, që rilidh një kontrollues USB të fshehur në mënyrë që programet që e hapën të parët ta humbasin atë.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Skema 2D të kontrolluesve (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), nga AL2009man.</value>
+    <value>Skema 2D të kontrolluesve (Xbox 360, Xbox Series, DualSense), nga AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Gramatika e komandave dhe rregullat e radhës të rreshtit Biseda Twitch, të portuara në C#, dhe përfundimi WLG i kontrolluesit në web, nga Yuriy (KLAVIATURKIN).</value></data>
@@ -6454,7 +6454,6 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Botime speciale</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Skemat e tua të ngjyrave</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standarde</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Vetëm në pamjen 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Nuk është skemë ngjyrash</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Kërkon version më të ri të PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” nuk mund të shfaqet tani.</value></data>

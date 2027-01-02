@@ -5323,7 +5323,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
     <value>3D kontrolagailu-ereduak (Xbox 360, Steam Deck) eta 3D ikuspegiko eredu- eta animazio-kodea, egileak: CasperH2O, Lesueur Benjamin, trippyone. Halaber, erreferentzia hauetarako: Steam Deck-en txosten eta haptika deskodetzea, Steam Controller (2015) gailuaren itzaltze-txostena, esku-kontsolen daemon-aren zaintza-zerrenda, eguneratzeak egiaztatzeko denbora eta hub-portuaren zikloa (500 ms-ko tartearekin), ezkutatutako USB kontrolagailu bat berriro konektatzen duena, lehenengo ireki zuten programek galdu dezaten.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D kontrolagailu-eskemak (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), egilea: AL2009man.</value>
+    <value>2D kontrolagailu-eskemak (Xbox 360, Xbox Series, DualSense), egilea: AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch txata errenkadaren komando-gramatika eta txandak hartzeko arauak, C#-era eramanak, eta web-kontrolagailuaren WLG amaiera, egilea: Yuriy (KLAVIATURKIN).</value></data>
@@ -6486,7 +6486,6 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Edizio bereziak</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Zure kolore-konbinazioak</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Estandarra</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D ikuspegian soilik</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ez da kolore-konbinazioa</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>PadForge berriagoa behar du</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>«{0}» ezin da orain erakutsi.</value></data>

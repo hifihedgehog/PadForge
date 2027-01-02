@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using PadForge.Models2D;
+using PadForge.Services;
 using PadForge.Views;
 using Xunit;
 
@@ -21,8 +23,11 @@ namespace PadForge.Tests
     /// Steam Deck's nothing.</summary>
     public class TouchZoneTests
     {
+        /// <summary>Every layout as an address asks for it. WLG has pictures
+        /// and places of its own.</summary>
         public static IEnumerable<object[]> Layouts
-            => PhoneHomePageTests.LayoutDefs().Keys.Select(type => new object[] { type });
+            => PhoneHomePageTests.Layouts().Keys.Concat(WlgLayouts.ByFolder.Keys.Select(folder => InputService.WebLayoutFor(folder) + "&finish=WLG"))
+                .Select(type => new object[] { type });
 
         private static async Task<string> Served(string type, string query = "&zones=1")
         {
@@ -107,7 +112,8 @@ namespace PadForge.Tests
             private static Func<int, int, int> Alpha(string image, int wide, int high)
             {
                 if (image.EndsWith('/')) return (_, _) => 255;
-                var bmp = new FormatConvertedBitmap(EmbeddedBitmaps.Load(image), PixelFormats.Bgra32, null, 0);
+                // Behind the file stands the mark a browser keeps it by.
+                var bmp = new FormatConvertedBitmap(EmbeddedBitmaps.Load(image.Split('?')[0]), PixelFormats.Bgra32, null, 0);
                 int w = bmp.PixelWidth, h = bmp.PixelHeight;
                 var px = new byte[w * h * 4];
                 bmp.CopyPixels(px, w * 4, 0);

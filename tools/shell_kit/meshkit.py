@@ -16,6 +16,12 @@ KIT = (os.environ.get("PF_KIT") or WHERE.get("kit") or os.path.join(tempfile.get
 CACHE = KIT + "/cache"
 os.makedirs(CACHE, exist_ok=True)
 
+
+def view_folder(fam, view, without=()):
+    """Where one view of a family is kept. The names of the parts that are not there follow, or a short sign for them when they are too long for a folder's name."""
+    left = "".join("-no" + n for n in sorted(without)); return f"{CACHE}/view-{fam}-{view}" + (left if len(left) <= 100 else "-no-" + hashlib.sha1(left.encode()).hexdigest()[:12])
+
+
 REGIONS = ["none", "shell", "back", "middle", "buttons", "dpad", "sticks", "bumpers", "triggers",
            "touchpad", "small", "guide", "grips", "rings"]
 R = {n: i for i, n in enumerate(REGIONS)}

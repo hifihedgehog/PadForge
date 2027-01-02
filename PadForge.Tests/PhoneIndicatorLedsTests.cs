@@ -124,7 +124,7 @@ namespace PadForge.Tests
             var document = {createElement: () => ({style: new Style(), className: ''}), getElementById: () => ({style: {}})};
             var container = {children: [], appendChild: function (e) { this.children.push(e); }};
             var layout = {baseWidth: 1000, baseHeight: 1000, lightbar: [{image: 'bar.png', x: 0, y: 0, w: 10, h: 10}],
-                indicatorLeds: {cx: 500, y: 500}, overlays: [{target: 'ButtonMute', type: 'button', x: 250, y: 750, w: 125, h: 25}]};
+                indicatorLeds: {cx: 500, y: 500, w: 10, h: 10, gap: 16}, overlays: [{target: 'ButtonMute', type: 'button', x: 250, y: 750, w: 125, h: 25}]};
             function setStatus() {}
             function send() {}
             function scheduleReconnect() {}

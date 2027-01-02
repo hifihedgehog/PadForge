@@ -20,6 +20,13 @@ Tones. The shell's light edge, its dark foot and the two faces of a bumper and
 of a rear button are read off the direction the surface faces. The grips are
 darker than the front, as they are smooth where that is rough.
 
+Colorways. Every surface is painted in a tone of its region, the one the 3D
+model gives the part: the grips are the shell, and the dome under a stick is
+the stick. The model has no atlas: a picture for the front lies on it by its
+place, so each pixel keeps which place of the front it shows. The seams, the
+openings, the wells of the sticks and the screen belong to no region and stay
+as they are.
+
 Mirrors. The shell, the grips, the sticks, the trackpads, the speaker slots,
 the bumpers, the triggers and the rear buttons are drawn on the left and
 mirrored pixel by pixel. The screen, the d-pad, the letters, the printed signs
@@ -76,15 +83,33 @@ REAR_NAME = 6.6                 # height of their names
 # strokes are this much wider on either side.
 BOLDER = 0.045
 
-GLASS = (13, 14, 16)            # the screen's bezel
-SCREEN = (25, 27, 32)           # the display, switched off
-DOME = (150, 152, 158)          # the light plastic under a stick
-GRIP = (47, 48, 52)             # the smooth grips
-GRIP_EDGE = (60, 61, 66)        # where they turn to the side
-GRIP_FOOT = (39, 40, 44)        # and where they turn under
-FOOT = (47, 48, 53)             # the shell where it turns under
-REAR = (43, 44, 48)             # a rear button's flat half
-REAR_SIDE = (53, 54, 59)        # and the half that bends around the grip
+# The real colors of the regions, as the 3D model has them.
+BLACK, GRAY, KEY, GLOSS, PRINT = (32, 34, 36), (38, 39, 42), (46, 47, 49), (14, 15, 16), (212, 212, 212)
+COLORS = {"shell": BLACK, "touchpad": BLACK, "sticks": GRAY, "bumpers": KEY, "triggers": KEY, "small": KEY, "guide": KEY,
+          "buttons": GLOSS, "dpad": GLOSS, "signs": PRINT, "letterA": PRINT, "letterB": PRINT, "letterX": PRINT, "letterY": PRINT}
+
+# What the surfaces are painted in: the region, the tone in the Deck's own
+# look, and how much lighter or darker than the region a colorway has it.
+GLASS = (13, 14, 16)                                        # the screen's bezel
+SCREEN = (25, 27, 32)                                       # the display, switched off
+BODY, EDGE = art.drawn("shell", art.BODY), art.drawn("shell", art.EDGE, 0.08)
+FOOT = art.drawn("shell", (47, 48, 53), -0.1)               # the shell where it turns under
+GRIP = art.drawn("shell", (47, 48, 52), -0.05)              # the smooth grips
+GRIP_EDGE = art.drawn("shell", (60, 61, 66), 0.03)          # where they turn to the side
+GRIP_FOOT = art.drawn("shell", (39, 40, 44), -0.14)         # and where they turn under
+SLOPE_LINE, SLOPE = art.drawn("shell", art.SEAM, -0.3), art.drawn("shell", art.DECK, -0.1)
+CREST = art.drawn("shell", art.COLLAR, 0.05)
+DOME = art.drawn("sticks", (150, 152, 158), -0.1)           # the light plastic under a stick
+RUBBER, KNURL, DISH = art.drawn("sticks", art.RUBBER), art.drawn("sticks", art.KNURL, -0.14), art.drawn("sticks", art.DISH, -0.1)
+BUMPER_FRONT, BUMPER_TOP = art.drawn("bumpers", art.BUMPER, -0.14), art.drawn("bumpers", art.BUMPER_TOP)
+TRIGGER_CREST, TRIGGER_TOP = art.drawn("triggers", art.TRIGGER_TOP, -0.06), art.drawn("triggers", art.TRIGGER, -0.2)
+REAR = art.drawn("bumpers", (43, 44, 48), -0.08)            # a rear button's flat half
+REAR_SIDE = art.drawn("bumpers", (53, 54, 59))              # and the half that bends around the grip
+NAME = art.drawn("signs", art.SIGN, dark=("bumpers", (10, 10, 11)))     # its name. On a light button it is dark, as on the model
+PAD, PAD_RIM = art.drawn("touchpad", art.PAD), art.drawn("touchpad", art.PAD_RIM, 0.08)
+SMALL, GUIDE, VOLUME = art.drawn("small", art.DULL), art.drawn("guide", art.DULL), art.drawn("small", art.BUMPER_TOP)
+CROSS, BUTTON = art.drawn("dpad", art.GLOSS), art.drawn("buttons", art.GLOSS)
+SIGNS = {"B1-Symbol": "letterA", "B2-Symbol": "letterB", "B3-Symbol": "letterX", "B4-Symbol": "letterY"}
 
 
 def shell(openings):
@@ -169,11 +194,17 @@ def from_behind(p):
     return np.stack([x + (p[:, 0] - x) * near, z + (p[:, 2] - z) * near], 1)
 
 
+def moved_from_behind(x, z):
+    """The same view moved, with the depth as that eye sees it."""
+    return lambda p: np.column_stack([from_behind(p) + [x, z], -p[:, 1]])
+
+
 def rear_buttons(body):
     """L4 and L5 beside the left grip, each with the half that bends around
-    the grip. On the Deck the two are alike. The upper one stands farther
-    above the eye, so it is slanted more."""
-    out = {}
+    the grip and the projection that puts it there. On the Deck the two are
+    alike. The upper one stands farther above the eye, so it is slanted
+    more."""
+    out, moves = {}, {}
     for name in ("L4", "L5"):
         points, faces = art.mesh(MESHES, name)
         normal = art.normals(points, faces)
@@ -193,21 +224,33 @@ def rear_buttons(body):
         side = Polygon([*crease, (-200, crease[1][1]), (-200, crease[0][1])])
         # At its own height, and out to the left until the gap to the body is
         # right.
-        move = body.bounds[0] - REAR_GAP - shape.bounds[2], middle - shape.envelope.centroid.y
-        out[name] = [affinity.translate(s, *move) for s in (shape, side)]
+        moves[name] = body.bounds[0] - REAR_GAP - shape.bounds[2], middle - shape.envelope.centroid.y
+        out[name] = [affinity.translate(s, *moves[name]) for s in (shape, side)]
     # On the Deck the gap between the two is 2 mm. They are moved apart until
     # it is as wide as the one to the body.
     apart = (REAR_GAP - out["L4"][0].distance(out["L5"][0])) / 2
-    return {name: [affinity.translate(s, 0, way * apart) for s in out[name]] for name, way in (("L4", 1), ("L5", -1))}
+    return {name: [*(affinity.translate(s, 0, way * apart) for s in out[name]), moved_from_behind(moves[name][0], moves[name][1] + way * apart)]
+            for name, way in (("L4", 1), ("L5", -1))}
 
 
 def cap(sheet, x, y):
     """A stick from above: the knurled rubber ring and the dished cap."""
-    sheet.part(art.disc(x, y, CAP_R), art.RUBBER, LINE)
+    sheet.part(art.disc(x, y, CAP_R), RUBBER, LINE)
     ticks = [LineString([(x + c * 6.75, y + s * 6.75), (x + c * 7.45, y + s * 7.45)]).buffer(0.11, cap_style=2)
              for c, s in ((np.cos(a), np.sin(a)) for a in np.arange(60) * np.pi / 30)]
-    sheet.paint(unary_union(ticks), art.KNURL)
-    sheet.part(art.disc(x, y, DISH_R), art.DISH, THIN)
+    sheet.paint(unary_union(ticks), KNURL)
+    sheet.part(art.disc(x, y, DISH_R), DISH, THIN, ink=art.drawn("sticks", art.INK, -0.5))
+
+
+def places(sheet, front, body, bumper, trigger, rear):
+    """Which place of the front each pixel shows. The left half is mirrored,
+    but a front picture runs on, so the right side has views of its own."""
+    parts = []
+    for names, side, seen in ((("Shoulder-Left-Trigger", "L1", "L4", "L5"), lambda shape: shape, lambda project: project),
+                              (("Shoulder-Right-Trigger", "R1", "R4", "R5"), art.flip, art.flipped)):
+        views = (trigger, TRIGGER), (bumper, BUMPER), *((shape, project) for shape, _, project in rear.values())
+        parts += [(front, name, seen(project), "front", side(shape).buffer(LINE / 2)) for name, (shape, project) in zip(names, views)]
+    return art.where_on(sheet, [*parts, (front, None, art.straight, "front", body.buffer(LINE / 2))])
 
 
 def build(out_dir):
@@ -225,39 +268,42 @@ def build(out_dir):
     trigger = art.outline(MESHES, "Shoulder-Left-Trigger", TRIGGER, 0.5)
     rear = rear_buttons(body)
 
-    left, low, _, _ = unary_union([body, *[shape for shape, _ in rear.values()]]).buffer(LINE / 2).bounds
+    left, low, _, _ = unary_union([body, *[shape for shape, _, _ in rear.values()]]).buffer(LINE / 2).bounds
     high = trigger.buffer(LINE / 2).bounds[3]
     half, above = (int(np.ceil(v * SCALE)) + MARGIN for v in (-left, high))
     height = above + int(np.ceil(-low * SCALE)) + MARGIN
-    sheet = art.Sheet(2 * half, height, (half, above), SCALE)
+    sheet = art.Sheet(2 * half, height, (half, above), SCALE, COLORS)
 
     # Only the trigger's top shows over the bumper. It is lit along its crest.
-    inside = sheet.part(trigger, art.TRIGGER_TOP, LINE)
-    sheet.paint(affinity.translate(trigger, 0.8, -2.6).intersection(inside), art.TRIGGER)
-    inside = sheet.part(bumper, art.BUMPER, LINE)
-    sheet.paint(bumper_top().intersection(inside), art.BUMPER_TOP)
-    inside = sheet.part(body, art.BODY, LINE)
-    sheet.paint(edge.intersection(inside), art.EDGE)
+    inside = sheet.part(trigger, TRIGGER_CREST, LINE)
+    sheet.paint(affinity.translate(trigger, 0.8, -2.6).intersection(inside), TRIGGER_TOP)
+    inside = sheet.part(bumper, BUMPER_FRONT, LINE)
+    sheet.paint(bumper_top().intersection(inside), BUMPER_TOP)
+    inside = sheet.part(body, BODY, LINE)
+    sheet.paint(edge.intersection(inside), EDGE)
     sheet.paint(foot.intersection(inside), FOOT)
     grip = grip.intersection(inside)
     sheet.paint(grip, GRIP)
     sheet.paint(edge.intersection(grip), GRIP_EDGE)
     sheet.paint(foot.intersection(grip), GRIP_FOOT)
     sheet.paint(LineString(line).buffer(THIN / 2).intersection(inside), art.INK)
-    sheet.paint(art.disc(*STICK, COLLAR_R), art.SEAM)
-    sheet.paint(art.disc(*STICK, COLLAR_R - 0.2), art.DECK)
-    sheet.paint(art.disc(*STICK, CREST_R), art.COLLAR)
+    sheet.paint(art.disc(*STICK, COLLAR_R), SLOPE_LINE)
+    sheet.paint(art.disc(*STICK, COLLAR_R - 0.2), SLOPE)
+    sheet.paint(art.disc(*STICK, CREST_R), CREST)
     sheet.part(art.disc(*STICK, WELL_R), art.WELL, LINE)
     sheet.paint(art.disc(*STICK, DOME_R), DOME)
-    inside = sheet.part(pad, art.PAD_RIM, LINE)
-    sheet.paint(inside.buffer(-0.5), art.PAD)
-    for name in ("Back", "Special"):
-        sheet.part(control[name], art.DULL, LINE)
+    inside = sheet.part(pad, PAD_RIM, LINE)
+    sheet.paint(inside.buffer(-0.5), PAD)
+    for name, paint in (("Back", SMALL), ("Special", GUIDE)):
+        sheet.part(control[name], paint, LINE)
     sheet.paint(slots, art.WELL)
-    for shape, side in rear.values():
+    for shape, side, _ in rear.values():
         inside = sheet.part(shape, REAR, LINE)
         sheet.paint(side.intersection(inside), REAR_SIDE)
     sheet.mirror()
+    # The button with the three dots is the mirror image of STEAM, and a small
+    # button like View and Menu.
+    sheet.hand_over(art.flip(control["Special"]).buffer(LINE), "guide", "small")
 
     sheet.part(control["Screen"], GLASS, LINE)
     w, h = DISPLAY
@@ -267,21 +313,34 @@ def build(out_dir):
     above_body = body.buffer(LINE / 2)
     for name in ("VolumeUp", "VolumeDown"):
         button = art.outline(MESHES, name)
-        sheet.paint(button.buffer(LINE / 2).difference(above_body), art.INK)
-        sheet.paint(button.buffer(-LINE / 2).difference(above_body), art.BUMPER_TOP)
-    sheet.part(cross, art.GLOSS, LINE)
+        sheet.paint(button.buffer(LINE / 2).difference(above_body), VOLUME.outline())
+        sheet.paint(button.buffer(-LINE / 2).difference(above_body), VOLUME)
+    sheet.part(cross, CROSS, LINE)
     for name in ("B1", "B2", "B3", "B4"):
-        sheet.part(control[name], art.GLOSS, LINE)
+        sheet.part(control[name], BUTTON, LINE)
     for name in ("B1-Symbol", "B2-Symbol", "B3-Symbol", "B4-Symbol", "ThreeDots"):
-        sheet.paint(art.sign(MESHES, name), art.SIGN)
+        sheet.paint(art.sign(MESHES, name), art.drawn(SIGNS.get(name, "signs"), art.SIGN))
     for name in ("BackIcon", "StartIcon", "SteamText"):
-        sheet.paint(art.sign(MESHES, name).buffer(BOLDER), art.SIGN)
+        sheet.paint(art.sign(MESHES, name).buffer(BOLDER), art.drawn("signs", art.SIGN))
     for name, at in (("L4", rear["L4"][0]), ("L5", rear["L5"][0]),
                      ("R4", art.flip(rear["L4"][0])), ("R5", art.flip(rear["L5"][0]))):
         middle = at.envelope.centroid
         sheet.paint(art.place(art.sign(MESHES, name + "-Symbol", art.face_on),
-                              middle.x, middle.y, REAR_NAME), art.SIGN)
+                              middle.x, middle.y, REAR_NAME), NAME)
     art.write(os.path.join(out_dir, "SD_base.png"), sheet.image())
+
+    # The sticks at rest stand over their wells. They move, so they are
+    # pictures of their own.
+    stick = art.Sheet(sheet.width, sheet.height, sheet.origin, SCALE, COLORS)
+    cap(stick, *STICK)
+    stick.mirror()
+    caps = {"LeftThumbRing": stick.cut(0, half), "RightThumbRing": stick.cut(half)}
+
+    front, everywhere = art.front_of(MESHES), box(-half, -height, half, height)
+    pictures = {"SD_base": (sheet, places(sheet, front, body, bumper, trigger, rear), None)}
+    for name, (one, _, _) in caps.items():
+        pictures["SD_" + name] = one, art.where_on(one, [(front, None, art.straight, "front", everywhere)]), None
+    art.keep(out_dir, pictures, COLORS)
 
     results = []
 
@@ -324,11 +383,8 @@ def build(out_dir):
     pair("ButtonBack", "ButtonStart", "Button", *press(lined(control["Back"])))
     pair("ButtonGuide", "ButtonQuickAccess", "Button", *press(lined(control["Special"])))
 
-    # The sticks at rest stand over their wells. They move, so they are
-    # pictures of their own.
-    stick = art.Sheet(sheet.width, sheet.height, sheet.origin, SCALE)
-    cap(stick, *STICK)
-    pair("LeftThumbRing", "RightThumbRing", "StickRing", *art.crop(stick.image()))
+    for name, (one, x, y) in caps.items():
+        put(name, "StickRing", one.image(), x, y)
     pair("LeftThumbButton", "RightThumbButton", "StickClick", *press(art.disc(*STICK, DISH_R + THIN / 2)))
 
     # Where a finger is on a trackpad: the same field as its click.

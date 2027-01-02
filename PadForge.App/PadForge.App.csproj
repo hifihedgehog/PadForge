@@ -256,8 +256,13 @@
     <!-- Meshes and transparent atlases are packed by the EmbedPackedArt target
          below. The opaque atlases are JPEG, which is already compressed. -->
     <EmbeddedResource Include="3DModels\**\*.jpg" />
-    <!-- 2D controller model assets (Gamepad-Asset-Pack by AL2009man, MIT license) -->
+    <!-- The 2D controller pictures, drawn by the art scripts in tools/. The
+         web controller's WLG set is by Yuriy (ForgePlay, ISC license), drawn
+         over Gamepad-Asset-Pack by AL2009man (MIT license). -->
     <Resource Include="2DModels\**\*.png" />
+    <!-- What each 2D picture is made of, so that it can be put together in
+         every colorway (tools/flat_art.py, FlatPicture.cs). -->
+    <Resource Include="2DModels\**\look.json" />
     <!-- Web controller frontend assets (embedded, served by WebControllerServer) -->
     <EmbeddedResource Include="WebAssets\**\*" />
     <!-- The starter themes (#591): each is a theme file, the same file
@@ -269,6 +274,9 @@
          language from being taken for one. -->
     <EmbeddedResource Include="Resources\Shells\*.pfshell" LogicalName="PadForge.Shells.%(Filename)%(Extension)" WithCulture="false" />
     <EmbeddedResource Include="Resources\Shells\catalog.json" LogicalName="PadForge.Shells.catalog.json" WithCulture="false" />
+    <!-- The looks the models bring as textures of their own, as recipes for
+         the flat 2D pictures (tools/flat_own_looks.py). -->
+    <EmbeddedResource Include="Resources\Shells\Flat\*.pfshell" LogicalName="PadForge.FlatLooks.%(Filename)%(Extension)" WithCulture="false" />
     <!-- Search (#574) builds its index from the pages' own markup, read at
          run time, so the index can never fall behind a page. An item may be
          a Page and an EmbeddedResource at once. -->

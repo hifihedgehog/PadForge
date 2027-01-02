@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>বিশেষ সংস্করণ</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>আপনার রঙের ধরন</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>স্ট্যান্ডার্ড</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>শুধু 3D ভিউতে</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>রঙের ধরন নয়</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>আরও নতুন PadForge দরকার</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” এখন দেখানো যাচ্ছে না।</value></data>
@@ -5761,7 +5760,7 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
     <value>3D কন্ট্রোলার মডেল (Xbox 360, Steam Deck) এবং 3D ভিউয়ের মডেল ও অ্যানিমেশন কোড, নির্মাতা CasperH2O, Lesueur Benjamin, trippyone। এ ছাড়া Steam Deck রিপোর্ট ও হ্যাপটিক ডিকোড, Steam Controller (2015)-এর পাওয়ার-অফ রিপোর্ট, হ্যান্ডহেল্ড ডেমনের নজরদারি তালিকা, আপডেট খোঁজার সময়সূচি এবং 500 ms ব্যবধানে হাব পোর্ট সাইক্লিংয়ের রেফারেন্সও, যা লুকানো USB কন্ট্রোলারকে আবার সংযুক্ত করে, ফলে যেসব প্রোগ্রাম আগে সেটি খুলেছিল সেগুলো সেটি হারায়।</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D কন্ট্রোলার নকশা (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), নির্মাতা AL2009man।</value>
+    <value>2D কন্ট্রোলার নকশা (Xbox 360, Xbox Series, DualSense), নির্মাতা AL2009man।</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch চ্যাট সারির কমান্ড ব্যাকরণ ও পালা নেওয়ার নিয়ম, C#-এ পোর্ট করা, এবং ওয়েব কন্ট্রোলারের WLG ফিনিশ, নির্মাতা Yuriy (KLAVIATURKIN)।</value></data>

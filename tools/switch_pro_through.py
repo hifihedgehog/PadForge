@@ -12,6 +12,8 @@ front(x, z) and back(x, z) take arrays of millimeters and return the factor by
 which the plate is lighter or darker there, 1 where nothing shows.
 tools/switch_pro_model.py paints the shell with them, and tools/shell_kit
 takes them out again for a colorway, because nothing shows through a color.
+tools/switch_pro_art.py takes the strokes of the front as they are for the flat
+picture: front_strokes() draws them on a sheet of its own.
 """
 import functools
 
@@ -90,8 +92,9 @@ def cross(pen, x, z, reach=3.2, width=0.74):
 
 
 @functools.cache
-def _front():
-    side = Sheet()
+def front_strokes(sheet=Sheet):
+    """The strokes of the front, drawn on a new sheet."""
+    side = sheet()
 
     def posts(pen):
         # The two screw posts beside minus and plus, each with two ribs.
@@ -222,7 +225,7 @@ def _back():
 
 
 def front(x, z):
-    return _front().factor(x, z)
+    return front_strokes().factor(x, z)
 
 
 def back(x, z):

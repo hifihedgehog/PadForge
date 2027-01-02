@@ -1,5 +1,5 @@
 // PadForge Web Controller Client — 2D Controller Overlay Mode
-// Renders Xbox 360 or DS4 controller using PNG overlays from PadForge's 2D asset pack.
+// Renders a controller with the pictures of PadForge's 2D view.
 // Touch input for buttons, triggers, D-pad, and dual analog sticks via nipplejs.
 
 // iOS Safari: WebSocket upgrades fail after page navigation but work
@@ -353,19 +353,19 @@
 
         var ind = layout.indicatorLeds;
         if (ind) {
-            // Five LEDs in the DualSense's row, centered under the touchpad.
-            // Spacing is in base units so it scales with the art like
-            // everything else.
-            var count = 5, gap = 16, dot = 10;
-            var total = count * dot + (count - 1) * gap;
+            // Five LEDs in a row, centered under the touchpad, each a dot or
+            // a dash with round ends. Size and spacing are in base units so
+            // they scale with the art like everything else.
+            var count = 5, total = count * ind.w + (count - 1) * ind.gap;
+            var ends = (50 * ind.h / ind.w) + "% / 50%";
             for (var k = 0; k < count; k++) {
                 var d = document.createElement("div");
                 d.style.cssText =
-                    "position:absolute;pointer-events:none;z-index:4;border-radius:50%;" +
+                    "position:absolute;pointer-events:none;z-index:4;border-radius:" + ends + ";" +
                     "transition:background-color 0.15s,box-shadow 0.15s;background:#2a2a2a;" +
-                    "left:" + pct(ind.cx - total / 2 + k * (dot + gap), layout.baseWidth) + ";" +
+                    "left:" + pct(ind.cx - total / 2 + k * (ind.w + ind.gap), layout.baseWidth) + ";" +
                     "top:" + pct(ind.y, layout.baseHeight) + ";" +
-                    "width:" + pct(dot, layout.baseWidth) + ";height:" + pct(dot, layout.baseHeight);
+                    "width:" + pct(ind.w, layout.baseWidth) + ";height:" + pct(ind.h, layout.baseHeight);
                 container.appendChild(d);
                 pipEls.push(d);
             }
@@ -463,7 +463,7 @@
         }
         // The Valve layouts ship no TriggerBase because their BASE render
         // already draws the trigger at rest, and their trigger art is the
-        // pack's press blue. Synthesizing a rest copy from that art painted
+        // press blue. Synthesizing a rest copy from that art painted
         // a dim blue trigger on an idle controller, which no other surface
         // shows. The server says which layouts draw their own rest state.
         var baseDrawsTriggers = !!layout.baseDrawsTriggers;

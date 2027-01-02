@@ -4,10 +4,10 @@
 // output, and shows who is playing through Twitch chat. It sends nothing.
 //
 // ?slot=N watches slot N, numbered as PadForge shows them. Without it, the
-// page watches the first slot the Twitch Chat row is assigned to. ?layout=
-// draws another controller and ?finish= another finish (WLG is Yuriy's,
-// from ForgePlay). ?code= is the plain address's access code, which the
-// socket carries too.
+// page watches the first slot the Twitch Chat row is assigned to. It shows
+// the slot's colorway. ?layout= draws another controller and ?finish= another
+// colorway (WLG is Yuriy's, from ForgePlay). ?code= is the plain address's
+// access code, which the socket carries too.
 (function () {
     "use strict";
 
@@ -21,9 +21,9 @@
     var padEl = document.getElementById("pad");
     var chatEl = document.getElementById("chat");
 
-    var view = null;          // the drawing: { layout, overlays }
-    var drawnKey = null;      // layout + finish the drawing shows
-    var wanted = null;        // layout + finish the server asked for
+    var view = null;          // the drawing: { pad, layout, overlays }
+    var drawnKey = null;      // the slot's layout and look the drawing shows
+    var wanted = null;        // the ones the server asked for
     var scale = 1;
     var lastState = null;
     var lastNotice = "";
@@ -35,21 +35,30 @@
 
     // ── Drawing ──
 
-    function redraw(layoutKey, finish) {
-        var key = layoutKey + "|" + finish;
+    // The broadcast shows the drawing as it is until the new one is whole.
+    // looks counts the changes of the user's own colorway files, since a file
+    // that changed has the name it had.
+    function redraw(layoutKey, finish, looks) {
+        var key = layoutKey + "|" + finish + "|" + looks;
         wanted = key;
         if (key === drawnKey) return;
         PadForgeLayoutView.fetchLayout(layoutKey, finish, function (layout) {
             if (wanted !== key) return; // a newer slot message won
-            drawnKey = key;
-            view = PadForgeLayoutView.draw(padEl, layout);
-            refit();
+            if (view && JSON.stringify(layout) === JSON.stringify(view.layout)) { drawnKey = key; return; }
+            PadForgeLayoutView.draw(layout, function (drawing) {
+                if (wanted !== key) return;
+                drawnKey = key;
+                view = drawing;
+                padEl.innerHTML = "";
+                padEl.appendChild(view.pad);
+                refit();
+            });
         });
     }
 
     function refit() {
         if (!view) return;
-        scale = PadForgeLayoutView.fit(padEl, view.layout, padBox.clientWidth, padBox.clientHeight);
+        scale = PadForgeLayoutView.fit(view.pad, view.layout, padBox.clientWidth, padBox.clientHeight);
         if (lastState) applyState(lastState);
     }
 
@@ -173,10 +182,12 @@
         var url = proto + "//" + location.host + "/ws?view=" + encodeURIComponent(slotParam);
         if (code) url += "&code=" + encodeURIComponent(code);
         var ws = new WebSocket(url);
+        // PadForge can be another one now, with other pictures.
+        drawnKey = null;
         ws.onmessage = function (ev) {
             var msg;
             try { msg = JSON.parse(ev.data); } catch (e) { return; }
-            if (msg.type === "slot") redraw(layoutParam || msg.layout, finishParam || msg.finish || "");
+            if (msg.type === "slot") redraw(layoutParam || msg.layout, finishParam || msg.finish || "", msg.looks);
             else if (msg.type === "state") applyState(msg);
             else if (msg.type === "chat") applyChat(msg);
         };

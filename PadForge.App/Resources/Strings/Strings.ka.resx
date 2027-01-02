@@ -5324,7 +5324,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
     <value>3D კონტროლერის მოდელები (Xbox 360, Steam Deck) და 3D ხედის მოდელისა და ანიმაციის კოდი, ავტორები: CasperH2O, Lesueur Benjamin, trippyone. ასევე წყარო Steam Deck-ის ანგარიშისა და ჰაპტიკის გაშიფვრისთვის, Steam Controller-ის (2015) გამორთვის ანგარიშისთვის, handheld daemon-ის სადამკვირვებლო სიისთვის, განახლების შემოწმების დროისთვის და USB ჰაბის პორტის ციკლისთვის, 500 ms ინტერვალით, რომელიც დამალულ USB კონტროლერს თავიდან აკავშირებს, რათა მისი პირველად გამხსნელი პროგრამები მას დაკარგონ.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D კონტროლერის სქემები (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), ავტორი: AL2009man.</value>
+    <value>2D კონტროლერის სქემები (Xbox 360, Xbox Series, DualSense), ავტორი: AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>„Twitch ჩატი“ ხაზის ბრძანებების გრამატიკა და რიგის წესები, გადატანილი C#-ზე, და ვებ-კონტროლერის WLG დასრულება, ავტორი: Yuriy (KLAVIATURKIN).</value></data>
@@ -6486,7 +6486,6 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>სპეციალური გამოცემები</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>თქვენი ფერთა გამები</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>სტანდარტული</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>მხოლოდ 3D ხედში</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>არ არის ფერთა გამა</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>საჭიროა უფრო ახალი PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>„{0}“ ახლა ვერ ჩანს.</value></data>

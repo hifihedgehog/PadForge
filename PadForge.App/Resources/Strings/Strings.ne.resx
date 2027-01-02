@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>विशेष संस्करणहरू</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>तपाईंका रङ संयोजनहरू</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>मानक</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D दृश्यमा मात्र</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>रङ संयोजन होइन</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>अझ नयाँ PadForge चाहिन्छ</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” अहिले देखाउन सकिँदैन।</value></data>
@@ -5761,7 +5760,7 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
     <value>3D कन्ट्रोलर मोडेलहरू (Xbox 360, Steam Deck) र 3D दृश्यको मोडेल तथा एनिमेसन कोड, CasperH2O, Lesueur Benjamin, trippyone द्वारा। Steam Deck रिपोर्ट र ह्याप्टिक डिकोड, Steam Controller (2015) को पावर-अफ रिपोर्ट, ह्यान्डहेल्ड डेमनको निगरानी सूची, अपडेट जाँचको समय, र 500 ms को अन्तरमा हुने हब पोर्ट साइकलको सन्दर्भ पनि यही हो। त्यो साइकलले लुकाइएको USB कन्ट्रोलरलाई फेरि जडान गर्छ, ताकि त्यसलाई पहिले खोल्ने प्रोग्रामहरूले त्यो गुमाऊन्।</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D कन्ट्रोलर रेखाचित्रहरू (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), AL2009man द्वारा।</value>
+    <value>2D कन्ट्रोलर रेखाचित्रहरू (Xbox 360, Xbox Series, DualSense), AL2009man द्वारा।</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch च्याट पङ्क्तिको कमान्ड व्याकरण र पालो लिने नियमहरू, C# मा पोर्ट गरिएका, र वेब कन्ट्रोलरको WLG फिनिस, Yuriy (KLAVIATURKIN) द्वारा।</value></data>

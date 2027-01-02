@@ -1,0 +1,21 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "DeepEarthCobalt",
+  "colors": {
+    "shell": "#3138BC",
+    "back": "#1F2A7C",
+    "buttons": "#0F2F98",
+    "dpad": "#0F2E99",
+    "touchpad": "#3439BB",
+    "small": "#18169B",
+    "signs": "#A5BAE3",
+    "letterA": "#BFCEED",
+    "letterB": "#BFCEED",
+    "letterX": "#BFCEED",
+    "letterY": "#BFCEED",
+    "backsigns": "#7076BE",
+    "arrows": "#BFCEED",
+    "mute": "#1F2A80"
+  }
+}

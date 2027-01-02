@@ -448,26 +448,19 @@ namespace PadForge.Tests
         public void ACardsPicture_IsItsPresetsArt_InTheFinishChosenOnItsPage()
         {
             string None(string family) => null;
-            Assert.Equal("2DModels/XBOXSERIES/" + Controller2DColorways.For("XBOXSERIES").Set[0].BaseFile,
-                StagePictures.PathFor("xbox-series-xs-bluetooth", VirtualControllerType.Xbox, None));
-            Assert.Equal("2DModels/XBOXSERIES/" + Controller2DColorways.For("XBOXSERIES").Set[0].BaseFile,
-                StagePictures.PathFor("xbox-series-xs-bluetooth", VirtualControllerType.Xbox, null));
+            Assert.Equal(XboxSeriesXLayout.BasePath, StagePictures.PathFor("xbox-series-xs-bluetooth", VirtualControllerType.Xbox, None));
+            Assert.Equal(XboxSeriesXLayout.BasePath, StagePictures.PathFor("xbox-series-xs-bluetooth", VirtualControllerType.Xbox, null));
             // The finish the page keeps for the art's family.
-            var (family, set) = Controller2DColorways.For("XBOXSERIES");
-            Assert.True(set.Length > 1, "the Series art has one finish");
-            var last = set[^1];
             string asked = null;
-            Assert.Equal("2DModels/XBOXSERIES/" + last.BaseFile,
-                StagePictures.PathFor("xbox-series-xs", VirtualControllerType.Xbox, f => { asked = f; return last.Id; }));
-            Assert.Equal(family, asked);
-            // A finish the art does not have: the first.
-            Assert.Equal("2DModels/XBOXSERIES/" + set[0].BaseFile,
-                StagePictures.PathFor("xbox-series-xs", VirtualControllerType.Xbox, _ => "no-such-finish"));
-            // The Xbox One controller's blue and red, which its art has under
-            // other ids than the 3D view.
-            foreach (var (chosen, drawn) in new[] { ("Blue", "ShockBlue"), ("Red", "PulseRed"), ("ShockBlue", "ShockBlue") })
-                Assert.Equal("2DModels/XBOXONE/XB1_S_base_" + drawn + ".png",
-                    StagePictures.PathFor("xbox-one-s", VirtualControllerType.Xbox, _ => chosen));
+            Assert.Equal(XboxSeriesXLayout.BasePath + "?Blue",
+                StagePictures.PathFor("xbox-series-xs", VirtualControllerType.Xbox, f => { asked = f; return "Blue"; }));
+            Assert.Equal("XboxSeries", asked);
+            // A finish the art does not have: the controller's own look.
+            Assert.Equal(XboxSeriesXLayout.BasePath, StagePictures.PathFor("xbox-series-xs", VirtualControllerType.Xbox, _ => "no-such-finish"));
+            // The Xbox One controller has a blue and a red of its own for
+            // those of the Series controller.
+            foreach (var (chosen, drawn) in new[] { ("Blue", "Blue"), ("Red", "Red"), ("ShockBlue", "Blue"), ("PulseRed", "Red") })
+                Assert.Equal(XboxOneSLayout.BasePath + "?" + drawn, StagePictures.PathFor("xbox-one-s", VirtualControllerType.Xbox, _ => chosen));
             // The same answer is the same string, so the card's lane makes none.
             Assert.Same(StagePictures.PathFor("xbox-series-xs", VirtualControllerType.Xbox, None),
                 StagePictures.PathFor("xbox-series-xs", VirtualControllerType.Xbox, None));
@@ -493,8 +486,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>The base art of each folder is the one the 2D view's own
-        /// table names, and every folder's art is in the program, in each
-        /// of its finishes.</summary>
+        /// table names, and every folder's art is in the program.</summary>
         [Fact]
         public void EveryFoldersBaseArt_IsThe2DViewsOwn_AndIsInTheProgram()
         {
@@ -518,15 +510,8 @@ namespace PadForge.Tests
             Assert.Equal(Xbox360Layout.BasePath, StagePictures.BasePath("anything else"));
             folders.Add("XBOX360");
 
-            foreach (string folder in folders.Distinct())
-            {
-                var (_, set) = Controller2DColorways.For(folder);
-                var paths = set == null
-                    ? new[] { StagePictures.BasePath(folder) }
-                    : set.Select(finish => "2DModels/" + folder + "/" + finish.BaseFile).ToArray();
-                foreach (string path in paths)
-                    Assert.True(PadForge.Views.EmbeddedBitmaps.Load(path) != null, path + " is not in the program");
-            }
+            foreach (string path in folders.Distinct().Select(StagePictures.BasePath))
+                Assert.True(PadForge.Views.EmbeddedBitmaps.Load(path) != null, path + " is not in the program");
         }
 
         /// <summary>A picture is cut to what is drawn in it and made to fit
@@ -557,7 +542,8 @@ namespace PadForge.Tests
             Assert.Equal(new Int32Rect(2, 1, 1, 1), StagePictures.Drawn(faint, 4, 4));
 
             var large = BitmapSource.Create(W, H, 144, 144, PixelFormats.Pbgra32, null, data, W * 4);
-            var fit = StagePictures.Fit(large);
+            BitmapSource Fit(BitmapSource picture) => StagePictures.Fit(picture, StagePictures.BoxWidth, StagePictures.BoxHeight, out _);
+            var fit = Fit(large);
             // 400 by 200 into 352 by 232: the width decides.
             Assert.Equal(StagePictures.BoxWidth, fit.PixelWidth);
             Assert.Equal(176, fit.PixelHeight);
@@ -568,10 +554,10 @@ namespace PadForge.Tests
             Assert.Equal(new byte[] { 0x2C, 0x6B, 0xFF, 0xFF }, middle);
             // One that already fits keeps its size, and nothing drawn is no picture.
             var small = BitmapSource.Create(4, 4, 96, 96, PixelFormats.Pbgra32, null, faint, 16);
-            var kept = StagePictures.Fit(small);
+            var kept = Fit(small);
             Assert.Equal(1, kept.PixelWidth);
-            Assert.Null(StagePictures.Fit(BitmapSource.Create(4, 4, 96, 96, PixelFormats.Pbgra32, null, new byte[64], 16)));
-            Assert.Null(StagePictures.Fit(null));
+            Assert.Null(Fit(BitmapSource.Create(4, 4, 96, 96, PixelFormats.Pbgra32, null, new byte[64], 16)));
+            Assert.Null(Fit(null));
 
             // Gray: red, a half-clear blue, white and nothing.
             var four = new byte[]
@@ -669,6 +655,10 @@ namespace PadForge.Tests
             At(svc, "if (!slot.PictureIsFor(padVm.ProfileId, padVm.OutputType, padVm.Model3DAppearances, still))");
             At(svc, "string art = StagePictures.PathFor(profile, type, finishOf);");
             At(svc, "return (StagePictures.Color(art), StagePictures.Gray(art), StagePictures.ArtMarks(art), false, null, StagePictures.LiveArtFor(art));");
+            // Art that is put together in a colorway is waited for as a
+            // still is, and is made in the stills' turn.
+            At(svc, "if (!StagePictures.IsArtReady(art))");
+            At(svc, "StagePictures.MakeArtOnAWorker(path, Dispatcher.CurrentDispatcher, StillMade);");
         }
 
         // ── the still of the 3D model ──────────────────────────────────
@@ -1017,12 +1007,16 @@ namespace PadForge.Tests
             int at = At(svc, "string profile, VirtualControllerType type, Func<string, string> finishOf, bool still)");
             string body = svc.Substring(at, svc.IndexOf("\n        }", at, StringComparison.Ordinal) - at);
             int ask = At(body, "var (family, finish) = StagePictures.StillFor(profile, type, finishOf);");
-            int waiting = At(body, "return (null, null, StillMarks.None, true, null, null);");
+            int still = At(body, "WantStill(family, finish);");
             int made = At(body, "if (color != null) return (color, gray, StagePictures.StillMarksFor(family, finish, profile), false, StagePictures.LiveModelFor(family, finish), null);");
             int art = At(body, "return (StagePictures.Color(art), StagePictures.Gray(art), StagePictures.ArtMarks(art), false, null, StagePictures.LiveArtFor(art));");
-            Assert.True(ask < waiting && waiting < made && made < art);
+            // The art waits the same way in a colorway that is put together.
+            int together = At(body, "WantArt(art);");
+            const string Waiting = "return (null, null, StillMarks.None, true, null, null);";
+            int waiting = body.IndexOf(Waiting, StringComparison.Ordinal), waitingForArt = body.LastIndexOf(Waiting, StringComparison.Ordinal);
+            Assert.True(ask < still && still < waiting && waiting < made && made < together && together < waitingForArt && waitingForArt < art);
             At(body, "if (!StagePictures.TryGetStill(family, finish, out var color, out var gray))");
-            At(body, "WantStill(family, finish);");
+            At(body, "if (!StagePictures.IsArtReady(art))");
             // Its two callers: a Home card, which keeps the marks, and a
             // profile's card.
             At(svc, "var picture = PictureOf(padVm.ProfileId, padVm.OutputType, padVm.GetModelAppearance, still);");
@@ -1043,8 +1037,11 @@ namespace PadForge.Tests
             Assert.True(At(pictures, "foreach (var slot in _mainVm.Dashboard.SlotSummaries) slot.ForgetPicture();")
                 < At(pictures, "RefreshSlotSummaryProperties();"));
             At(pictures, "RefreshProfilePictures();");
-            At(svc, "if (_stillPosted || _stillsWanted.Count == 0) return;");
+            At(svc, "if (_stillPosted || _stillsWanted.Count + _artWanted.Count == 0) return;");
             At(svc, "if (!_stillsWanted.Contains((family, finish))) _stillsWanted.Add((family, finish));");
+            // The art takes its turn in the same queue.
+            At(svc, "if (!_artWanted.Contains(path)) _artWanted.Add(path);");
+            At(svc, "StagePictures.MakeArtOnAWorker(path, Dispatcher.CurrentDispatcher, StillMade);");
         }
 
         /// <summary>A card's picture fades in when it arrives, and only

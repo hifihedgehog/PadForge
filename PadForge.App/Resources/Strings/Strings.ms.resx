@@ -5326,7 +5326,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
     <value>Model pengawal 3D (Xbox 360, Steam Deck) serta kod model dan animasi paparan 3D, oleh CasperH2O, Lesueur Benjamin, trippyone. Juga rujukan bagi laporan Steam Deck dan penyahkodan haptik, laporan matikan kuasa Steam Controller (2015), senarai pantau daemon pegang tangan, masa semakan kemas kini, dan kitaran port hab, berselang 500 ms, yang menyambung semula pengawal USB tersembunyi supaya program yang membukanya dahulu kehilangannya.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Skema pengawal 2D (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), oleh AL2009man.</value>
+    <value>Skema pengawal 2D (Xbox 360, Xbox Series, DualSense), oleh AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Tatabahasa arahan baris Sembang Twitch dan peraturan giliran, dialihkan ke C#, serta kemasan WLG pengawal web, oleh Yuriy (KLAVIATURKIN).</value></data>
@@ -6494,7 +6494,6 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Edisi Khas</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Gabungan Warna Anda</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Paparan 3D sahaja</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Bukan gabungan warna</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Memerlukan PadForge lebih baharu</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” tidak dapat dipaparkan sekarang.</value></data>

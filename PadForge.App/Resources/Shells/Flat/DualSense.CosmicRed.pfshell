@@ -1,0 +1,21 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "CosmicRed",
+  "colors": {
+    "shell": "#AA2053",
+    "back": "#92163E",
+    "buttons": "#AD0D4B",
+    "dpad": "#AD0D4B",
+    "touchpad": "#AA1D51",
+    "small": "#B21F55",
+    "signs": "#F98CB8",
+    "letterA": "#F65B8F",
+    "letterB": "#F65B8F",
+    "letterX": "#F65B8F",
+    "letterY": "#F65B8F",
+    "backsigns": "#B24E72",
+    "arrows": "#F65B8F",
+    "mute": "#7F7F7F"
+  }
+}

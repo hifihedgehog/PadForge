@@ -1,0 +1,21 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "DeepEarthVolcanic",
+  "colors": {
+    "shell": "#BD1C3D",
+    "back": "#68292E",
+    "buttons": "#A91932",
+    "dpad": "#AA1834",
+    "touchpad": "#B71433",
+    "small": "#84021A",
+    "signs": "#FDCED1",
+    "letterA": "#FDB7BA",
+    "letterB": "#FDB7BA",
+    "letterX": "#FDB7BA",
+    "letterY": "#FDB7BA",
+    "backsigns": "#965A5D",
+    "arrows": "#FDB7BA",
+    "mute": "#731430"
+  }
+}

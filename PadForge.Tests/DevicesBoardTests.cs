@@ -564,9 +564,6 @@ namespace PadForge.Tests
                 Assert.NotNull(StagePictures.ForDevice(preset.VendorId, preset.ProductId).Folder);
             }
             Assert.True(own >= 10, own + " presets have art of their own");
-
-            Assert.StartsWith("2DModels/DualSense/", StagePictures.FirstPath("DualSense"));
-            Assert.Equal(PadForge.Models2D.DualShock3Layout.BasePath, StagePictures.FirstPath("DS3"));
         }
 
         /// <summary>A controller on another link, or through its own
@@ -685,7 +682,7 @@ namespace PadForge.Tests
             int made = service.IndexOf("private void StillMade()", StringComparison.Ordinal);
             Assert.Contains("RefreshPictures();", service.Substring(made, 200));
             int pictures = service.IndexOf("internal void RefreshPictures()", StringComparison.Ordinal);
-            string onMade = service.Substring(pictures, 400);
+            string onMade = service.Substring(pictures, service.IndexOf("\n        }", pictures, StringComparison.Ordinal) - pictures);
             Assert.Contains("_mainVm.Devices.ForgetPicture();", onMade);
             Assert.Contains("UpdateSelectedDevicePicture();", onMade);
 

@@ -5322,7 +5322,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
     <value>Miundo ya 3D ya vidhibiti (Xbox 360, Steam Deck) na msimbo wa muundo na uhuishaji wa mwonekano wa 3D, na CasperH2O, Lesueur Benjamin, trippyone. Pia ni rejeo la ripoti ya Steam Deck na usimbuaji wa haptic, ripoti ya kuzima ya Steam Controller (2015), orodha ya ufuatiliaji ya daemon ya kifaa cha mkononi, muda wa ukaguzi wa masasisho, na mzunguko wa mlango wa hub, kwa tofauti ya ms 500, unaounganisha tena kidhibiti cha USB kilichofichwa ili programu zilizokifungua kwanza zikipoteze.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Michoro ya 2D ya vidhibiti (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), na AL2009man.</value>
+    <value>Michoro ya 2D ya vidhibiti (Xbox 360, Xbox Series, DualSense), na AL2009man.</value>
   </data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Sarufi ya amri na sheria za kupeana zamu za safu ya Gumzo la Twitch, zilizohamishiwa C#, na umaliziaji wa WLG wa kidhibiti cha wavuti, na Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
@@ -6487,7 +6487,6 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Matoleo Maalum</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Mipangilio Yako ya Rangi</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Kawaida</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Mwonekano wa 3D tu</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Si mpangilio wa rangi</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Inahitaji PadForge mpya zaidi</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” hauwezi kuonyeshwa sasa.</value></data>

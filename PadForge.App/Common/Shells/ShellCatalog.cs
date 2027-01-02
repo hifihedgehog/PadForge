@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Threading;
 
 namespace PadForge.Common.Shells
 {
@@ -22,7 +23,7 @@ namespace PadForge.Common.Shells
         /// the user's shell files. The listed file's stored path follows.</summary>
         internal const string FilePrefix = "file:";
 
-        private const string ResourcePrefix = "PadForge.Shells.";
+        private const string ResourcePrefix = "PadForge.Shells.", FlatPrefix = "PadForge.FlatLooks.";
 
         /// <summary>One shell inside PadForge, by the list. A special
         /// edition stands under its own heading, apart from the colors the
@@ -39,7 +40,7 @@ namespace PadForge.Common.Shells
         {
             lock (Gate)
             {
-                s_list ??= ReadList(Resource("catalog.json"));
+                s_list ??= ReadList(Resource(ResourcePrefix + "catalog.json"));
                 return family != null && s_list.TryGetValue(family, out var listed) ? listed : Array.Empty<Listing>();
             }
         }
@@ -47,7 +48,7 @@ namespace PadForge.Common.Shells
         /// <summary>The shells inside PadForge for a family, in the list's
         /// order.</summary>
         internal static IReadOnlyList<ShellDefinition> For(string family)
-            => List(family).Select(l => Builtin(family, l)).Where(s => s != null).ToArray();
+            => List(family).Select(l => Builtin(ResourcePrefix, family, l.Id)).Where(s => s != null).ToArray();
 
         /// <summary>The shell of an appearance id, or null when the id is
         /// none of a shell's. One of the user's files may come with a fault
@@ -57,9 +58,20 @@ namespace PadForge.Common.Shells
             if (string.IsNullOrEmpty(id)) return null;
             if (IsUserId(id)) return UserShell?.Invoke(id.Substring(FilePrefix.Length));
             foreach (var listing in List(family))
-                if (string.Equals(listing.Id, id, StringComparison.Ordinal)) return Builtin(family, listing);
+                if (string.Equals(listing.Id, id, StringComparison.Ordinal)) return Builtin(ResourcePrefix, family, listing.Id);
             return null;
         }
+
+        /// <summary>A look the model brings itself, as a recipe for the flat
+        /// picture (<see cref="FlatPicture"/>). The 3D view has textures for
+        /// it (tools/flat_own_looks.py). Null for the look that the files of
+        /// the flat pictures show, and for one the model does not
+        /// bring.</summary>
+        internal static ShellDefinition FlatLook(string family, string id) => HasFlatLook(family, id) ? Builtin(FlatPrefix, family, id) : null;
+
+        /// <summary>Whether there is one. None is read for it.</summary>
+        internal static bool HasFlatLook(string family, string id)
+            => !string.IsNullOrEmpty(id) && typeof(ShellCatalog).Assembly.GetManifestResourceInfo(FlatPrefix + FileOf(family, id)) != null;
 
         /// <summary>The shell a family's model can be painted with for an
         /// appearance id. Null when there is none: the id is one of the
@@ -91,7 +103,17 @@ namespace PadForge.Common.Shells
         internal static event EventHandler Changed;
 
         /// <summary>Tells the views that the user's shells changed.</summary>
-        internal static void RaiseChanged() => Changed?.Invoke(null, EventArgs.Empty);
+        internal static void RaiseChanged()
+        {
+            Interlocked.Increment(ref s_changes);
+            Changed?.Invoke(null, EventArgs.Empty);
+        }
+
+        /// <summary>How many times the user's shells changed, for whoever
+        /// looks now and then and does not listen.</summary>
+        internal static int Changes => Volatile.Read(ref s_changes);
+
+        private static int s_changes;
 
         /// <summary>A family in the spelling of the files. The model of the
         /// Xbox 360 controller calls it XBOX360, and a resource is found by
@@ -99,25 +121,25 @@ namespace PadForge.Common.Shells
         internal static string FileOf(string family, string id)
             => (ShellRegions.FamilyKey(family) ?? family) + "." + id + ShellFile.Extension;
 
-        private static ShellDefinition Builtin(string family, Listing listing)
+        private static ShellDefinition Builtin(string prefix, string family, string id)
         {
             family = ShellRegions.FamilyKey(family) ?? family;
             lock (Gate)
             {
-                if (s_read.TryGetValue((family, listing.Id), out var held) && held.TryGetTarget(out var kept)) return kept;
-                byte[] data = Resource(FileOf(family, listing.Id));
+                if (s_read.TryGetValue((family, id), out var held) && held.TryGetTarget(out var kept)) return kept;
+                byte[] data = Resource(prefix + FileOf(family, id));
                 if (data == null) return null;
                 var shell = ShellFile.Parse(data);
                 if (shell.Fault != ShellFault.None) return null;
-                shell.Id = listing.Id;
-                s_read[(family, listing.Id)] = new WeakReference<ShellDefinition>(shell);
+                shell.Id = id;
+                s_read[(family, id)] = new WeakReference<ShellDefinition>(shell);
                 return shell;
             }
         }
 
         private static byte[] Resource(string name)
         {
-            using var stream = typeof(ShellCatalog).Assembly.GetManifestResourceStream(ResourcePrefix + name);
+            using var stream = typeof(ShellCatalog).Assembly.GetManifestResourceStream(name);
             if (stream == null) return null;
             using var buffer = new MemoryStream();
             stream.CopyTo(buffer);

@@ -3588,7 +3588,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="About_Ds4Mac" xml:space="preserve">
     <value>ds4mac</value>
   </data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Ol 2D piksa bilong kontrola (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), wok bilong AL2009man.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Ol 2D piksa bilong kontrola (Xbox 360, Xbox Series, DualSense), wok bilong AL2009man.</value></data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve"><value>Pepa bilong protokol bilong odio long DualShock 4: ol parameter bilong SBC na pasin bilong ol paket, wok bilong khallmark. Pepa tasol.</value></data>
   <data name="Starter_Desktop_Description" xml:space="preserve"><value>Ranim Windows long sia. Kesa, skrol, na ol klik long ol triga.</value></data>
@@ -6111,7 +6111,6 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Ol spesel edisen</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Ol set bilong kala bilong yu</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Nomol</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Long 3D piksa tasol</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>I no set bilong kala</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>I nidim wanpela nupela PadForge moa</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Nau i no inap soim “{0}”.</value></data>

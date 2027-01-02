@@ -363,9 +363,9 @@ namespace PadForge.Models3D
             // Glyph riders. Valve's CAD carries each button as a two-shot
             // mold, the cap and the printed glyph as separate solids, so
             // the letters come out as their own meshes. They ride on
-            // their cap's highlight and take the printed colors: the
-            // pack's SC art prints ABXY in green, red, blue and yellow on
-            // black caps, and the system glyphs in white.
+            // their cap's highlight and take the printed colors: ABXY in
+            // green, red, blue and yellow on black caps, and the system
+            // glyphs in white.
             // Glyph colors are the Xbox 360 class's own, already calibrated
             // for this light rig.
             var glyph = Mat("#D4D4D4");

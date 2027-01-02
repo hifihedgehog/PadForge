@@ -5328,7 +5328,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
     <value>3D контроллерын загварууд (Xbox 360, Steam Deck) болон 3D харагдацын загвар, хөдөлгөөнт дүрсийн код, зохиогч CasperH2O, Lesueur Benjamin, trippyone. Мөн Steam Deck-ийн тайлан ба хаптик тайлалт, Steam Controller (2015)-ийн унтраах тайлан, гар төхөөрөмжийн daemon-ы хяналтын жагсаалт, шинэчлэлт шалгах хугацаа, хабын портыг 500 мс зайтайгаар дахин эхлүүлэх аргын лавлагаа: энэ нь нуусан USB контроллерыг дахин холбож, түүнийг түрүүлж нээсэн программуудаас салгадаг.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D контроллерын схемүүд (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), зохиогч AL2009man.</value>
+    <value>2D контроллерын схемүүд (Xbox 360, Xbox Series, DualSense), зохиогч AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch чат мөрийн командын дүрэм ба ээлжлэх дүрмүүд, C# руу шилжүүлсэн, мөн веб контроллерын WLG өнгөлгөө, Yuriy (KLAVIATURKIN)-ийн бүтээл.</value></data>
@@ -6492,7 +6492,6 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Тусгай хувилбарууд</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Таны өнгөний хувилбарууд</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Стандарт</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Зөвхөн 3D харагдацад</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Өнгөний хувилбар биш</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>PadForge-ийн шинэ хувилбар хэрэгтэй</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” өнгөний хувилбарыг одоо харуулах боломжгүй байна.</value></data>

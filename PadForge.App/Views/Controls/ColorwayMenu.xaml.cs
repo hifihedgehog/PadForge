@@ -53,6 +53,10 @@ namespace PadForge.Views.Controls
         /// it.</summary>
         internal string Family { get; private set; }
 
+        /// <summary>The folder of the 2D view's art, which the lines'
+        /// pictures show then. Null in the 3D view.</summary>
+        internal string Folder { get; private set; }
+
         internal IReadOnlyList<ColorwayChoice> Choices => _choices;
 
         private ColorwayChoice Picked => _picker?.SelectedItem as ColorwayChoice;
@@ -108,10 +112,12 @@ namespace PadForge.Views.Controls
             _ = new ShellDrop(dropZone, files => AddDropped(files));
         }
 
-        /// <summary>Lists a family's colorways and picks the slot's.</summary>
-        internal void Show(string family, List<ColorwayChoice> choices, string chosen)
+        /// <summary>Lists a family's colorways and picks the slot's. The 2D
+        /// view names the <paramref name="folder"/> of its art.</summary>
+        internal void Show(string family, List<ColorwayChoice> choices, string chosen, string folder = null)
         {
             Family = ColorwayChoices.KeyOf(family);
+            Folder = folder;
             _choices = choices;
             _filling = true;
             try
@@ -122,8 +128,7 @@ namespace PadForge.Views.Controls
                     view.GroupDescriptions.Add(new PropertyGroupDescription(nameof(ColorwayChoice.Group)));
                 _picker.ItemsSource = view;
                 _picker.SelectedItem = ColorwayChoices.Picked(choices, chosen);
-                // The 2D view names a colorway it cannot show.
-                _note.Text = FaultNote(Picked) ?? Picked?.Note ?? string.Empty;
+                _note.Text = FaultNote(Picked) ?? string.Empty;
                 _note.Visibility = _note.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
             }
             finally
@@ -163,7 +168,7 @@ namespace PadForge.Views.Controls
             _drawing?.Cancel();
             _drawing = new CancellationTokenSource();
             _looked = Math.Max(0, _choices.IndexOf(Picked));
-            ColorwayPictures.Fill(Family, _choices, () => _looked, Dispatcher, _drawing.Token);
+            ColorwayPictures.Fill(Family, _choices, () => _looked, Dispatcher, _drawing.Token, Folder);
         }
 
         // The lines are of one height but for a few, so the middle of what

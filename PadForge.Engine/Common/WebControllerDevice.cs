@@ -392,10 +392,9 @@ namespace PadForge.Engine
             || LayoutKey.Equals("dualsense", StringComparison.OrdinalIgnoreCase)
             || LayoutKey.Equals("dualsenseedge", StringComparison.OrdinalIgnoreCase);
 
-        /// <summary>True when the drawn pad is a DualShock 4, whose bar the
-        /// Lighting group previews with different art.</summary>
-        public bool LightbarIsDs4 =>
-            LayoutKey.Equals("ds4", StringComparison.OrdinalIgnoreCase);
+        /// <summary>The drawn pad, whose picture the Lighting group shows
+        /// the bar on.</summary>
+        public string LightbarLayout => LayoutKey;
 
         /// <summary>Player row plus mic LED. DualSense family only, exactly
         /// as on hardware: the DualShock 4 has neither.</summary>

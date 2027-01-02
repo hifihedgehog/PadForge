@@ -4002,7 +4002,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   </data>
   <data name="About_LibinputDesc" xml:space="preserve"><value>Kurva di aselerason di ponteru di trackpad pa saída di touchpad pa mouse. Port pa C# di perfil di aselerason di touchpad di libinput.</value></data>
   <data name="About_HandheldCompanionDesc" xml:space="preserve"><value>Modelus 3D di komandu (Xbox 360, Steam Deck) i kódigu di modelu i animason di vista 3D, pa CasperH2O, Lesueur Benjamin, trippyone. Tanbe é referénsia pa relatóriu i dekodifikason háptiku di Steam Deck, relatóriu di disliga di Steam Controller (2015), lista di vijilánsia di daemon di portátil, tempu di verifikason di atualizason, i siklu di porta di hub, ku 500 ms di intervalu, ki ta rekonekta un komandu USB skondidu pa programas ki abri-l purmeru perde-l.</value></data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Skemas 2D di komandu (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), pa AL2009man.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Skemas 2D di komandu (Xbox 360, Xbox Series, DualSense), pa AL2009man.</value></data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Gramátika di kumandus i regras di turnu di linha Chat di Twitch, purtadu pa C#, i akabamentu WLG di komandu web, pa Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve"><value>Dokumentason di protokolu di áudiu di DualShock 4: parámetrus SBC i formatu di pakoti, pa khallmark. Só dokumentason.</value></data>
@@ -5387,7 +5387,6 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Edison spesial</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Bus kombinason di kor</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Padrãu</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Só na vista 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ka é kombinason di kor</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Ta meste un PadForge más nobu</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” ka ta da pa mostra gosi.</value></data>

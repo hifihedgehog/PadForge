@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>特別版</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>您的配色</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>標準</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>僅限 3D 檢視</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>不是配色</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>需要較新版本的 PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>目前無法顯示「{0}」。</value></data>
@@ -5761,7 +5760,7 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
     <value>3D 控制器模型(Xbox 360、Steam Deck)以及 3D 檢視的模型和動畫程式碼，作者：CasperH2O、Lesueur Benjamin、trippyone。也是下列各項的參考依據：Steam Deck 報告和觸覺解碼、Steam Controller(2015)的關機報告、掌機常駐程式監看清單、更新檢查的時機，以及間隔 500 ms 的集線器連接埠重新啟動(用來重新連接已隱藏的 USB 控制器，讓先開啟它的程式失去它)。</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D 控制器示意圖(Xbox 360、Xbox One S、Xbox Series、DualShock 4、DualSense)，作者：AL2009man。</value>
+    <value>2D 控制器示意圖(Xbox 360、Xbox Series、DualSense)，作者：AL2009man。</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch 聊天室列的指令語法和輪流規則，已移植到 C#，以及網頁控制器的 WLG 外觀，作者：Yuriy (KLAVIATURKIN)。</value></data>

@@ -5291,7 +5291,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
     <value>3D կառավարիչների մոդելներ (Xbox 360, Steam Deck) և 3D տեսքի մոդելի ու անիմացիայի կոդը՝ CasperH2O, Lesueur Benjamin, trippyone։ Նաև հղում է Steam Deck-ի ռեպորտի և հապտիկ ապակոդավորման, Steam Controller-ի (2015) անջատման ռեպորտի, դյուրակիր սարքերի դեյմոնի դիտարկման ցանկի, թարմացման ստուգման ժամանակի և 500 ms ընդմիջումով USB հանգույցի պորտի ցիկլի համար, որը վերակապակցում է թաքցված USB կառավարիչը, որպեսզի այն առաջինը բացած ծրագրերը կորցնեն այն։</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D կառավարիչների սխեմաներ (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense)՝ AL2009man։</value>
+    <value>2D կառավարիչների սխեմաներ (Xbox 360, Xbox Series, DualSense)՝ AL2009man։</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch չաթ տողի հրամանների քերականությունը և հերթականության կանոնները՝ տեղափոխված C#-ով, և վեբ կառավարչի WLG ավարտը՝ Yuriy (KLAVIATURKIN)։</value></data>
@@ -6455,7 +6455,6 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Հատուկ թողարկումներ</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Ձեր գունային տարբերակները</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Ստանդարտ</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Միայն 3D տեսքում</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Գունային տարբերակ չէ</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Պահանջում է ավելի նոր PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>«{0}» տարբերակը հիմա չի կարող ցուցադրվել։</value></data>

@@ -1,0 +1,24 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Midnight",
+  "colors": {
+    "shell": "#2B2C30",
+    "back": "#222325",
+    "middle": "#2A313A",
+    "buttons": "#1E1E1E",
+    "dpad": "#1E1E1E",
+    "sticks": "#2B323B",
+    "touchpad": "#27282C",
+    "small": "#292A2E",
+    "guide": "#1E2128",
+    "signs": "#6B717C",
+    "letterA": "#6C6D71",
+    "letterB": "#6C6D71",
+    "letterX": "#6C6D71",
+    "letterY": "#6C6D71",
+    "backsigns": "#3C3E42",
+    "arrows": "#6C6D71",
+    "mute": "#78797B"
+  }
+}

@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Специальные издания</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Ваши расцветки</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Стандартная</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Только в 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Это не расцветка</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Нужен более новый PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Расцветку «{0}» сейчас нельзя показать.</value></data>
@@ -5761,7 +5760,7 @@ PadForge не смог записать подробности в crash.log ря
     <value>3D-модели контроллеров (Xbox 360, Steam Deck), а также код моделей и анимации 3D-вида, от CasperH2O, Lesueur Benjamin, trippyone. Также послужил образцом для разбора отчетов и тактильной отдачи Steam Deck, отчета выключения Steam Controller (2015), списка отслеживаемых демонов портативных ПК, интервалов проверки обновлений и переподключения порта концентратора с паузой 500 мс, которое заново подключает скрытый контроллер USB, чтобы программы, открывшие его раньше, его потеряли.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D-схемы контроллеров (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), от AL2009man.</value>
+    <value>2D-схемы контроллеров (Xbox 360, Xbox Series, DualSense), от AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Грамматика команд и правила очередности для строки «Чат Twitch», перенесенные на C#, и отделка WLG для веб-контроллера, от Yuriy (KLAVIATURKIN).</value></data>

@@ -1831,7 +1831,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Ahosu titiriw</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Wo controller ahosu</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Nea ɛtaa ba</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D mu nkutoo</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ɛnyɛ controller ahosu</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Ehia PadForge foforo</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Wontumi nkyerɛ “{0}” mprempren.</value></data>

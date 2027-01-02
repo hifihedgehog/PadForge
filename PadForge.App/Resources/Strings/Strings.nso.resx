@@ -3274,7 +3274,6 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Dikgatišo tše di kgethegilego</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Dipeakanyo tša gago tša mebala</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Ya tlwaelo</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Pono ya 3D fela</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ga se peakanyo ya mebala</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>E nyaka PadForge ye mpsha</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” e ka se bontšhwe gona bjale.</value></data>

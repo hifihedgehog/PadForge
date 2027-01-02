@@ -1,22 +1,25 @@
 ﻿using System;
+using System.Collections;
+using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Models2D;
+using PadForge.Services;
+using PadForge.Views;
 using Xunit;
 
 namespace PadForge.Tests
 {
     /// <summary>
-    /// The DualSense Edge's own 2D asset set. Its four extras (the rear back
-    /// buttons and the front Fn pair) are floating tiles in a side gutter,
-    /// because none of the four is visible in this render: the back
-    /// pair is on the rear shell, and the Fn caps face down-forward under
-    /// the body's front lip, below the pack render's silhouette (the mesh
-    /// pins them at z=-19 on the housing underside; the one reference
-    /// drawing that shows them front-on is a different projection whose fit
-    /// puts them off the body). The 3D view sites all four on their real
-    /// meshes instead; see DualSenseEdge3DExtrasTests.
+    /// The DualSense Edge's own 2D art, which tools/dualsense_edge_art.py
+    /// draws from the meshes of its 3D model. Its two Fn buttons stand below
+    /// the sticks, where they are, and the two back buttons beside the grips
+    /// in the outline they have from behind.
     ///
     /// The set is SEPARATE from the plain DualSense's for the same reason
     /// SWITCH2PRO is separate from SWITCHPRO: a pad must never render
@@ -45,9 +48,8 @@ namespace PadForge.Tests
                 Assert.DoesNotContain(e, targets);
         }
 
-        /// <summary>Edge profiles resolve to the Edge 2D set; every other
-        /// DualSense profile keeps the plain one. Both share the Edge 3D
-        /// mesh, which is unchanged.</summary>
+        /// <summary>Edge profiles resolve to the Edge set, and every other
+        /// DualSense profile to the plain one.</summary>
         [Theory]
         [InlineData("dualsense-edge", "DUALSENSEEDGE", "DualSenseEdge")]
         [InlineData("dualsense-edge-composite", "DUALSENSEEDGE", "DualSenseEdge")]
@@ -63,86 +65,98 @@ namespace PadForge.Tests
             Assert.Equal(want3D, name3D);
         }
 
-        /// <summary>The gutter is real: the Edge base is exactly the pack
-        /// render plus a margin each side, and every body control shifted by
-        /// that margin rather than being re-fitted against a stretched
-        /// scale. Comparing a shared control proves the shift is uniform.</summary>
+        private static OverlayElement Of(string target)
+            => Assert.Single(DualSenseEdgeLayout.Overlays, o => o.TargetName == target);
+
+        /// <summary>What a DualSense has, the Edge has too: every target of
+        /// the plain layout, the resting triggers among them, which nothing
+        /// draws when their rows are missing.</summary>
         [Fact]
-        public void EdgeBase_IsThePackRenderPlusOneMarginEachSide()
+        public void EveryPlainTarget_ExistsInTheEdgeLayout()
         {
-            const int bodyW = 1467;
-            Assert.Equal(DualSenseLayout.BaseWidth, bodyW);
-            Assert.Equal(DualSenseLayout.BaseHeight, DualSenseEdgeLayout.BaseHeight);
-
-            int margin = (DualSenseEdgeLayout.BaseWidth - bodyW) / 2;
-            Assert.True(margin > 0, "the Edge base carries no gutter");
-            Assert.Equal(DualSenseEdgeLayout.BaseWidth, bodyW + 2 * margin);
-
-            foreach (var shared in new[] { "ButtonA", "ButtonY", "DPadUp", "LeftThumbRing", "Touchpad" })
-            {
-                var plain = DualSenseLayout.Overlays.First(o => o.TargetName == shared);
-                var edge = DualSenseEdgeLayout.Overlays.First(o => o.TargetName == shared);
-                Assert.Equal(plain.X + margin, edge.X);
-                Assert.Equal(plain.Y, edge.Y);
-                Assert.Equal(plain.Width, edge.Width);
-                Assert.Equal(plain.Height, edge.Height);
-            }
-        }
-
-        /// <summary>The tiles sit in the gutter, clear of the body, two per
-        /// side. A tile overlapping the pad would read as a real control.</summary>
-        [Fact]
-        public void Tiles_SitInTheGutterTwoPerSide()
-        {
-            int margin = (DualSenseEdgeLayout.BaseWidth - 1467) / 2;
-            var tiles = DualSenseEdgeLayout.Overlays
-                .Where(o => EdgeExtras.Contains(o.TargetName)).ToList();
-            Assert.Equal(4, tiles.Count);
-
-            var left = tiles.Where(t => t.X < margin).ToList();
-            var right = tiles.Where(t => t.X >= DualSenseEdgeLayout.BaseWidth - margin).ToList();
-            Assert.Equal(2, left.Count);
-            Assert.Equal(2, right.Count);
-
-            foreach (var t in left)
-                Assert.True(t.X + t.Width <= margin,
-                    $"{t.TargetName} overlaps the body (ends at {t.X + t.Width}, gutter is {margin})");
-            foreach (var t in right)
-                Assert.True(t.X >= DualSenseEdgeLayout.BaseWidth - margin,
-                    $"{t.TargetName} overlaps the body");
-
-            // Back above Fn on each side, matching the mapping grid's rows.
-            Assert.True(tiles.First(t => t.TargetName == "LeftPaddle").Y
-                      < tiles.First(t => t.TargetName == "LeftFunction").Y);
-            Assert.True(tiles.First(t => t.TargetName == "RightPaddle").Y
-                      < tiles.First(t => t.TargetName == "RightFunction").Y);
-        }
-
-        /// <summary>FULL parity: every target the plain DualSense layout
-        /// carries exists in the Edge layout at the margin-shifted position
-        /// with the same size and element type. This is the lock the first
-        /// Edge cut lacked: the generator builds TriggerBase entries in a
-        /// post-pass driven by an explicit list of layouts, the Edge was
-        /// missing from that list, and its triggers shipped with no rest
-        /// art, which erases them from the view entirely. A five-control
-        /// sample could not catch that; the full set does.</summary>
-        [Fact]
-        public void EveryPlainTarget_ExistsShiftedInTheEdgeLayout()
-        {
-            int margin = (DualSenseEdgeLayout.BaseWidth - DualSenseLayout.BaseWidth) / 2;
             foreach (var plain in DualSenseLayout.Overlays)
-            {
-                var match = DualSenseEdgeLayout.Overlays.FirstOrDefault(o =>
-                    o.TargetName == plain.TargetName
-                    && o.ElementType == plain.ElementType
-                    && o.ImageFile == plain.ImageFile);
-                Assert.True(match != null,
-                    $"plain target {plain.TargetName} ({plain.ElementType}) is missing from the Edge layout");
-                Assert.Equal(plain.X + margin, match.X);
-                Assert.Equal(plain.Y, match.Y);
-                Assert.Equal(plain.Width, match.Width);
-                Assert.Equal(plain.Height, match.Height);
-            }
+                Assert.Equal(plain.ElementType, Of(plain.TargetName).ElementType);
+        }
+
+        /// <summary>A control on the right is the mirror image of its
+        /// partner on the left.</summary>
+        [Theory]
+        [InlineData("Trigger")]
+        [InlineData("TriggerBase")]
+        [InlineData("Shoulder")]
+        [InlineData("ThumbRing")]
+        [InlineData("ThumbButton")]
+        [InlineData("Paddle")]
+        [InlineData("Function")]
+        public void LeftAndRight_AreMirrorImages(string control)
+        {
+            OverlayElement left = Of("Left" + control), right = Of("Right" + control);
+            Assert.Equal((DualSenseEdgeLayout.BaseWidth - left.X - left.Width, left.Y, left.Width, left.Height),
+                         (right.X, right.Y, right.Width, right.Height));
+        }
+
+        /// <summary>Each Fn button stands centered below its stick, and each
+        /// back button beside the controller, clear of everything on
+        /// it.</summary>
+        [Fact]
+        public void TheExtraButtons_StandBelowTheSticksAndBesideTheGrips()
+        {
+            OverlayElement stick = Of("LeftThumbRing"), fn = Of("LeftFunction"), back = Of("LeftPaddle");
+            Assert.InRange(fn.X + fn.Width / 2 - stick.X - stick.Width / 2, -2, 2);
+            Assert.True(fn.Y > stick.Y + stick.Height, "the Fn button covers the stick");
+
+            byte[] pixels = Pixels("DualSense_base.png", out int width, out int height);
+            bool Empty(int x) => Enumerable.Range(0, height).All(y => pixels[(y * width + x) * 4 + 3] == 0);
+            int edge = (int)(back.X + back.Width);
+            Assert.True(Enumerable.Range(edge, 6).All(Empty), "the back button touches the controller");
+            Assert.All(DualSenseEdgeLayout.Overlays.Where(o => !o.TargetName.EndsWith("Paddle")), o => Assert.True(o.X > edge, o.TargetName));
+        }
+
+        /// <summary>PadForge lays the light bar's color over the blue that
+        /// the picture starts with, so the mask has to cover all of it and
+        /// nothing else. The Lighting group and the page of the web
+        /// controller both place it, at the same spot.</summary>
+        [Fact]
+        public void TheLightMask_CoversTheBlueOfThePicture()
+        {
+            var (file, left, top, wide, high) = Assert.Single(PadPage.LightbarArt.For("dualsenseedge").Strips);
+            byte[] picture = Pixels("DualSense_base.png", out int width, out _), mask = Pixels(file, out int across, out int down);
+            Assert.Equal((wide, high), (across, down));
+            int blue = 0, missed = 0, lit = 0;
+            for (int y = 0; y < picture.Length / 4 / width; y++)
+                for (int x = 0; x < width; x++)
+                {
+                    int i = (y * width + x) * 4, u = x - (int)left, v = y - (int)top;
+                    byte cover = u < 0 || v < 0 || u >= across || v >= down ? (byte)0 : mask[(v * across + u) * 4 + 3];
+                    if (cover > 127) lit++;
+                    if (picture[i] < 220 || picture[i + 2] > 60) continue;
+                    blue++;
+                    if (cover < 250) missed++;
+                }
+            Assert.True(blue > 5000, $"the picture shows {blue} blue pixels");
+            Assert.Equal(0, missed);
+            Assert.InRange(lit, blue, blue * 1.25);
+
+            object page = ((IDictionary)typeof(WebControllerServer).GetField("LightingDefs", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null))["dualsenseedge"];
+            T Get<T>(string field) => (T)page.GetType().GetField(field).GetValue(page);
+            Assert.Equal(("2DModels/DUALSENSEEDGE/" + file, left, top, wide, high),
+                         Assert.Single(Get<(string, double, double, double, double)[]>("Lightbar")));
+            // The middle lamp of the page lies over the one in the picture.
+            int lamp = ((int)(Get<double>("PipY") + Get<double>("PipHeight") / 2) * width + (int)Get<double>("PipCenterX")) * 4;
+            Assert.True(picture[lamp] > 200 && picture[lamp + 1] > 200 && picture[lamp + 2] > 200, "the page's lamps stand beside the picture's");
+        }
+
+        /// <summary>A picture of the folder, four bytes a pixel, blue
+        /// first.</summary>
+        private static byte[] Pixels(string file, out int width, out int height, [CallerFilePath] string me = null)
+        {
+            string path = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(me), "..", "PadForge.App", "2DModels", "DUALSENSEEDGE", file));
+            var picture = new FormatConvertedBitmap(BitmapDecoder.Create(new Uri(path), BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0],
+                PixelFormats.Bgra32, null, 0);
+            (width, height) = (picture.PixelWidth, picture.PixelHeight);
+            var pixels = new byte[width * height * 4];
+            picture.CopyPixels(pixels, width * 4, 0);
+            return pixels;
         }
 
         /// <summary>Every Edge overlay stays inside its canvas.</summary>

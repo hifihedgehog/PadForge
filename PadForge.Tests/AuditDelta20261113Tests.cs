@@ -1543,44 +1543,48 @@ namespace PadForge.Tests
             Assert.Single(Regex.Matches(Web("js", "display_client.js"), @"PadForgeLayoutView\.fetchLayout\(layoutKey, finish, function \(layout\) \{"));
         }
 
-        /// <summary>A tile whose layout did not come asks again at its next
+        /// <summary>A tile whose picture did not come asks again at its next
         /// draw. It was left marked as asked, and stayed empty for as long
         /// as the page was open.</summary>
         [Fact]
-        public void ATileWhoseLayoutDidNotCome_AsksAgain()
+        public void ATileWhosePictureDidNotCome_AsksAgain()
         {
             const string start = "    document.addEventListener(\"DOMContentLoaded\", start);";
             string source = Web("js", "home_client.js");
             Assert.Single(Regex.Matches(source, Regex.Escape(start)));
             var engine = Engine();
             engine.Execute(@"var window = {}; var document = {}; var asked = [];
-                var PadForgeLayoutView = {
-                    fetchLayout: function (key, finish, done, failed) { asked.push({ key: key, done: done, failed: failed }); },
-                    draw: function () { return {}; }, fit: function () { } };
+                function Image() { asked.push(this); }
                 var attrs = { 'data-layout': 'xboxseries' };
                 var box = {
                     getAttribute: function (n) { return Object.prototype.hasOwnProperty.call(attrs, n) ? attrs[n] : null; },
                     setAttribute: function (n, v) { attrs[n] = v; },
                     removeAttribute: function (n) { delete attrs[n]; },
-                    appendChild: function () { }, clientWidth: 0, clientHeight: 0, innerHTML: '' };
+                    appendChild: function (picture) { box.shown = picture; }, innerHTML: '' };
                 var tile = { querySelector: function () { return box; } };");
             engine.Execute(source.Replace(start, "    window.homeDraw = draw;"), "home_client.js");
             double Number(string expression) => engine.Evaluate(expression).AsNumber();
 
             engine.Execute("window.homeDraw(tile); window.homeDraw(tile);");
             Assert.Equal(1, Number("asked.length"));
-            Assert.Equal("xboxseries|", engine.Evaluate("attrs['data-want']").AsString());
-            Assert.True(engine.Evaluate("typeof asked[0].failed === 'function'").AsBoolean());
+            Assert.Equal("/img/colorways/xboxseries.png", engine.Evaluate("attrs['data-want']").AsString());
+            Assert.Equal("/img/colorways/xboxseries.png", engine.Evaluate("asked[0].src").AsString());
 
-            // No layout came: the mark goes, and the next draw asks again.
-            engine.Execute("asked[0].failed();");
+            // No picture came: the mark goes, and the next draw asks again.
+            engine.Execute("asked[0].onerror();");
             Assert.True(engine.Evaluate("attrs['data-want'] === undefined").AsBoolean());
             engine.Execute("window.homeDraw(tile);");
             Assert.Equal(2, Number("asked.length"));
 
             // A failure that comes after a newer ask leaves the newer mark.
-            engine.Execute("attrs['data-want'] = 'xboxseries|black'; asked[1].failed();");
-            Assert.Equal("xboxseries|black", engine.Evaluate("attrs['data-want']").AsString());
+            engine.Execute("attrs['data-want'] = '/img/newer'; asked[1].onerror();");
+            Assert.Equal("/img/newer", engine.Evaluate("attrs['data-want']").AsString());
+
+            // The picture of an older choice does not show either.
+            engine.Execute("asked[1].onload();");
+            Assert.True(engine.Evaluate("box.shown === undefined").AsBoolean());
+            engine.Execute("attrs['data-want'] = asked[1].src; asked[1].onload();");
+            Assert.True(engine.Evaluate("box.shown === asked[1]").AsBoolean());
         }
     }
 

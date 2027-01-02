@@ -3,9 +3,7 @@
 PadForge's 3D model of this controller is Valve's own CAD, so every outline
 of the picture is taken from those meshes (3DModels/SteamController) and
 painted in flat tones with the means of flat_art.py, as the 2026
-controller's is. Nothing is traced from a photo. The pack the other
-controllers' art comes from (AL2009man's Gamepad-Asset-Pack) has this one in
-blue gray, and the real one is black.
+controller's is. Nothing is traced from a photo.
 
 Views. The body and everything on its front are drawn straight on. From
 there a bumper shows a sliver and a trigger nothing, so these two have
@@ -15,6 +13,14 @@ Materials. The model keeps the dull shell and the polished face apart. The
 plate with the stick and the buttons stands out of that face, and its side
 shows along its lower edge. Above the plate the face turns up into the
 light, where it is no longer black but a little darker than the plate.
+
+Colorways. Every surface is painted in a tone of its region, the one the 3D
+model gives the part: the polished face, the plate and the cone around the
+stick are the shell, the cross is the trackpad, and the grip buttons are the
+back. The polished face is black until a colorway says what the shell is. The
+model has no atlas: a picture for the front or the back lies on it by its
+place, so each pixel keeps which place of the front it shows. The well of the
+stick belongs to no region and stays as it is.
 
 Mirrors. The shell, the trackpads, the bumpers, the triggers, Back, Start
 and the grip buttons are drawn on the left and mirrored pixel by pixel. The
@@ -31,7 +37,8 @@ its left trackpad as the d-pad and its right one as the right stick
 (SDL_hidapi_steam.c), so the picture shows both on the trackpads, in thin
 light lines that no part of the controller has: the borders of the four
 directions on the left one and a second stick on the right one. The same
-line runs along the edge of each grip button.
+line runs along the edge of each grip button. On a colorway's light trackpad
+a light line could not be seen, so there each has a dark one beside it.
 
 tools/overlay_positions.py imports this and writes SteamControllerLayout
 from what build() returns. Rerunning rewrites every SC_* file.
@@ -67,21 +74,38 @@ WELL_R, FOOT_R = 9.2, 13.1      # the well it stands in and the foot of the cone
 REAR_SCALE = 1.1                # the grip buttons beside the grips
 REAR_GAP = 4.2                  # between a grip button and the grip
 
-FACE = (25, 25, 28)             # the polished face
-FACE_EDGE = (45, 46, 50)        # where it turns under
-FACE_TOP = (43, 44, 48)         # where it turns up, above the plate
-PLATE = (56, 57, 62)            # the plate with the stick and the buttons
-PLATE_EDGE = (64, 65, 71)       # its upper edge
-PLATE_SIDE = (36, 37, 40)       # its side, below
-PAD = (40, 41, 45)              # a trackpad's face
-PAD_SHADE = (32, 33, 36)        # the shade its rim throws into the dish
-CROSS = (33, 34, 37)            # the cross in the left trackpad
-CROSS_EDGE = (22, 22, 25)
-ARROW = (160, 161, 165)         # the gray arrows on Back and Start
+# The real colors of the regions, as the 3D model has them.
+BLACK, GRAY, PALE, GLOSS = (32, 34, 36), (38, 39, 42), (58, 59, 61), (14, 15, 16)
 LETTERS = {"B1": (124, 182, 59), "B2": (255, 95, 75), "B3": (106, 196, 246), "B4": (250, 165, 31)}
+COLORS = {"shell": BLACK, "back": BLACK, "bumpers": GRAY, "triggers": GRAY, "touchpad": PALE, "sticks": (26, 27, 29),
+          "buttons": GLOSS, "small": GLOSS, "guide": GLOSS, "signs": (128, 130, 132), "mark": (212, 212, 212),
+          "letterA": LETTERS["B1"], "letterB": LETTERS["B2"], "letterX": LETTERS["B3"], "letterY": LETTERS["B4"]}
+
+# What the surfaces are painted in: the region, the tone in the controller's
+# own look, and how much lighter or darker than the region a colorway has it.
+BODY, EDGE = art.drawn("shell", art.BODY), art.drawn("shell", art.EDGE, 0.08)
+FACE = art.drawn("shell", (25, 25, 28), -0.08)              # the polished face
+FACE_EDGE = art.drawn("shell", (45, 46, 50), -0.03)         # where it turns under
+FACE_TOP = art.drawn("shell", (43, 44, 48), -0.03)          # where it turns up, above the plate
+PLATE = art.drawn("shell", (56, 57, 62))                    # the plate with the stick and the buttons
+PLATE_EDGE = art.drawn("shell", (64, 65, 71), 0.08)         # its upper edge
+PLATE_SIDE = art.drawn("shell", (36, 37, 40), -0.2)         # its side, below
+CONE_LINE, CONE = art.drawn("shell", art.SEAM, -0.3), art.drawn("shell", art.COLLAR, 0.05)
+PAD, PAD_RIM = art.drawn("touchpad", (40, 41, 45)), art.drawn("touchpad", art.PAD_RIM, 0.08)
+PAD_SHADE = art.drawn("touchpad", (32, 33, 36), -0.1)       # the shade its rim throws into the dish
+CROSS = art.drawn("touchpad", (33, 34, 37), -0.08)          # the cross in the left trackpad
+CROSS_EDGE = art.drawn("touchpad", (22, 22, 25), -0.3)
+BUMPER_FRONT, BUMPER_TOP = art.drawn("bumpers", art.BUMPER, -0.14), art.drawn("bumpers", art.BUMPER_TOP)
+TRIGGER_FRONT, TRIGGER_TOP = art.drawn("triggers", art.TRIGGER, -0.2), art.drawn("triggers", art.TRIGGER_TOP, -0.06)
+GRIP = art.drawn("back", art.BUMPER)
+SMALL, GUIDE, BUTTON = art.drawn("small", art.DULL), art.drawn("guide", art.GLOSS), art.drawn("buttons", art.GLOSS)
+RUBBER, KNURL, DISH = art.drawn("sticks", art.RUBBER), art.drawn("sticks", art.KNURL, -0.14), art.drawn("sticks", art.DISH, -0.1)
+SIGNS = {"B1": "letterA", "B2": "letterB", "B3": "letterX", "B4": "letterY"}
+LOGO, ARROW = art.drawn("mark", art.SIGN), art.drawn("signs", (160, 161, 165))      # Steam's sign, the arrows on Back and Start
 
 CORE = 0.32                     # the middle of the left trackpad, which no direction takes
 MARK = 0.36                     # width of a line of PadForge's own
+BESIDE, DARK = 0.2, 0.34        # the dark line beside it in a colorway: its width and how strong it is
 UNDER = 0.05                    # how far a lit part reaches under the one before it, so no gap shows
 
 
@@ -302,9 +326,10 @@ def lit(shape, wide):
 
 
 def grip_button(body):
-    """The left grip button, beside the left grip. It is a wing of the cover
-    on the back: a crease in the cover is its inner end, and runs out before
-    it reaches the upper edge."""
+    """The left grip button, beside the left grip, and the projection that
+    puts it there. It is a wing of the cover on the back: a crease in the
+    cover is its inner end, and runs out before it reaches the upper
+    edge."""
     points, faces = art.mesh(MESHES, "LeftGrip")
     wing = art.solid(art.union(art.straight(points), faces))
     view = View(("LeftGrip",), (-33.5, -28, -30.2, -1), behind=True)
@@ -316,11 +341,13 @@ def grip_button(body):
     line = np.concatenate([[line[0] + (line[0] - line[k // 5]) * 5], line, [line[-1] + (line[-1] - line[-k]) * 3]])
     shape = wing.intersection(Polygon([*line, (-60, line[-1][1]), (-60, -60), (line[0][0], -60)]))
     shape = art.smooth(art.solid(shape).buffer(-4, 64).buffer(4, 64), 0.5)
-    shape = affinity.scale(shape, REAR_SCALE, REAR_SCALE, origin=shape.envelope.centroid)
+    middle = shape.envelope.centroid
+    shape = affinity.scale(shape, REAR_SCALE, REAR_SCALE, origin=middle)
     # Out to the left until the gap to the grip is right.
     for _ in range(40):
         shape = affinity.translate(shape, (shape.distance(body) - REAR_GAP) / 2)
-    return shape
+    at = shape.envelope.centroid
+    return shape, lambda p: np.stack([(p[:, 0] - middle.x) * REAR_SCALE + at.x, (p[:, 2] - middle.y) * REAR_SCALE + at.y], 1)
 
 
 def directions(face):
@@ -356,13 +383,35 @@ def marks(sheet, *shapes):
     return art.crop(picture)
 
 
+def shaded(sheet, picture, x, y, lines, within):
+    """The same marks for a colorway, as a sheet of their own: each line has a
+    dark one beside it, as far as that lies `within` a shape. The dark one is
+    the trackpad's color, darkened all the way."""
+    h, w = picture.shape[:2]
+    one = art.Sheet(w, h, (sheet.origin[0] - x, sheet.origin[1] - y), SCALE, COLORS)
+    one.paint(box(-200, -200, 200, 200), (255, 255, 255), lambda *_: picture[..., 3] / 255)
+    one.paint(lines.buffer(BESIDE).difference(lines).intersection(within), art.Tone("touchpad", -1), lambda *_: DARK)
+    return one
+
+
 def cap(sheet, x, y):
     """The stick from above: the knurled rubber ring and the dished cap."""
-    sheet.part(art.disc(x, y, CAP_R), art.RUBBER)
+    sheet.part(art.disc(x, y, CAP_R), RUBBER)
     ticks = [LineString([(x + c * 7.2, y + s * 7.2), (x + c * 8.2, y + s * 8.2)]).buffer(0.12, cap_style=2)
              for c, s in ((np.cos(a), np.sin(a)) for a in np.arange(72) * np.pi / 36)]
-    sheet.paint(unary_union(ticks), art.KNURL)
-    sheet.part(art.disc(x, y, DISH_R), art.DISH)
+    sheet.paint(unary_union(ticks), KNURL)
+    sheet.part(art.disc(x, y, DISH_R), DISH, ink=art.drawn("sticks", art.INK, -0.5))
+
+
+def places(sheet, front, body, bumper, trigger, grip, from_behind):
+    """Which place of the front each pixel shows. The left half is mirrored,
+    but a front picture runs on, so the right side has views of its own."""
+    line, parts = art.LINE / 2, []
+    for names, side, seen in ((("Shoulder-Left-Trigger", "L1"), lambda shape: shape, lambda project: project),
+                              (("Shoulder-Right-Trigger", "R1"), art.flip, art.flipped)):
+        parts += [(front, name, seen(project), "front", side(shape).buffer(line))
+                  for name, shape, project in zip((*names, None), (trigger, bumper, grip), (TRIGGER, BUMPER, from_behind))]
+    return art.where_on(sheet, [*parts, (front, None, art.straight, "front", body.buffer(line))])
 
 
 def build(out_dir):
@@ -372,7 +421,7 @@ def build(out_dir):
     body, edge, gloss, gloss_under, gloss_up, plate, plate_top, level = shell(pad)
     bumper = shoulder("L1", BUMPER, 0.4)
     trigger = shoulder("Shoulder-Left-Trigger", TRIGGER, 0.5)
-    grip = grip_button(body)
+    grip, from_behind = grip_button(body)
     back, steam = button("Back"), round_button("Special")
     letter = {name: round_button(name) for name in LETTERS}
 
@@ -380,39 +429,41 @@ def build(out_dir):
     high = trigger.buffer(art.LINE / 2).bounds[3]
     half, above = (int(np.ceil(v * SCALE)) + MARGIN for v in (-left, high))
     height = above + int(np.ceil(-low * SCALE)) + MARGIN
-    sheet = art.Sheet(2 * half, height, (half, above), SCALE)
+    sheet = art.Sheet(2 * half, height, (half, above), SCALE, COLORS)
 
-    inside = sheet.part(trigger, art.TRIGGER)
-    sheet.paint(lit(trigger, 1.9).intersection(inside), art.TRIGGER_TOP)
-    inside = sheet.part(bumper, art.BUMPER)
-    sheet.paint(lit(bumper, 1.6).intersection(inside), art.BUMPER_TOP)
-    inside = sheet.part(body, art.BODY)
-    sheet.paint(edge.intersection(inside), art.EDGE)
+    inside = sheet.part(trigger, TRIGGER_FRONT)
+    sheet.paint(lit(trigger, 1.9).intersection(inside), TRIGGER_TOP)
+    inside = sheet.part(bumper, BUMPER_FRONT)
+    sheet.paint(lit(bumper, 1.6).intersection(inside), BUMPER_TOP)
+    inside = sheet.part(body, BODY)
+    sheet.paint(edge.intersection(inside), EDGE)
     for shape, tone in ((gloss, FACE), (gloss_up, FACE_TOP), (gloss_under.intersection(gloss), FACE_EDGE),
                         (plate, PLATE_SIDE), (plate_top, PLATE)):
         sheet.paint(shape.intersection(inside), tone)
     sheet.paint(box(pad.centroid.x + 8, level - art.THIN, 1, level), PLATE_EDGE)
-    sheet.part(pad, art.PAD_RIM)
+    sheet.part(pad, PAD_RIM)
     sheet.paint(face, PAD)
     sheet.paint(lit(face, 1.3), PAD_SHADE)
-    sheet.part(back, art.DULL)
-    sheet.part(steam, art.GLOSS)
-    sheet.part(grip, art.BUMPER)
+    sheet.part(back, SMALL)
+    sheet.part(steam, GUIDE)
+    sheet.part(grip, GRIP)
     sheet.mirror()
 
     sheet.paint(cross.buffer(0.15), CROSS_EDGE)
     sheet.paint(cross.buffer(-0.15), CROSS)
-    sheet.paint(art.disc(*STICK, FOOT_R), art.SEAM)
-    sheet.paint(art.disc(*STICK, FOOT_R - 0.2), art.COLLAR)
+    sheet.paint(art.disc(*STICK, FOOT_R), CONE_LINE)
+    sheet.paint(art.disc(*STICK, FOOT_R - 0.2), CONE)
     sheet.part(art.disc(*STICK, WELL_R), art.WELL)
     for name, color in LETTERS.items():
-        sheet.part(letter[name], art.GLOSS)
-        sheet.paint(sign(name + "-Symbol", name), color)
-    sheet.paint(sign("SteamLogo", "Special"), art.SIGN)
+        sheet.part(letter[name], BUTTON)
+        sheet.paint(sign(name + "-Symbol", name), art.drawn(SIGNS[name], color))
+    sheet.paint(sign("SteamLogo", "Special"), LOGO)
     sheet.paint(sign("BackIcon", "Back"), ARROW)
     sheet.paint(sign("StartIcon", "Start"), ARROW)
     art.write(os.path.join(out_dir, "SC_base.png"), sheet.image())
 
+    front = art.front_of(MESHES)
+    pictures = {"SC_base": (sheet, places(sheet, front, body, bumper, trigger, grip, from_behind), None)}
     results = []
 
     def put(name, kind, picture, x, y):
@@ -443,9 +494,12 @@ def build(out_dir):
 
     # The stick at rest stands over its well. It moves, so it is a picture
     # of its own.
-    stick = art.Sheet(sheet.width, sheet.height, sheet.origin, SCALE)
+    stick = art.Sheet(sheet.width, sheet.height, sheet.origin, SCALE, COLORS)
     cap(stick, *STICK)
-    put("LeftThumbRing", "StickRing", *art.crop(stick.image()))
+    stick, x, y = stick.cut()
+    put("LeftThumbRing", "StickRing", stick.image(), x, y)
+    everywhere = box(-half, -height, half, height)
+    pictures["SC_LeftThumbRing"] = stick, art.where_on(stick, [(front, None, art.straight, "front", everywhere)]), None
     put("LeftThumbButton", "StickClick", *press(art.disc(*STICK, DISH_R)))
 
     # A finger is read on a trackpad's face, and a press lights its rim too.
@@ -458,7 +512,10 @@ def build(out_dir):
     # Each direction's picture is as large as the face, so all four stand
     # where the trackpad does.
     zones, borders = directions(face)
-    put("LeftPadZones", "Decal", *marks(sheet, (borders, 0.22)))
+    lines = marks(sheet, (borders, 0.22))
+    put("LeftPadZones", "Decal", *lines)
+    marked = shaded(sheet, *lines, borders, face)
+    pictures["SC_LeftPadZones"] = marked, art.where_on(marked, [(front, None, art.straight, "front", everywhere)]), None
     for name, zone in zones.items():
         part, left, top = sheet.press(zone)
         picture = np.zeros((h, w, 4), np.uint8)
@@ -469,10 +526,14 @@ def build(out_dir):
     # of the right trackpad's face.
     def second(r):
         return art.disc(-face.centroid.x, face.centroid.y, r)
-    put("RightThumbRing", "StickRing", *marks(
-        sheet, (second(CAP_R), 0.06), (edging(second(CAP_R), MARK), 0.24), (edging(second(DISH_R), MARK), 0.24)))
+    edges = [edging(second(r), MARK) for r in (CAP_R, DISH_R)]
+    lines = marks(sheet, (second(CAP_R), 0.06), *((edge, 0.24) for edge in edges))
+    put("RightThumbRing", "StickRing", *lines)
+    marked = shaded(sheet, *lines, unary_union(edges), second(CAP_R))
+    pictures["SC_RightThumbRing"] = marked, art.where_on(marked, [(front, None, art.straight, "front", everywhere)]), None
     put("RightThumbButton", "StickClick", *press(second(DISH_R)))
 
     pair("LeftGripZone", "RightGripZone", "Decal", *marks(sheet, (edging(grip.buffer(-0.93), art.THIN), 0.18)))
     pair("LeftGrip", "RightGrip", "Button", *press(grip))
+    art.keep(out_dir, pictures, COLORS)
     return {"base_width": sheet.width, "base_height": sheet.height, "results": results, "round_pads": True}

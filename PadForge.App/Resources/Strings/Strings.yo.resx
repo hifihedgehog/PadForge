@@ -3103,7 +3103,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
     <value>ds4mac</value>
   </data>
   <data name="About_LibinputDesc" xml:space="preserve"><value>Ìtẹ̀sí ìyára atọ́ka trackpad fún ìjáde láti pátákó ìfọwọ́kàn sí máòsì. Ẹ̀dà C# ti profaili accel touchpad libinput.</value></data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Àwọn àwòrán ẹ̀rọ ìdarí 2D (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), láti ọwọ́ AL2009man.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Àwọn àwòrán ẹ̀rọ ìdarí 2D (Xbox 360, Xbox Series, DualSense), láti ọwọ́ AL2009man.</value></data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve"><value>Ìwé àlàyé ìlànà ohùn DualShock 4: àwọn pàrámítà SBC àti ètò àwọn packet, láti ọwọ́ khallmark. Ìwé àlàyé nìkan.</value></data>
   <data name="Starter_Desktop_Name" xml:space="preserve"><value>Ojú iṣẹ́</value></data>
@@ -4502,7 +4502,6 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Àwọn ẹ̀dà àkànṣe</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Àwọn ìṣètò àwọ̀ rẹ</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Àwọ̀ ìpilẹ̀</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Ìwòye 3D nìkan</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Kì í ṣe ìṣètò àwọ̀</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Ó nílò PadForge tuntun jù</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>A kò lè fi “{0}” hàn báyìí.</value></data>

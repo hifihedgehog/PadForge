@@ -5303,7 +5303,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
     <value>3D የመቆጣጠሪያ ሞዴሎች (Xbox 360፣ Steam Deck) እና የ3D እይታው የሞዴልና የእንቅስቃሴ ኮድ፣ በCasperH2O፣ Lesueur Benjamin፣ trippyone። እንዲሁም ለSteam Deck ሪፖርትና የሃፕቲክ ትንተና፣ ለSteam Controller (2015) የማጥፊያ ሪፖርት፣ ለእጅ ኮምፒውተር ዴሞን የክትትል ዝርዝር፣ ለዝማኔ ፍተሻ ጊዜ እና ለhub ወደብ ዑደት ማጣቀሻ ነው። ዑደቱ በ500 ms ልዩነት የተደበቀ USB መቆጣጠሪያን እንደገና ያገናኛል፣ ስለዚህ አስቀድመው የከፈቱት ፕሮግራሞች ያጡታል።</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D የመቆጣጠሪያ ንድፎች (Xbox 360፣ Xbox One S፣ Xbox Series፣ DualShock 4፣ DualSense)፣ በAL2009man።</value>
+    <value>2D የመቆጣጠሪያ ንድፎች (Xbox 360፣ Xbox Series፣ DualSense)፣ በAL2009man።</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>የTwitch ውይይት ረድፍ የትዕዛዝ ሰዋስው እና የተራ ደንቦች፣ ወደ C# የተወሰዱ፣ እና የድር መቆጣጠሪያው የWLG አጨራረስ፣ በYuriy (KLAVIATURKIN)።</value></data>
@@ -6465,7 +6465,6 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>ልዩ እትሞች</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>የእርስዎ የቀለም ቅንጅቶች</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>መደበኛ</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>በ3D እይታ ብቻ</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>የቀለም ቅንጅት አይደለም</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>ይበልጥ አዲስ የPadForge ስሪት ይፈልጋል</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>«{0}» አሁን ሊታይ አይችልም።</value></data>

@@ -76,7 +76,7 @@ namespace PadForge.Tests
                 foreach (string pad in s_pads)
                 {
                     var view = new ControllerModel2DView();
-                    build.Invoke(view, new object[] { pad });
+                    build.Invoke(view, new object[] { pad, null });
                     var art = (FrameworkElement)view.FindName("ModelCanvas");
                     foreach (var (w, h) in s_views)
                     {
@@ -290,7 +290,7 @@ namespace PadForge.Tests
             {
                 var pad = new ControllerModel2DView();
                 typeof(ControllerModel2DView).GetMethod("BuildCanvas", BindingFlags.NonPublic | BindingFlags.Instance)!
-                    .Invoke(pad, new object[] { "DS4" });
+                    .Invoke(pad, new object[] { "DS4", null });
                 var hands = new VRPreviewView();
                 typeof(VRPreviewView).GetMethod("Build", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(hands, null);
                 foreach (var (view, box) in new[] { ((FrameworkElement)pad, "ModelBox"), (hands, "VrBox") })

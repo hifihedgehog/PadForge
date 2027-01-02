@@ -8,7 +8,6 @@
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#0a0e15">
     <link rel="stylesheet" href="/css/padforge.css">
-    <link rel="stylesheet" href="/css/layout_view.css">
     <style>
         /* The phone's home page (#574, board WebController). Its colors are
            css/padforge.css's, the app's dark brushes, which every page of
@@ -111,22 +110,32 @@
             text-align: left;
         }
         .lay[aria-pressed="true"] { --tile: var(--ember-pick); border-color: var(--ember); }
+        /* A controller stands on a lighter field than the page, where a black
+           one shows as well as a white one. It fills the top of its tile. */
         .preview {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 100%;
-            height: 62px;
+            align-self: stretch;
+            height: 78px;
+            margin: -14px -14px 2px;
+            padding: 8px 14px;
+            border-radius: 11px 11px 0 0;
+            background: var(--card-edge);
             pointer-events: none;
         }
-        .preview .pf-pad { display: block; }
+        .preview img { width: 100%; height: 100%; object-fit: contain; }
         .glyph { flex: none; width: 34px; height: 34px; color: var(--text-2); }
         .glyph .cut { fill: var(--tile); }
         .name { max-width: 100%; font-weight: 600; overflow-wrap: anywhere; }
         .line { max-width: 100%; font-size: 13px; color: var(--text-2); overflow-wrap: anywhere; }
         .nb { white-space: nowrap; }
 
-        .dots { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 2px; }
+        /* The picked layout's colorways: the name of the picked one, a dot
+           for each plain one, and the way to all of them. */
+        .colorway-line { display: flex; gap: 8px; align-items: baseline; }
+        .colorway-name { min-width: 0; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+        .dots { margin: 4px 0 0 -8px; display: flex; flex-wrap: wrap; gap: 2px; }
         .dotb {
             display: inline-flex;
             align-items: center;
@@ -170,32 +179,127 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        .colorways .more { margin-top: 8px; }
         .chev { flex: none; width: 13px; height: 16px; color: var(--text-2); }
         .more[aria-expanded="true"] .chev { transform: rotate(90deg); }
+
+        /* All colorways of a layout, in a sheet over the page. The dialog is
+           the veil around it, and a tap there closes it. */
+        .sheet {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: var(--veil);
+            color: inherit;
+            touch-action: pinch-zoom;
+        }
+        .sheet[open] { display: flex; align-items: flex-end; justify-content: center; }
+        .sheet::backdrop { background: transparent; }
+        .sheet-card {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 92%;
+            overflow: hidden;
+            border: 1px solid var(--card-edge);
+            border-bottom: 0;
+            border-radius: 16px 16px 0 0;
+            background: var(--ground);
+        }
+        .sheet-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 8px 8px 8px 20px; border-bottom: 1px solid var(--line-soft); }
+        .sheet-title { flex: 1 1 0; min-width: 0; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+        .sheet-close { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text-2); }
+        .sheet-close svg { width: 20px; height: 20px; }
+        .jumps { order: 1; flex: 1 0 100%; display: flex; gap: 8px; margin-left: -4px; overflow-x: auto; touch-action: pan-x pinch-zoom; scrollbar-width: none; }
+        .jump {
+            flex: none;
+            min-height: 44px;
+            padding: 0 14px;
+            border: 1px solid var(--card-edge);
+            border-radius: 22px;
+            background: var(--card);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .sheet-list {
+            position: relative;
+            flex: 1 1 auto;
+            padding: 0 16px 24px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            touch-action: pan-y pinch-zoom;
+        }
+        .sheet-list .head { position: sticky; top: 0; z-index: 1; margin: 0 -16px; padding: 14px 20px 10px; background: var(--ground); }
+        .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+        /* The same field as on the page's tiles. */
+        .shot {
+            --tile: var(--card);
+            --field-height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            padding: 0 0 10px;
+            scroll-margin: 48px 0 16px;
+            border: 1px solid var(--card-edge);
+            border-radius: 12px;
+            background: linear-gradient(var(--card-edge), var(--card-edge)) top / 100% var(--field-height) no-repeat var(--tile);
+            font-size: 13px;
+            line-height: 1.25;
+            text-align: center;
+        }
+        .shot img { width: 100%; height: var(--field-height); padding: 8px; object-fit: contain; opacity: 0; transition: opacity 0.15s; }
+        .shot img.in { opacity: 1; }
+        .shot span { max-width: 100%; padding: 0 6px; overflow-wrap: anywhere; text-wrap: balance; }
+        .shot[aria-pressed="true"] { --tile: var(--ember-pick); border-color: var(--ember); }
+        @media (min-width: 640px) {
+            .sheet[open] { align-items: center; }
+            .sheet-card { width: calc(100% - 48px); max-width: 900px; height: calc(100% - 48px); max-height: 760px; border-bottom: 1px solid var(--card-edge); border-radius: 16px; }
+            .jumps { order: 0; flex: 0 1 auto; margin: 0; }
+            .shots { grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); }
+            .shot { --field-height: 94px; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .sheet[open] { animation: veil 0.2s ease-out; }
+            .sheet[open] .sheet-card { animation: rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+            @keyframes veil { from { background: transparent; } }
+            @keyframes rise { from { transform: translateY(48px); opacity: 0; } }
+        }
 
         @media (hover: hover) {
             .go:hover { background: var(--ember-lift); }
             .go:active { background: var(--ember-press); }
             .lay[aria-pressed="false"]:hover { --tile: var(--card-lift); }
-            .more:hover { background: var(--card-lift); }
+            .more:hover, .jump:hover, .sheet-close:hover { background: var(--card-lift); }
+            .shot[aria-pressed="false"]:hover { --tile: var(--card-lift); }
         }
 
         /* A contrast theme makes every fill the window's color. So the
            picked tile has a thick frame of the theme's own color for that,
-           a glyph's cuts are the window's color too, and the finishes keep
+           a glyph's cuts are the window's color too, and the colorways keep
            theirs. */
         @media (forced-colors: active) {
             .go { border: 1px solid ButtonText; }
             .go:active { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
             .lay { --tile: Canvas !important; }
             .lay[aria-pressed="true"] { --tile: Canvas; border: 3px solid Highlight; padding: 12px; }
-            .glyph, .chev { color: inherit; }
+            .shot[aria-pressed="true"] { --tile: Canvas; border: 3px solid Highlight; }
+            .glyph, .chev, .sheet-close { color: inherit; }
             .dotb span { forced-color-adjust: none; border-color: Canvas; box-shadow: 0 0 0 1px CanvasText; }
             .dotb[aria-pressed="true"] span { box-shadow: 0 0 0 3px Highlight; }
         }
 
         /* A phone on its side: the name and Continue stay at the left while
-           the layouts scroll at the right, and the finish dots stay on screen
+           the layouts scroll at the right, and the colorways stay on screen
            over the tiles that pass under them. */
         @media (orientation: landscape) and (min-width: 640px) {
             .home {
@@ -207,14 +311,28 @@
                 padding: 16px 24px 24px;
             }
             .side { position: sticky; top: 16px; }
-            .finish {
+            .colorways {
                 position: sticky;
                 top: 0;
                 z-index: 1;
+                display: flex;
+                align-items: flex-end;
+                gap: 24px;
                 margin: -12px 0 -10px;
                 padding: 12px 0 10px;
                 background: var(--ground);
             }
+            .colorways > div { min-width: 0; }
+            .dots { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+            .dotb { flex: none; }
+            .colorways .more { flex: 1 1 0; min-width: 190px; margin: 0; }
+        }
+        /* With less room there, the way to all colorways is the word All. */
+        @media (orientation: landscape) and (min-width: 640px) and (max-width: 959px) {
+            .colorways { gap: 10px; }
+            .colorways .more { flex: none; width: auto; min-width: 0; min-height: 44px; }
+            .colorways .more-summary { display: none; }
+            .colorways .rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
         }
         @container (min-width: 640px) {
             .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -266,9 +384,21 @@
                 </button>
             </div>
         </section>
-        <section id="finishSection" class="finish" hidden>
-            <h2 id="finishHeading" class="head">Finish</h2>
-            <div id="finishGroup" class="dots" role="group" aria-labelledby="finishHeading"></div>
+        <section id="colorwaySection" class="colorways" hidden>
+            <div>
+                <div class="colorway-line">
+                    <h2 id="colorwayHeading" class="head">Colorway</h2>
+                    <span id="colorwayName" class="colorway-name" aria-live="polite"></span>
+                </div>
+                <div id="colorwayDots" class="dots" role="group" aria-labelledby="colorwayHeading"></div>
+            </div>
+            <button id="allButton" class="more" type="button" aria-haspopup="dialog">
+                <span class="more-text">
+                    <span class="more-title">All<span class="rest"> Colorways</span></span>
+                    <span id="allSummary" class="more-summary"></span>
+                </span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
         </section>
         <div class="more-wrap">
             <button id="moreButton" class="more" type="button" aria-expanded="false" aria-controls="moreGrid">
@@ -343,7 +473,20 @@
         </div>
     </div>
 </main>
-<script src="/js/layout_view.js"></script>
+<!-- The colorways of the picked layout, each with its picture, as
+     /api/colorways lists them. -->
+<dialog id="sheet" class="sheet" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-card">
+        <div class="sheet-head">
+            <h2 id="sheetTitle" class="sheet-title"></h2>
+            <div id="sheetJumps" class="jumps"></div>
+            <button id="sheetClose" class="sheet-close" type="button" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+        <div id="sheetList" class="sheet-list"></div>
+    </div>
+</dialog>
 <script src="/js/home_client.js"></script>
 </body>
 </html>

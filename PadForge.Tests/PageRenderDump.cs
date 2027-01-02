@@ -1408,7 +1408,7 @@ namespace PadForge.Tests
                     PadForge.Common.StagePictures.TryGetStill(family, finish, out color, out gray);
                     if (color == null)
                     {
-                        string art = PadForge.Common.StagePictures.FirstPath(folder);
+                        string art = PadForge.Common.StagePictures.BasePath(folder);
                         color = PadForge.Common.StagePictures.Color(art);
                         gray = PadForge.Common.StagePictures.Gray(art);
                     }

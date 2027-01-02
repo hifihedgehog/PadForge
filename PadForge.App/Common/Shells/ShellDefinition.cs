@@ -191,12 +191,14 @@ namespace PadForge.Common.Shells
 
         /// <summary>The color a shell gives a region, or null when the
         /// region keeps the family's look. A region without a color of its
-        /// own takes another's in five places: a letter the one for all
+        /// own takes another's in six places: a letter the one for all
         /// letters, the signs of the back and the arrows the one for the
         /// signs, the mute button the one for the small buttons, the X on
         /// the Xbox Series guide button, which is cut out of the shell on
         /// the real one, the shell's, and so do the two round plates of the
-        /// DualShock 4.</summary>
+        /// DualShock 4 and the grips in a color of the DualSense. That
+        /// controller has none, but the DualSense Edge shows its colors in
+        /// the 2D view.</summary>
         internal static Color? ColorOf(ShellDefinition shell, int region)
         {
             if (region <= 0 || region >= Names.Length) return null;
@@ -208,12 +210,13 @@ namespace PadForge.Common.Shells
                 IndexOfMute => Small,
                 IndexOfGuide when shell.Family == "XboxSeries" => Shell,
                 IndexOfMiddle when shell.Family == "DS4" => Shell,
+                IndexOfGrips when shell.Family == "DualSense" => Shell,
                 _ => null,
             };
             return other != null && shell.Colors.TryGetValue(other, out Color shared) ? shared : null;
         }
 
-        internal const int IndexOfShell = 1, IndexOfBack = 2, IndexOfMiddle = 3, IndexOfTouchpad = 9, IndexOfGuide = 11, IndexOfSigns = 14,
+        internal const int IndexOfShell = 1, IndexOfBack = 2, IndexOfMiddle = 3, IndexOfTouchpad = 9, IndexOfGuide = 11, IndexOfGrips = 12, IndexOfSigns = 14,
             IndexOfLetterA = 15, IndexOfBackSigns = 20, IndexOfArrows = 21, IndexOfMute = 22;
 
         /// <summary>The family key in its own spelling, or null for a family

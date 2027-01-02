@@ -2570,7 +2570,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="About_Ds4Mac" xml:space="preserve">
     <value>ds4mac</value>
   </data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Fakkiiwwan kontirolaa 2D (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), AL2009man irraa.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Fakkiiwwan kontirolaa 2D (Xbox 360, Xbox Series, DualSense), AL2009man irraa.</value></data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="Starter_Wasd_Name" xml:space="preserve"><value>WASD fi Maawusii</value></data>
   <data name="Starter_Fighting_Name" xml:space="preserve"><value>Taphoota lolaa</value></data>
@@ -3627,7 +3627,6 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Maxxansa addaa</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Dizaayinii halluu kee</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Idilee</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Mul'ata 3D qofa</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Dizaayinii halluu miti</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>PadForge haaraa barbaada</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” amma agarsiifamuu hin danda'u.</value></data>

@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Edisi khusus</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Varian warna Anda</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standar</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Hanya tampilan 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Bukan varian warna</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Perlu PadForge yang lebih baru</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” tidak dapat ditampilkan sekarang.</value></data>
@@ -5761,7 +5760,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
     <value>Model kontroler 3D (Xbox 360, Steam Deck) serta kode model dan animasi tampilan 3D, karya CasperH2O, Lesueur Benjamin, trippyone. Juga menjadi referensi untuk laporan dan dekode haptik Steam Deck, laporan pemadaman Steam Controller (2015), daftar pantau daemon perangkat genggam, pewaktuan pemeriksaan pembaruan, dan siklus ulang port hub, berselang 500 ms, yang menyambungkan ulang kontroler USB tersembunyi sehingga program yang lebih dulu membukanya kehilangan kontroler itu.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Skema kontroler 2D (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), karya AL2009man.</value>
+    <value>Skema kontroler 2D (Xbox 360, Xbox Series, DualSense), karya AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Tata bahasa perintah dan aturan giliran baris Chat Twitch, di-port ke C#, serta tampilan akhir WLG pada kontroler web, karya Yuriy (KLAVIATURKIN).</value></data>

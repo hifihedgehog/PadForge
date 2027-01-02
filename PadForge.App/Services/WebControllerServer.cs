@@ -39,7 +39,7 @@ namespace PadForge.Services
     /// Each connected client becomes a <see cref="WebControllerDevice"/> in the
     /// input pipeline. Follows the <see cref="DsuMotionServer"/> lifecycle pattern.
     /// </summary>
-    public sealed class WebControllerServer : IDisposable
+    public sealed partial class WebControllerServer : IDisposable
     {
         private const int MaxClients = 16;
         internal const int DefaultPort = 8080;
@@ -55,8 +55,8 @@ namespace PadForge.Services
 
         /// <summary>One slot as the controller picture page draws it: what
         /// is lit and where the sticks and triggers sit, the drawing its
-        /// virtual controller wears (a layout key) and the finish the pad
-        /// page shows.</summary>
+        /// virtual controller wears (a layout key) and the colorway the slot
+        /// stores.</summary>
         internal readonly record struct DisplayFrame(DisplayPose Pose, string Layout, string Finish);
 
         /// <summary>The picture page's view of a slot (0-based), or null for
@@ -743,6 +743,7 @@ namespace PadForge.Services
             }
             _clientPadIds.Clear();
             _typePadCounters.Clear();
+            Pictures.Clear();
 
             RaiseStatus(generation, Strings.Instance.Common_Stopped);
             }
@@ -1241,21 +1242,16 @@ namespace PadForge.Services
                     return;
                 }
 
-                // Serve the 2D model PNGs (/img/2DModels/...) and the app's
-                // mark (HomeMarkPath) from the image cache.
-                if (path.StartsWith("/img/") && _imageCache != null)
+                if (path == "/api/colorways")
                 {
-                    var imgPath = path.Substring(5); // strip "/img/"
-                    if (_imageCache.TryGetValue(imgPath, out var imgBytes))
-                    {
-                        ctx.Response.ContentType = "image/png";
-                        ctx.Response.ContentLength64 = imgBytes.Length;
-                        ctx.Response.StatusCode = 200;
-                        ctx.Response.OutputStream.Write(imgBytes, 0, imgBytes.Length);
-                        ctx.Response.Close();
-                        return;
-                    }
+                    ServeColorwaysApi(ctx);
+                    return;
                 }
+
+                // The 2D model PNGs (/img/2DModels/...), as they are and in
+                // a colorway, the small pictures of the colorways
+                // (/img/colorways/...) and the app's mark (HomeMarkPath).
+                if (path.StartsWith("/img/", StringComparison.Ordinal) && ServePicture(ctx, path.Substring(5))) return;
 
                 // Map URL path to embedded resource name.
                 // "/js/foo.js" → "PadForge.WebAssets.js.foo.js"
@@ -2227,7 +2223,8 @@ namespace PadForge.Services
                 // slot takes the settings lock.
                 int slot = int.MinValue, want = DisplaySlotFor(view);
                 long slotCheckedAt = Environment.TickCount64;
-                string layout = null, finish = null;
+                string layout = null, look = null;
+                int looks = 0;
                 string lastState = null;
                 PadForge.Common.Input.Twitch.TwitchChatDevice chatRow = null;
                 int chatVersion = int.MinValue;
@@ -2249,14 +2246,18 @@ namespace PadForge.Services
                     DisplayFrame? frame = null;
                     try { frame = DisplaySlot?.Invoke(want); } catch { }
                     string wantLayout = frame?.Layout ?? "xbox360";
-                    string wantFinish = frame?.Finish ?? string.Empty;
-                    if (want != slot || wantLayout != layout || wantFinish != finish)
+                    string wantLook = frame?.Finish ?? string.Empty;
+                    // A file of the user's that changed keeps its id. The
+                    // number tells the page to look at the layout again.
+                    int wantLooks = PadForge.Common.Shells.ShellCatalog.Changes;
+                    if (want != slot || wantLayout != layout || wantLook != look || wantLooks != looks)
                     {
                         slot = want;
                         layout = wantLayout;
-                        finish = wantFinish;
+                        look = wantLook;
+                        looks = wantLooks;
                         lastState = null;
-                        await SendJsonAsync(ws, new { type = "slot", slot = DisplayShownNumber?.Invoke(slot) ?? slot + 1, layout, finish }, token).ConfigureAwait(false);
+                        await SendJsonAsync(ws, new { type = "slot", slot = DisplayShownNumber?.Invoke(slot) ?? slot + 1, layout, finish = PageFinishOf(layout, look), looks }, token).ConfigureAwait(false);
                     }
                     // Sent only when it moved: a still pad costs nothing.
                     string state = JsonSerializer.Serialize((frame?.Pose ?? RestPose).ToMessage());
@@ -2374,15 +2375,16 @@ namespace PadForge.Services
         ///
         /// <para>Geometry is the same the Lighting group's preview draws, in
         /// the same base-coordinate space the overlays use, with the same
-        /// mask art. The Edge entry is the DualSense's shifted by 175,
-        /// which is the exact offset all 24 of its shared overlays carry:
-        /// its canvas is 350 wider and the pad sits centered in it.</para>
+        /// mask art (PadPage.LightbarArt). The five indicator LEDs stand in
+        /// a row, centered on PipCenterX with their upper edge at PipY. Each
+        /// is a dot on the DualSense and a dash on the Edge. They cover the
+        /// lamps that the base pictures show.</para>
         /// </summary>
         private sealed class LightingDef
         {
             public (string Image, double X, double Y, double W, double H)[] Lightbar;
             public bool IndicatorLeds;
-            public double PipCenterX, PipY;
+            public double PipCenterX, PipY, PipWidth = 10, PipHeight = 10, PipGap = 16;
         }
 
         private static readonly Dictionary<string, LightingDef> LightingDefs =
@@ -2392,20 +2394,20 @@ namespace PadForge.Services
             {
                 Lightbar = new[]
                 {
-                    ("2DModels/DS4/DS4_Lightbar_Front.png", 510d, 228d, 446d, 5d),
-                    ("2DModels/DS4/DS4_Lightbar_Rear.png", 495d, 111d, 474d, 28d),
+                    ("2DModels/DS4/DS4_Lightbar_Front.png", 559d, 273d, 428d, 11d),
+                    ("2DModels/DS4/DS4_Lightbar_Rear.png", 523d, 122d, 500d, 43d),
                 },
                 IndicatorLeds = false,
             },
             ["dualsense"] = new LightingDef
             {
-                Lightbar = new[] { ("2DModels/DualSense/DualSense_Lightbar.png", 411d, 189d, 647d, 293d) },
-                IndicatorLeds = true, PipCenterX = 736.5, PipY = 505,
+                Lightbar = new[] { ("2DModels/DualSense/DualSense_Lightbar.png", 458d, 105d, 644d, 322d) },
+                IndicatorLeds = true, PipCenterX = 780, PipY = 418,
             },
             ["dualsenseedge"] = new LightingDef
             {
-                Lightbar = new[] { ("2DModels/DUALSENSEEDGE/DualSense_Lightbar.png", 586d, 189d, 647d, 293d) },
-                IndicatorLeds = true, PipCenterX = 911.5, PipY = 505,
+                Lightbar = new[] { ("2DModels/DUALSENSEEDGE/DualSense_Lightbar.png", 624d, 82d, 562d, 277d) },
+                IndicatorLeds = true, PipCenterX = 904.7, PipY = 328.2, PipWidth = 29.7, PipHeight = 9.1, PipGap = 14,
             },
         };
 
@@ -2436,23 +2438,14 @@ namespace PadForge.Services
             }
 
             // Lightbar masks are not overlays, so LoadAll never sees them.
-            foreach (var lit in LightingDefs.Values)
-                foreach (var bar in lit.Lightbar)
+            foreach (var lit in LayoutDefs.SelectMany(d => new[] { d.Light, d.Wlg?.Light }))
+                foreach (var bar in lit?.Lightbar ?? [])
                     Load(bar.Image);
 
             foreach (var def in LayoutDefs)
             {
                 LoadAll(def.Folder, def.BasePath, def.Overlays);
-                // Colorway variants: the base art and the overlay art of each
-                // finish. Missing files just don't cache, and the API only
-                // redirects to variants that did.
-                foreach (var finish in def.Finishes)
-                {
-                    Load(InFinish(def, def.BasePath, finish));
-                    foreach (var ov in def.Overlays)
-                        if (!string.IsNullOrEmpty(ov.ImageFile))
-                            Load(InFinish(def, $"2DModels/{def.Folder}/{ov.ImageFile}", finish));
-                }
+                if (def.Wlg != null) LoadAll(def.Folder, def.Wlg.BasePath, def.Wlg.Overlays);
             }
 
             // The home page's PadForge icon (#574).
@@ -2462,8 +2455,8 @@ namespace PadForge.Services
         }
 
         /// <summary>One row per servable layout: the 2D model class values,
-        /// the art folder, the device display-name stem, and the colorway
-        /// finishes whose base art ships. Adding a layout is one row; the
+        /// the art folder, the device display-name stem, and the colorways
+        /// that have a dot on the start page. Adding a layout is one row; the
         /// ProductGuid distinctness rule is upheld automatically because the
         /// typeKey feeds WebControllerDevice's per-layout product hash.</summary>
         private sealed class LayoutDef
@@ -2475,12 +2468,27 @@ namespace PadForge.Services
             public string BasePath;
             public double StickMaxTravel;
             public OverlayElement[] Overlays;
-            public string[] Finishes;
+            /// <summary>The colorways with a dot on the start page, by the
+            /// id a slot stores and with the color of the shell: the plain
+            /// ones people pick most. An empty id is the look the controller
+            /// has without a choice. The others stand in the list alone, and
+            /// one the layout does not have gets no dot.</summary>
+            public (string Id, string Color)[] Dots = Array.Empty<(string, string)>();
+            /// <summary>The layout in WLG, or null: a finish with pictures,
+            /// places and light of its own (<see cref="WlgLayouts"/>).</summary>
+            public LayoutDef Wlg;
+            /// <summary>The name a slot stores this controller's colorway
+            /// under.</summary>
+            public string Family => PadForge.Common.Shells.ColorwayChoices.FamilyOf(Folder);
+            /// <summary>The lighting on this art, or null for a controller
+            /// without any.</summary>
+            public LightingDef Light { get => _light ?? LightingDefs.GetValueOrDefault(TypeKey); init => _light = value; }
+            private readonly LightingDef _light;
             /// <summary>True when the base render draws the triggers at
             /// rest, so the client must not synthesize a rest copy from the
             /// press art. Exactly the layouts the overlay generator excludes
             /// from TriggerBase entries: the three Valve pads, whose trigger
-            /// art is the pack's press blue.</summary>
+            /// art is the press blue.</summary>
             public bool BaseDrawsTriggers;
             private Dictionary<string, List<int>> _zones;
             /// <summary>Where each control answers a finger, measured off the
@@ -2492,62 +2500,80 @@ namespace PadForge.Services
 
         private static readonly LayoutDef[] LayoutDefs =
         {
-            // WLG is Yuriy's (KLAVIATURKIN) finish from ForgePlay (#555),
-            // drawn from the same asset pack at the same sizes.
             new() { TypeKey = "xbox360", Folder = "XBOX360", NameStem = "Xbox 360",
                     BaseWidth = Xbox360Layout.BaseWidth, BaseHeight = Xbox360Layout.BaseHeight,
                     BasePath = Xbox360Layout.BasePath, StickMaxTravel = Xbox360Layout.StickMaxTravel,
-                    Overlays = Xbox360Layout.Overlays, Finishes = new[] { "Black", "WLG" } },
+                    Overlays = Xbox360Layout.Overlays, Wlg = InWlg("xbox360", "XBOX360"),
+                    Dots = new[] { ("", "#f3f5f8"), ("Black", "#232425"), ("Pink", "#eebeca"), ("Red", "#ce1420"), (WlgLayouts.Id, WlgDot) } },
             new() { TypeKey = "ds4", Folder = "DS4", NameStem = "DualShock 4",
                     BaseWidth = DS4Layout.BaseWidth, BaseHeight = DS4Layout.BaseHeight,
                     BasePath = DS4Layout.BasePath, StickMaxTravel = DS4Layout.StickMaxTravel,
                     Overlays = DS4Layout.Overlays,
-                    Finishes = new[] { "GlacierWhite", "Gold", "MagmaRed", "MidnightBlue" } },
+                    Dots = new[] { ("JetBlack", "#1b1f26"), ("GlacierWhite", "#e2e3e5"), ("Gold", "#c7ae80"), ("MagmaRed", "#d73437"), ("MidnightBlue", "#344968") } },
             new() { TypeKey = "ds3", Folder = "DS3", NameStem = "DualShock 3",
                     BaseWidth = DualShock3Layout.BaseWidth, BaseHeight = DualShock3Layout.BaseHeight,
                     BasePath = DualShock3Layout.BasePath, StickMaxTravel = DualShock3Layout.StickMaxTravel,
-                    Overlays = DualShock3Layout.Overlays, Finishes = Array.Empty<string>() },
+                    Overlays = DualShock3Layout.Overlays,
+                    Dots = new[] { ("", "#1b1f26"), ("CeramicWhite", "#dcdde1"), ("SatinSilver", "#b4b5b8"), ("DeepRed", "#8a0912"), ("MetallicBlue", "#0a3cac"), ("CandyBlue", "#6c9adb"), ("CandyPink", "#c9718e") } },
             new() { TypeKey = "dualsense", Folder = "DualSense", NameStem = "DualSense",
                     BaseWidth = DualSenseLayout.BaseWidth, BaseHeight = DualSenseLayout.BaseHeight,
                     BasePath = DualSenseLayout.BasePath, StickMaxTravel = DualSenseLayout.StickMaxTravel,
-                    Overlays = DualSenseLayout.Overlays,
-                    Finishes = new[] { "CosmicRed", "GalacticPurple", "Midnight", "NovaPink", "StarlightBlue", "WLG" } },
+                    Overlays = DualSenseLayout.Overlays, Wlg = InWlg("dualsense", "DualSense"),
+                    Dots = new[] { ("White", "#f3f5f8"), ("CosmicRed", "#aa2053"), ("GalacticPurple", "#4e339f"), ("Midnight", "#2b2c30"), ("NovaPink", "#ec419d"), ("StarlightBlue", "#59bff8"), (WlgLayouts.Id, WlgDot) } },
             new() { TypeKey = "xboxone", Folder = "XBOXONE", NameStem = "Xbox One",
                     BaseWidth = XboxOneSLayout.BaseWidth, BaseHeight = XboxOneSLayout.BaseHeight,
                     BasePath = XboxOneSLayout.BasePath, StickMaxTravel = XboxOneSLayout.StickMaxTravel,
                     Overlays = XboxOneSLayout.Overlays,
-                    Finishes = new[] { "Carbon", "PulseRed", "ShockBlue" } },
+                    Dots = new[] { ("Robot", "#f3f5f8"), ("Carbon", "#2d2d2d"), ("Red", "#a52c35"), ("Blue", "#079ff8") } },
             new() { TypeKey = "xboxseries", Folder = "XBOXSERIES", NameStem = "Xbox Series",
                     BaseWidth = XboxSeriesXLayout.BaseWidth, BaseHeight = XboxSeriesXLayout.BaseHeight,
                     BasePath = XboxSeriesXLayout.BasePath, StickMaxTravel = XboxSeriesXLayout.StickMaxTravel,
-                    Overlays = XboxSeriesXLayout.Overlays,
-                    Finishes = new[] { "Carbon", "DeepPink", "ElectricVolt", "PulseRed", "ShockBlue", "WLG" } },
+                    Overlays = XboxSeriesXLayout.Overlays, Wlg = InWlg("xboxseries", "XBOXSERIES"),
+                    Dots = new[] { ("Robot", "#f3f5f8"), ("Carbon", "#2d2d2d"), ("DeepPink", "#f04f85"), ("ElectricVolt", "#d4f308"), ("PulseRed", "#ff1c16"), ("ShockBlue", "#2c61c7"), (WlgLayouts.Id, WlgDot) } },
             new() { TypeKey = "switchpro", Folder = "SWITCHPRO", NameStem = "Switch Pro",
                     BaseWidth = SwitchProLayout.BaseWidth, BaseHeight = SwitchProLayout.BaseHeight,
                     BasePath = SwitchProLayout.BasePath, StickMaxTravel = SwitchProLayout.StickMaxTravel,
-                    Overlays = SwitchProLayout.Overlays, Finishes = Array.Empty<string>() },
+                    Overlays = SwitchProLayout.Overlays },
             new() { TypeKey = "switch2pro", Folder = "SWITCH2PRO", NameStem = "Switch 2 Pro",
                     BaseWidth = Switch2ProLayout.BaseWidth, BaseHeight = Switch2ProLayout.BaseHeight,
                     BasePath = Switch2ProLayout.BasePath, StickMaxTravel = Switch2ProLayout.StickMaxTravel,
-                    Overlays = Switch2ProLayout.Overlays, Finishes = Array.Empty<string>() },
+                    Overlays = Switch2ProLayout.Overlays },
             new() { TypeKey = "dualsenseedge", Folder = "DUALSENSEEDGE", NameStem = "DualSense Edge",
                     BaseWidth = DualSenseEdgeLayout.BaseWidth, BaseHeight = DualSenseEdgeLayout.BaseHeight,
                     BasePath = DualSenseEdgeLayout.BasePath, StickMaxTravel = DualSenseEdgeLayout.StickMaxTravel,
                     Overlays = DualSenseEdgeLayout.Overlays,
-                    Finishes = new[] { "CosmicRed", "GalacticPurple", "Midnight", "NovaPink", "StarlightBlue" } },
+                    Dots = new[] { ("", "#f3f5f8"), ("CosmicRed", "#aa2053"), ("GalacticPurple", "#4e339f"), ("Midnight", "#202125"), ("NovaPink", "#ec419d"), ("StarlightBlue", "#59bff8") } },
             new() { TypeKey = "steamdeck", BaseDrawsTriggers = true, Folder = "STEAMDECK", NameStem = "Steam Deck",
                     BaseWidth = SteamDeckLayout.BaseWidth, BaseHeight = SteamDeckLayout.BaseHeight,
                     BasePath = SteamDeckLayout.BasePath, StickMaxTravel = SteamDeckLayout.StickMaxTravel,
-                    Overlays = SteamDeckLayout.Overlays, Finishes = Array.Empty<string>() },
+                    Overlays = SteamDeckLayout.Overlays },
             new() { TypeKey = "steamcontroller", BaseDrawsTriggers = true, Folder = "STEAMCONTROLLER", NameStem = "Steam Controller",
                     BaseWidth = SteamControllerLayout.BaseWidth, BaseHeight = SteamControllerLayout.BaseHeight,
                     BasePath = SteamControllerLayout.BasePath, StickMaxTravel = SteamControllerLayout.StickMaxTravel,
-                    Overlays = SteamControllerLayout.Overlays, Finishes = Array.Empty<string>() },
+                    Overlays = SteamControllerLayout.Overlays },
             new() { TypeKey = "steamcontroller2", BaseDrawsTriggers = true, Folder = "STEAMCONTROLLER2", NameStem = "Steam Controller (2026)",
                     BaseWidth = SteamController2Layout.BaseWidth, BaseHeight = SteamController2Layout.BaseHeight,
                     BasePath = SteamController2Layout.BasePath, StickMaxTravel = SteamController2Layout.StickMaxTravel,
-                    Overlays = SteamController2Layout.Overlays, Finishes = Array.Empty<string>() },
+                    Overlays = SteamController2Layout.Overlays },
         };
+
+        /// <summary>The two colors of WLG in its dot.</summary>
+        private const string WlgDot = "linear-gradient(135deg,#25242b 62%,#7b2fbe 62%)";
+
+        private static LayoutDef InWlg(string typeKey, string folder)
+        {
+            var art = WlgLayouts.ByFolder[folder];
+            return new()
+            {
+                TypeKey = typeKey, Folder = folder, BaseWidth = art.Width, BaseHeight = art.Height,
+                BasePath = art.BasePath, StickMaxTravel = art.StickTravel, Overlays = art.Overlays,
+                Light = typeKey != "dualsense" ? null : new LightingDef
+                {
+                    Lightbar = new[] { ("2DModels/DualSense/DualSense_Lightbar_WLG.png", 411d, 189d, 647d, 293d) },
+                    IndicatorLeds = true, PipCenterX = 736.5, PipY = 505,
+                },
+            };
+        }
 
         /// <summary>Where a forwarded pad's browser buttons 17 and up land
         /// (#402): PadForge's extended slots in a fixed order, never 16 (the
@@ -2844,25 +2870,6 @@ namespace PadForge.Services
         private static string Num(double v) =>
             v.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
 
-        /// <summary>"path/Stem.png" + "Carbon" -> "path/Stem_Carbon.png".</summary>
-        private static string WithFinish(string path, string finish)
-        {
-            int dot = path.LastIndexOf('.');
-            return dot < 0 ? path : path.Substring(0, dot) + "_" + finish + path.Substring(dot);
-        }
-
-        /// <summary>The file one of a layout's pictures has in a finish: the
-        /// one the 2D view draws, by its own table, so that the pages and the
-        /// app show the same controller. A finish the table does not have
-        /// (WLG) goes by the file's name.</summary>
-        private static string InFinish(LayoutDef def, string path, string finish)
-        {
-            var colorway = Controller2DColorways.For(def.Folder).Set?.FirstOrDefault(c => c.Id == finish);
-            if (colorway == null) return WithFinish(path, finish);
-            string file = path == def.BasePath ? colorway.BaseFile : Path.GetFileName(path);
-            return $"2DModels/{def.Folder}/{colorway.Overrides.GetValueOrDefault(file, file)}";
-        }
-
         private void ServeLayoutApi(HttpListenerContext ctx)
         {
             try
@@ -2872,22 +2879,13 @@ namespace PadForge.Services
                 // Legacy "ds4" / "xbox360" still work for older clients.
                 var type = ctx.Request.QueryString["type"] ?? "xbox360";
                 var def = ResolveLayout(type);
-                int baseWidth = def.BaseWidth, baseHeight = def.BaseHeight;
-                string basePath = def.BasePath, folder = def.Folder;
-                double stickMaxTravel = def.StickMaxTravel;
-                OverlayElement[] overlays = def.Overlays;
+                var finishes = ColorwaysOf(def).Where(c => c.Id.Length > 0).Select(c => c.Id).ToList();
 
-                // Colorway: swap in the finish's base art when it shipped.
-                // Overlay art swaps per-element below the same way.
-                var finish = ctx.Request.QueryString["finish"];
-                bool hasFinish = !string.IsNullOrEmpty(finish)
-                    && Array.FindIndex(def.Finishes, f => f.Equals(finish, StringComparison.OrdinalIgnoreCase)) >= 0;
-                if (hasFinish)
-                {
-                    finish = def.Finishes[Array.FindIndex(def.Finishes, f => f.Equals(finish, StringComparison.OrdinalIgnoreCase))];
-                    var variant = InFinish(def, def.BasePath, finish);
-                    if (_imageCache != null && _imageCache.ContainsKey(variant)) basePath = variant;
-                }
+                // The colorway: the pictures that change with it have an
+                // address of their own. WLG has its own pictures and places.
+                var colorway = ColorwayOf(def, ctx.Request.QueryString["finish"]);
+                if (colorway?.Id == WlgLayouts.Id) (def, colorway) = (def.Wlg, null);
+                OverlayElement[] overlays = def.Overlays;
 
                 // Every number in this document goes out invariant. A
                 // StringBuilder.Append(double) formats in the CURRENT culture,
@@ -2897,10 +2895,10 @@ namespace PadForge.Services
                 // on the whole layout: the web controller was a blank page for
                 // those users and worked perfectly for everyone testing it.
                 var sb = new StringBuilder(4096);
-                sb.Append("{\"baseWidth\":").Append(baseWidth)
-                  .Append(",\"baseHeight\":").Append(baseHeight)
-                  .Append(",\"basePath\":\"").Append(basePath).Append('"')
-                  .Append(",\"stickMaxTravel\":").Append(Num(stickMaxTravel))
+                sb.Append("{\"baseWidth\":").Append(def.BaseWidth)
+                  .Append(",\"baseHeight\":").Append(def.BaseHeight)
+                  .Append(",\"basePath\":\"").Append(AddressOf(def, Path.GetFileName(def.BasePath), colorway)).Append('"')
+                  .Append(",\"stickMaxTravel\":").Append(Num(def.StickMaxTravel))
                   .Append(",\"baseDrawsTriggers\":").Append(def.BaseDrawsTriggers ? "true" : "false")
                   .Append(",\"overlays\":[");
 
@@ -2921,13 +2919,7 @@ namespace PadForge.Services
                         _ => "button"
                     };
 
-                    string ovPath = $"2DModels/{folder}/{ov.ImageFile}";
-                    if (hasFinish)
-                    {
-                        var ovVariant = InFinish(def, ovPath, finish);
-                        if (_imageCache != null && _imageCache.ContainsKey(ovVariant)) ovPath = ovVariant;
-                    }
-                    sb.Append("{\"image\":\"").Append(ovPath).Append('"')
+                    sb.Append("{\"image\":\"").Append(AddressOf(def, ov.ImageFile, colorway)).Append('"')
                       .Append(",\"target\":\"").Append(ov.TargetName).Append('"')
                       .Append(",\"type\":\"").Append(elementType).Append('"')
                       .Append(",\"x\":").Append(Num(ov.X))
@@ -2971,18 +2963,12 @@ namespace PadForge.Services
                     sb.Append('}');
                 }
 
-                sb.Append(",\"finishes\":[");
-                for (int i = 0; i < def.Finishes.Length; i++)
-                {
-                    if (i > 0) sb.Append(',');
-                    sb.Append('"').Append(def.Finishes[i]).Append('"');
-                }
-                sb.Append(']');
+                sb.Append(",\"finishes\":[").AppendJoin(',', finishes.Select(id => '"' + id + '"')).Append(']');
 
                 // Lighting, for the layouts whose hardware actually has it.
                 // Absent for every other layout, which is what stops the
                 // client drawing a bar on a pad that owns none.
-                if (LightingDefs.TryGetValue(def.TypeKey, out var lit))
+                if (def.Light is { } lit)
                 {
                     sb.Append(",\"lightbar\":[");
                     for (int i = 0; i < lit.Lightbar.Length; i++)
@@ -2999,7 +2985,10 @@ namespace PadForge.Services
                     if (lit.IndicatorLeds)
                     {
                         sb.Append(",\"indicatorLeds\":{\"cx\":").Append(Num(lit.PipCenterX))
-                          .Append(",\"y\":").Append(Num(lit.PipY)).Append('}');
+                          .Append(",\"y\":").Append(Num(lit.PipY))
+                          .Append(",\"w\":").Append(Num(lit.PipWidth))
+                          .Append(",\"h\":").Append(Num(lit.PipHeight))
+                          .Append(",\"gap\":").Append(Num(lit.PipGap)).Append('}');
                     }
                 }
                 sb.Append('}');
@@ -3007,6 +2996,8 @@ namespace PadForge.Services
                 var json = sb.ToString();
                 var bytes = Encoding.UTF8.GetBytes(json);
                 ctx.Response.ContentType = "application/json; charset=utf-8";
+                // The addresses in it change with a file of the user's.
+                ctx.Response.Headers["Cache-Control"] = "no-store";
                 ctx.Response.ContentLength64 = bytes.Length;
                 ctx.Response.StatusCode = 200;
                 ctx.Response.OutputStream.Write(bytes, 0, bytes.Length);

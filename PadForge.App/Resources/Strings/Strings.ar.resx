@@ -5327,7 +5327,7 @@
     <value>نماذج 3D لوحدات التحكم (Xbox 360 وSteam Deck) وشيفرة النماذج والحركة في عرض 3D، من إعداد CasperH2O وLesueur Benjamin وtrippyone. وهو كذلك مرجع تقرير Steam Deck وفك الترميز اللمسي، وتقرير إيقاف التشغيل في Steam Controller (2015)، وقائمة مراقبة الخدمات في الأجهزة المحمولة باليد، وتوقيت التحقق من التحديثات، ودورة منفذ الموزع، بفاصل 500 مللي ثانية، التي تعيد توصيل وحدة تحكم USB مخفية فتفقدها البرامج التي فتحتها أولا.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>مخططات 2D لوحدات التحكم (Xbox 360 وXbox One S وXbox Series وDualShock 4 وDualSense)، من إعداد AL2009man.</value>
+    <value>مخططات 2D لوحدات التحكم (Xbox 360 وXbox Series وDualSense)، من إعداد AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>قواعد صياغة الأوامر وتبادل الأدوار في صف «دردشة Twitch» منقولة إلى C#، ولمسة WLG الأخيرة لوحدة تحكم الويب، من إعداد Yuriy (KLAVIATURKIN).</value></data>
@@ -6495,7 +6495,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>الإصدارات الخاصة</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>أنساق ألوانك</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>قياسي</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>في عرض 3D فقط</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>ليس نسق ألوان</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>يتطلب إصدارا أحدث من PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>يتعذر عرض «{0}» الآن.</value></data>

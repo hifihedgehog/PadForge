@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>รุ่นพิเศษ</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>ชุดสีของคุณ</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>มาตรฐาน</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>เฉพาะมุมมอง 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>ไม่ใช่ชุดสี</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>ต้องใช้ PadForge รุ่นใหม่กว่า</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>ตอนนี้แสดง "{0}" ไม่ได้</value></data>
@@ -5761,7 +5760,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
     <value>โมเดลคอนโทรลเลอร์ 3D (Xbox 360, Steam Deck) และโค้ดโมเดลกับแอนิเมชันของมุมมอง 3D โดย CasperH2O, Lesueur Benjamin, trippyone และยังเป็นแหล่งอ้างอิงสำหรับการถอดรหัสรายงานและแฮปติกของ Steam Deck รายงานปิดเครื่องของ Steam Controller (2015) รายการเฝ้าดูเดมอนของเครื่องพกพา จังหวะเวลาการตรวจหาการอัปเดต และการรีเซ็ตพอร์ตของฮับโดยเว้น 500 ms ซึ่งเชื่อมต่อคอนโทรลเลอร์ USB ที่ถูกซ่อนใหม่ เพื่อให้โปรแกรมที่เปิดไว้ก่อนหลุดจากคอนโทรลเลอร์นั้น</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>แผนภาพคอนโทรลเลอร์ 2D (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense) โดย AL2009man</value>
+    <value>แผนภาพคอนโทรลเลอร์ 2D (Xbox 360, Xbox Series, DualSense) โดย AL2009man</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>ไวยากรณ์คำสั่งและกฎการสลับเทิร์นของแถวแชต Twitch พอร์ตมาเป็น C# และลูกเล่นพื้นผิว WLG ของคอนโทรลเลอร์บนเว็บ โดย Yuriy (KLAVIATURKIN)</value></data>

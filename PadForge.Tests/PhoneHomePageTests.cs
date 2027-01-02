@@ -2,10 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
 using System.Reflection;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using Jint;
+using PadForge.Common.Shells;
 using PadForge.Services;
 using Xunit;
 
@@ -15,9 +18,10 @@ namespace PadForge.Tests
     /// The phone's home page (#574, board WebController): the layout this
     /// phone used last is one button, four common layouts sit under it, and
     /// the rest open under More Layouts. Every card of the old grid is a tile
-    /// that opens the page it opened, every finish dot is a finish the server
-    /// draws, and the page's script stores and reads its pick with care. The
-    /// script's pure functions run in Jint, as the touchpad page's do.
+    /// that opens the page it opened, and the page's script stores and reads
+    /// its pick with care. The script's pure functions run in Jint, as the
+    /// touchpad page's do. The colorways have tests of their own
+    /// (<see cref="WebColorwayTests"/>, <see cref="PhoneColorwaySheetTests"/>).
     /// </summary>
     public class PhoneHomePageTests
     {
@@ -42,10 +46,10 @@ namespace PadForge.Tests
             return Regex.Matches(grid.Groups[1].Value, "data-key=\"([^\"]+)\"").Select(m => m.Groups[1].Value).ToArray();
         }
 
-        // The server's layouts and their finishes, read the way
+        // The server's layouts and the folders of their art, read the way
         // BrowserGamepadForwardingTests reads _targetInputMap.
-        internal static Dictionary<string, string[]> LayoutDefs()
-            => Defs().Cast<object>().ToDictionary(def => Of<string>(def, "TypeKey"), def => Of<string[]>(def, "Finishes"));
+        internal static Dictionary<string, string> Layouts()
+            => Defs().Cast<object>().ToDictionary(def => Of<string>(def, "TypeKey"), def => Of<string>(def, "Folder"));
 
         private static Array Defs()
         {
@@ -59,7 +63,18 @@ namespace PadForge.Tests
         // The page script with its start line swapped for an export, run in Jint
         // as TouchpadConnectionLifetimeTests runs touchpad.html.
         private const string StartLine = "    document.addEventListener(\"DOMContentLoaded\", start);";
-        private const string ExportLine = "    window.homeTest = { FINISHES: FINISHES, knownFinish: knownFinish, continueHref: continueHref, parseLast: parseLast, lastRecord: lastRecord, summaryText: summaryText };";
+        private const string ExportLine = "    window.homeTest = { list: function (all) { listed = all; }, pictureOf: pictureOf, continueHref: continueHref, parseLast: parseLast, parseColorways: parseColorways, lastRecord: lastRecord, summaryText: summaryText };";
+
+        // What /api/colorways says of two controllers, a file of the user's
+        // among one's colorways.
+        private const string List = """
+            window.homeTest.list({
+                xboxseries: { dots: [], groups: [
+                    { name: "Colors", colorways: [{ id: "", name: "Carbon Black", picture: "colorways/xboxseries.png?v=1" }, { id: "Robot", name: "Robot White", picture: "colorways/xboxseries.png?finish=Robot&v=1" }] },
+                    { name: "Your Colorways", colorways: [{ id: "mine-0123456789", name: "Mine", picture: "colorways/xboxseries.png?finish=mine-0123456789&v=2" }] }] },
+                xbox360: { dots: [], groups: [{ name: "Colors", colorways: [{ id: "", name: "White", picture: "a" }, { id: "WLG", name: "WLG", picture: "b" }] }] }
+            });
+            """;
 
         private static Jint.Engine PageScript()
         {
@@ -110,7 +125,7 @@ namespace PadForge.Tests
         public void EveryControllerTileIsALayoutTheServerDraws()
         {
             string html = Web("index.html");
-            var served = LayoutDefs();
+            var served = Layouts();
             var tiles = Regex.Matches(html, "data-key=\"([^\"]+)\" data-href=\"/controller.html\\?layout=([^\"]+)\">\\s*<span class=\"preview\" data-layout=\"([^\"]+)\"");
             // Every layout has its tile, so a phone can pick each one.
             Assert.Equal(served.Keys.OrderBy(k => k), tiles.Select(t => t.Groups[1].Value).OrderBy(k => k));
@@ -122,71 +137,26 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>The server draws every finish whose art ships. A layout
-        /// names exactly those its folder has a picture of the controller
-        /// in.</summary>
+        /// <summary>A page can ask for every colorway the program offers for
+        /// its controller, and for WLG where its pictures are.</summary>
         [Fact]
-        public void EachLayoutNamesTheFinishesItsFolderHas()
+        public async Task EachLayoutNamesTheColorwaysOfItsController()
         {
+            using var run = WebControllerPlainHttpTests.LoopbackRun.Start(localOnly: true);
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
             var wrong = new List<string>();
             foreach (object def in Defs())
             {
-                string plain = Path.Combine(RepoRoot(), "PadForge.App", Of<string>(def, "BasePath"));
-                string stem = Path.GetFileNameWithoutExtension(plain) + "_";
-                string has = Listed(Directory.GetFiles(Path.GetDirectoryName(plain), stem + "*.png").Select(file => Path.GetFileNameWithoutExtension(file)[stem.Length..]));
-                string names = Listed(Of<string[]>(def, "Finishes"));
-                if (names != has) wrong.Add($"{Of<string>(def, "TypeKey")} names [{names}] and its folder has [{has}]");
+                string key = Of<string>(def, "TypeKey"), folder = Of<string>(def, "Folder");
+                var offered = ColorwayChoices.For2D(ColorwayChoices.FamilyOf(folder), folder).Where(c => !c.IsOwn).Select(c => c.Id);
+                if (File.Exists(Path.Combine(RepoRoot(), "PadForge.App", Path.ChangeExtension(Of<string>(def, "BasePath"), null) + "_WLG.png"))) offered = offered.Append("WLG");
+                var layout = JsonDocument.Parse(await http.GetStringAsync($"http://127.0.0.1:{run.MainPort}/api/layout?type={key}")).RootElement;
+                string has = Listed(offered), names = Listed(layout.GetProperty("finishes").EnumerateArray().Select(finish => finish.GetString()));
+                if (names != has) wrong.Add($"{key} names [{names}] and the program has [{has}]");
             }
             Assert.True(wrong.Count == 0, string.Join(". ", wrong));
 
             static string Listed(IEnumerable<string> finishes) => string.Join(", ", finishes.OrderBy(finish => finish, StringComparer.Ordinal));
-        }
-
-        /// <summary>The dots have the names of the 2D view. WLG is a finish of
-        /// the web pages alone.</summary>
-        [Fact]
-        public void TheFinishDotsHaveTheNamesOfThe2DView()
-        {
-            var finishes = JsonDocument.Parse(Js(PageScript(), "JSON.stringify(window.homeTest.FINISHES)")).RootElement;
-            foreach (object def in Defs())
-            {
-                string key = Of<string>(def, "TypeKey");
-                if (!finishes.TryGetProperty(key, out var dots)) continue;
-                var set = PadForge.Models2D.Controller2DColorways.For(Of<string>(def, "Folder")).Set;
-                foreach (var dot in dots.EnumerateArray())
-                {
-                    string id = dot[0].GetString();
-                    string name = id == "" ? set[0].Name : set.FirstOrDefault(colorway => colorway.Id == id)?.Name ?? "WLG";
-                    Assert.Equal((key, id, name), (key, id, dot[1].GetString()));
-                }
-            }
-        }
-
-        [Fact]
-        public void TheFinishDotsAreTheFinishesTheServerDraws()
-        {
-            var served = LayoutDefs();
-            // Positive control: six layouts have finishes of their own.
-            Assert.Equal(6, served.Count(s => s.Value.Length > 0));
-            var finishes = JsonDocument.Parse(Js(PageScript(), "JSON.stringify(window.homeTest.FINISHES)")).RootElement;
-            foreach (var (key, keys) in served)
-            {
-                if (keys.Length == 0)
-                {
-                    Assert.False(finishes.TryGetProperty(key, out _), key + " has dots but the server draws no finish of it");
-                    continue;
-                }
-                Assert.True(finishes.TryGetProperty(key, out var dots), key + " has no dots");
-                var rows = dots.EnumerateArray().ToList();
-                Assert.Equal(new[] { "" }.Concat(keys).ToArray(), rows.Select(r => r[0].GetString()).ToArray());
-                foreach (var row in rows)
-                {
-                    Assert.False(string.IsNullOrEmpty(row[1].GetString()));
-                    Assert.False(string.IsNullOrEmpty(row[2].GetString()));
-                }
-            }
-            foreach (var layout in finishes.EnumerateObject())
-                Assert.True(served.ContainsKey(layout.Name), layout.Name + " is no layout the server draws");
         }
 
         [Fact]
@@ -195,9 +165,14 @@ namespace PadForge.Tests
             var page = PageScript();
             string Href(string href, string key, string finish)
                 => Js(page, $"window.homeTest.continueHref({JsonSerializer.Serialize(href)}, {JsonSerializer.Serialize(key)}, {JsonSerializer.Serialize(finish)})");
-            Assert.Equal("/controller.html?layout=xboxseries&finish=Carbon", Href("/controller.html?layout=xboxseries", "xboxseries", "Carbon"));
+            // The choice this phone kept goes along before the list has come.
+            Assert.Equal("/controller.html?layout=xboxseries&finish=Robot", Href("/controller.html?layout=xboxseries", "xboxseries", "Robot"));
+            page.Execute(List);
+            Assert.Equal("/controller.html?layout=xboxseries&finish=Robot", Href("/controller.html?layout=xboxseries", "xboxseries", "Robot"));
+            Assert.Equal("/controller.html?layout=xboxseries&finish=mine-0123456789", Href("/controller.html?layout=xboxseries", "xboxseries", "mine-0123456789"));
             Assert.Equal("/controller.html?layout=xboxseries", Href("/controller.html?layout=xboxseries", "xboxseries", ""));
             Assert.Equal("/controller.html?layout=xboxseries", Href("/controller.html?layout=xboxseries", "xboxseries", "Gold"));
+            Assert.Equal("/controller.html?layout=ds3", Href("/controller.html?layout=ds3", "ds3", "Gold"));
             Assert.Equal("/controller.html?layout=xbox360&finish=WLG", Href("/controller.html?layout=xbox360", "xbox360", "WLG"));
             Assert.Equal("/touchpad.html", Href("/touchpad.html", "touchpad", "WLG"));
             Assert.Equal("/custom.html?id=a1b2", Href("/custom.html?id=a1b2", "custom:a1b2", ""));
@@ -214,11 +189,26 @@ namespace PadForge.Tests
             Assert.Equal("{\"key\":\"ds4\",\"finish\":\"\",\"name\":\"\"}",
                 Js(page, "JSON.stringify(window.homeTest.parseLast('{\"key\":\"ds4\",\"finish\":7,\"name\":5}'))"));
             Assert.Equal("null", Js(page, "JSON.stringify(window.homeTest.lastRecord(\"build\", \"\", \"Build Your Own\"))"));
-            Assert.Equal("{\"key\":\"xboxseries\",\"finish\":\"\",\"name\":\"Xbox Series X|S\"}",
-                Js(page, "window.homeTest.lastRecord(\"xboxseries\", \"Bogus\", \"Xbox Series X|S\")"));
             Assert.Equal("{\"key\":\"ds4\",\"finish\":\"Gold\",\"name\":\"DualShock 4\"}",
                 Js(page, "window.homeTest.lastRecord(\"ds4\", \"Gold\", \"DualShock 4\")"));
+            page.Execute(List);
+            Assert.Equal("{\"key\":\"xboxseries\",\"finish\":\"\",\"name\":\"Xbox Series X|S\"}",
+                Js(page, "window.homeTest.lastRecord(\"xboxseries\", \"Bogus\", \"Xbox Series X|S\")"));
+            Assert.Equal("{\"key\":\"xboxseries\",\"finish\":\"Robot\",\"name\":\"Xbox Series X|S\"}",
+                Js(page, "window.homeTest.lastRecord(\"xboxseries\", \"Robot\", \"Xbox Series X|S\")"));
             Assert.Single(Regex.Matches(Web("js", "home_client.js"), Regex.Escape("localStorage.setItem(LAST_KEY")));
+        }
+
+        /// <summary>The colorway of each controller is kept by its layout.
+        /// What is no such list reads as none.</summary>
+        [Fact]
+        public void TheColorwayOfEachControllerIsReadWithCare()
+        {
+            var page = PageScript();
+            foreach (string junk in new[] { "null", "\"\"", "\"junk\"", "\"7\"", "\"null\"", "'{\"ds4\":7}'" })
+                Assert.Equal("{}", Js(page, "JSON.stringify(window.homeTest.parseColorways(" + junk + "))"));
+            Assert.Equal("{\"ds4\":\"Gold\",\"xbox360\":\"\"}",
+                Js(page, "JSON.stringify(window.homeTest.parseColorways('{\"ds4\":\"Gold\",\"xbox360\":\"\",\"dualsense\":{}}'))"));
         }
 
         [Fact]
@@ -262,18 +252,21 @@ namespace PadForge.Tests
                 File.ReadAllText(Path.Combine(RepoRoot(), "PadForge.App", "PadForge.App.csproj")));
         }
 
+        /// <summary>A tile shows one small picture that the server makes. Its
+        /// address is the list's once that has come, which a browser
+        /// keeps.</summary>
         [Fact]
-        public void ThePageDrawsEachLayoutWithTheSharedView()
+        public void ATileShowsTheServersSmallPicture()
         {
-            string html = Web("index.html");
-            int view = html.IndexOf("<script src=\"/js/layout_view.js\"></script>", StringComparison.Ordinal);
-            int home = html.IndexOf("<script src=\"/js/home_client.js\"></script>", StringComparison.Ordinal);
-            Assert.True(view > 0 && home > view, "the page does not load the shared view before its own script");
-            string script = Web("js", "home_client.js");
-            Assert.Contains("PadForgeLayoutView.fetchLayout(key, finish, function (layout) {", script);
-            Assert.Contains("if (box.getAttribute(\"data-want\") !== want) return;", script);
-            Assert.Contains("PadForgeLayoutView.draw(pad, layout);", script);
-            Assert.Contains("new ResizeObserver(refitAll)", script);
+            var page = PageScript();
+            string Picture(string key, string finish) => Js(page, $"window.homeTest.pictureOf('{key}', '{finish}')");
+            Assert.Equal("/img/colorways/xboxseries.png", Picture("xboxseries", ""));
+            Assert.Equal("/img/colorways/xboxseries.png?finish=Robot", Picture("xboxseries", "Robot"));
+            page.Execute(List);
+            Assert.Equal("/img/colorways/xboxseries.png?v=1", Picture("xboxseries", ""));
+            Assert.Equal("/img/colorways/xboxseries.png?finish=mine-0123456789&v=2", Picture("xboxseries", "mine-0123456789"));
+            // A colorway the list does not have.
+            Assert.Equal("/img/colorways/ds3.png?finish=Gold", Picture("ds3", "Gold"));
         }
 
         [Fact]
@@ -286,6 +279,9 @@ namespace PadForge.Tests
             Assert.Contains("min-height: 118px;", Rule(html, ".lay"));
             Assert.Contains("min-height: 52px;", Rule(html, ".more"));
             Assert.Contains("height: 46px;", Rule(html, ".field input"));
+            Assert.Contains("width: 44px; height: 44px;", Rule(html, ".sheet-close"));
+            Assert.Contains("min-height: 44px;", Rule(html, ".jump"));
+            Assert.Contains("--field-height: 80px;", Rule(html, ".shot"));
         }
     }
 }

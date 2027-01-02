@@ -3524,7 +3524,6 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Mavara akakosha</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Mavara ako</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Mavara enguva dzose</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Anoonekwa mu 3D chete</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Haasi mavara ekontiroura</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Inoda PadForge itsva</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” haigone kuratidzwa izvozvi.</value></data>

@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Спецыяльныя выданні</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Вашы расфарбоўкі</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Стандартная</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Толькі ў 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Не расфарбоўка</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Патрэбна навейшая версія PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Расфарбоўку «{0}» зараз немагчыма паказаць.</value></data>
@@ -5761,7 +5760,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
     <value>3D-мадэлі кантролераў (Xbox 360, Steam Deck) і код мадэляў і анімацыі 3D-выгляду, аўтары CasperH2O, Lesueur Benjamin, trippyone. Таксама крыніца для справаздачы Steam Deck і дэкадавання тактыльнай аддачы, справаздачы аб выключэнні Steam Controller (2015), спісу назірання дэмана партатыўных прылад, часу праверкі абнаўленняў і цыкла порта хаба з інтэрвалам 500 мс, які перападключае схаваны USB-кантролер, каб праграмы, што адкрылі яго першымі, страцілі яго.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D-схемы кантролераў (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), аўтар AL2009man.</value>
+    <value>2D-схемы кантролераў (Xbox 360, Xbox Series, DualSense), аўтар AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Граматыка каманд і правілы чаргі хадоў радка «Twitch-чат», перанесеныя на C#, а таксама афармленне WLG вэб-кантролера, аўтар Yuriy (KLAVIATURKIN).</value></data>

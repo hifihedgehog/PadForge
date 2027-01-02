@@ -1,0 +1,25 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Remix",
+  "colors": {
+    "shell": "#618262",
+    "back": "#3E5B62",
+    "middle": "#C3DC5D",
+    "buttons": "#626463",
+    "dpad": "#C2DB5C",
+    "sticks": "#646464",
+    "bumpers": "#C4DD5D",
+    "triggers": "#C3DC5D",
+    "small": "#5C5E5D",
+    "guide": "#C3DB5D",
+    "grips": "#B5AC8B",
+    "signs": "#1E1E20",
+    "letterA": "#1C1C1C",
+    "letterB": "#1C1C1C",
+    "letterX": "#1C1C1C",
+    "letterY": "#1C1C1C",
+    "mark": "#6A6A6A",
+    "backsigns": "#40403A"
+  }
+}

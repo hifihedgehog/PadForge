@@ -1,0 +1,259 @@
+{
+ "colors": {
+  "shell": "#202224",
+  "back": "#202224",
+  "bumpers": "#26272A",
+  "triggers": "#26272A",
+  "touchpad": "#3A3B3D",
+  "sticks": "#1A1B1D",
+  "buttons": "#0E0F10",
+  "small": "#0E0F10",
+  "guide": "#0E0F10",
+  "signs": "#808284",
+  "mark": "#D4D4D4",
+  "letterA": "#7CB63B",
+  "letterB": "#FF5F4B",
+  "letterX": "#6AC4F6",
+  "letterY": "#FAA51F"
+ },
+ "pictures": {
+  "SC_base": [
+   {
+    "region": "triggers",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "triggers",
+    "step": -0.1938,
+    "plain": "#0B0C0F"
+   },
+   {
+    "region": "triggers",
+    "step": -0.0588,
+    "plain": "#16171B"
+   },
+   {
+    "region": "bumpers",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "bumpers",
+    "step": -0.1358,
+    "plain": "#16171B"
+   },
+   {
+    "region": "bumpers",
+    "step": 0.0002,
+    "plain": "#232428"
+   },
+   {
+    "region": "shell",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "shell",
+    "step": 0.0014,
+    "plain": "#212227"
+   },
+   {
+    "region": "shell",
+    "step": 0.0789,
+    "plain": "#212228"
+   },
+   {
+    "region": "shell",
+    "step": -0.078,
+    "plain": "#010101"
+   },
+   {
+    "region": "shell",
+    "step": -0.0327,
+    "plain": "#0F1014"
+   },
+   {
+    "region": "shell",
+    "step": -0.0291,
+    "plain": "#121216"
+   },
+   {
+    "region": "shell",
+    "step": -0.1983,
+    "plain": "#101114"
+   },
+   {
+    "region": "shell",
+    "step": -0.0007,
+    "plain": "#1E1F23"
+   },
+   {
+    "region": "shell",
+    "step": 0.0795,
+    "plain": "#13141A"
+   },
+   {
+    "region": "touchpad",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "touchpad",
+    "step": 0.0787,
+    "plain": "#0B0C11"
+   },
+   {
+    "region": "touchpad",
+    "step": 0.0029,
+    "plain": "#090A0D"
+   },
+   {
+    "region": "touchpad",
+    "step": -0.0986,
+    "plain": "#050608"
+   },
+   {
+    "region": "small",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "small",
+    "step": 0.0029,
+    "plain": "#090A0D"
+   },
+   {
+    "region": "guide",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "guide",
+    "step": 0.0181,
+    "plain": "#000000"
+   },
+   {
+    "region": "back",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "back",
+    "step": 0.0019,
+    "plain": "#0D0E11"
+   },
+   {
+    "region": "touchpad",
+    "step": -0.2918,
+    "plain": "#020204"
+   },
+   {
+    "region": "touchpad",
+    "step": -0.0717,
+    "plain": "#050608"
+   },
+   {
+    "region": "shell",
+    "step": -0.3044,
+    "plain": "#15161A"
+   },
+   {
+    "region": "shell",
+    "step": 0.0505,
+    "plain": "#23242A"
+   },
+   {
+    "color": "#0E0E10"
+   },
+   {
+    "color": "#09090A"
+   },
+   {
+    "region": "buttons",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "buttons",
+    "step": 0.0181,
+    "plain": "#000000"
+   },
+   {
+    "region": "letterA",
+    "step": -0.0033,
+    "plain": "#77B135"
+   },
+   {
+    "region": "letterB",
+    "step": -0.0031,
+    "plain": "#F85945"
+   },
+   {
+    "region": "letterX",
+    "step": -0.0005,
+    "plain": "#67C1F3"
+   },
+   {
+    "region": "letterY",
+    "step": -0.0036,
+    "plain": "#F7A219"
+   },
+   {
+    "region": "mark",
+    "step": -0.0003,
+    "plain": "#D3D3D3"
+   },
+   {
+    "region": "signs",
+    "step": -0.0021,
+    "plain": "#9B9CA0"
+   }
+  ],
+  "SC_LeftThumbRing": [
+   {
+    "region": "sticks",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "sticks",
+    "step": 0.0017,
+    "plain": "#07080A"
+   },
+   {
+    "region": "sticks",
+    "step": -0.1399,
+    "plain": "#26282D"
+   },
+   {
+    "region": "sticks",
+    "step": -0.5022,
+    "plain": "#010102"
+   },
+   {
+    "region": "sticks",
+    "step": -0.1134,
+    "plain": "#010101"
+   }
+  ],
+  "SC_LeftPadZones": [
+   {
+    "color": "#FFFFFF"
+   },
+   {
+    "region": "touchpad",
+    "step": -1.0
+   }
+  ],
+  "SC_RightThumbRing": [
+   {
+    "color": "#FFFFFF"
+   },
+   {
+    "region": "touchpad",
+    "step": -1.0
+   }
+  ]
+ }
+}

@@ -4565,7 +4565,6 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Maonekedwe apadera</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Maonekedwe anu</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Wamba</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Mu 3D mokha</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Si maonekedwe</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Ikufunika PadForge yatsopano</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” sangaonetsedwe pakali pano.</value></data>

@@ -109,26 +109,18 @@ namespace PadForge.Views
         private PadViewModel.MappedDeviceInfo _currentSelectedDeviceInfo;
 
         // Lightbar preview scene (#175): BuildLightbarPreview composes the
-        // Gamepad-Asset-Pack 2D art into LightbarPreviewHost and stores the
+        // 2D view's art into LightbarPreviewHost and stores the
         // animation targets here; SyncLightbarPreview is their only other
         // writer. The lit group carries the bloom effect and takes the
         // opacity animations (Breathing / Strobe); every strip Rectangle
         // shares one Fill brush so a single color animation drives all
-        // elements (Rainbow lockstep). The nullable family flag tracks the
-        // last-built scene so slot / tab churn never reloads bitmaps.
+        // elements (Rainbow lockstep). The last field is the controller the
+        // scene was built for, so slot / tab churn never builds it again.
         private Canvas _lightbarLitGroup;
         private System.Windows.Shapes.Rectangle[] _lightbarRects;
         private Brush _lightbarFill;
         private System.Windows.Media.Effects.DropShadowEffect _lightbarBloom;
-        private bool? _lightbarBuiltFamilyIsDs4;
-
-        // Load-once bitmap cache for the preview (static: families are
-        // fixed, PadPage instances come and go with navigation).
-        private static System.Windows.Media.Imaging.BitmapImage _lightbarDs5Base;
-        private static System.Windows.Media.Imaging.BitmapImage _lightbarDs5Mask;
-        private static System.Windows.Media.Imaging.BitmapImage _lightbarDs4Base;
-        private static System.Windows.Media.Imaging.BitmapImage _lightbarDs4FrontMask;
-        private static System.Windows.Media.Imaging.BitmapImage _lightbarDs4RearMask;
+        private LightbarArt _lightbarBuiltFor;
 
         public PadPage()
         {
@@ -1039,7 +1031,7 @@ namespace PadForge.Views
             // lock does to a trigger is not for it.
             bool gripsPlayTriggers = false;
             bool hasLightbar = false;
-            bool lightbarIsDs4 = false;
+            string lightbarLayout = "dualsense";
             // A DualSense or DualShock 4, whose light a game's color
             // reaches (#629). The other lightbars never show one.
             bool isSonyPad = false;
@@ -1183,7 +1175,7 @@ namespace PadForge.Views
                             hasAdaptiveTriggers = isDualSense || isDualSenseEdge;
                             isSonyPad = isDualSense || isDualSenseEdge || isDs4;
                             hasLightbar = isSonyPad || isPsMove;
-                            lightbarIsDs4 = isDs4;
+                            lightbarLayout = isDs4 ? "ds4" : isDualSenseEdge ? "dualsenseedge" : "dualsense";
                             // Speaker audio: DualSense family + DS4 (all have a speaker).
                             hasAudio = isSonyPad;
                             // Indicator LEDs (player row + mic LED + brightness)
@@ -1203,7 +1195,7 @@ namespace PadForge.Views
                             // vendor id, because the web device honestly
                             // reports its own: see IRelayedFeedbackDevice.HasLightbar.
                             hasLightbar = web.HasLightbar;
-                            lightbarIsDs4 = web.LightbarIsDs4;
+                            lightbarLayout = web.LightbarLayout;
                             hasIndicatorLeds = web.HasIndicatorLeds;
                         }
                         else if (PadForge.Common.Input.WiiSpeakerService.DeviceHasSpeaker(ud))
@@ -1467,15 +1459,16 @@ namespace PadForge.Views
             if (GyroEngageCard != null) GyroEngageCard.Visibility = rateVis;
             if (GyroSpaceCard != null) GyroSpaceCard.Visibility = rateVis;
 
-            // Family-correct preview (#175): same PID split as the
-            // capability gates above. Rebuild the art scene only when the
-            // Sony family actually changed (this sync re-runs on every slot
-            // / tab / device churn and must not reload bitmaps), then let
-            // the animation engine re-seed the fresh targets.
+            // The right controller in the preview (#175): same PID split as
+            // the capability gates above. Rebuild the art scene only when the
+            // controller actually changed (this sync re-runs on every slot
+            // / tab / device churn), then let the animation engine re-seed
+            // the fresh targets.
             if (hasLightbar)
             {
-                if (_lightbarBuiltFamilyIsDs4 != lightbarIsDs4)
-                    BuildLightbarPreview(lightbarIsDs4);
+                var lightbarArt = LightbarArt.For(lightbarLayout);
+                if (_lightbarBuiltFor != lightbarArt)
+                    BuildLightbarPreview(lightbarArt);
                 SyncLightbarPreview();
             }
 
@@ -5401,57 +5394,65 @@ namespace PadForge.Views
                 SyncLightbarPreview();
         }
 
-        /// <summary>Builds the lightbar preview scene for one Sony family
-        /// out of the project's real 2D controller art (#175): the
-        /// Gamepad-Asset-Pack base composite at native resolution inside
-        /// the LightbarPreviewHost Viewbox, the triggers and stick caps it
-        /// leaves out (AddLightbarRestParts), plus one Rectangle per lightbar
-        /// element whose OpacityMask is the pack's own strip PNG, so the
-        /// lit shape is the art's shape (the DS4 front strip's alpha fades
-        /// at both ends exactly like the baked art). Strip rectangles use
-        /// positions measured by alpha-masked template matching against
-        /// the pack's baked composites: DualSense ring 411,189 647x293
-        /// (mask is native-size), DS4 front 510,228 446x5 and rear
-        /// 495,111 474x28 (both stretched: the baked art is larger than
-        /// the strip PNGs, drawing them at native size would undershoot
-        /// the lit area). All rectangles share one Fill brush and sit in
-        /// one subgroup carrying the bloom DropShadowEffect, so
+        /// <summary>What the lightbar preview draws of a controller, in the
+        /// pixels of its 2D base picture: the layers the base leaves out, and
+        /// each strip of the light as a mask with its place.
+        ///
+        /// <para>tools/dualsense_art.py, tools/dualsense_edge_art.py and
+        /// tools/dualshock4_art.py draw the masks with their bases and print
+        /// where they stand.</para></summary>
+        internal sealed record LightbarArt(string Layout, string BasePath, double Width, double Height,
+            Models2D.OverlayElement[] Overlays, params (string Mask, double X, double Y, double W, double H)[] Strips)
+        {
+            private static readonly LightbarArt[] s_all =
+            {
+                new("dualsense", Models2D.DualSenseLayout.BasePath, Models2D.DualSenseLayout.BaseWidth, Models2D.DualSenseLayout.BaseHeight,
+                    Models2D.DualSenseLayout.Overlays, ("DualSense_Lightbar.png", 458, 105, 644, 322)),
+                new("dualsenseedge", Models2D.DualSenseEdgeLayout.BasePath, Models2D.DualSenseEdgeLayout.BaseWidth, Models2D.DualSenseEdgeLayout.BaseHeight,
+                    Models2D.DualSenseEdgeLayout.Overlays, ("DualSense_Lightbar.png", 624, 82, 562, 277)),
+                new("ds4", Models2D.DS4Layout.BasePath, Models2D.DS4Layout.BaseWidth, Models2D.DS4Layout.BaseHeight,
+                    Models2D.DS4Layout.Overlays, ("DS4_Lightbar_Front.png", 559, 273, 428, 11), ("DS4_Lightbar_Rear.png", 523, 122, 500, 43)),
+            };
+
+            /// <summary>The art by the layout key the pages of the web
+            /// controller use too. A light on any other controller, such as
+            /// the PS Move's sphere, shows on the DualSense.</summary>
+            internal static LightbarArt For(string layout)
+                => Array.Find(s_all, art => art.Layout.Equals(layout, StringComparison.OrdinalIgnoreCase)) ?? s_all[0];
+
+            /// <summary>A picture of the controller's 2D folder.</summary>
+            internal System.Windows.Media.Imaging.BitmapImage Load(string file)
+                => EmbeddedBitmaps.Load(BasePath.Substring(0, BasePath.LastIndexOf('/') + 1) + file);
+        }
+
+        /// <summary>Builds the lightbar preview scene for one controller
+        /// out of the project's real 2D controller art (#175): the base
+        /// picture at native resolution inside the LightbarPreviewHost
+        /// Viewbox, the triggers and stick caps it leaves out
+        /// (AddLightbarRestParts), plus one Rectangle per lightbar element
+        /// whose OpacityMask is the strip's own PNG, so the lit shape is the
+        /// art's shape (the DS4 front strip's alpha fades at both ends
+        /// like the strip in the touchpad). All rectangles share one Fill brush
+        /// and sit in one subgroup carrying the bloom DropShadowEffect, so
         /// SyncLightbarPreview drives color on the brush and intensity on
-        /// the group exactly as it drove the old hand-drawn arc. Bitmaps
-        /// load once per family into static fields (EmbeddedBitmaps,
-        /// the g.resources idiom shared with ControllerModel2DView).</summary>
-        private void BuildLightbarPreview(bool isDs4)
+        /// the group exactly as it drove the old hand-drawn arc.</summary>
+        private void BuildLightbarPreview(LightbarArt art)
         {
             if (LightbarPreviewHost == null) return;
 
-            if (isDs4)
-            {
-                _lightbarDs4Base ??= EmbeddedBitmaps.Load(Models2D.DS4Layout.BasePath);
-                _lightbarDs4FrontMask ??= EmbeddedBitmaps.Load("2DModels/DS4/DS4_Lightbar_Front.png");
-                _lightbarDs4RearMask ??= EmbeddedBitmaps.Load("2DModels/DS4/DS4_Lightbar_Rear.png");
-            }
-            else
-            {
-                _lightbarDs5Base ??= EmbeddedBitmaps.Load(Models2D.DualSenseLayout.BasePath);
-                _lightbarDs5Mask ??= EmbeddedBitmaps.Load("2DModels/DualSense/DualSense_Lightbar.png");
-            }
-
-            double baseW = isDs4 ? Models2D.DS4Layout.BaseWidth : Models2D.DualSenseLayout.BaseWidth;
-            double baseH = isDs4 ? Models2D.DS4Layout.BaseHeight : Models2D.DualSenseLayout.BaseHeight;
-
-            var scene = new Canvas { Width = baseW, Height = baseH };
+            var scene = new Canvas { Width = art.Width, Height = art.Height };
             var baseImg = new PadForge.Controls.DecorativeImage
             {
-                Source = isDs4 ? _lightbarDs4Base : _lightbarDs5Base,
-                Width = baseW,
-                Height = baseH,
+                Source = EmbeddedBitmaps.Load(art.BasePath),
+                Width = art.Width,
+                Height = art.Height,
                 Stretch = Stretch.Fill,
             };
             Canvas.SetLeft(baseImg, 0);
             Canvas.SetTop(baseImg, 0);
             Panel.SetZIndex(baseImg, 1);
             scene.Children.Add(baseImg);
-            AddLightbarRestParts(scene, isDs4);
+            AddLightbarRestParts(scene, art);
 
             // Seed fill: the cold Off blue, frozen. SyncLightbarPreview
             // replaces it on the first pass right after this build.
@@ -5460,7 +5461,7 @@ namespace PadForge.Views
             _lightbarFill = seed;
 
             // Bloom radius is in native-canvas units under the Viewbox, so
-            // it shrinks with the art (the 1467-wide canvas shows at 260).
+            // it shrinks with the art (the 1560-wide canvas shows at 260).
             // The old arc used 14 at 180 wide shown 1:1; a straight ratio
             // match would be ~114 here, an oversized blur kernel for a
             // strip that no longer needs the halo to carry its shape. 48
@@ -5475,13 +5476,7 @@ namespace PadForge.Views
             };
             _lightbarLitGroup = new Canvas { Effect = _lightbarBloom };
 
-            _lightbarRects = isDs4
-                ? new[]
-                {
-                    MakeLitRect(_lightbarDs4FrontMask, 510, 228, 446, 5),
-                    MakeLitRect(_lightbarDs4RearMask, 495, 111, 474, 28),
-                }
-                : new[] { MakeLitRect(_lightbarDs5Mask, 411, 189, 647, 293) };
+            _lightbarRects = Array.ConvertAll(art.Strips, strip => MakeLitRect(art.Load(strip.Mask), strip.X, strip.Y, strip.W, strip.H));
             foreach (var rect in _lightbarRects)
                 _lightbarLitGroup.Children.Add(rect);
             Panel.SetZIndex(_lightbarLitGroup, 3);
@@ -5489,7 +5484,7 @@ namespace PadForge.Views
 
             LightbarPreviewHost.Children.Clear();
             LightbarPreviewHost.Children.Add(scene);
-            _lightbarBuiltFamilyIsDs4 = isDs4;
+            _lightbarBuiltFor = art;
         }
 
         /// <summary>Adds the parts of the controller the base art leaves out,
@@ -5499,11 +5494,9 @@ namespace PadForge.Views
         /// lower edge) and the stick caps in front of it (z 2). They stay
         /// still: this picture shows the lightbar, not the input. The lit
         /// strips go above them all.</summary>
-        internal static void AddLightbarRestParts(Canvas scene, bool isDs4)
+        internal static void AddLightbarRestParts(Canvas scene, LightbarArt art)
         {
-            var overlays = isDs4 ? Models2D.DS4Layout.Overlays : Models2D.DualSenseLayout.Overlays;
-            string folder = isDs4 ? "DS4" : "DualSense";
-            foreach (var ov in overlays)
+            foreach (var ov in art.Overlays)
             {
                 if (ov.ElementType is not (Models2D.OverlayElementType.TriggerBase or Models2D.OverlayElementType.StickRing))
                     continue;
@@ -5511,7 +5504,7 @@ namespace PadForge.Views
                 // the strips and the 2D view use.
                 var part = new PadForge.Controls.DecorativeImage
                 {
-                    Source = EmbeddedBitmaps.Load($"2DModels/{folder}/{ov.ImageFile}"),
+                    Source = art.Load(ov.ImageFile),
                     Width = ov.Width,
                     Height = ov.Height,
                     Stretch = Stretch.Fill,

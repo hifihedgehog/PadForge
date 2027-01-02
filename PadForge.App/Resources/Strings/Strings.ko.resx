@@ -675,7 +675,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>스페셜 에디션</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>내 색상 배리에이션</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>기본</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D 보기 전용</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>색상 배리에이션 아님</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>최신 버전의 PadForge 필요</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>지금은 “{0}” 색상 배리에이션을 표시할 수 없습니다.</value></data>
@@ -5705,7 +5704,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
     <value>3D 컨트롤러 모델(Xbox 360, Steam Deck)과 3D 보기의 모델 및 애니메이션 코드. CasperH2O, Lesueur Benjamin, trippyone 제작. Steam Deck 리포트와 햅틱 디코딩, Steam Controller (2015) 전원 끄기 리포트, 감시하는 휴대용 PC 데몬 목록, 업데이트 확인 주기, 그리고 숨긴 USB 컨트롤러를 다시 연결해 먼저 열어 둔 프로그램에서 떼어 내는 허브 포트 재시작(500 ms 간격)의 참조 자료이기도 합니다.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D 컨트롤러 도식(Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense). 제작: AL2009man.</value>
+    <value>2D 컨트롤러 도식(Xbox 360, Xbox Series, DualSense). 제작: AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch 채팅 행의 명령 문법과 차례 규칙을 C#으로 이식했고, 웹 컨트롤러의 WLG 마감도 제작했습니다. 제작: Yuriy(KLAVIATURKIN).</value></data>

@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Runtime.CompilerServices;
-using System.Text.Json;
 using System.Threading;
 using System.Windows;
 using System.Windows.Automation;
@@ -176,6 +175,7 @@ namespace PadForge.Tests
                 // Typing on the closed picker goes to a word of the name.
                 bench.Menu.Type("f");
                 bench.Menu.Type("e");
+                bench.Menu.Type("t");
                 Assert.Equal("BobaFett", bench.Pad.GetModelAppearance("XboxSeries"));
             }, "the colorway picking test timed out");
         }
@@ -432,44 +432,83 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>The picture beside a line shows a controller that has the
-        /// colorway in the 3D view, which the Edge has not for the colors
-        /// only the DualSense came in. A controller's own look is always
-        /// shown on that controller.</summary>
+        /// <summary>The pictures in a view's list show what that view draws:
+        /// the 2D view's its art, and the 3D view's its model. A colorway has
+        /// one of each, also where the model and the art have one
+        /// name.</summary>
         [Theory]
         [InlineData("DualSense")]
-        [InlineData("DS4")]
-        [InlineData("XBOXSERIES")]
         [InlineData("XBOXONE")]
-        [InlineData("XBOX360")]
+        [InlineData("XBOXSERIES")]
         [InlineData("DUALSENSEEDGE")]
-        public void APictureInThe2DListShowsAControllerThatHasTheColorway(string folder)
+        public void TheListsPicturesShowWhatTheViewBesideItDraws(string folder)
         {
             With((_, dispatcher) =>
             {
-                var draw = ColorwayPictures.Draw;
-                var on = new Dictionary<string, string>();
+                var (draw, drawFlat) = (ColorwayPictures.Draw, ColorwayPictures.DrawFlat);
+                var drawn = new List<(string What, string Id)>();
+                Func<string, string, BitmapSource> Drawing(string kind) => (what, id) =>
+                {
+                    lock (drawn) drawn.Add((kind + what, id));
+                    return ShellPictures.Read(ColorwayTests.Picture());
+                };
                 try
                 {
                     ColorwayPictures.Forget();
-                    ColorwayPictures.Draw = (controller, id) =>
+                    (ColorwayPictures.Draw, ColorwayPictures.DrawFlat) = (Drawing("the model of "), Drawing("the art of "));
+                    string family = ColorwayChoices.FamilyOf(folder);
+                    void Shows(List<ColorwayChoice> list, string art, string what)
                     {
-                        lock (on) on[id] = controller;
-                        return ShellPictures.Read(ColorwayTests.Picture());
-                    };
-                    string family = Controller2DColorways.For(folder).FamilyKey;
-                    var list = ColorwayChoices.For2D(family, folder, null);
-                    ColorwayPictures.Fill(family, list, () => 0, dispatcher, CancellationToken.None);
-                    Until(dispatcher, () => list.All(c => c.Picture != null), "the pictures did not come");
-                    Assert.Equal(family, on[Assert.Single(list, c => c.IsOwn).Id]);
-                    Assert.All(list.Where(c => !c.IsOwn), c => Assert.Contains(c.Id, ControllerModelBase.Appearances(on[c.Id]).Ids));
+                        for (int opened = 0; opened < 2; opened++)
+                        {
+                            ColorwayPictures.Fill(family, list, () => 0, dispatcher, CancellationToken.None, art);
+                            Until(dispatcher, () => list.All(c => c.Picture != null), "the pictures did not come");
+                        }
+                        Assert.Equal(list.Select(c => (what, c.Id)).OrderBy(d => d.Id, StringComparer.Ordinal), drawn.OrderBy(d => d.Id, StringComparer.Ordinal));
+                        drawn.Clear();
+                    }
+                    Shows(ColorwayChoices.For2D(family, folder), folder, "the art of " + folder);
+                    Shows(ColorwayChoices.For(family), null, "the model of " + family);
                 }
                 finally
                 {
-                    ColorwayPictures.Draw = draw;
+                    (ColorwayPictures.Draw, ColorwayPictures.DrawFlat) = (draw, drawFlat);
                     ColorwayPictures.Forget();
                 }
-            }, "the 2D list's pictures test timed out");
+            }, "the lists' pictures test timed out");
+        }
+
+        /// <summary>A small picture of the art shows the whole controller in
+        /// the room it has, and each colorway in its own colors. Its edges
+        /// are soft: the art is made larger and then shrunk.</summary>
+        [Fact]
+        public void ASmallPictureOfTheArtShowsTheWholeControllerInItsColorway()
+        {
+            With((folder, _) =>
+            {
+                string red = FlatFile(folder, "Red", Colors.Red);
+                byte[] Made(string art, string id, out int width, out int height)
+                {
+                    var picture = SmallArt.Of(art, id, 120, 80);
+                    Assert.Equal((true, PixelFormats.Pbgra32), (picture.IsFrozen, picture.Format));
+                    (width, height) = (picture.PixelWidth, picture.PixelHeight);
+                    Assert.True(Math.Abs(width - 120) <= 1 && height <= 80 || Math.Abs(height - 80) <= 1 && width <= 120, $"{art} is {width} by {height}");
+                    var pixels = new byte[width * 4 * height];
+                    picture.CopyPixels(pixels, width * 4, 0);
+                    // The controller goes from edge to edge.
+                    var at = StagePictures.Drawn(pixels, width, height);
+                    Assert.True(at.X <= 1 && at.Y <= 1 && at.X + at.Width >= width - 1 && at.Y + at.Height >= height - 1, $"{art} lies at {at} in {width} by {height}");
+                    return pixels;
+                }
+                byte[] plain = Made(FlatFolder, null, out int across, out int down), dyed = Made(FlatFolder, red, out int acrossToo, out int downToo);
+                Assert.Equal((across, down), (acrossToo, downToo));
+                int Reds(byte[] pixels) => Enumerable.Range(0, pixels.Length / 4).Count(i => pixels[i * 4 + 2] > 160 && pixels[i * 4] < 90);
+                Assert.True(Reds(plain) == 0 && Reds(dyed) > dyed.Length / 4 / 4, $"{Reds(dyed)} of {dyed.Length / 4} pixels are red, and {Reds(plain)} of the plain one");
+                int Soft(byte[] pixels) => Enumerable.Range(0, pixels.Length / 4).Count(i => pixels[i * 4 + 3] is > 20 and < 235);
+                Assert.True(Soft(dyed) > across, $"the outline has {Soft(dyed)} soft pixels");
+                // Every controller's art has one.
+                Assert.All(ColorwayTests.Folders, art => Made(art, null, out int _, out int _));
+            }, "the small art test timed out");
         }
 
         /// <summary>A picker that can say it was opened or closed without
@@ -656,10 +695,11 @@ namespace PadForge.Tests
         }
 
         /// <summary>The two Switch Pro Controllers have a list each, in the
-        /// 3D view and in the 2D view. It names the controller's own look,
-        /// tells its story and shows its model. The first one's list told the
-        /// Switch 2 Pro Controller's story beside that one's picture as long
-        /// as it was drawn with that one's model.</summary>
+        /// 3D view and in the 2D view. It names the controller's own look and
+        /// every design, tells the look's story and shows the controller as
+        /// the view does. The first one's list told the Switch 2 Pro
+        /// Controller's story beside that one's picture as long as it was
+        /// drawn with that one's model.</summary>
         [Theory]
         [InlineData("switch-pro", "SwitchPro", typeof(ControllerModelSwitchPro), false)]
         [InlineData("switch-pro", "SwitchPro", typeof(ControllerModelSwitchPro), true)]
@@ -685,18 +725,18 @@ namespace PadForge.Tests
                     view = solid;
                 }
                 var menu = (ColorwayMenu)view.FindName("Colorways");
-                Assert.Equal(family, menu.Family);
+                string folder = flat ? family.ToUpperInvariant() : null;
+                Assert.Equal((family, folder), (menu.Family, menu.Folder));
                 var own = menu.Choices[0];
                 Assert.Equal((true, S.Colorway_Standard), (own.IsOwn, own.Name));
-                // The flat picture has its own look alone, and the model has every design.
-                Assert.Equal(flat ? Array.Empty<string>() : ShellCatalog.For(family).Select(s => s.Id).OrderBy(id => id, StringComparer.Ordinal).ToArray(),
-                    menu.Choices.Skip(1).Select(c => c.Id).OrderBy(id => id, StringComparer.Ordinal).ToArray());
+                Assert.Equal(ShellCatalog.For(family).Select(s => s.Id).OrderBy(id => id, StringComparer.Ordinal),
+                    menu.Choices.Skip(1).Select(c => c.Id).OrderBy(id => id, StringComparer.Ordinal));
                 string story = Strings.Get("ColorwayStory_" + family + "_Standard");
                 Assert.DoesNotContain("ColorwayStory_", story);
                 Assert.Equal(story, own.Tip);
 
-                var draw = ColorwayPictures.Draw;
-                Type shown = null;
+                var (draw, drawFlat) = (ColorwayPictures.Draw, ColorwayPictures.DrawFlat);
+                object shown = null;
                 try
                 {
                     ColorwayPictures.Forget();
@@ -705,13 +745,18 @@ namespace PadForge.Tests
                         using (var worn = ControllerModelBase.Create(controller, id, extraControls: true)) shown = worn.GetType();
                         return ShellPictures.Read(ColorwayTests.Picture());
                     };
-                    ColorwayPictures.Fill(menu.Family, menu.Choices, () => 0, dispatcher, CancellationToken.None);
+                    ColorwayPictures.DrawFlat = (art, id) =>
+                    {
+                        shown = art;
+                        return ShellPictures.Read(ColorwayTests.Picture());
+                    };
+                    ColorwayPictures.Fill(menu.Family, menu.Choices, () => 0, dispatcher, CancellationToken.None, menu.Folder);
                     Until(dispatcher, () => own.Picture != null, "the picture did not come");
-                    Assert.Equal(model, shown);
+                    Assert.Equal(flat ? (object)folder : model, shown);
                 }
                 finally
                 {
-                    ColorwayPictures.Draw = draw;
+                    (ColorwayPictures.Draw, ColorwayPictures.DrawFlat) = (draw, drawFlat);
                     ColorwayPictures.Forget();
                 }
             }, "the list of the two Switch Pro Controllers timed out");
@@ -754,94 +799,258 @@ namespace PadForge.Tests
             }, "the colorway reset test timed out");
         }
 
-        [Fact]
-        public void The2DViewNamesAColorwayItCannotDraw()
+        /// <summary>The two Xbox controllers share the colorway of a slot, and
+        /// the 2D view draws either in it: one of PadForge's or one of the
+        /// user's files. Where the slot has the blue or the red of the Series
+        /// controller, the Xbox One S controller is drawn in its own. Nothing
+        /// under the picker says otherwise, the colorway can be copied as in
+        /// the 3D view, and the slot keeps what it stores.</summary>
+        [Theory]
+        [InlineData("xbox-one-s", "Blue", "Blue")]
+        [InlineData("xbox-one-s", "Red", "Red")]
+        [InlineData("xbox-one-s", "ShockBlue", "Blue")]
+        [InlineData("xbox-one-s", "PulseRed", "Red")]
+        [InlineData("xbox-one-s", null, "Mine")]
+        [InlineData("xbox-series-xs", "Blue", "Blue")]
+        [InlineData("xbox-series-xs", null, "Mine")]
+        public void The2DViewDrawsAnXboxControllerInTheSlotsColorway(string preset, string stored, string name)
         {
             With((folder, dispatcher) =>
             {
-                string mine = UserShells.Register(ColorwayTests.Write(folder, "mine.pfshell", ColorwayTests.Mine("Mine")), out _).Id;
-                var pad = new PadViewModel(0) { OutputType = VirtualControllerType.Xbox, ProfileId = "xbox-series-xs" };
-                pad.SetModelAppearance("XboxSeries", mine);
+                stored ??= UserShells.Register(ColorwayTests.Write(folder, "mine.pfshell", ColorwayTests.Mine("Mine")), out _).Id;
+                var pad = new PadViewModel(0) { OutputType = VirtualControllerType.Xbox, ProfileId = preset };
+                pad.SetModelAppearance("XboxSeries", stored);
                 var view = new ControllerModel2DView();
                 view.Bind(pad);
                 var picked = (ColorwayChoice)((ComboBox)view.FindName("AppearancePicker")).SelectedItem;
-                Assert.Equal(("Mine", S.Colorway_In3DOnly), (picked.Name, picked.Note));
-                Assert.Equal(S.Colorway_In3DOnly, ((TextBlock)view.FindName("ColorwayNote")).Text);
-                Assert.Equal(mine, pad.GetModelAppearance("XboxSeries"));
-            }, "the 2D colorway test timed out");
-        }
-
-        /// <summary>The Xbox One controller in the blue or the red the 3D
-        /// view paints is drawn in those of its 2D art. Nothing under the
-        /// picker says otherwise, the colorway can be copied as in the 3D
-        /// view, and the slot keeps what it stores.</summary>
-        [Theory]
-        [InlineData("Blue", "ShockBlue")]
-        [InlineData("Red", "PulseRed")]
-        public void The2DViewDrawsTheXboxOnesBlueAndRed(string chosen, string drawn)
-        {
-            With((_, _) =>
-            {
-                var pad = new PadViewModel(0) { OutputType = VirtualControllerType.Xbox, ProfileId = "xbox-one-s" };
-                pad.SetModelAppearance("XboxSeries", chosen);
-                var view = new ControllerModel2DView();
-                view.Bind(pad);
-                var art = EmbeddedBitmaps.Load("2DModels/XBOXONE/XB1_S_base_" + drawn + ".png");
+                Assert.Equal((name, (string)null), (picked.Name, picked.Note));
+                Assert.Equal(Visibility.Collapsed, ((TextBlock)view.FindName("ColorwayNote")).Visibility);
+                Until(dispatcher, () => FlatIdle(view), "the colorway is still being made");
+                string path = preset == "xbox-one-s" ? XboxOneSLayout.BasePath : XboxSeriesXLayout.BasePath;
+                var art = FlatPicture.Of(StagePictures.FolderOf(path), System.IO.Path.GetFileName(path), "XboxSeries", picked.Id);
                 Assert.NotNull(art);
                 Assert.Contains(((Canvas)view.FindName("ModelCanvas")).Children.OfType<Image>(), i => ReferenceEquals(i.Source, art));
-                var picked = (ColorwayChoice)((ComboBox)view.FindName("AppearancePicker")).SelectedItem;
-                Assert.Equal((chosen, (string)null), (picked.Name, picked.Note));
-                Assert.Equal(Visibility.Collapsed, ((TextBlock)view.FindName("ColorwayNote")).Visibility);
                 var colorways = (ColorwayMenu)view.FindName("Colorways");
                 var menu = (ContextMenu)colorways.FindName("Menu");
                 menu.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent, menu));
                 Assert.True(((MenuItem)colorways.FindName("SaveCopyItem")).IsEnabled);
-                Assert.Equal(chosen, pad.GetModelAppearance("XboxSeries"));
-            }, "the 2D blue and red test timed out");
+                Assert.Equal(stored, pad.GetModelAppearance("XboxSeries"));
+            }, "the 2D view's Xbox colorway test timed out");
+        }
+
+        private const string FlatFolder = "SWITCH2PRO", FlatFamily = "Switch2Pro";
+
+        private static PadViewModel FlatPad() => new(0) { OutputType = VirtualControllerType.Nintendo, ProfileId = "switch2-pro" };
+
+        /// <summary>One of the user's files for the controller whose 2D art is
+        /// put together in every colorway.</summary>
+        private static string FlatFile(string folder, string name, Color shell)
+        {
+            var mine = ColorwayTests.Mine(name, FlatFamily);
+            mine.Colors = new Dictionary<string, Color>(StringComparer.OrdinalIgnoreCase) { ["shell"] = shell, ["buttons"] = Colors.Gold };
+            return UserShells.Register(ColorwayTests.Write(folder, name + ".pfshell", mine), out _).Id;
+        }
+
+        /// <summary>The 2D view puts the controller together in the colorway
+        /// beside the picture that stands, and then changes the pictures
+        /// alone. Of the colorways one goes through quickly the last one
+        /// comes, and nothing else shows on the way: neither the plain
+        /// controller nor a colorway that was left again.</summary>
+        [Fact]
+        public void The2DViewPutsAColorwayTogether_AndThePictureStandsUntilThen()
+        {
+            With((folder, dispatcher) =>
+            {
+                string red = FlatFile(folder, "Red", Colors.Red), green = FlatFile(folder, "Green", Colors.Green), blue = FlatFile(folder, "Blue", Colors.Blue);
+                string file = System.IO.Path.GetFileName(Switch2ProLayout.BasePath);
+                var plain = EmbeddedBitmaps.Load(Switch2ProLayout.BasePath);
+                var pad = FlatPad();
+                var view = new ControllerModel2DView();
+                view.Bind(pad);
+                var canvas = (Canvas)view.FindName("ModelCanvas");
+                var controller = canvas.Children.OfType<Image>().Single(i => ReferenceEquals(i.Source, plain));
+                var parts = canvas.Children.Cast<UIElement>().ToList();
+                var shown = new List<ImageSource>();
+                System.ComponentModel.DependencyPropertyDescriptor.FromProperty(Image.SourceProperty, typeof(Image))
+                    .AddValueChanged(controller, (_, _) => shown.Add(controller.Source));
+                BitmapSource In(string id) => FlatPicture.Of(FlatFolder, file, FlatFamily, id);
+                void Pick(string id) => pad.SetModelAppearance(FlatFamily, id);
+
+                Pick(red);
+                Assert.Same(plain, controller.Source);
+                Until(dispatcher, () => !ReferenceEquals(controller.Source, plain), "the red one did not come");
+                Assert.Same(In(red), controller.Source);
+                // Every part that has a colorway's color is there in it, and
+                // the canvas is the one it was.
+                Assert.Equal(parts, canvas.Children.Cast<UIElement>());
+                foreach (string part in new[] { "NSwitch2Pro_LeftThumbRing.png", "NSwitch2Pro_RightThumbRing.png", "NSwitch2Pro_LeftTriggerBase.png", "NSwitch2Pro_RightTriggerBase.png" })
+                {
+                    Assert.DoesNotContain(canvas.Children.OfType<Image>(), i => ReferenceEquals(i.Source, EmbeddedBitmaps.Load("2DModels/SWITCH2PRO/" + part)));
+                    Assert.Contains(canvas.Children.OfType<Image>(), i => ReferenceEquals(i.Source, FlatPicture.Of(FlatFolder, part, FlatFamily, red)));
+                }
+
+                foreach (string id in new[] { green, red, green, blue }) Pick(id);
+                Assert.Same(In(red), controller.Source);
+                Until(dispatcher, () => ReferenceEquals(controller.Source, In(blue)), "the blue one did not come");
+                Assert.Equal(new[] { In(red), In(blue) }, shown);
+
+                // Left again before it came, and back to the plain controller.
+                Pick(green);
+                Pick(blue);
+                Until(dispatcher, () => FlatIdle(view), "the green one is still being made");
+                Assert.Same(In(blue), controller.Source);
+                Pick(green);
+                Pick(null);
+                Assert.Same(plain, controller.Source);
+                Until(dispatcher, () => FlatIdle(view), "the green one is still being made");
+                Assert.Same(plain, controller.Source);
+
+                // The user saves the file again.
+                Pick(red);
+                Until(dispatcher, () => ReferenceEquals(controller.Source, In(red)), "the red one did not come back");
+                var old = controller.Source;
+                FlatFile(folder, "Red", Colors.Maroon);
+                view.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent, view));
+                Until(dispatcher, () => !ReferenceEquals(controller.Source, old), "the file's new color did not come");
+                Assert.Same(In(red), controller.Source);
+                view.RaiseEvent(new RoutedEventArgs(FrameworkElement.UnloadedEvent, view));
+            }, "the 2D view's colorway test timed out");
+        }
+
+        private static bool FlatIdle(ControllerModel2DView view)
+            => !(bool)typeof(ControllerModel2DView).GetField("_isMaking", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(view);
+
+        /// <summary>A view that comes to a controller in a colorway somebody
+        /// shows already has it at once, and one that was given to another
+        /// controller meanwhile keeps that one.</summary>
+        [Fact]
+        public void The2DViewHasAColorwayThatStandsAtOnce_AndDropsOneItNoLongerWants()
+        {
+            With((folder, dispatcher) =>
+            {
+                string red = FlatFile(folder, "Red", Colors.Red), green = FlatFile(folder, "Green", Colors.Green);
+                string file = System.IO.Path.GetFileName(Switch2ProLayout.BasePath);
+                var held = FlatPicture.Prepare(FlatFolder, FlatFamily, red).Result;
+                Assert.Equal(5, held.Count);
+                var pad = FlatPad();
+                pad.SetModelAppearance(FlatFamily, red);
+                var view = new ControllerModel2DView();
+                view.Bind(pad);
+                var canvas = (Canvas)view.FindName("ModelCanvas");
+                Assert.Contains(canvas.Children.OfType<Image>(), i => ReferenceEquals(i.Source, held[file]));
+
+                pad.SetModelAppearance(FlatFamily, green);
+                view.Bind(new PadViewModel(1) { OutputType = VirtualControllerType.Xbox, ProfileId = "xbox-one-s" });
+                var other = canvas.Children.OfType<Image>().Select(i => i.Source).ToList();
+                Until(dispatcher, () => FlatIdle(view), "the green one is still being made");
+                Assert.Equal(other, canvas.Children.OfType<Image>().Select(i => i.Source));
+                GC.KeepAlive(held);
+            }, "the 2D view's standing colorway test timed out");
+        }
+
+        /// <summary>The 2D view offers what the 3D view offers, the user's
+        /// files among it.</summary>
+        [Fact]
+        public void The2DListIsThe3DViews()
+        {
+            With((folder, _) =>
+            {
+                string red = FlatFile(folder, "Red", Colors.Red);
+                File.WriteAllText(System.IO.Path.Combine(folder, "broken.pfshell"), "no shell");
+                var flat = ColorwayChoices.For2D(FlatFamily, FlatFolder);
+                Assert.Equal(ColorwayChoices.For(FlatFamily).Select(c => (c.Id, c.Name, c.Group, c.Note, c.Tip, c.IsOwn)),
+                    flat.Select(c => (c.Id, c.Name, c.Group, c.Note, c.Tip, c.IsOwn)));
+                Assert.Equal(new[] { red }, flat.Where(c => c.IsOwn).Select(c => c.Id));
+                Assert.DoesNotContain(flat, c => c.HasNote);
+
+                var pad = FlatPad();
+                pad.SetModelAppearance(FlatFamily, red);
+                var view = new ControllerModel2DView();
+                view.Bind(pad);
+                Assert.Equal(red, ((ColorwayChoice)((ComboBox)view.FindName("AppearancePicker")).SelectedItem).Id);
+                Assert.Equal(Visibility.Collapsed, ((TextBlock)view.FindName("ColorwayNote")).Visibility);
+            }, "the 2D list test timed out");
+        }
+
+        /// <summary>A Home card's 2D art is put together in the colorway on a
+        /// worker, its body and its sticks and triggers, and is made again
+        /// once the user's file changed.</summary>
+        [Fact]
+        public void ACardsArtIsPutTogetherInTheColorway()
+        {
+            With((folder, dispatcher) =>
+            {
+                string red = FlatFile(folder, "Red", Colors.Red);
+                string Path(Func<string, string> finishOf) => StagePictures.PathFor("switch2-pro", VirtualControllerType.Nintendo, finishOf);
+                string asked = null, path = Path(family => { asked = family; return red; });
+                Assert.Equal((FlatFamily, Switch2ProLayout.BasePath + "?" + red), (asked, path));
+                foreach (string none in new[] { null, string.Empty, "Standard", "NoSuchLook", "file:away" }) Assert.Equal(Switch2ProLayout.BasePath, Path(_ => none));
+                Assert.True(StagePictures.IsArtReady(Switch2ProLayout.BasePath));
+                Assert.False(StagePictures.IsArtReady(path));
+
+                int made = 0;
+                void Make()
+                {
+                    int before = made;
+                    StagePictures.MakeArtOnAWorker(path, dispatcher, () => made++);
+                    Until(dispatcher, () => made > before, "the card's art did not come");
+                }
+                Make();
+                Assert.True(StagePictures.IsArtReady(path));
+                LiveArt plain = StagePictures.LiveArtFor(Switch2ProLayout.BasePath), art = StagePictures.LiveArtFor(path);
+                Assert.Same(art.Still, StagePictures.Color(path));
+                Assert.Equal((plain.Cut, plain.Width, plain.Height), (art.Cut, art.Width, art.Height));
+                // The body, the two sticks and the two triggers at rest.
+                Assert.Equal(5, plain.Layers.Zip(art.Layers).Count(pair => !Same(pair.First.Picture, pair.Second.Picture)));
+
+                // What the window does when a file changed.
+                StagePictures.ForgetUserShells();
+                Assert.False(StagePictures.IsArtReady(path));
+                Assert.True(StagePictures.IsArtReady(Switch2ProLayout.BasePath));
+                FlatFile(folder, "Red", Colors.Maroon);
+                Make();
+                Assert.False(Same(art.Still, (BitmapSource)StagePictures.Color(path)));
+                StagePictures.ForgetUserShells();
+            }, "the card's colorway test timed out");
+
+            static bool Same(BitmapSource one, BitmapSource other)
+            {
+                byte[] Pixels(BitmapSource picture)
+                {
+                    var pixels = new byte[picture.PixelWidth * picture.PixelHeight * 4];
+                    picture.CopyPixels(pixels, picture.PixelWidth * 4, 0);
+                    return pixels;
+                }
+                return Pixels(one).AsSpan().SequenceEqual(Pixels(other));
+            }
         }
 
         /// <summary>The page that shows a controller in a broadcast draws each
-        /// colorway as the 2D view does, the controller and what lies on it.
-        /// WLG is a finish of the web pages alone, with a picture of its own
-        /// for each part.</summary>
+        /// colorway as the 2D view does: every picture of it that changes with
+        /// the colorway is put together in it.</summary>
         [Fact]
-        public void ThePicturePageDrawsEachColorwayAsThe2DViewDoes()
+        public async System.Threading.Tasks.Task ThePicturePageDrawsEachColorwayAsThe2DViewDoes()
         {
-            using var run = WebControllerPlainHttpTests.LoopbackRun.Start(localOnly: true);
-            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
-            // The server of a test is made without its pictures.
-            const System.Reflection.BindingFlags hidden = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Instance;
-            var server = typeof(PadForge.Services.WebControllerServer);
-            try
-            {
-                PageRenderDump.SetResourceAssembly(typeof(App).Assembly);
-                server.GetField("_imageCache", hidden).SetValue(run.Server, server.GetMethod("LoadImageCache", hidden).Invoke(null, null));
-            }
-            finally { PageRenderDump.SetResourceAssembly(null); }
-            foreach (string type in new[] { "dualsense", "xbox360", "xboxseries" }) Assert.All(Art(type, "WLG").Where(image => image.EndsWith(".png")), image => Assert.EndsWith("_WLG.png", image));
-
+            using var site = new WebColorwayTests.Site();
             var other = new List<string>();
-            foreach (string folder in new[] { "DualSense", "DUALSENSEEDGE", "DS4", "XBOX360", "XBOXONE", "XBOXSERIES" })
+            foreach (var (type, folder) in PhoneHomePageTests.Layouts())
             {
-                string type = PadForge.Services.InputService.WebLayoutFor(folder), path = "2DModels/" + folder + "/";
-                var plain = Art(type, string.Empty).Skip(1).Select(image => image[path.Length..]).ToList();
-                Assert.NotEmpty(plain);
-                foreach (var colorway in Controller2DColorways.For(folder).Set)
+                Assert.Equal(type, PadForge.Services.InputService.WebLayoutFor(folder));
+                string path = "2DModels/" + folder + "/";
+                string family = ColorwayChoices.FamilyOf(folder);
+                if (folder == "SWITCH2PRO") site.Add("Mine", Colors.Red);
+                // The pictures of a layout without the mark their addresses carry.
+                async System.Threading.Tasks.Task<string[]> Art(string finish)
+                    => (await site.Art(type, finish)).Select(address => System.Text.RegularExpressions.Regex.Replace(address, "[?&]v=[0-9a-f]+$", string.Empty)).ToArray();
+                string[] plain = await Art(null);
+                foreach (var colorway in ColorwayChoices.For2D(family, folder))
                 {
-                    var wanted = plain.Select(file => path + (colorway.Overrides.TryGetValue(file, out var own) ? own : file)).Prepend(path + colorway.BaseFile);
-                    if (!Art(type, colorway.Id).SequenceEqual(wanted)) other.Add(folder + " in " + colorway.Id);
+                    string finish = PadForge.Services.WebControllerServer.PageIdOf(colorway.Id);
+                    string Drawn(string address) => !colorway.IsOwn && FlatPicture.Has(folder, address[path.Length..]) ? address + "?finish=" + finish : address;
+                    if (!(await Art(finish)).SequenceEqual(plain.Select(Drawn))) other.Add(folder + " in " + finish);
                 }
             }
             Assert.True(other.Count == 0, "the page draws other art than the 2D view: " + string.Join(", ", other));
-
-            // The pictures of a layout: the controller, then what lies on it.
-            string[] Art(string type, string finish)
-            {
-                using var answer = http.Send(new HttpRequestMessage(HttpMethod.Get, $"http://127.0.0.1:{run.MainPort}/api/layout?type={type}&finish={finish}"));
-                var layout = JsonSerializer.Deserialize<JsonElement>(answer.Content.ReadAsStream());
-                return layout.GetProperty("overlays").EnumerateArray().Select(o => o.GetProperty("image").GetString())
-                    .Prepend(layout.GetProperty("basePath").GetString()).ToArray();
-            }
         }
 
         /// <summary>The line of text under the picker takes room at one edge
@@ -855,7 +1064,9 @@ namespace PadForge.Tests
         {
             With((folder, dispatcher) =>
             {
-                string mine = UserShells.Register(ColorwayTests.Write(folder, "mine.pfshell", ColorwayTests.Mine("Mine")), out _).Id;
+                // The line says that the file of the slot's colorway is gone.
+                string gone = System.IO.Path.Combine(folder, "gone.pfshell");
+                UserShells.LoadRegistry(new[] { new UserShells.Entry("Gone", "XboxSeries", gone) });
                 var pad = new PadViewModel(0) { OutputType = VirtualControllerType.Xbox, ProfileId = "xbox-series-xs" };
                 foreach (var row in pad.Mappings) row.SourceDescriptor = "Button 1";
                 var view = new ControllerModel2DView { FlowDirection = direction };
@@ -881,7 +1092,7 @@ namespace PadForge.Tests
                 var others = Labels(atTheLine: false);
                 Assert.True(others.Count > 3 && others[0].Top >= bottom, "the labels at the other edge stand wrong");
                 Assert.True(before >= bottom, $"a label at {before} stands over the corner that ends at {bottom}");
-                pad.SetModelAppearance("XboxSeries", mine);
+                pad.SetModelAppearance("XboxSeries", ShellCatalog.FilePrefix + gone);
                 Lay();
                 Assert.Equal(Visibility.Visible, ((TextBlock)view.FindName("ColorwayNote")).Visibility);
                 double lower = At(corner).Bottom;

@@ -31,23 +31,14 @@ namespace PadForge.Common
     {
         /// <summary>The art's path for a preset of a type, or empty when the
         /// type has no picture. <paramref name="finishOf"/> answers the
-        /// finish chosen for a family of art, or null for none.</summary>
+        /// finish chosen for a family of art, or null for none. The path has
+        /// the finish in it (<see cref="Shells.FlatPicture.PathIn"/>).</summary>
         internal static string PathFor(string profileId, VirtualControllerType type, Func<string, string> finishOf)
         {
             if (!HasBody(profileId, type)) return string.Empty;
             var (folder, _) = HMaestroProfileCatalog.ResolveAssetFolders(profileId, type);
-
-            var (family, set) = Controller2DColorways.For(folder);
-            if (set == null || set.Length == 0) return BasePath(folder);
-            var chosen = set[0];
-            string wanted = family != null ? Shells.ColorwayChoices.DrawnId(folder, finishOf?.Invoke(family)) : null;
-            if (wanted != null)
-                foreach (var finish in set)
-                    if (finish.Id == wanted) { chosen = finish; break; }
-            return s_paths.GetOrAdd((folder, chosen.BaseFile), static key => "2DModels/" + key.Item1 + "/" + key.Item2);
+            return Shells.FlatPicture.PathIn(BasePath(folder), finishOf?.Invoke(Shells.ColorwayChoices.FamilyOf(folder)));
         }
-
-        private static readonly ConcurrentDictionary<(string, string), string> s_paths = new();
 
         /// <summary>A controller's other ids: the same pad on another link
         /// or through its own dongle, each with the preset whose body is
@@ -110,15 +101,6 @@ namespace PadForge.Common
                 if (own) return (folder, family);
             }
             return (null, null);
-        }
-
-        /// <summary>The 2D art of a folder in its first finish.</summary>
-        internal static string FirstPath(string folder)
-        {
-            var (_, set) = Controller2DColorways.For(folder);
-            return set == null || set.Length == 0
-                ? BasePath(folder)
-                : s_paths.GetOrAdd((folder, set[0].BaseFile), static key => "2DModels/" + key.Item1 + "/" + key.Item2);
         }
 
         /// <summary>The first finish of a family's 3D model, or null for a
@@ -225,7 +207,7 @@ namespace PadForge.Common
             try
             {
                 BitmapSource drawn = DrawStill(family, finish);
-                fit = Fit(drawn, out var cut);
+                fit = Fit(drawn, BoxWidth, BoxHeight, out var cut);
                 if (fit != null)
                 {
                     live = ControllerStill.LiveModelOf(drawn);
@@ -263,15 +245,21 @@ namespace PadForge.Common
         /// thread may show it. <paramref name="made"/> gives the cards their
         /// pictures, and the live model is held until it has.</summary>
         internal static void MakeStillOnAWorker(string family, string finish, Dispatcher tell, Action made)
+            => OnAWorker(() =>
+            {
+                using var device = SceneDevice.Open();
+                return MakeStill(family, finish);
+            }, tell, made);
+
+        /// <summary>Does <paramref name="make"/> on a thread of its own, holds
+        /// what it gives until <paramref name="made"/> has run on
+        /// <paramref name="tell"/>'s thread, and lets it go.</summary>
+        private static void OnAWorker(Func<object> make, Dispatcher tell, Action made)
         {
             var worker = new Thread(() =>
             {
-                LiveModel live = null;
-                try
-                {
-                    using var device = SceneDevice.Open();
-                    live = MakeStill(family, finish);
-                }
+                object live = null;
+                try { live = make(); }
                 finally
                 {
                     // The drawing gave this thread a dispatcher, which
@@ -289,12 +277,18 @@ namespace PadForge.Common
             worker.Start();
         }
 
-        /// <summary>Forgets the stills of the user's shell files, one of
-        /// which changed.</summary>
+        /// <summary>Forgets the stills and the 2D art in the user's shell
+        /// files, one of which changed.</summary>
         internal static void ForgetUserShells()
         {
             foreach (var key in s_stills.Keys)
                 if (Shells.ShellCatalog.IsUserId(key.Item2)) s_stills.TryRemove(key, out _);
+            foreach (string path in s_art.Keys)
+                if (Shells.ShellCatalog.IsUserId(Shells.FlatPicture.LookIn(path)))
+                {
+                    s_art.TryRemove(path, out _);
+                    s_gray.TryRemove(path, out _);
+                }
             // The changed file has its three tries again.
             s_failed.Clear();
         }
@@ -306,8 +300,8 @@ namespace PadForge.Common
             s_failed.Clear();
         }
 
-        /// <summary>The base art of a folder with one finish, as the 2D
-        /// view's own table has it (ControllerModel2DView.BuildCanvas).</summary>
+        /// <summary>The base picture of a folder's 2D art, as the 2D view's
+        /// own table has it (ControllerModel2DView.BuildCanvas).</summary>
         internal static string BasePath(string folder) => LayoutOf(folder).BasePath;
 
         /// <summary>A folder's 2D art: its base picture, the size the
@@ -392,6 +386,26 @@ namespace PadForge.Common
         private static readonly ConcurrentDictionary<string, (ImageSource Picture, StillMark[] Marks, LiveArt Art)> s_art = new(StringComparer.OrdinalIgnoreCase);
         private static readonly ConcurrentDictionary<string, ImageSource> s_gray = new(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>Whether the art at a path can be shown at once. Art in a
+        /// colorway that is put together takes up to a tenth of a second,
+        /// and the interface has it made on a worker first
+        /// (<see cref="MakeArtOnAWorker"/>).</summary>
+        internal static bool IsArtReady(string path) => Shells.FlatPicture.LookIn(path) == null || s_art.ContainsKey(path);
+
+        /// <summary>Makes the art at a path on a thread of its own and then
+        /// runs <paramref name="made"/> on <paramref name="tell"/>'s.</summary>
+        internal static void MakeArtOnAWorker(string path, Dispatcher tell, Action made)
+            => OnAWorker(() =>
+            {
+                string look = Shells.FlatPicture.LookIn(path), family = Shells.ColorwayChoices.FamilyOf(FolderOf(path));
+                var file = Shells.ShellCatalog.IsUserId(look) ? Shells.ShellCatalog.Find(family, look) : null;
+                var art = MakeArt(path);
+                // The user saved the file again meanwhile. The card asks again
+                // and gets the new one.
+                if (file == null || ReferenceEquals(file, Shells.ShellCatalog.Find(family, look))) s_art[path] = art;
+                return art.Art;
+            }, tell, made);
+
         private static (ImageSource Picture, StillMark[] Marks, LiveArt Art) MakeArt(string path)
         {
             var art = LiveArt.From(path);
@@ -400,15 +414,13 @@ namespace PadForge.Common
             return (art.Still, StillMarks.Place(LayoutMarks(FolderOf(path), width, height), art.Cut), art);
         }
 
-        /// <summary>A picture cut to what is drawn in it and made to fit
-        /// the stage's box. The art is some 1500 pixels wide with clear
-        /// room around the controller, and a stage is 204: a copy of its
-        /// own keeps the card from holding and rescaling the large one.</summary>
-        internal static BitmapSource Fit(BitmapSource source) => Fit(source, out _);
-
-        /// <summary>The same, and the piece of the picture that was kept,
-        /// in the picture's pixels: empty when nothing is drawn in it.</summary>
-        internal static BitmapSource Fit(BitmapSource source, out System.Windows.Int32Rect cut)
+        /// <summary>A picture cut to what is drawn in it and made to fit a
+        /// box. The art is some 1500 pixels wide with clear room around the
+        /// controller, and a stage is 204: a copy of its own keeps the card
+        /// from holding and rescaling the large one. <paramref name="cut"/>
+        /// is the piece of the picture that was kept, in the picture's
+        /// pixels: empty when nothing is drawn in it.</summary>
+        internal static BitmapSource Fit(BitmapSource source, int boxWidth, int boxHeight, out System.Windows.Int32Rect cut)
         {
             cut = System.Windows.Int32Rect.Empty;
             if (source == null) return null;
@@ -423,7 +435,7 @@ namespace PadForge.Common
             cut = drawn;
 
             BitmapSource kept = new CroppedBitmap(pixels, drawn);
-            double scale = Math.Min(1.0, Math.Min(BoxWidth / (double)drawn.Width, BoxHeight / (double)drawn.Height));
+            double scale = Math.Min(1.0, Math.Min(boxWidth / (double)drawn.Width, boxHeight / (double)drawn.Height));
             if (scale < 1.0) kept = new TransformedBitmap(kept, new ScaleTransform(scale, scale));
             // A copy of its own pixels, so the large picture is not kept
             // alive behind it.

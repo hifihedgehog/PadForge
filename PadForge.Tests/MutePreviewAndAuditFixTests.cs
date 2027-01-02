@@ -39,20 +39,6 @@ namespace PadForge.Tests
                 $"{folder}/{mute.ImageFile} is missing");
         }
 
-        /// <summary>The Edge's mute sits at the plain pad's position plus the
-        /// gutter margin, like every other shared control in that set.</summary>
-        [Fact]
-        public void EdgeMute_IsTheMarginShiftedPlainMute()
-        {
-            int margin = (DualSenseEdgeLayout.BaseWidth - DualSenseLayout.BaseWidth) / 2;
-            var plain = DualSenseLayout.Overlays.First(o => o.TargetName == "ButtonMute");
-            var edge = DualSenseEdgeLayout.Overlays.First(o => o.TargetName == "ButtonMute");
-            Assert.Equal(plain.X + margin, edge.X);
-            Assert.Equal(plain.Y, edge.Y);
-            Assert.Equal(plain.Width, edge.Width);
-            Assert.Equal(plain.Height, edge.Height);
-        }
-
         /// <summary>Every DualSense-family 3D model registers the mute mesh.
         /// It is the translucent capsule welded into the clear-plastic part,
         /// so it had no group of its own to hover, click or light.</summary>

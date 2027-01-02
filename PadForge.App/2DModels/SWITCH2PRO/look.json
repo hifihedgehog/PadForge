@@ -1,0 +1,247 @@
+{
+ "colors": {
+  "shell": "#212226",
+  "grips": "#212226",
+  "buttons": "#212226",
+  "dpad": "#212326",
+  "small": "#212226",
+  "guide": "#212226",
+  "middle": "#CCCDD1",
+  "bumpers": "#CCCDD1",
+  "triggers": "#CCCDD1",
+  "sticks": "#CFD0D6",
+  "letterA": "#D4D4D4",
+  "letterB": "#D4D4D4",
+  "letterX": "#D4D4D4",
+  "letterY": "#D4D4D4",
+  "arrows": "#D4D4D4",
+  "mark": "#000000"
+ },
+ "pictures": {
+  "NSwitch2Pro_base": [
+   {
+    "region": "middle",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "middle",
+    "step": -0.0017
+   },
+   {
+    "region": "bumpers",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "bumpers",
+    "step": -0.1014
+   },
+   {
+    "region": "bumpers",
+    "step": -0.0017
+   },
+   {
+    "region": "grips",
+    "step": -0.76
+   },
+   {
+    "region": "grips",
+    "step": 0.0031
+   },
+   {
+    "region": "grips",
+    "step": 0.0821
+   },
+   {
+    "region": "grips",
+    "step": -0.1716
+   },
+   {
+    "region": "grips",
+    "step": -0.4129
+   },
+   {
+    "region": "shell",
+    "step": -0.76
+   },
+   {
+    "region": "shell",
+    "step": 0.0031
+   },
+   {
+    "region": "shell",
+    "step": 0.0821
+   },
+   {
+    "region": "shell",
+    "step": -0.1716
+   },
+   {
+    "region": "shell",
+    "step": -0.4129
+   },
+   {
+    "region": "small",
+    "step": -0.76
+   },
+   {
+    "region": "small",
+    "step": -0.2593
+   },
+   {
+    "color": "#0E0E10"
+   },
+   {
+    "region": "shell",
+    "step": -0.7587
+   },
+   {
+    "region": "sticks",
+    "step": -0.1732
+   },
+   {
+    "region": "sticks",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "sticks",
+    "step": -0.2159
+   },
+   {
+    "color": "#09090A"
+   },
+   {
+    "region": "dpad",
+    "step": -0.76
+   },
+   {
+    "region": "dpad",
+    "step": 0.0607
+   },
+   {
+    "region": "buttons",
+    "step": -0.76
+   },
+   {
+    "region": "buttons",
+    "step": 0.0615
+   },
+   {
+    "region": "small",
+    "step": 0.0615
+   },
+   {
+    "region": "guide",
+    "step": -0.76
+   },
+   {
+    "region": "guide",
+    "step": 0.0615
+   },
+   {
+    "region": "letterB",
+    "step": 0.0
+   },
+   {
+    "region": "letterA",
+    "step": 0.0
+   },
+   {
+    "region": "letterY",
+    "step": 0.0
+   },
+   {
+    "region": "letterX",
+    "step": 0.0
+   },
+   {
+    "region": "arrows",
+    "step": 0.0
+   },
+   {
+    "region": "small",
+    "step": -0.7587
+   },
+   {
+    "region": "guide",
+    "step": -0.7587
+   },
+   {
+    "region": "mark",
+    "step": 0.0
+   },
+   {
+    "region": "small",
+    "step": 0.7786
+   }
+  ],
+  "NSwitch2Pro_LeftTriggerBase": [
+   {
+    "region": "triggers",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "triggers",
+    "step": -0.2027
+   }
+  ],
+  "NSwitch2Pro_RightTriggerBase": [
+   {
+    "region": "triggers",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "triggers",
+    "step": -0.2027
+   }
+  ],
+  "NSwitch2Pro_LeftThumbRing": [
+   {
+    "region": "sticks",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "sticks",
+    "step": 0.0017,
+    "plain": "#07080A"
+   },
+   {
+    "region": "sticks",
+    "step": 0.072,
+    "plain": "#08090D"
+   },
+   {
+    "region": "sticks",
+    "step": -0.1511,
+    "plain": "#010102"
+   }
+  ],
+  "NSwitch2Pro_RightThumbRing": [
+   {
+    "region": "sticks",
+    "step": -0.7605,
+    "plain": "#212128"
+   },
+   {
+    "region": "sticks",
+    "step": 0.0017,
+    "plain": "#07080A"
+   },
+   {
+    "region": "sticks",
+    "step": 0.072,
+    "plain": "#08090D"
+   },
+   {
+    "region": "sticks",
+    "step": -0.1511,
+    "plain": "#010102"
+   }
+  ]
+ }
+}

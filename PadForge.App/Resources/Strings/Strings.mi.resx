@@ -3085,7 +3085,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="About_Ds4Mac" xml:space="preserve">
     <value>ds4mac</value>
   </data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Ngā hoahoa controller 2D (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), nā AL2009man.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Ngā hoahoa controller 2D (Xbox 360, Xbox Series, DualSense), nā AL2009man.</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve"><value>Ngā tuhinga kawa oro DualShock 4: ngā tawhā SBC me ngā whakatakotoranga mōkihi, nā khallmark. He tuhinga anake.</value></data>
   <data name="Starter_Desktop_Name" xml:space="preserve"><value>Papamahi</value></data>
   <data name="Starter_Desktop_Description" xml:space="preserve"><value>Whakahaerehia a Windows mai i te hōpa. Te pehu, te panuku, me ngā pāwhiri i ngā trigger.</value></data>
@@ -4332,7 +4332,6 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Ngā putanga motuhake</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Āu huinga tae</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Taunoa</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Tirohanga 3D anake</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ehara i te huinga tae</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Me hou ake a PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Kāore e taea te whakaatu i a “{0}” ināianei.</value></data>

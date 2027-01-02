@@ -5153,7 +5153,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
     <value>Mga 3D na modelo ng controller (Xbox 360, Steam Deck) at ang code ng modelo at animation ng 3D view, nina CasperH2O, Lesueur Benjamin, trippyone. Ito rin ang sanggunian para sa Steam Deck report at haptic decode, ang power-off report ng Steam Controller (2015), ang watch list ng handheld daemon, ang timing ng update check, at ang hub port cycle, 500 ms ang pagitan, na muling nagkokonekta sa nakatagong USB controller para mawala ito sa mga program na nauna nitong binuksan.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Mga 2D na schematic ng controller (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), ni AL2009man.</value>
+    <value>Mga 2D na schematic ng controller (Xbox 360, Xbox Series, DualSense), ni AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Ang command grammar at mga turn-taking rule ng Twitch Chat row, na-port sa C#, at ang WLG finish ng web controller, ni Yuriy (KLAVIATURKIN).</value></data>
@@ -6331,7 +6331,6 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Mga Special Edition</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Iyong mga Colorway</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Sa 3D view lang</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Hindi colorway</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Kailangan ng mas bagong PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Hindi maipakita ngayon ang “{0}”.</value></data>

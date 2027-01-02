@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Specialudgaver</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Dine farvevarianter</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Kun i 3D-visning</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ikke en farvevariant</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Kræver en nyere PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>”{0}” kan ikke vises nu.</value></data>
@@ -5761,7 +5760,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
     <value>3D-controllermodeller (Xbox 360, Steam Deck) og model- og animationskoden til 3D-visningen, af CasperH2O, Lesueur Benjamin, trippyone. Også referencen for afkodning af reports og haptik på Steam Deck, slukningsrapporten for Steam Controller (2015), overvågningslisten over håndholdt-dæmoner, timingen af opdateringstjek og genstarten af hubporte med 500 ms mellemrum, der genforbinder en skjult USB-controller, så programmer, der åbnede den først, mister den.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D-controllertegninger (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), af AL2009man.</value>
+    <value>2D-controllertegninger (Xbox 360, Xbox Series, DualSense), af AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Kommandogrammatikken og turtagningsreglerne for rækken Twitch-chat, porteret til C#, og webcontrollerens finish WLG, af Yuriy (KLAVIATURKIN).</value></data>

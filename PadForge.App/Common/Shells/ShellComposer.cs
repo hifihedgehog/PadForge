@@ -186,6 +186,10 @@ namespace PadForge.Common.Shells
             return picture;
         }
 
+        /// <summary>A color as 0x00RRGGBB, each channel held to 0 to 255 and
+        /// rounded, a half up.</summary>
+        internal static uint Texel(Vector3 color) => Paint.Texel(color);
+
         /// <summary>Whether a picture lies on a region.</summary>
         internal static bool LiesOn(ShellPicture picture, int region)
         {
@@ -217,7 +221,7 @@ namespace PadForge.Common.Shells
 
         /// <summary>A side picture as it is read: straight colors are
         /// multiplied by their alpha, so four texels can be mixed.</summary>
-        private sealed class Side
+        internal sealed class Side
         {
             internal uint[] Texels;
             internal int Width, Height;
@@ -239,15 +243,17 @@ namespace PadForge.Common.Shells
 
             /// <summary>The color at a place, red, green and blue already
             /// weighed by the alpha, which comes fourth, 0 to 1.</summary>
-            internal Vector4 At(Vector2 place)
+            internal Vector4 At(Vector2 place) => At(Texels, Width, Height, Mirrored, place);
+
+            internal static Vector4 At(ReadOnlySpan<uint> texels, int width, int height, bool mirrored, Vector2 place)
             {
-                float x = (Mirrored ? 1 - place.X : place.X) * Width - 0.5f, y = place.Y * Height - 0.5f;
+                float x = (mirrored ? 1 - place.X : place.X) * width - 0.5f, y = place.Y * height - 0.5f;
                 float left = MathF.Floor(x), top = MathF.Floor(y);
                 float fx = x - left, fy = y - top;
-                int xa = Math.Clamp((int)left, 0, Width - 1), xb = Math.Clamp((int)left + 1, 0, Width - 1);
-                int ya = Math.Clamp((int)top, 0, Height - 1) * Width, yb = Math.Clamp((int)top + 1, 0, Height - 1) * Width;
-                return (Weighed(Texels[ya + xa]) * (1 - fx) + Weighed(Texels[ya + xb]) * fx) * (1 - fy)
-                     + (Weighed(Texels[yb + xa]) * (1 - fx) + Weighed(Texels[yb + xb]) * fx) * fy;
+                int xa = Math.Clamp((int)left, 0, width - 1), xb = Math.Clamp((int)left + 1, 0, width - 1);
+                int ya = Math.Clamp((int)top, 0, height - 1) * width, yb = Math.Clamp((int)top + 1, 0, height - 1) * width;
+                return (Weighed(texels[ya + xa]) * (1 - fx) + Weighed(texels[ya + xb]) * fx) * (1 - fy)
+                     + (Weighed(texels[yb + xa]) * (1 - fx) + Weighed(texels[yb + xb]) * fx) * fy;
             }
 
             private static Vector4 Weighed(uint texel)

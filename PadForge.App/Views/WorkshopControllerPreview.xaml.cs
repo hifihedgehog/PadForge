@@ -13,10 +13,9 @@ namespace PadForge.Views
     /// <summary>Draws the real pad for a community config with each bound
     /// input CALLED OUT beside the button it belongs to.
     ///
-    /// <para>The art is the repo's own Gamepad-Asset-Pack pipeline
-    /// (<c>2DModels/</c> PNGs positioned by the generated
-    /// <c>ControllerOverlayLayout</c>), never hand-drawn shapes. That
-    /// pipeline already carries the join this needs: every
+    /// <para>The art is the 2D view's own (<c>2DModels/</c> PNGs
+    /// positioned by the generated <c>ControllerOverlayLayout</c>), never
+    /// shapes of this view's. It already carries the join this needs: every
     /// <c>OverlayElement</c> knows its <c>TargetName</c> AND its pixel rect,
     /// and the translator's manifest reports the same target namespace, so
     /// a binding can be anchored to the exact button that serves it.</para>
@@ -248,10 +247,11 @@ namespace PadForge.Views
             }
         }
 
-        /// <summary>Draws a pack element in EMBER instead of its own paint.
+        /// <summary>Draws an element of the art in EMBER instead of its own
+        /// paint.
         ///
-        /// <para>The pack's *_Active and *_Click PNGs are authored in the
-        /// vendor's own highlight color, which is blue. Dropping an ember
+        /// <para>The *_Active and *_Click PNGs are drawn in the 2D view's
+        /// own highlight color, which is blue. Dropping an ember
         /// glow behind a blue sprite still reads as blue. So the sprite is
         /// used as an ALPHA MASK over a solid ember fill, which is the
         /// technique this repo already uses for the lightbar overlays: the

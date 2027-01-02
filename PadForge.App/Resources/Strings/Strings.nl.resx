@@ -675,7 +675,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Speciale edities</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Je kleurstellingen</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standaard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Alleen in 3D-weergave</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Geen kleurstelling</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Nieuwere PadForge nodig</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” kan nu niet worden getoond.</value></data>
@@ -5720,7 +5719,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   </data>
   <data name="About_LibinputDesc" xml:space="preserve"><value>Versnellingscurve van de trackpadaanwijzer voor uitvoer van touchpad naar muis. C#-port van het touchpad-versnellingsprofiel van libinput.</value></data>
   <data name="About_HandheldCompanionDesc" xml:space="preserve"><value>3D-controllermodellen (Xbox 360, Steam Deck) en de model- en animatiecode van de 3D-weergave, door CasperH2O, Lesueur Benjamin, trippyone. Ook de referentie voor de decodering van Steam Deck-reports en haptiek, het uitschakelreport van de Steam Controller (2015), de volglijst voor de handheld-daemon, de timing van de updatecontrole en de poortcyclus van de hub, 500 ms uit elkaar, die een verborgen USB-controller opnieuw verbindt zodat programma's die hem eerder openden hem kwijtraken.</value></data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>2D-schema's van controllers (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), door AL2009man.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>2D-schema's van controllers (Xbox 360, Xbox Series, DualSense), door AL2009man.</value></data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>De commandogrammatica en beurtregels van de Twitch Chat-rij, overgezet naar C#, en de WLG-afwerking van de webcontroller, door Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve"><value>Documentatie van het audioprotocol van DualShock 4: SBC-parameters en pakketindelingen, door khallmark. Alleen documentatie.</value></data>

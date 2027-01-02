@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Specialutgåvor</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Dina färgställningar</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Endast i 3D-vyn</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Inte en färgställning</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Kräver en nyare PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>”{0}” kan inte visas just nu.</value></data>
@@ -5761,7 +5760,7 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
     <value>3D-modeller av handkontroller (Xbox 360, Steam Deck) samt modell- och animationskoden för 3D-vyn, av CasperH2O, Lesueur Benjamin, trippyone. Också referensen för avkodningen av Steam Deck-rapporter och haptik, avstängningsrapporten för Steam Controller (2015), bevakningslistan över bakgrundstjänster på handhållna datorer, tidpunkterna för uppdateringskontroll och omstarten av hubbporten, med 500 ms mellanrum, som återansluter en dold USB-handkontroll så att program som öppnade den först förlorar den.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D-scheman över handkontroller (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), av AL2009man.</value>
+    <value>2D-scheman över handkontroller (Xbox 360, Xbox Series, DualSense), av AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Kommandogrammatiken och turtagningsreglerna för raden Twitch-chatt, porterade till C#, och webbhandkontrollens WLG-finish, av Yuriy (KLAVIATURKIN).</value></data>

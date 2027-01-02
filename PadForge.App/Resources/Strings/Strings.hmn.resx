@@ -4793,7 +4793,6 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Cov qauv tshwj xeeb</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Koj cov xim</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Qub</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Saib hauv 3D nkaus xwb</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Tsis yog cov xim</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Yuav tsum muaj PadForge tshiab dua</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Tam sim no qhia tsis tau “{0}”.</value></data>

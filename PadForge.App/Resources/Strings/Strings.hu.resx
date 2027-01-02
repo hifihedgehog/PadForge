@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Különkiadások</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Saját színváltozatok</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Alapváltozat</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Csak 3D nézetben</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Nem színváltozat</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Újabb PadForge szükséges</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>A(z) „{0}” színváltozat most nem jeleníthető meg.</value></data>
@@ -5761,7 +5760,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
     <value>3D kontrollermodellek (Xbox 360, Steam Deck), valamint a 3D nézet modell- és animációs kódja, készítette: CasperH2O, Lesueur Benjamin, trippyone. Emellett referencia a Steam Deck jelentésének és haptikájának dekódolásához, a Steam Controller (2015) kikapcsolási jelentéséhez, a kézi PC-s háttérszolgáltatások figyelőlistájához, a frissítéskeresés időzítéséhez és a hub portjának 500 ms-os időközű újraindításához, amely újracsatlakoztatja az elrejtett USB-kontrollert, így az azt korábban megnyitó programok elveszítik.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D-s kontrollerrajzok (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), készítette: AL2009man.</value>
+    <value>2D-s kontrollerrajzok (Xbox 360, Xbox Series, DualSense), készítette: AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>A Twitch-csevegés sor parancsnyelvtana és a körönkénti váltás szabályai, C# nyelvre portolva, valamint a webes kontroller WLG felülete, készítette: Yuriy (KLAVIATURKIN).</value></data>

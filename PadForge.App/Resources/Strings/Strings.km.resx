@@ -5324,7 +5324,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
     <value>ម៉ូដែល 3D នៃឧបករណ៍បញ្ជា (Xbox 360, Steam Deck) និងកូដម៉ូដែល និងចលនានៃទិដ្ឋភាព 3D ដោយ CasperH2O, Lesueur Benjamin, trippyone។ ក៏ជាឯកសារយោងសម្រាប់ការឌិកូដរបាយការណ៍ និងការញ័រលម្អិតរបស់ Steam Deck, របាយការណ៍បិទថាមពលរបស់ Steam Controller (2015), បញ្ជីតាមដានដេមិនឧបករណ៍យួរដៃ, ពេលវេលាពិនិត្យបច្ចុប្បន្នភាព និងការបិទបើកច្រកហាប់ឡើងវិញ ដែលឃ្លាតគ្នា 500 ms ដើម្បីភ្ជាប់ឧបករណ៍បញ្ជា USB ដែលបានលាក់ឡើងវិញ ដូច្នេះកម្មវិធីដែលបានបើកវាមុនបាត់បង់វា។</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>គំនូសតាង 2D នៃឧបករណ៍បញ្ជា (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense) ដោយ AL2009man។</value>
+    <value>គំនូសតាង 2D នៃឧបករណ៍បញ្ជា (Xbox 360, Xbox Series, DualSense) ដោយ AL2009man។</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>វេយ្យាករណ៍ពាក្យបញ្ជា និងច្បាប់ផ្លាស់វេនរបស់ជួរ «ការជជែក Twitch» ដែលផ្ទេរទៅ C# និងការបញ្ចប់ WLG របស់ឧបករណ៍បញ្ជាតាមវេប ដោយ Yuriy (KLAVIATURKIN)។</value></data>
@@ -6490,7 +6490,6 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>ស៊េរីពិសេស</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>បន្សំពណ៌របស់អ្នក</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>ស្តង់ដារ</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>សម្រាប់តែទិដ្ឋភាព 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>មិនមែនជាបន្សំពណ៌</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>ត្រូវការ PadForge កំណែថ្មីជាងនេះ</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>មិនអាចបង្ហាញ «{0}» នៅពេលនេះបានទេ។</value></data>

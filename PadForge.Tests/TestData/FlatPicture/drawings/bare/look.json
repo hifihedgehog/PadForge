@@ -1,0 +1,205 @@
+{
+ "colors": {
+  "shell": "#28C800",
+  "back": "#34BF14",
+  "middle": "#000000",
+  "buttons": "#4CAD3C",
+  "dpad": "#58A450",
+  "sticks": "#649B64",
+  "bumpers": "#709278",
+  "triggers": "#7C898C",
+  "small": "#8880A0",
+  "guide": "#9477B4",
+  "grips": "#A06EC8",
+  "touchpad": "#AC65DC",
+  "signs": "#B85C00",
+  "letterA": "#FFFFFF",
+  "letterB": "#D04A28",
+  "mark": "#DC413C",
+  "backsigns": "#E83850",
+  "arrows": "#F42F64"
+ },
+ "pictures": {
+  "front": [
+   {
+    "region": "shell",
+    "step": 0.0
+   },
+   {
+    "region": "shell",
+    "step": 0.3,
+    "plain": "#5E9C08"
+   },
+   {
+    "region": "shell",
+    "step": -0.4
+   },
+   {
+    "region": "back",
+    "step": 0.0
+   },
+   {
+    "region": "back",
+    "step": 0.3
+   },
+   {
+    "region": "back",
+    "step": -0.4
+   },
+   {
+    "region": "middle",
+    "step": 0.0
+   },
+   {
+    "region": "middle",
+    "step": 0.3
+   },
+   {
+    "region": "middle",
+    "step": -0.4
+   },
+   {
+    "region": "buttons",
+    "step": 0.0
+   },
+   {
+    "region": "buttons",
+    "step": 0.3,
+    "plain": "#5E9C08"
+   },
+   {
+    "region": "buttons",
+    "step": -0.4
+   },
+   {
+    "region": "dpad",
+    "step": 0.0
+   },
+   {
+    "region": "dpad",
+    "step": 0.3
+   },
+   {
+    "region": "dpad",
+    "step": -0.4
+   },
+   {
+    "region": "sticks",
+    "step": 0.0
+   },
+   {
+    "region": "sticks",
+    "step": 0.3
+   },
+   {
+    "region": "sticks",
+    "step": -0.4
+   },
+   {
+    "region": "bumpers",
+    "step": 0.0
+   },
+   {
+    "region": "bumpers",
+    "step": 0.3,
+    "plain": "#5E9C08"
+   },
+   {
+    "region": "bumpers",
+    "step": -0.4
+   },
+   {
+    "region": "triggers",
+    "step": 0.0
+   },
+   {
+    "region": "triggers",
+    "step": 0.3
+   },
+   {
+    "region": "triggers",
+    "step": -0.4
+   },
+   {
+    "region": "small",
+    "step": 0.0,
+    "on": "shell",
+    "dark": "#203040"
+   },
+   {
+    "region": "small",
+    "step": 0.3
+   },
+   {
+    "region": "small",
+    "step": -0.4
+   },
+   {
+    "region": "guide",
+    "step": 0.0
+   },
+   {
+    "region": "guide",
+    "step": 0.3,
+    "plain": "#5E9C08"
+   },
+   {
+    "region": "guide",
+    "step": -0.4
+   },
+   {
+    "region": "grips",
+    "step": 0.0,
+    "on": "back",
+    "dark": "#203040"
+   },
+   {
+    "region": "grips",
+    "step": 0.3
+   },
+   {
+    "region": "grips",
+    "step": -0.4
+   },
+   {
+    "region": "touchpad",
+    "step": 0.0
+   },
+   {
+    "region": "touchpad",
+    "step": 0.3
+   },
+   {
+    "region": "touchpad",
+    "step": -0.4
+   },
+   {
+    "region": "signs",
+    "step": 0.1
+   },
+   {
+    "region": "letterA",
+    "step": 0.1
+   },
+   {
+    "region": "letterB",
+    "step": 0.1
+   },
+   {
+    "region": "mark",
+    "step": 0.1
+   },
+   {
+    "region": "backsigns",
+    "step": 0.1
+   },
+   {
+    "region": "arrows",
+    "step": 0.1
+   },
+   {
+    "color": "#101012"
+   }
+  ]
+ }
+}

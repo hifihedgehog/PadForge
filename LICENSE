@@ -47,17 +47,18 @@ Under the following terms:
 Third-Party Licenses and Attributions
 =====================================
 
-2D Controller Assets
+2D Controller Pictures
+  PadForge's own, most of them drawn from the 3D models named below.
+  The web controller's WLG finish for the Xbox 360, Xbox Series and
+  DualSense is by Yuriy (KLAVIATURKIN), from ForgePlay
+  (https://github.com/KLAVIATURKIN/ForgePlay).
+  Licensed under the ISC License (text below)
   From Gamepad-Asset-Pack (https://github.com/AL2009man/Gamepad-Asset-Pack)
+  come the pictures under that finish, the Nintendo Switch icon, and the tones
+  of the DualShock 3's picture and of a pressed control.
   By AL2009man
   Copyright (c) 2024 Al. Lopez
   Licensed under MIT License
-  The web controller's WLG finish for the Xbox 360, Xbox Series and
-  DualSense drawings is by Yuriy (KLAVIATURKIN), from ForgePlay
-  (https://github.com/KLAVIATURKIN/ForgePlay), drawn from the same pack.
-  Licensed under the ISC License (text below)
-  The pictures of the Steam Deck, the two Steam Controllers and the Switch 2
-  Pro Controller are drawn from the 3D models named below.
 
 3D Controller Models
   Adapted from Handheld Companion (https://github.com/Valkirie/HandheldCompanion)

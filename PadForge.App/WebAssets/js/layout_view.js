@@ -1,9 +1,9 @@
-// PadForge Web Controller: one controller drawing at rest (issue #555),
-// shared by the home page's cards and the controller picture page. It draws
-// what buildController in controller_client.js draws before any touch: the
-// base, the trigger bases behind it, the stick caps, the decals, and a dimmed
-// trigger where a layout has no trigger base and its base does not draw one.
-// The press art sits hidden on top, for a caller that lights it.
+// PadForge Web Controller: one controller drawing at rest (issue #555), for
+// the controller picture page. It draws what buildController in
+// controller_client.js draws before any touch: the base, the trigger bases
+// behind it, the stick caps, the decals, and a dimmed trigger where a layout
+// has no trigger base and its base does not draw one. The press art sits
+// hidden on top, for a caller that lights it.
 (function (global) {
     "use strict";
 
@@ -23,12 +23,14 @@
         decal: "pf-ov pf-decal"
     };
 
-    // Draws the layout into container, replacing what it held. Returns the
-    // overlays by target, so a caller can light a press, fill a trigger or
-    // move a stick.
-    function draw(container, layout) {
-        container.innerHTML = "";
-        container.classList.add("pf-pad");
+    // Draws the layout on an element of its own and gives it to done once
+    // what it shows at rest has come, so that it can take the place of another
+    // drawing without a gap. A picture that does not come is left out. With
+    // the element come the overlays by target, so a caller can light a press,
+    // fill a trigger or move a stick.
+    function draw(layout, done) {
+        var container = document.createElement("div");
+        container.className = "pf-pad";
 
         var base = document.createElement("img");
         base.className = "pf-base";
@@ -68,7 +70,13 @@
             container.appendChild(img);
             overlays[ov.target] = img;
         });
-        return { layout: layout, overlays: overlays };
+
+        var shown = container.querySelectorAll("img:not(.pf-press)"), open = shown.length;
+        function came() { if (--open === 0) done({ pad: container, layout: layout, overlays: overlays }); }
+        for (var i = 0; i < shown.length; i++) {
+            shown[i].decoding = "sync";   // all of it in one frame
+            shown[i].onload = shown[i].onerror = came;
+        }
     }
 
     // Sizes container to the largest drawing that fits maxW by maxH.

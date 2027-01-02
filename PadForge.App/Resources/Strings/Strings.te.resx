@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>ప్రత్యేక ఎడిషన్‌లు</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>మీ రంగుల శైలులు</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>ప్రామాణికం</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D వీక్షణలో మాత్రమే</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>రంగుల శైలి కాదు</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>కొత్త PadForge వెర్షన్ అవసరం</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” ఇప్పుడు చూపడం సాధ్యం కాదు.</value></data>
@@ -5761,7 +5760,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
     <value>3D కంట్రోలర్ మోడళ్లు (Xbox 360, Steam Deck) మరియు 3D వ్యూ యొక్క మోడల్, యానిమేషన్ కోడ్, CasperH2O, Lesueur Benjamin, trippyone ద్వారా. అలాగే Steam Deck రిపోర్ట్ మరియు హాప్టిక్స్ డీకోడ్, Steam Controller (2015) పవర్-ఆఫ్ రిపోర్ట్, హ్యాండ్హెల్డ్ డెమన్ వాచ్ జాబితా, అప్డేట్ చెక్ సమయం, మరియు దాచిన USB కంట్రోలర్ను మొదట తెరిచిన ప్రోగ్రామ్లు దాన్ని కోల్పోయేలా తిరిగి కనెక్ట్ చేసే, 500 ms వ్యవధి గల హబ్ పోర్ట్ సైకిల్ కోసం సూచన.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D కంట్రోలర్ స్కీమాటిక్స్ (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), AL2009man ద్వారా.</value>
+    <value>2D కంట్రోలర్ స్కీమాటిక్స్ (Xbox 360, Xbox Series, DualSense), AL2009man ద్వారా.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch చాట్ వరుస యొక్క కమాండ్ వ్యాకరణం మరియు టర్న్ తీసుకునే నియమాలు, C# కు పోర్ట్ చేయబడ్డాయి, మరియు వెబ్ కంట్రోలర్ యొక్క WLG ఫినిష్, Yuriy (KLAVIATURKIN) ద్వారా.</value></data>

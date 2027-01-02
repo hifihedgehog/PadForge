@@ -1,11 +1,8 @@
 """Draw the Switch 2 Pro Controller's 2D art from its own shapes.
 
-The pack the other controllers' art comes from (AL2009man's
-Gamepad-Asset-Pack) has the first Switch Pro Controller and not this one,
-whose body, sticks, d-pad and rear are all different. PadForge has a 3D
-model of it, so every outline of the picture is taken from those meshes
-(3DModels/Switch2Pro) and painted in flat tones with the means of
-flat_art.py. Nothing is traced from a photo.
+PadForge has a 3D model of this controller, so every outline of the
+picture is taken from those meshes (3DModels/Switch2Pro) and painted in
+flat tones with the means of flat_art.py. Nothing is traced from a photo.
 
 Views. The body and everything on its front are drawn straight on. From
 there the bumpers and the light plate between them show a sliver, and the
@@ -16,6 +13,12 @@ triggers go by a measure of their own, which leaves them a little lower.
 Tones. The shell's light edge, the dark side of the grips and the top of the
 bumpers are read off the direction the surface faces. Where one tone meets
 the next, the mesh gives the course and the line is drawn as one calm curve.
+
+Colorways. Each surface is painted in a tone of the region that the model's
+atlas gives it: the faceplate is the shell, the housing around it is the
+grips, and the light plate on the top is the middle. The dome in a stick's
+well and the cap over it are one region, the sticks, though one is light
+gray and the other black on this controller.
 
 Signs. The letters, the arrows and the logo are meshes of their own. Minus,
 plus, the house, the C and the names of the rear buttons are sunk into
@@ -49,6 +52,7 @@ MESHES = os.path.join(art.MODELS, "Switch2Pro")
 
 SCALE = 9.6                     # canvas pixels per millimeter
 MARGIN = 6                      # empty pixels around the picture
+LINE = art.LINE / 2             # how far an outline reaches to either side
 
 # What lies behind the faceplate's upper edge moves up by the first number
 # for each millimeter it lies further back than the second. The triggers
@@ -59,6 +63,7 @@ PLATE_BACK = -2.0               # the plate is drawn up to its highest line
 
 LEFT_STICK, RIGHT_STICK = (-39.59, 19.74), (17.72, -1.19)
 CAP_R, DISH_R = 8.48, 6.25      # a stick's ring and the dish inside it
+KNURL_STEP, DISH_STEP = 0.07, -0.16   # how far the grooves and the dish are from a stick's color in a colorway
 HOLE_R, COLLAR_R, FOOT_R = 9.45, 12.7, 13.6     # the well, the flat ring around it, its slope
 NECK_R = 3.2                    # the stem under the cap
 DPAD_TOP = -17                  # the cross lies in front of this depth, its foot behind it
@@ -71,6 +76,13 @@ REAR_NAME = 4.3                 # height of their names
 REAR_BOLD, REAR_APART = 0.25, 0.4     # their strokes' added weight, and the gap between two letters
 GL_TURN, GR_TURN = 46.3, -45.5  # the names run along their buttons, this far off level
 
+# The plain colors of the regions, as they are on the real controller. The
+# logo is black, and black is drawn as dark as a region's color goes.
+BLACK, GRAY, PRINT = (33, 34, 38), (204, 205, 209), (212, 212, 212)
+COLORS = {"shell": BLACK, "grips": BLACK, "buttons": BLACK, "dpad": (33, 35, 38), "small": BLACK, "guide": BLACK,
+          "middle": GRAY, "bumpers": GRAY, "triggers": GRAY, "sticks": (207, 208, 214), "letterA": PRINT,
+          "letterB": PRINT, "letterX": PRINT, "letterY": PRINT, "arrows": PRINT, "mark": (0, 0, 0)}
+
 # The top of a button catches more light than the shell around it. It is the
 # same plastic.
 KEY = (70, 71, 77)
@@ -80,6 +92,26 @@ LIGHT = (205, 206, 210)
 LIGHT_FRONT = (184, 185, 190)
 LIGHT_BACK = (163, 164, 169)
 DOME = (172, 173, 178)
+
+# The regions of the controls. Those of the letters are named after their
+# places: letterA is the lowest and letterB the one on the right, where this
+# controller has a B and an A.
+CONTROLS = {"B1": "buttons", "B2": "buttons", "B3": "buttons", "B4": "buttons", "Special": "guide",
+            "Back": "small", "Start": "small", "Capture": "small", "CButton": "small"}
+LETTERS = {"B1": "letterB", "B2": "letterA", "B3": "letterY", "B4": "letterX"}
+DPAD = ("DPadUp", "DPadDown", "DPadLeft", "DPadRight")
+
+
+def tone(region, color):
+    """One of the flat tones as a paint of a region: the step that leads to
+    it from the region's plain color."""
+    return art.Tone(region, art.step_of(color, COLORS[region]))
+
+
+def ink(region):
+    """The outline of a part that is light gray on this controller. It is as
+    dark as the others, and a step of the part's color in a colorway."""
+    return art.drawn(region, art.INK, art.INK_STEP)
 
 
 # ----------------------------------------------------------------------
@@ -267,7 +299,7 @@ def dpad():
     """The cross. It has a wide foot, which lies in the hole around it out of
     sight."""
     shapes = []
-    for name in ("DPadUp", "DPadDown", "DPadLeft", "DPadRight"):
+    for name in DPAD:
         points, faces = art.mesh(MESHES, name)
         points, faces = some(points, faces[points[faces][:, :, 1].max(1) < DPAD_TOP])
         shapes.append(art.union(art.straight(points), faces))
@@ -275,12 +307,25 @@ def dpad():
 
 
 def rear_button(body):
-    """GL, beside the left grip."""
+    """GL, beside the left grip, and the projection that puts it there. It
+    shows the face one touches, so the nearest points are the hindmost."""
     shape = art.smooth(art.outline(MESHES, "GL"), 1.3, corner=180)
-    shape = affinity.scale(shape, REAR_SCALE, REAR_SCALE, origin=shape.envelope.centroid)
+    middle = shape.envelope.centroid
+    shape = affinity.scale(shape, REAR_SCALE, REAR_SCALE, origin=middle)
     while shape.distance(body) < REAR_GAP:
         shape = affinity.translate(shape, -0.02 - 0.5 * max(0, REAR_GAP - shape.distance(body)))
-    return shape
+    at = shape.envelope.centroid
+    return shape, lambda p: np.stack([(p[:, 0] - middle.x) * REAR_SCALE + at.x, (p[:, 2] - middle.y) * REAR_SCALE + at.y, -p[:, 1]], 1)
+
+
+def flipped(project):
+    """The projection of a part on the right, whose mirror image is drawn on
+    the left."""
+    def mirrored(p):
+        seen = project(p * [-1, 1, 1])
+        seen[:, 0] *= -1
+        return seen
+    return mirrored
 
 
 def ring(x, y, r, width):
@@ -289,10 +334,10 @@ def ring(x, y, r, width):
 
 def cap(sheet, x, y):
     """A stick from above: the grooved rubber ring and the dished cap."""
-    sheet.part(art.disc(x, y, CAP_R), art.RUBBER)
+    sheet.part(art.disc(x, y, CAP_R), art.drawn("sticks", art.RUBBER), ink=ink("sticks"))
     for r in (7.0, 7.45, 7.9):
-        sheet.paint(ring(x, y, r, 0.16), art.KNURL)
-    sheet.part(art.disc(x, y, DISH_R), art.DISH)
+        sheet.paint(ring(x, y, r, 0.16), art.drawn("sticks", art.KNURL, KNURL_STEP))
+    sheet.part(art.disc(x, y, DISH_R), art.drawn("sticks", art.DISH, DISH_STEP), ink=ink("sticks"))
 
 
 def build(out_dir):
@@ -306,25 +351,29 @@ def build(out_dir):
         art.disc(*LEFT_STICK, 14.6), art.disc(*RIGHT_STICK, 14.6), hole, *control.values()]))
     plate, bumper = top_plate(), shoulder("L1", *RAISED)
     trigger = shoulder("Shoulder-Left-Trigger", *TRIGGER)
-    rear = rear_button(body)
+    rear, from_behind = rear_button(body)
 
-    left, low, _, _ = unary_union([body, rear]).buffer(art.LINE / 2).bounds
-    high = trigger.buffer(art.LINE / 2).bounds[3]
+    left, low, _, _ = unary_union([body, rear]).buffer(LINE).bounds
+    high = trigger.buffer(LINE).bounds[3]
     half, above = (int(np.ceil(v * SCALE)) + MARGIN for v in (-left, high))
     height = above + int(np.ceil(-low * SCALE)) + MARGIN
 
     def sheet_of():
-        return art.Sheet(2 * half, height, (half, above), SCALE)
+        return art.Sheet(2 * half, height, (half, above), SCALE, COLORS)
 
     sheet = sheet_of()
-    sheet.part(plate, LIGHT)
-    inside = sheet.part(bumper, LIGHT_FRONT)
-    sheet.paint(bumper_top(bumper).intersection(inside), LIGHT)
-    inside = sheet.part(body, art.BODY)
-    sheet.paint(unary_union(edges).intersection(inside), art.EDGE)
-    sheet.paint(under.intersection(inside), art.DECK)
-    sheet.paint(LineString(face.exterior.coords).buffer(art.THIN / 2).intersection(inside), art.SEAM)
-    sheet.part(rear, art.BUMPER)
+    sheet.part(plate, tone("middle", LIGHT), ink=ink("middle"))
+    inside = sheet.part(bumper, tone("bumpers", LIGHT_FRONT), ink=ink("bumpers"))
+    sheet.paint(bumper_top(bumper).intersection(inside), tone("bumpers", LIGHT))
+    inside = sheet.part(body, tone("grips", art.BODY))
+    sheet.paint(unary_union(edges).intersection(inside), tone("grips", art.EDGE))
+    sheet.paint(under.intersection(inside), tone("grips", art.DECK))
+    sheet.paint(LineString(face.exterior.coords).buffer(art.THIN / 2).intersection(inside), tone("grips", art.SEAM))
+    # The faceplate is the shell, with its half of the seam. At the top it
+    # reaches the body's edge, and the outline is its own there.
+    rim = body.buffer(2 * LINE).difference(body.buffer(-LINE))
+    sheet.hand_over(face.union(rim.intersection(face.buffer(2 * LINE))), "grips", "shell")
+    sheet.part(rear, tone("small", art.BUMPER))
     sheet.mirror()
 
     # The player lamps, as square as they are from above.
@@ -334,25 +383,45 @@ def build(out_dir):
         r = np.ptp(points[:, 0]) / 2
         sheet.paint(box(x - r, y - r, x + r, y + r), art.INK)
     for at in (LEFT_STICK, RIGHT_STICK):
-        sheet.paint(art.disc(*at, FOOT_R + 0.1), art.SEAM)
-        sheet.paint(art.disc(*at, FOOT_R - 0.1), art.EDGE)
-        sheet.paint(art.disc(*at, COLLAR_R), art.DECK)
-        sheet.part(art.disc(*at, HOLE_R), DOME)
-        sheet.part(art.disc(*at, NECK_R), LIGHT_BACK, art.THIN)
-    sheet.part(hole, art.WELL)
-    for shape in (cross, *control.values()):
-        sheet.part(shape, KEY)
-    for name in ("B1", "B2", "B3", "B4", "DPadUp", "DPadDown", "DPadLeft", "DPadRight"):
-        sheet.paint(art.sign(MESHES, name + "-Symbol"), art.SIGN)
+        sheet.paint(art.disc(*at, FOOT_R + 0.1), tone("shell", art.SEAM))
+        sheet.paint(art.disc(*at, FOOT_R - 0.1), tone("shell", art.EDGE))
+        sheet.paint(art.disc(*at, COLLAR_R), tone("shell", art.DECK))
+        sheet.part(art.disc(*at, HOLE_R), tone("sticks", DOME), ink=tone("shell", art.INK))
+        sheet.part(art.disc(*at, NECK_R), tone("sticks", LIGHT_BACK), art.THIN, ink("sticks"))
+    sheet.part(hole, art.WELL, ink=tone("shell", art.INK))
+    sheet.part(cross, tone("dpad", KEY))
+    for name, shape in control.items():
+        sheet.part(shape, tone(CONTROLS[name], KEY))
+    for name, region in LETTERS.items():
+        sheet.paint(art.sign(MESHES, name + "-Symbol"), art.Tone(region))
+    for name in DPAD:
+        sheet.paint(art.sign(MESHES, name + "-Symbol"), art.Tone("arrows"))
     for name in ("Back", "Start", "Special", "CButton"):
-        sheet.paint(sunken(name), art.INK)
+        sheet.paint(sunken(name), tone(CONTROLS[name], art.INK))
     middle = control["Capture"].envelope.centroid
-    sheet.paint(ring(middle.x, middle.y, CAPTURE_R, 0.32), art.INK)
-    sheet.paint(logo(), art.INK)
+    sheet.paint(ring(middle.x, middle.y, CAPTURE_R, 0.32), tone("small", art.INK))
+    sheet.paint(logo(), art.Tone("mark"))
     for name, turn, at in (("GL", GL_TURN, rear), ("GR", GR_TURN, art.flip(rear))):
         middle = at.envelope.centroid
-        sheet.paint(art.place(rear_name(name, turn), middle.x, middle.y, REAR_NAME), art.SIGN)
+        sheet.paint(art.place(rear_name(name, turn), middle.x, middle.y, REAR_NAME), tone("small", art.SIGN))
     art.write(os.path.join(out_dir, "NSwitch2Pro_base.png"), sheet.image())
+
+    # What a colorway can change: the base, and below the triggers at rest
+    # and the sticks.
+    raised = art.lifted(*RAISED)
+    parts = [("MainBody", raised, plate), ("L1", raised, bumper), ("R1", raised, art.flip(bumper)),
+             ("MainBody", art.straight, body), ("GL", from_behind, rear), ("GR", flipped(from_behind), art.flip(rear)),
+             ("LeftStickClick", art.straight, art.disc(*LEFT_STICK, HOLE_R)),
+             ("RightStickClick", art.straight, art.disc(*RIGHT_STICK, HOLE_R)),
+             *((name, art.straight, cross) for name in DPAD), *((name, art.straight, control[name]) for name in CONTROLS)]
+    looks = {}
+
+    def keep(name, drawn, parts):
+        """A picture that goes along with the colorway."""
+        looks["NSwitch2Pro_" + name] = drawn, art.where_on(drawn, [(MESHES, mesh, project, "body", within)
+                                                                   for mesh, project, within in parts]), None
+
+    keep("base", sheet, parts)
 
     results = []
 
@@ -362,46 +431,55 @@ def build(out_dir):
         h, w = picture.shape[:2]
         results.append((file, name, kind, x, y, w, h))
 
+    def rest(name, kind, drawn, x, y, mesh, project, within):
+        """A part at rest in a picture of its own, and what it shows of the
+        model."""
+        put(name, kind, drawn.image(), x, y)
+        keep(name, drawn, [(mesh, project, within)])
+
     def pair(left_name, right_name, kind, picture, x, y):
         """A picture on the left and its mirror image on the right."""
         put(left_name, kind, picture, x, y)
         put(right_name, kind, picture[:, ::-1], sheet.width - x - picture.shape[1], y)
 
     # Each press picture covers its part with the outline, as far as it shows.
-    line = art.LINE / 2
-    bumper_seen = bumper.buffer(line).difference(body.buffer(line))
-    trigger_seen = trigger.buffer(line).difference(bumper.buffer(line)).difference(body.buffer(line))
+    bumper_seen = bumper.buffer(LINE).difference(body.buffer(LINE))
+    trigger_seen = trigger.buffer(LINE).difference(bumper.buffer(LINE)).difference(body.buffer(LINE))
     pair("LeftTrigger", "RightTrigger", "Trigger", *sheet.press(art.solid(trigger_seen)))
 
     # The triggers at rest stand behind everything, in a picture of their
     # own. Most of each is out of sight.
-    rest = sheet_of()
-    rest.part(trigger, LIGHT_BACK)
-    pair("LeftTriggerBase", "RightTriggerBase", "TriggerBase", *art.crop(rest.image()))
+    both = sheet_of()
+    both.part(trigger, tone("triggers", LIGHT_BACK), ink=ink("triggers"))
+    both.mirror()
+    behind = art.lifted(*TRIGGER)
+    rest("LeftTriggerBase", "TriggerBase", *both.cut(0, half), "Shoulder-Left-Trigger", behind, trigger)
+    rest("RightTriggerBase", "TriggerBase", *both.cut(half), "Shoulder-Right-Trigger", behind, art.flip(trigger))
 
     for name, mesh in (("ButtonA", "B1"), ("ButtonB", "B2"), ("ButtonX", "B3"), ("ButtonY", "B4")):
-        put(name, "Button", *sheet.press(control[mesh].buffer(line)))
+        put(name, "Button", *sheet.press(control[mesh].buffer(LINE)))
     # The d-pad is one piece. Each direction is the arm up to the two
     # diagonals through the middle.
     middle = cross.envelope.centroid
     for name, dx, dz in (("DPadUp", 0, 1), ("DPadDown", 0, -1), ("DPadLeft", -1, 0), ("DPadRight", 1, 0)):
         sector = Polygon([(0, 0), (40 * (dx + dz), 40 * (dx + dz)), (40 * (dx - dz), 40 * (dz - dx))])
         sector = affinity.translate(sector, middle.x, middle.y)
-        put(name, "Button", *sheet.press(cross.buffer(line).intersection(sector)))
+        put(name, "Button", *sheet.press(cross.buffer(LINE).intersection(sector)))
     pair("LeftShoulder", "RightShoulder", "Button", *sheet.press(art.solid(bumper_seen)))
     for name, mesh in (("ButtonBack", "Back"), ("ButtonStart", "Start"),
                        ("ButtonGuide", "Special"), ("ButtonShare", "Capture")):
-        put(name, "Button", *sheet.press(control[mesh].buffer(line)))
+        put(name, "Button", *sheet.press(control[mesh].buffer(LINE)))
 
     # The sticks at rest stand over their wells. They move, so they are
     # pictures of their own.
-    for name, at in (("LeftThumbRing", LEFT_STICK), ("RightThumbRing", RIGHT_STICK)):
+    for name, mesh, at in (("LeftThumbRing", "Joystick-Left-Ring", LEFT_STICK), ("RightThumbRing", "Joystick-Right-Ring", RIGHT_STICK)):
         stick = sheet_of()
         cap(stick, *at)
-        put(name, "StickRing", *art.crop(stick.image()))
+        rest(name, "StickRing", *stick.cut(), mesh, art.straight, art.disc(*at, CAP_R))
     for name, at in (("LeftThumbButton", LEFT_STICK), ("RightThumbButton", RIGHT_STICK)):
-        put(name, "StickClick", *sheet.press(art.disc(*at, DISH_R + line)))
+        put(name, "StickClick", *sheet.press(art.disc(*at, DISH_R + LINE)))
 
-    put("ButtonC", "Button", *sheet.press(control["CButton"].buffer(line)))
-    pair("LeftPaddle", "RightPaddle", "Button", *sheet.press(rear.buffer(line)))
+    put("ButtonC", "Button", *sheet.press(control["CButton"].buffer(LINE)))
+    pair("LeftPaddle", "RightPaddle", "Button", *sheet.press(rear.buffer(LINE)))
+    art.keep(out_dir, looks, COLORS)
     return {"base_width": sheet.width, "base_height": sheet.height, "results": results}

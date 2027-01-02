@@ -4316,7 +4316,8 @@ namespace PadForge.Services
         /// still of the 3D model: the one made already, or none for the
         /// moment it takes to make one (Coming), which is then made on a
         /// thread of its own. A model that cannot be drawn leaves the 2D
-        /// art, as the 2D view does. One rule for a Home card's stage and
+        /// art, as the 2D view does. Art that is put together in a colorway
+        /// is made on such a thread too. One rule for a Home card's stage and
         /// a profile's card. A still comes with the model it was drawn from
         /// and the 2D art with its layers, which a Home card shows moving.</summary>
         private (System.Windows.Media.ImageSource Color, System.Windows.Media.ImageSource Gray, IReadOnlyList<StillMark> Marks, bool Coming,
@@ -4337,6 +4338,11 @@ namespace PadForge.Services
                 }
             }
             string art = StagePictures.PathFor(profile, type, finishOf);
+            if (!StagePictures.IsArtReady(art))
+            {
+                WantArt(art);
+                return (null, null, StillMarks.None, true, null, null);
+            }
             return (StagePictures.Color(art), StagePictures.Gray(art), StagePictures.ArtMarks(art), false, null, StagePictures.LiveArtFor(art));
         }
 
@@ -4389,6 +4395,7 @@ namespace PadForge.Services
         }
 
         private readonly List<(string Family, string Finish)> _stillsWanted = new();
+        private readonly List<string> _artWanted = new();
         private bool _stillPosted;
 
         /// <summary>Asks for a model's still. One is made at a time, the
@@ -4400,15 +4407,30 @@ namespace PadForge.Services
             PostNextStill();
         }
 
+        /// <summary>Asks for 2D art in a colorway, by its path. It takes its
+        /// turn with the stills.</summary>
+        private void WantArt(string path)
+        {
+            if (!_artWanted.Contains(path)) _artWanted.Add(path);
+            PostNextStill();
+        }
+
         private void PostNextStill()
         {
-            if (_stillPosted || _stillsWanted.Count == 0) return;
+            if (_stillPosted || _stillsWanted.Count + _artWanted.Count == 0) return;
             _stillPosted = true;
             Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(MakeNextStill));
         }
 
         private void MakeNextStill()
         {
+            if (_artWanted.Count > 0)
+            {
+                string path = _artWanted[0];
+                _artWanted.RemoveAt(0);
+                StagePictures.MakeArtOnAWorker(path, Dispatcher.CurrentDispatcher, StillMade);
+                return;
+            }
             if (_stillsWanted.Count == 0)
             {
                 // What was wanted was left again before its turn.
@@ -4438,6 +4460,7 @@ namespace PadForge.Services
         internal void RefreshPictures()
         {
             _stillsWanted.RemoveAll(static wanted => PadForge.Common.Shells.ShellCatalog.IsShell(wanted.Family, wanted.Finish));
+            _artWanted.Clear();
             foreach (var slot in _mainVm.Dashboard.SlotSummaries) slot.ForgetPicture();
             RefreshSlotSummaryProperties();
             _mainVm.Devices.ForgetPicture();
@@ -4485,7 +4508,7 @@ namespace PadForge.Services
                     return;
                 }
             }
-            string art = StagePictures.FirstPath(folder);
+            string art = StagePictures.BasePath(folder);
             devVm.SetPicture(device, vendor, product, still, StagePictures.Color(art), StagePictures.Gray(art));
         }
 

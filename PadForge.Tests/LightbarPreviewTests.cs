@@ -33,14 +33,15 @@ namespace PadForge.Tests
         }
 
         [Theory]
-        [InlineData(true)]
-        [InlineData(false)]
-        public void TheLightbarPicture_DrawsTheTriggersAndStickCaps_WhereThePreviewTabDoesAtRest(bool isDs4) => RunSta(() =>
+        [InlineData("ds4")]
+        [InlineData("dualsense")]
+        [InlineData("dualsenseedge")]
+        public void TheLightbarPicture_DrawsTheTriggersAndStickCaps_WhereThePreviewTabDoesAtRest(string layout) => RunSta(() =>
         {
             var scene = new Canvas();
-            PadPage.AddLightbarRestParts(scene, isDs4);
+            PadPage.AddLightbarRestParts(scene, PadPage.LightbarArt.For(layout));
 
-            var expected = (isDs4 ? DS4Layout.Overlays : DualSenseLayout.Overlays)
+            var expected = (layout == "ds4" ? DS4Layout.Overlays : layout == "dualsense" ? DualSenseLayout.Overlays : DualSenseEdgeLayout.Overlays)
                 .Where(o => o.ElementType is OverlayElementType.TriggerBase or OverlayElementType.StickRing)
                 .ToList();
             Assert.Equal(2, expected.Count(o => o.ElementType == OverlayElementType.TriggerBase));

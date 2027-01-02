@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Edannaid erib</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Pain crui lín</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Senu</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Ero vi 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ú pan crui</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Baura PadForge cîr</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>PadForge ú-pol tana “{0}” sí.</value></data>
@@ -5782,7 +5781,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
     <value>Emath maethas 3D (Xbox 360, Steam Deck) a têw em a mîn i dírad 3D, o CasperH2O, Lesueur Benjamin, trippyone. Eno i eithel an ment Steam Deck a tharcholad pothad aphas, i ment lorthad Steam Controller (2015), i narth tirith i guru maethas cam, i lû cethad cŷl, a i andrann fen, 500 ms ned, i ianna ad maethas USB toblannen, an curu i edrant hon minui lítha hon.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Teithad maethas 2D (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), o AL2009man.</value>
+    <value>Teithad maethas 2D (Xbox 360, Xbox Series, DualSense), o AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>I theinas peth a theinas iestad ilphen pen o rib Twitch Chat, tharcholen na C#, a i calad WLG o i maethas lhing, o Yuriy (KLAVIATURKIN).</value></data>

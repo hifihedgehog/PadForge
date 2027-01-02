@@ -2578,7 +2578,6 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Ituvatuva roka vakatabakidua</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Nomu ituvatuva roka</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Kena ivakarau</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Ena 3D ga</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>E sega ni ituvatuva roka</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>E gadrevi e dua na PadForge vou cake</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>E sega ni rawa ni vakaraitaki oqo na “{0}”.</value></data>

@@ -3335,7 +3335,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   </data>
   <data name="About_LibinputDesc" xml:space="preserve"><value>Touchpad se mouse output ke liye trackpad pointer acceleration curve. libinput ke touchpad accel profile ke C# port.</value></data>
   <data name="About_HandheldCompanionDesc" xml:space="preserve"><value>3D controller model (Xbox 360, Steam Deck) aur 3D view ke model aur animation code, CasperH2O, Lesueur Benjamin, trippyone ke banaawa. Steam Deck report aur haptic decode, Steam Controller (2015) power off report, handheld daemon watch list, update check timing, aur hub port cycle, 500 ms ke antar pe, jon chhupa USB controller ke fir se connect kare hai taaki jon program isse pahile kholis uu isse kho de, in sab ke reference bhi.</value></data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>2D controller schematic (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), AL2009man ke banaawa.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>2D controller schematic (Xbox 360, Xbox Series, DualSense), AL2009man ke banaawa.</value></data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve"><value>DualShock 4 audio protocol documentation: SBC parameter aur packet layout, khallmark ke banaawa. Khali documentation.</value></data>
   <data name="Starter_Desktop_Description" xml:space="preserve"><value>Sofa se Windows chalao. Cursor, scroll, aur trigger pe click.</value></data>
@@ -5165,7 +5165,6 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Special edition</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Aap ke colorway</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Khali 3D view me</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Colorway nahi hai</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Aur naya PadForge chaahi</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” abhi dikhawa nai jaae.</value></data>

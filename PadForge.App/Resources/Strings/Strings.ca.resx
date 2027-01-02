@@ -5324,7 +5324,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
     <value>Models 3D de comandaments (Xbox 360, Steam Deck) i el codi de models i animacions de la vista 3D, de CasperH2O, Lesueur Benjamin i trippyone. També és la referència de la descodificació dels informes i de la resposta hàptica de la Steam Deck, de l'informe d'apagada del Steam Controller (2015), de la llista de serveis de PC de mà vigilats, del moment de la comprovació d'actualitzacions i del reinici del port del concentrador, amb 500 ms entre l'aturada i l'engegada, que torna a connectar un comandament USB amagat perquè el perdin els programes que l'havien obert abans.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Esquemes 2D de comandaments (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), d'AL2009man.</value>
+    <value>Esquemes 2D de comandaments (Xbox 360, Xbox Series, DualSense), d'AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>La gramàtica d'ordres i les regles de torns de la fila Xat de Twitch, adaptades a C#, i l'acabat WLG del comandament web, de Yuriy (KLAVIATURKIN).</value></data>
@@ -6496,7 +6496,6 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Edicions especials</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Les teves combinacions</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Estàndard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Només a la vista 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>No és una combinació de colors</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Cal un PadForge més nou</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Ara no es pot mostrar «{0}».</value></data>

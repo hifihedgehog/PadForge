@@ -5312,7 +5312,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
     <value>مۆدێلەکانی 3D ی کۆنترۆڵەر (Xbox 360، Steam Deck) و کۆدی مۆدێل و ئەنیمەیشنی پیشاندانی 3D، لەلایەن CasperH2O، Lesueur Benjamin، trippyone. هەروەها سەرچاوەیە بۆ ڕاپۆرت و شیکردنەوەی هاپتیکی Steam Deck، ڕاپۆرتی کوژاندنەوەی Steam Controller (2015)، لیستی چاودێریی daemon ی ئامێرە دەستییەکان، کاتبەندیی پشکنینی نوێکردنەوە، و دووبارە دەستپێکردنەوەی پۆرتی hub بە 500 ms جیاوازی، کە کۆنترۆڵەرێکی USB ی شاراوە دووبارە دەبەستێتەوە تا ئەو بەرنامانەی یەکەم جار کردبوویانەوە لەدەستی بدەن.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>نەخشەکانی 2D ی کۆنترۆڵەر (Xbox 360، Xbox One S، Xbox Series، DualShock 4، DualSense)، لەلایەن AL2009man.</value>
+    <value>نەخشەکانی 2D ی کۆنترۆڵەر (Xbox 360، Xbox Series، DualSense)، لەلایەن AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>ڕێزمانی فەرمانەکان و یاساکانی نۆرەگرتنی ڕیزی «چاتی Twitch»، گوازراوە بۆ C#، و شێوازی WLG ی کۆنترۆڵەری وێب، لەلایەن Yuriy (KLAVIATURKIN).</value></data>
@@ -6474,7 +6474,6 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>وەشانە تایبەتەکان</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>شێوازەکانی ڕەنگی تۆ</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>ستاندارد</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>تەنها لە پیشاندانی 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>شێوازی ڕەنگ نییە</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>پێویستی بە PadForge نوێترە</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>ئێستا ناتوانرێت «{0}» پیشان بدرێت.</value></data>

@@ -1,0 +1,314 @@
+{
+ "colors": {
+  "shell": "#222222",
+  "back": "#2B2B2B",
+  "middle": "#222222",
+  "buttons": "#3D3E42",
+  "dpad": "#3E3F42",
+  "sticks": "#2F2F32",
+  "bumpers": "#3D3F42",
+  "triggers": "#3D3F42",
+  "touchpad": "#171717",
+  "small": "#3D3E42",
+  "guide": "#111111",
+  "signs": "#BCBEC4",
+  "letterA": "#92B9E7",
+  "letterB": "#FF7D85",
+  "letterX": "#D4A7D3",
+  "letterY": "#1CCCD3",
+  "mark": "#FFFFFF",
+  "backsigns": "#96979E",
+  "arrows": "#37383C",
+  "lightstrip": "#2762CC"
+ },
+ "pictures": {
+  "DS4_L2": [
+   {
+    "region": "triggers",
+    "step": -0.76
+   },
+   {
+    "region": "triggers",
+    "step": 0.0
+   },
+   {
+    "region": "triggers",
+    "step": 0.12
+   },
+   {
+    "region": "triggers",
+    "step": -0.6
+   }
+  ],
+  "DS4_R2": [
+   {
+    "region": "triggers",
+    "step": -0.76
+   },
+   {
+    "region": "triggers",
+    "step": 0.0
+   },
+   {
+    "region": "triggers",
+    "step": 0.12
+   },
+   {
+    "region": "triggers",
+    "step": -0.6
+   }
+  ],
+  "DS4_V2_LeftAnalogStick": [
+   {
+    "region": "sticks",
+    "step": -0.76
+   },
+   {
+    "region": "sticks",
+    "step": 0.0
+   },
+   {
+    "region": "sticks",
+    "step": 0.13
+   },
+   {
+    "region": "sticks",
+    "step": -0.3
+   },
+   {
+    "region": "sticks",
+    "step": -0.08
+   }
+  ],
+  "DS4_V2_RightAnalogStick": [
+   {
+    "region": "sticks",
+    "step": -0.76
+   },
+   {
+    "region": "sticks",
+    "step": 0.0
+   },
+   {
+    "region": "sticks",
+    "step": 0.13
+   },
+   {
+    "region": "sticks",
+    "step": -0.3
+   },
+   {
+    "region": "sticks",
+    "step": -0.08
+   }
+  ],
+  "DS4_V2_base": [
+   {
+    "color": "#09090A"
+   },
+   {
+    "region": "bumpers",
+    "step": -0.76
+   },
+   {
+    "region": "bumpers",
+    "step": -0.12
+   },
+   {
+    "region": "bumpers",
+    "step": 0.0
+   },
+   {
+    "region": "bumpers",
+    "step": 0.1
+   },
+   {
+    "region": "back",
+    "step": -0.76
+   },
+   {
+    "region": "back",
+    "step": 0.0
+   },
+   {
+    "region": "shell",
+    "step": -0.76
+   },
+   {
+    "region": "shell",
+    "step": 0.0
+   },
+   {
+    "region": "back",
+    "step": 0.07
+   },
+   {
+    "region": "shell",
+    "step": 0.07
+   },
+   {
+    "region": "back",
+    "step": -0.14
+   },
+   {
+    "region": "shell",
+    "step": -0.14
+   },
+   {
+    "region": "back",
+    "step": 0.15
+   },
+   {
+    "region": "shell",
+    "step": 0.15
+   },
+   {
+    "region": "shell",
+    "step": -0.45
+   },
+   {
+    "color": "#0042E2"
+   },
+   {
+    "color": "#147AFF"
+   },
+   {
+    "region": "back",
+    "step": -0.4
+   },
+   {
+    "color": "#96989E"
+   },
+   {
+    "region": "middle",
+    "step": 0.0
+   },
+   {
+    "region": "shell",
+    "step": -0.16
+   },
+   {
+    "region": "shell",
+    "step": 0.04
+   },
+   {
+    "region": "shell",
+    "step": 0.14
+   },
+   {
+    "region": "sticks",
+    "step": -0.45
+   },
+   {
+    "color": "#3A3A3D"
+   },
+   {
+    "color": "#1A1A1C"
+   },
+   {
+    "region": "touchpad",
+    "step": -0.76
+   },
+   {
+    "region": "touchpad",
+    "step": 0.0
+   },
+   {
+    "region": "touchpad",
+    "step": 0.1
+   },
+   {
+    "region": "touchpad",
+    "step": 0.24
+   },
+   {
+    "region": "touchpad",
+    "step": 0.13
+   },
+   {
+    "region": "lightstrip",
+    "step": -0.4
+   },
+   {
+    "region": "lightstrip",
+    "step": 0.14
+   },
+   {
+    "region": "dpad",
+    "step": 0.13
+   },
+   {
+    "region": "dpad",
+    "step": 0.0
+   },
+   {
+    "region": "dpad",
+    "step": -0.14
+   },
+   {
+    "region": "small",
+    "step": 0.13
+   },
+   {
+    "region": "small",
+    "step": 0.0
+   },
+   {
+    "region": "buttons",
+    "step": 0.13
+   },
+   {
+    "region": "buttons",
+    "step": 0.0
+   },
+   {
+    "region": "guide",
+    "step": 0.26
+   },
+   {
+    "region": "guide",
+    "step": 0.0
+   },
+   {
+    "region": "guide",
+    "step": 0.1
+   },
+   {
+    "region": "letterA",
+    "step": 0.0
+   },
+   {
+    "region": "letterB",
+    "step": 0.0
+   },
+   {
+    "region": "letterX",
+    "step": 0.0
+   },
+   {
+    "region": "letterY",
+    "step": 0.0
+   },
+   {
+    "region": "signs",
+    "step": 0.0
+   },
+   {
+    "region": "arrows",
+    "step": 0.0
+   },
+   {
+    "region": "mark",
+    "step": 0.0
+   },
+   {
+    "region": "backsigns",
+    "step": 0.0
+   },
+   {
+    "region": "bumpers",
+    "step": -0.6
+   }
+  ]
+ }
+}

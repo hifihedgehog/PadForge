@@ -5317,7 +5317,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
     <value>CasperH2O, Lesueur Benjamin, trippyone എന്നിവരുടെ 3D കൺട്രോളർ മോഡലുകളും (Xbox 360, Steam Deck) 3D വ്യൂവിന്റെ മോഡൽ, ആനിമേഷൻ കോഡും. കൂടാതെ Steam Deck റിപ്പോർട്ടിന്റെയും ഹാപ്റ്റിക് ഡീകോഡിന്റെയും Steam Controller (2015) പവർ-ഓഫ് റിപ്പോർട്ടിന്റെയും ഹാൻഡ്ഹെൽഡ് ഡീമൺ വാച്ച് ലിസ്റ്റിന്റെയും അപ്ഡേറ്റ് പരിശോധനയുടെ സമയക്രമത്തിന്റെയും റഫറൻസ്. ഒപ്പം, മറഞ്ഞിരിക്കുന്ന USB കൺട്രോളർ ആദ്യം തുറന്ന പ്രോഗ്രാമുകൾക്ക് നഷ്ടപ്പെടുന്ന വിധം അതിനെ വീണ്ടും കണക്റ്റ് ചെയ്യുന്ന, 500 ms ഇടവേളയിലുള്ള ഹബ് പോർട്ട് സൈക്കിളിന്റെയും.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>AL2009man-ന്റെ 2D കൺട്രോളർ സ്കീമാറ്റിക്കുകൾ (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense).</value>
+    <value>AL2009man-ന്റെ 2D കൺട്രോളർ സ്കീമാറ്റിക്കുകൾ (Xbox 360, Xbox Series, DualSense).</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Yuriy (KLAVIATURKIN) നിർമ്മിച്ച, C#-ലേക്ക് പോർട്ട് ചെയ്ത Twitch ചാറ്റ് വരിയുടെ കമാൻഡ് വ്യാകരണവും ഊഴമെടുക്കൽ നിയമങ്ങളും, വെബ് കൺട്രോളറിന്റെ WLG ഫിനിഷും.</value></data>
@@ -6485,7 +6485,6 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>പ്രത്യേക പതിപ്പുകൾ</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>നിങ്ങളുടെ കളർവേകൾ</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>സ്റ്റാൻഡേർഡ്</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D കാഴ്ചയിൽ മാത്രം</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>കളർവേ അല്ല</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>പുതിയ PadForge പതിപ്പ് ആവശ്യമാണ്</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” ഇപ്പോൾ കാണിക്കാൻ കഴിയില്ല.</value></data>

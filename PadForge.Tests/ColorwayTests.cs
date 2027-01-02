@@ -587,17 +587,17 @@ namespace PadForge.Tests
             {
                 var lists = new TheoryData<string, string>();
                 foreach (string family in ShellRegions.Families) lists.Add(family, null);
-                foreach (string folder in Folders) lists.Add(Controller2DColorways.For(folder).FamilyKey, folder);
-                foreach (string family in new[] { "DS3", "SwitchPro", "Switch2Pro", "SteamController", "SteamController2", "SteamDeck" })
-                    lists.Add(family, "no art of its own");
+                foreach (string folder in Folders) lists.Add(ColorwayChoices.FamilyOf(folder), folder);
                 return lists;
             }
         }
 
-        private static readonly string[] Folders = { "DualSense", "DS4", "XBOXSERIES", "XBOXONE", "XBOX360", "DUALSENSEEDGE" };
+        /// <summary>The folders of the 2D view's art.</summary>
+        internal static readonly string[] Folders = { "DS3", "DS4", "DUALSENSEEDGE", "DualSense", "STEAMCONTROLLER", "STEAMCONTROLLER2",
+            "STEAMDECK", "SWITCH2PRO", "SWITCHPRO", "XBOX360", "XBOXONE", "XBOXSERIES" };
 
         private static List<ColorwayChoice> ListOf(string family, string folder)
-            => folder == null ? ColorwayChoices.For(family) : ColorwayChoices.For2D(family, folder, null);
+            => folder == null ? ColorwayChoices.For(family) : ColorwayChoices.For2D(family, folder);
 
         /// <summary>A name is found where the alphabet puts it, in the colors
         /// as among the special editions.</summary>
@@ -698,27 +698,10 @@ namespace PadForge.Tests
                 foreach (string id in ControllerModelBase.Appearances(family).Ids ?? Array.Empty<string>())
                     told.Remove("ColorwayStory_" + ColorwayChoices.KeyOf(family) + "_" + id);
             }
-            foreach (string folder in Folders)
-                foreach (var drawn in Controller2DColorways.For(folder).Set)
-                    told.Remove("ColorwayStory_" + (folder == "XBOXONE" ? "XboxOne" : Controller2DColorways.For(folder).FamilyKey) + "_" + drawn.Id);
+            // The Xbox One S controller tells its own four in the 2D view.
+            var shown = ColorwayChoices.For2D("XboxSeries", "XBOXONE").Select(c => c.Tip).ToHashSet(StringComparer.Ordinal);
+            Assert.Equal(4, told.RemoveWhere(k => k.StartsWith("ColorwayStory_XboxOne_", StringComparison.Ordinal) && shown.Contains(Strings.Get(k))));
             Assert.Empty(told);
-        }
-
-        /// <summary>One choice dresses both views, so a look that both of them
-        /// have carries one id. The first one drawn is the controller's own
-        /// look, which a slot has without a choice.</summary>
-        [Fact]
-        public void ALookThatBothViewsHaveIsTheSameChoice()
-        {
-            foreach (string folder in Folders.Where(f => f != "XBOXONE"))
-            {
-                var (family, drawn) = Controller2DColorways.For(folder);
-                var shown = ColorwayChoices.For(family);
-                foreach (var look in drawn.Skip(1))
-                    Assert.All(shown.Where(c => c.Name == look.Name), c => Assert.Equal(look.Id, c.Id));
-            }
-            Assert.Contains(ColorwayChoices.For("XBOX360"), c => c.Id == "Black");
-            Assert.Contains(ColorwayChoices.For("DualSenseEdge"), c => c.Id == "Midnight");
         }
 
         /// <summary>The names in the table of special editions are ids the
@@ -778,67 +761,77 @@ namespace PadForge.Tests
             }
         }
 
-        [Fact]
-        public void The2DListAddsTheColorwayOnlyThe3DViewShows()
-        {
-            var drawn = Controller2DColorways.For("XBOXSERIES").Set;
-            Assert.Equal(drawn.Length, ColorwayChoices.For2D("XboxSeries", "XBOXSERIES", "ShockBlue").Count);
-            Assert.Equal(drawn.Length, ColorwayChoices.For2D("XboxSeries", "XBOXSERIES", "NoSuchColorway").Count);
-            var bare = ColorwayChoices.For2D("XboxSeries", "XBOXSERIES", null);
-            Assert.Equal(drawn.Length, bare.Count);
-            Assert.Equal(drawn[0].Id, ColorwayChoices.Picked(bare, null).Id);
-            var added = Assert.Single(ColorwayChoices.For2D("XboxSeries", "XBOXSERIES", "Starfield"), c => c.Id == "Starfield");
-            Assert.Equal((Strings.Instance.Colorway_In3DOnly, ColorwayGroup.Editions), (added.Note, added.Kind));
-        }
-
-        /// <summary>The 2D art of the Xbox One controller has its blue of 2016
-        /// and its red of 2017 under other ids than the 3D view. Either is one
-        /// line, under the id the slot stores, and the 2D view shows it. The
-        /// art of the Series controller has no such blue or red.</summary>
+        /// <summary>The 2D view shows the two Xbox controllers in white without
+        /// a choice, as their pictures are drawn, and the 3D view shows its
+        /// model in black. The list of each view says so. The Xbox One S
+        /// controller has its own names for the two.</summary>
         [Theory]
-        [InlineData("Blue", "ShockBlue")]
-        [InlineData("Red", "PulseRed")]
-        public void TheXboxOnesBlueAndRedAreOneLineInThe2DList(string chosen, string drawn)
+        [InlineData("XBOXSERIES", "Robot White", "Carbon Black")]
+        [InlineData("XBOXONE", "White", "Black")]
+        public void AnXboxControllerIsWhiteInThe2DViewWithoutAChoice(string folder, string white, string black)
         {
-            var bare = ColorwayChoices.For2D("XboxSeries", "XBOXONE", null);
-            var list = ColorwayChoices.For2D("XboxSeries", "XBOXONE", chosen);
-            Assert.Equal(bare.Select(c => (c.Name, c.Tip, c.Note)), list.Select(c => (c.Name, c.Tip, c.Note)));
-            Assert.Equal((chosen, chosen), (ColorwayChoices.Picked(list, chosen).Id, ColorwayChoices.Picked(list, chosen).Name));
-            Assert.Equal(chosen, bare.Single(c => c.Id == drawn).Name);
-            Assert.Equal(Strings.Instance.Colorway_In3DOnly, ColorwayChoices.For2D("XboxSeries", "XBOXSERIES", chosen).Single(c => c.Id == chosen).Note);
+            var list = ColorwayChoices.For2D("XboxSeries", folder);
+            var own = Assert.Single(list, c => c.IsOwn);
+            Assert.Equal(("Robot", white), (own.Id, own.Name));
+            Assert.Same(own, ColorwayChoices.Picked(list, null));
+            Assert.Equal(black, list.Single(c => c.Id == "Carbon").Name);
+            Assert.Equal("Carbon", Assert.Single(ColorwayChoices.For("XboxSeries"), c => c.IsOwn).Id);
+            Assert.DoesNotContain(list, c => c.HasNote);
         }
 
-        /// <summary>Whichever of PadForge's colorways a slot wears, no name
-        /// stands twice in the 2D list.</summary>
-        [Fact]
-        public void NoNameStandsTwiceInThe2DList()
+        /// <summary>PadForge 7.1 stored the Xbox One S controller's blue of
+        /// 2016 and its red of 2017 under the ids of two colors of the Series
+        /// controller. A slot that has one of them shows the same color as
+        /// before in the 2D view. Either is one line there, with the story it
+        /// had, and the Series controller's own stand on its list
+        /// alone.</summary>
+        [Theory]
+        [InlineData("Blue", "ShockBlue", "Shock Blue")]
+        [InlineData("Red", "PulseRed", "Pulse Red")]
+        public void TheXboxOnesBlueAndRedAreTheColorsTheyWere(string one, string stored, string series)
         {
-            foreach (string folder in Folders)
+            Assert.Equal((one, stored), (ColorwayChoices.DrawnId("XBOXONE", stored), ColorwayChoices.DrawnId("XBOXSERIES", stored)));
+            Assert.Equal(one, ColorwayChoices.DrawnId("XBOXONE", one));
+            var list = ColorwayChoices.For2D("XboxSeries", "XBOXONE");
+            var line = ColorwayChoices.Picked(list, one);
+            Assert.Equal((one, one, Strings.Get("ColorwayStory_XboxOne_" + stored)), (line.Id, line.Name, line.Tip));
+            Assert.DoesNotContain(list, c => c.Id == stored || c.Name == series);
+            var all = ColorwayChoices.For2D("XboxSeries", "XBOXSERIES");
+            Assert.Equal((series, one), (ColorwayChoices.Picked(all, stored).Name, all.Single(c => c.Id == one).Name));
+            Assert.Equal(all.Count - 2, list.Count);
+        }
+
+        [Theory]
+        [MemberData(nameof(Lists))]
+        public void NoNameStandsTwiceInAList(string family, string folder)
+        {
+            var names = ListOf(family, folder).Where(c => !c.IsFile).Select(c => c.Name).ToList();
+            Assert.True(names.Distinct().Count() == names.Count, string.Join(", ", names));
+        }
+
+        /// <summary>The DualSense lends the Edge four of its colors in the 2D
+        /// view, those that PadForge 7.1 had there. They carry the names and
+        /// the stories they have on the DualSense and are put together with
+        /// its recipes. Everything else on the list is the Edge's
+        /// own.</summary>
+        [Fact]
+        public void TheEdgeHasFourColorsOfTheDualSenseInThe2DView()
+        {
+            string[] lent = { "CosmicRed", "GalacticPurple", "NovaPink", "StarlightBlue" };
+            List<ColorwayChoice> flat = ColorwayChoices.For2D("DualSenseEdge", "DUALSENSEEDGE"), own = ColorwayChoices.For("DualSenseEdge"), sony = ColorwayChoices.For("DualSense");
+            Assert.Equal(own.Select(c => c.Id).Concat(lent).OrderBy(id => id, StringComparer.Ordinal), flat.Select(c => c.Id).OrderBy(id => id, StringComparer.Ordinal));
+            Assert.Equal(own.Single(c => c.IsOwn).Id, Assert.Single(flat, c => c.IsOwn).Id);
+            foreach (string id in lent)
             {
-                string family = Controller2DColorways.For(folder).FamilyKey;
-                foreach (var worn in ColorwayChoices.For(family).Where(c => !c.IsFile))
-                {
-                    var names = ColorwayChoices.For2D(family, folder, worn.Id).Select(c => c.Name).ToList();
-                    Assert.True(names.Distinct().Count() == names.Count, folder + " in " + worn.Id + " lists " + string.Join(", ", names));
-                }
+                ColorwayChoice line = flat.Single(c => c.Id == id), there = sony.Single(c => c.Id == id);
+                Assert.Equal((there.Name, there.Tip, there.Kind), (line.Name, line.Tip, line.Kind));
+                Assert.Same(FlatPicture.ShellOf("DualSense", id), FlatPicture.ShellOf("DualSenseEdge", id));
+                Assert.Equal(DualSenseEdgeLayout.BasePath + "?" + id, FlatPicture.PathIn(DualSenseEdgeLayout.BasePath, id));
             }
-        }
-
-        /// <summary>The 3D view names a controller's own look by another id
-        /// than the 2D view does, and both show the same controller. It is
-        /// one line, and not a second one that only the 3D view could
-        /// show.</summary>
-        [Theory]
-        [InlineData("Xbox360", "XBOX360")]
-        [InlineData("DualSenseEdge", "DUALSENSEEDGE")]
-        public void TheControllersOwnLookIsOneLineInThe2DList(string family, string folder)
-        {
-            string own = ControllerModelBase.FirstAppearance(family).Id;
-            var drawn = Controller2DColorways.For(folder).Set;
-            var list = ColorwayChoices.For2D(family, folder, own);
-            Assert.Equal(drawn.Length, list.Count);
-            Assert.DoesNotContain(list, c => c.Note != null);
-            Assert.Equal(drawn[0].Id, ColorwayChoices.Picked(list, own).Id);
+            // A color the two controllers both came in is the Edge's own here.
+            Assert.Equal("DualSenseEdge", FlatPicture.ShellOf("DualSenseEdge", "Midnight").Family);
+            // The DualSense lends nothing else.
+            Assert.Null(FlatPicture.ShellOf("DualSenseEdge", "GrayCamo"));
         }
 
         [Fact]

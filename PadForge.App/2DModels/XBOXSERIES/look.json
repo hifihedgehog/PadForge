@@ -1,0 +1,284 @@
+{
+ "colors": {
+  "shell": "#2D2D2D",
+  "back": "#2D2D2D",
+  "middle": "#2D2D2D",
+  "buttons": "#2C2C2C",
+  "dpad": "#2D2D2D",
+  "sticks": "#272727",
+  "bumpers": "#2C2C2C",
+  "triggers": "#2D2D2D",
+  "small": "#242424",
+  "guide": "#2E2E2E",
+  "grips": "#2D2D2D",
+  "signs": "#929696",
+  "letterA": "#6DCC34",
+  "letterB": "#FF2624",
+  "letterX": "#008EE4",
+  "letterY": "#F6DE00",
+  "mark": "#FFFFFF"
+ },
+ "pictures": {
+  "XBSeries_base": [
+   {
+    "region": "middle",
+    "step": -0.76
+   },
+   {
+    "region": "middle",
+    "step": -0.04
+   },
+   {
+    "region": "middle",
+    "step": 0.06
+   },
+   {
+    "region": "signs",
+    "step": 0.0,
+    "plain": "#181818",
+    "on": "middle",
+    "dark": "#CECFD2"
+   },
+   {
+    "region": "bumpers",
+    "step": -0.76
+   },
+   {
+    "region": "bumpers",
+    "step": -0.04
+   },
+   {
+    "region": "bumpers",
+    "step": 0.06
+   },
+   {
+    "region": "grips",
+    "step": -0.76
+   },
+   {
+    "region": "grips",
+    "step": -0.06
+   },
+   {
+    "region": "back",
+    "step": -0.76
+   },
+   {
+    "region": "back",
+    "step": -0.06
+   },
+   {
+    "region": "shell",
+    "step": 0.0
+   },
+   {
+    "region": "shell",
+    "step": 0.06
+   },
+   {
+    "region": "shell",
+    "step": -0.08
+   },
+   {
+    "region": "shell",
+    "step": -0.45
+   },
+   {
+    "region": "shell",
+    "step": -0.03
+   },
+   {
+    "region": "shell",
+    "step": -0.2
+   },
+   {
+    "region": "shell",
+    "step": -0.76
+   },
+   {
+    "region": "sticks",
+    "step": -0.34
+   },
+   {
+    "region": "sticks",
+    "step": -0.48
+   },
+   {
+    "region": "dpad",
+    "step": -0.76
+   },
+   {
+    "region": "dpad",
+    "step": -0.1
+   },
+   {
+    "region": "dpad",
+    "step": -0.5
+   },
+   {
+    "region": "dpad",
+    "step": 0.0
+   },
+   {
+    "region": "dpad",
+    "step": -0.07
+   },
+   {
+    "region": "dpad",
+    "step": 0.06
+   },
+   {
+    "region": "dpad",
+    "step": 0.03
+   },
+   {
+    "region": "dpad",
+    "step": 0.07
+   },
+   {
+    "region": "dpad",
+    "step": -0.04
+   },
+   {
+    "region": "dpad",
+    "step": -0.03
+   },
+   {
+    "region": "dpad",
+    "step": -0.08
+   },
+   {
+    "region": "buttons",
+    "step": -0.76
+   },
+   {
+    "region": "buttons",
+    "step": 0.0
+   },
+   {
+    "region": "small",
+    "step": -0.76
+   },
+   {
+    "region": "small",
+    "step": 0.0
+   },
+   {
+    "region": "mark",
+    "step": 0.0
+   },
+   {
+    "region": "guide",
+    "step": 0.0
+   },
+   {
+    "region": "letterA",
+    "step": 0.0
+   },
+   {
+    "region": "letterB",
+    "step": 0.0
+   },
+   {
+    "region": "letterX",
+    "step": 0.0
+   },
+   {
+    "region": "letterY",
+    "step": 0.0
+   },
+   {
+    "region": "signs",
+    "step": 0.0
+   }
+  ],
+  "XBSeries_LeftTrigger": [
+   {
+    "region": "triggers",
+    "step": -0.76
+   },
+   {
+    "region": "triggers",
+    "step": 0.0
+   },
+   {
+    "region": "triggers",
+    "step": -0.08
+   },
+   {
+    "region": "triggers",
+    "step": -0.16
+   }
+  ],
+  "XBSeries_RightTrigger": [
+   {
+    "region": "triggers",
+    "step": -0.76
+   },
+   {
+    "region": "triggers",
+    "step": 0.0
+   },
+   {
+    "region": "triggers",
+    "step": -0.08
+   },
+   {
+    "region": "triggers",
+    "step": -0.16
+   }
+  ],
+  "XBSeries_LeftStick": [
+   {
+    "region": "sticks",
+    "step": -0.76
+   },
+   {
+    "region": "sticks",
+    "step": -0.1
+   },
+   {
+    "region": "sticks",
+    "step": 0.08
+   },
+   {
+    "region": "sticks",
+    "step": -0.35
+   },
+   {
+    "region": "sticks",
+    "step": 0.03
+   },
+   {
+    "region": "sticks",
+    "step": -0.08
+   }
+  ],
+  "XBSeries_RightStick": [
+   {
+    "region": "sticks",
+    "step": -0.76
+   },
+   {
+    "region": "sticks",
+    "step": -0.1
+   },
+   {
+    "region": "sticks",
+    "step": 0.08
+   },
+   {
+    "region": "sticks",
+    "step": -0.35
+   },
+   {
+    "region": "sticks",
+    "step": 0.03
+   },
+   {
+    "region": "sticks",
+    "step": -0.08
+   }
+  ]
+ }
+}

@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Phiên bản đặc biệt</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Phối màu của bạn</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Tiêu chuẩn</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Chỉ có ở chế độ xem 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Không phải phối màu</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Cần PadForge phiên bản mới hơn</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Hiện không thể hiển thị “{0}”.</value></data>
@@ -5761,7 +5760,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
     <value>Các mô hình tay cầm 3D (Xbox 360, Steam Deck) cùng mã mô hình và hoạt ảnh của chế độ xem 3D, của CasperH2O, Lesueur Benjamin, trippyone. Cũng là tài liệu tham chiếu cho report và cách giải mã xúc giác của Steam Deck, report tắt nguồn của Steam Controller (2015), danh sách theo dõi daemon trên máy cầm tay, thời điểm kiểm tra cập nhật, và chu trình khởi động lại cổng hub, cách nhau 500 ms, giúp kết nối lại một tay cầm USB đã ẩn để các chương trình mở nó trước đó mất quyền truy cập.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Sơ đồ tay cầm 2D (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), của AL2009man.</value>
+    <value>Sơ đồ tay cầm 2D (Xbox 360, Xbox Series, DualSense), của AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Ngữ pháp lệnh và quy tắc luân phiên lượt của hàng Chat Twitch, được chuyển sang C#, và lớp hoàn thiện WLG của tay cầm web, của Yuriy (KLAVIATURKIN).</value></data>

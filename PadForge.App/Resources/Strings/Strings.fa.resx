@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>نسخه‌های ویژه</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>رنگ‌بندی‌های شما</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>استاندارد</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>فقط نمای 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>رنگ‌بندی نیست</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>به PadForge جدیدتری نیاز دارد</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>«{0}» اکنون قابل نمایش نیست.</value></data>
@@ -5761,7 +5760,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
     <value>مدل‌های 3D کنترلر (Xbox 360، Steam Deck) و کد مدل و انیمیشن نمای 3D، اثر CasperH2O، Lesueur Benjamin و trippyone. همچنین مرجع رمزگشایی گزارش و هپتیک Steam Deck، گزارش خاموش کردن Steam Controller مدل 2015، فهرست سرویس‌های پس‌زمینه رایانه‌های دستی که زیر نظر گرفته می‌شوند، زمان‌بندی بررسی به‌روزرسانی، و بازنشانی چرخه‌ای پورت هاب با فاصله 500 ms که یک کنترلر USB پنهان را دوباره وصل می‌کند تا برنامه‌هایی که زودتر بازش کرده بودند آن را از دست بدهند.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>طرح‌های 2D کنترلرها (Xbox 360، Xbox One S، Xbox Series، DualShock 4، DualSense)، اثر AL2009man.</value>
+    <value>طرح‌های 2D کنترلرها (Xbox 360، Xbox Series، DualSense)، اثر AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>ترتیب دستورهای ردیف چت Twitch و قواعد نوبت‌دهی آن، برگردانده به C#، و پوشش WLG کنترلر وب، اثر Yuriy (KLAVIATURKIN).</value></data>

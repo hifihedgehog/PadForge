@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>சிறப்புப் பதிப்புகள்</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>உங்கள் நிறத்திட்டங்கள்</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>வழக்கமானது</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D காட்சியில் மட்டும்</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>நிறத்திட்டம் அல்ல</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>புதிய PadForge பதிப்பு தேவை</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” நிறத்திட்டத்தை இப்போது காட்ட முடியாது.</value></data>
@@ -5761,7 +5760,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
     <value>3D கட்டுப்படுத்தி மாடல்கள் (Xbox 360, Steam Deck) மற்றும் 3D காட்சியின் மாடல், அனிமேஷன் குறியீடு, CasperH2O, Lesueur Benjamin, trippyone உருவாக்கியவை. Steam Deck ரிப்போர்ட் மற்றும் ஹாப்டிக் டிகோட், Steam Controller (2015) பவர்-ஆஃப் ரிப்போர்ட், கையடக்கச் சாதன டீமன் கண்காணிப்புப் பட்டியல், புதுப்பிப்புச் சரிபார்ப்பு நேரம், மற்றும் மறைக்கப்பட்ட USB கட்டுப்படுத்தியை மீண்டும் இணைத்து, அதை முதலில் திறந்த நிரல்கள் அதை இழக்கச் செய்யும், 500 ms இடைவெளியிலான ஹப் போர்ட் மறுசுழற்சி ஆகியவற்றுக்கான மேற்கோளும் இதுவே.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D கட்டுப்படுத்தி வரைபடங்கள் (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), AL2009man உருவாக்கியவை.</value>
+    <value>2D கட்டுப்படுத்தி வரைபடங்கள் (Xbox 360, Xbox Series, DualSense), AL2009man உருவாக்கியவை.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch அரட்டை வரிசையின் கட்டளை இலக்கணமும் முறைமாற்று விதிகளும், C#-க்குப் போர்ட் செய்யப்பட்டவை, மற்றும் வலைக் கட்டுப்படுத்தியின் WLG பூச்சு, Yuriy (KLAVIATURKIN) உருவாக்கியவை.</value></data>

@@ -1493,7 +1493,6 @@ public class Strings : INotifyPropertyChanged
     public string Colorway_GroupEditions => Get("Colorway_GroupEditions");
     public string Colorway_GroupYours => Get("Colorway_GroupYours");
     public string Colorway_Standard => Get("Colorway_Standard");
-    public string Colorway_In3DOnly => Get("Colorway_In3DOnly");
     public string Colorway_NotAColorway => Get("Colorway_NotAColorway");
     public string Colorway_NeedsNewer => Get("Colorway_NeedsNewer");
     public string Colorway_FaultNote_Format => Get("Colorway_FaultNote_Format");

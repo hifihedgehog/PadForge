@@ -5327,7 +5327,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
     <value>Контроллердің 3D модельдері (Xbox 360, Steam Deck) және 3D көріністің моделі мен анимация коды, авторлары: CasperH2O, Lesueur Benjamin, trippyone. Сондай-ақ Steam Deck есебі мен хаптика декодтауының, Steam Controller (2015) қуатты өшіру есебінің, handheld daemon бақылау тізімінің, жаңартуды тексеру уақытының және хаб портын 500 мс аралықпен қайта қосудың анықтамасы: ол жасырылған USB контроллерін қайта қосады, сондықтан оны бірінші ашқан бағдарламалар оны жоғалтады.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D контроллер сызбалары (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), авторы: AL2009man.</value>
+    <value>2D контроллер сызбалары (Xbox 360, Xbox Series, DualSense), авторы: AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>«Twitch чаты» жолының команда грамматикасы мен кезекпен ойнау ережелері C# тіліне портталған, сондай-ақ веб-контроллердің WLG өңдеуі, авторы: Yuriy (KLAVIATURKIN).</value></data>
@@ -6493,7 +6493,6 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Арнайы басылымдар</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Сіздің түс нұсқаларыңыз</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Стандартты</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Тек 3D көрінісінде</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Түс нұсқасы емес</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Жаңарақ PadForge қажет</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>«{0}» түс нұсқасын қазір көрсету мүмкін емес.</value></data>

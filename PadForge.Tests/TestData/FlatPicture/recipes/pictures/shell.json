@@ -1,0 +1,30 @@
+{
+ "padforgeShell": 1,
+ "family": "XboxSeries",
+ "name": "pictures",
+ "colors": {
+  "shell": "#0063B1",
+  "middle": "#767676",
+  "letterA": "#E81123",
+  "signs": "#F2F2F2",
+  "mark": "none"
+ },
+ "front": {
+  "picture": "front.png",
+  "on": [
+   "shell",
+   "buttons",
+   "small"
+  ]
+ },
+ "back": {
+  "picture": "back.png",
+  "on": [
+   "back",
+   "grips",
+   "shell"
+  ]
+ },
+ "layout": "layout.png",
+ "signs": "signs.png"
+}

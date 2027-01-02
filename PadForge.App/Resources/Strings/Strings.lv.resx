@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Īpašie izdevumi</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Jūsu krāsojumi</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standarta</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Tikai 3D skatā</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Nav krāsojums</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Nepieciešams jaunāks PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Krāsojumu „{0}” pašlaik nevar parādīt.</value></data>
@@ -5761,7 +5760,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
     <value>Kontrolleru 3D modeļi (Xbox 360, Steam Deck) un 3D skata modeļu un animācijas kods, autori CasperH2O, Lesueur Benjamin, trippyone. Arī atsauce Steam Deck ziņojumu un haptikas dekodēšanai, Steam Controller (2015) izslēgšanas ziņojumam, plaukstdatoru fona procesu uzraudzības sarakstam, atjauninājumu pārbaudes laikiem un centrmezgla porta pārstartēšanai ar 500 ms intervālu, kas atkārtoti pievieno paslēptu USB kontrolleri, lai programmas, kas to atvēra pirmās, to zaudētu.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Kontrolleru 2D shēmas (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), autors AL2009man.</value>
+    <value>Kontrolleru 2D shēmas (Xbox 360, Xbox Series, DualSense), autors AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Rindas Twitch tērzēšana komandu gramatika un gājienu secības noteikumi, pārnesti uz C#, un tīmekļa kontrollera WLG apdare, autors Yuriy (KLAVIATURKIN).</value></data>

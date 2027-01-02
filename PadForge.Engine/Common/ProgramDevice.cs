@@ -945,7 +945,7 @@ namespace PadForge.Engine
         }
 
         public bool HasLightbar => Shape.Light;
-        public bool LightbarIsDs4 => false;
+        public string LightbarLayout => "dualsense";
         public bool HasIndicatorLeds => false;
 
         public void SetLed(byte r, byte g, byte b)

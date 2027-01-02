@@ -5328,7 +5328,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
     <value>3D modeli kontrolera (Xbox 360, Steam Deck) i kôd modela i animacije 3D prikaza, autori CasperH2O, Lesueur Benjamin, trippyone. Također referenca za dekodiranje izvješća i haptike kontrolera Steam Deck, izvješće o isključivanju kontrolera Steam Controller (2015), popis praćenih pozadinskih servisa ručnih računala, vremenski raspored provjere ažuriranja i ponovno pokretanje priključka čvorišta u razmaku od 500 ms, kojim se skriveni USB kontroler ponovno povezuje pa ga programi koji su ga prvi otvorili gube.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D sheme kontrolera (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), autor AL2009man.</value>
+    <value>2D sheme kontrolera (Xbox 360, Xbox Series, DualSense), autor AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Gramatika naredbi i pravila izmjenjivanja redova retka Twitch chat, prenesena u C#, te WLG završnica web-kontrolera, autor Yuriy (KLAVIATURKIN).</value></data>
@@ -6496,7 +6496,6 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Posebna izdanja</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Vaše kombinacije boja</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standardna</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Samo u 3D prikazu</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Nije kombinacija boja</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Potreban je noviji PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Kombinacija „{0}“ trenutačno se ne može prikazati.</value></data>

@@ -47,14 +47,14 @@ def gone(fam, look):
     out = left_out(look.get("recipe") or {})
     if not out: return ()
     names = tuple(sorted(n for n, m, _ in parts(fam) if NAMES[int(np.bincount(region_of(fam, n, m)).argmax())] in out))
-    there = f"{CACHE}/view-{fam}-angle" + "".join("-no" + n for n in names) + "/view.json"
+    there = view_folder(fam, "angle", names) + "/view.json"
     if names and not (os.path.exists(there) and os.path.getmtime(there) > newest(fam)):
         import build; build.views(fam, without=names)
     return names
 
 
 def draw(fam, look, view, gloss=0.0, ground=(246, 246, 247)):
-    d = f"{CACHE}/view-{fam}-{view}" + "".join("-no" + n for n in gone(fam, look)); V = json.load(open(d + "/view.json")); B = lambda l, k: np.load(f"{d}/{l}-{k}.npy")
+    d = view_folder(fam, view, gone(fam, look)); V = json.load(open(d + "/view.json")); B = lambda l, k: np.load(f"{d}/{l}-{k}.npy")
     kinds = [k for _, k in V["parts"]]; n = len(kinds); own = np.full((n, 4), -1, np.float32); tex = look.get("body"); E = (np.zeros((1, 1), np.int16), np.zeros((1, 1, 2), np.uint16), np.zeros((1, 1), np.float32))
     if look.get("parts"):                                                   # a color per part, own[p,3]: 0 flat, 1 the picture
         for i, (name, _) in enumerate(V["parts"]): own[i, :3] = look["parts"].get(name, (90, 90, 90)); own[i, 3] = 1 if name in look["row"] else 0

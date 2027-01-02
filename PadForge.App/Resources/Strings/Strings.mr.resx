@@ -5325,7 +5325,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
     <value>3D कंट्रोलर मॉडेल (Xbox 360, Steam Deck) आणि 3D व्ह्यूचे मॉडेल व ॲनिमेशन कोड, CasperH2O, Lesueur Benjamin, trippyone यांचे. तसेच Steam Deck रिपोर्ट आणि हॅप्टिक डिकोडचा संदर्भ, Steam Controller (2015) पॉवर-ऑफ रिपोर्ट, हँडहेल्ड डेमन वॉच लिस्ट, अपडेट तपासणीची वेळ, आणि 500 ms अंतरावरील हब पोर्ट सायकल, जे लपवलेला USB कंट्रोलर पुन्हा जोडते, त्यामुळे तो आधी उघडणारे प्रोग्राम तो गमावतात.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D कंट्रोलर आकृत्या (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), AL2009man यांच्या.</value>
+    <value>2D कंट्रोलर आकृत्या (Xbox 360, Xbox Series, DualSense), AL2009man यांच्या.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch चॅट ओळीचे कमांड व्याकरण आणि पाळीचे नियम, C# मध्ये पोर्ट केलेले, आणि वेब कंट्रोलरचे WLG फिनिश, Yuriy (KLAVIATURKIN) यांचे.</value></data>
@@ -6493,7 +6493,6 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>विशेष आवृत्त्या</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>तुमच्या रंगसंगती</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>मानक</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>फक्त 3D दृश्यात</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>रंगसंगती नाही</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>नवीन आवृत्तीचे PadForge आवश्यक</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” आता दाखवता येत नाही.</value></data>

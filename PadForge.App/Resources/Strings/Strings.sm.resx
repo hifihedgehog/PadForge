@@ -3243,7 +3243,6 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Ituaiga Faʻapitoa</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Au Mamanu Lanu</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Masani</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Naʻo le vaʻaiga 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>E le o se mamanu lanu</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>E manaʻomia se PadForge fou atu</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>E le mafai ona faʻaali “{0}” i le taimi nei.</value></data>

@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 using System.Windows.Media.Media3D;
 using PadForge.Common.Input;
 using PadForge.Engine;
@@ -115,6 +116,23 @@ namespace PadForge.Tests
                 Assert.Equal((int)ov.Width, frame.PixelWidth);
                 Assert.Equal((int)ov.Height, frame.PixelHeight);
             }
+        }
+
+        /// <summary>The body, the stick cap and the triggers at rest all take
+        /// a colorway. One that look.json leaves out would stay black beside
+        /// a white body.</summary>
+        [Fact]
+        public void EveryPictureAtRestTakesAColorway()
+        {
+            var app = AppDir();
+            Assert.NotNull(app);
+            using var look = JsonDocument.Parse(File.ReadAllText(Path.Combine(app, "2DModels", "DS3", "look.json")));
+            var atRest = DualShock3Layout.Overlays
+                .Where(o => o.ElementType is OverlayElementType.TriggerBase or OverlayElementType.StickRing)
+                .Select(o => o.ImageFile).Append(Path.GetFileName(DualShock3Layout.BasePath))
+                .Select(Path.GetFileNameWithoutExtension).Distinct().OrderBy(name => name, StringComparer.Ordinal);
+            Assert.Equal(atRest, look.RootElement.GetProperty("pictures").EnumerateObject()
+                .Select(p => p.Name).OrderBy(name => name, StringComparer.Ordinal));
         }
 
         /// <summary>Every control is a target in the 3D view too: buttons in

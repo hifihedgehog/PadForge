@@ -2195,7 +2195,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Emisono egy’enjawulo</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Emisono gyo egya langi</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Ogwa bulijjo</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Mu ndaba ya 3D yokka</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Si musono gwa langi</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Yeetaaga PadForge empya okusingako</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” tegusobola kulagibwa kati.</value></data>

@@ -2369,7 +2369,7 @@ A o batla gore PadForge e di tlose jaanong? Se se tlhoka tetla ya admin mme se k
   <data name="About_Ds4Mac" xml:space="preserve">
     <value>ds4mac</value>
   </data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Ditshwantsho tsa 2D tsa controller (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), ka AL2009man.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Ditshwantsho tsa 2D tsa controller (Xbox 360, Xbox Series, DualSense), ka AL2009man.</value></data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve"><value>Dikwalo tsa protocol ya audio ya DualShock 4: di parameter tsa SBC le dipopego tsa di packet, ka khallmark. Dikwalo fela.</value></data>
   <data name="Starter_Wasd_Name" xml:space="preserve"><value>WASD le mouse</value></data>
@@ -3651,7 +3651,6 @@ A o batla gore PadForge e di tlose jaanong? Se se tlhoka tetla ya admin mme se k
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Dikgatiso tse di kgethegileng</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Mebala ya gago</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>E e tlwaelegileng</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Mo ponong ya 3D fela</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ga se mebala ya controller</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>E tlhoka PadForge e ntšha</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” ga e kgone go bontshiwa jaanong.</value></data>

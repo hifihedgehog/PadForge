@@ -5318,7 +5318,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
     <value>3D ಕಂಟ್ರೋಲರ್ ಮಾದರಿಗಳು (Xbox 360, Steam Deck) ಮತ್ತು 3D ನೋಟದ ಮಾದರಿ ಹಾಗೂ ಅನಿಮೇಶನ್ ಕೋಡ್, CasperH2O, Lesueur Benjamin, trippyone ಅವರಿಂದ. ಜೊತೆಗೆ Steam Deck ರಿಪೋರ್ಟ್ ಮತ್ತು ಹ್ಯಾಪ್ಟಿಕ್ ಡಿಕೋಡ್, Steam Controller (2015) ಪವರ್-ಆಫ್ ರಿಪೋರ್ಟ್, ಹ್ಯಾಂಡ್‌ಹೆಲ್ಡ್ ಡೀಮನ್ ವಾಚ್ ಪಟ್ಟಿ, ಅಪ್‌ಡೇಟ್ ಪರಿಶೀಲನೆಯ ಸಮಯ ಮತ್ತು 500 ms ಅಂತರದ ಹಬ್ ಪೋರ್ಟ್ ಸೈಕಲ್‌ಗೆ ಉಲ್ಲೇಖ. ಈ ಸೈಕಲ್ ಮರೆಮಾಡಿದ USB ಕಂಟ್ರೋಲರ್ ಅನ್ನು ಮರುಸಂಪರ್ಕಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದನ್ನು ಮೊದಲು ತೆರೆದಿದ್ದ ಪ್ರೋಗ್ರಾಂಗಳು ಅದನ್ನು ಕಳೆದುಕೊಳ್ಳುತ್ತವೆ.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D ಕಂಟ್ರೋಲರ್ ರೇಖಾಚಿತ್ರಗಳು (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), AL2009man ಅವರಿಂದ.</value>
+    <value>2D ಕಂಟ್ರೋಲರ್ ರೇಖಾಚಿತ್ರಗಳು (Xbox 360, Xbox Series, DualSense), AL2009man ಅವರಿಂದ.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch ಚಾಟ್ ಸಾಲಿನ ಕಮಾಂಡ್ ವ್ಯಾಕರಣ ಮತ್ತು ಸರದಿ ನಿಯಮಗಳು, C# ಗೆ ಪೋರ್ಟ್ ಮಾಡಲಾಗಿದೆ, ಮತ್ತು ವೆಬ್ ಕಂಟ್ರೋಲರ್‌ನ WLG ಫಿನಿಶ್, Yuriy (KLAVIATURKIN) ಅವರಿಂದ.</value></data>
@@ -6484,7 +6484,6 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>ವಿಶೇಷ ಆವೃತ್ತಿಗಳು</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>ನಿಮ್ಮ ಬಣ್ಣದ ಆವೃತ್ತಿಗಳು</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>ಪ್ರಮಾಣಿತ</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D ವೀಕ್ಷಣೆಯಲ್ಲಿ ಮಾತ್ರ</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>ಬಣ್ಣದ ಆವೃತ್ತಿ ಅಲ್ಲ</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>ಹೊಸ ಆವೃತ್ತಿಯ PadForge ಬೇಕು</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” ಅನ್ನು ಈಗ ತೋರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</value></data>

@@ -4872,7 +4872,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
     <value>Modèl 3D kontwolè (Xbox 360, Steam Deck) ak kòd modèl ak animasyon vi 3D la, pa CasperH2O, Lesueur Benjamin, trippyone. Se li tou ki referans pou dekodaj rapò ak aptik Steam Deck la, rapò pou etenn Steam Controller (2015) la, lis sèvis aparèy pòtab yo veye, ritm verifikasyon mizajou yo, ak sik pò hub la, 500 ms apa, ki rekonekte yon kontwolè USB ki kache pou pwogram ki te louvri l anvan yo pèdi l.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Chema 2D kontwolè (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), pa AL2009man.</value>
+    <value>Chema 2D kontwolè (Xbox 360, Xbox Series, DualSense), pa AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Gramè kòmand ak règ pou pran tou liy Chat Twitch la, pòte an C#, ak fini WLG kontwolè web la, pa Yuriy (KLAVIATURKIN).</value></data>
@@ -6289,7 +6289,6 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Edisyon espesyal</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Konbinezon koulè ou yo</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Estanda</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Sèlman nan vi 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Se pa yon konbinezon koulè</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Bezwen yon PadForge ki pi nouvo</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Yo pa ka montre “{0}” kounye a.</value></data>

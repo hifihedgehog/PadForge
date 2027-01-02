@@ -675,7 +675,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Ediciones especiales</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Sus combinaciones de colores</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Estándar</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Solo en vista 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>No es una combinación de colores</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Requiere un PadForge más reciente</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” no se puede mostrar ahora.</value></data>
@@ -5705,7 +5704,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
     <value>Modelos 3D de mandos (Xbox 360, Steam Deck) y el código de modelo y animación de la vista 3D, de CasperH2O, Lesueur Benjamin, trippyone. También la referencia para la decodificación de informes y hápticos del Steam Deck, el informe de apagado del Steam Controller (2015), la lista de servicios de portátiles vigilados, la cadencia de búsqueda de actualizaciones y el reinicio del puerto del hub, con 500 ms entre uno y otro, que vuelve a conectar un mando USB oculto para que lo pierda todo lo que lo había abierto antes.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Esquemas 2D de mandos (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), por AL2009man.</value>
+    <value>Esquemas 2D de mandos (Xbox 360, Xbox Series, DualSense), por AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>La gramática de comandos y las reglas de turnos de la fila Chat de Twitch, adaptadas a C#, y el acabado WLG del control web, de Yuriy (KLAVIATURKIN).</value></data>

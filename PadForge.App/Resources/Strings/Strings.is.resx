@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Sérútgáfur</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Þínar litasamsetningar</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Stöðluð</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Aðeins í 3D sýn</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ekki litasamsetning</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Þarf nýrri útgáfu af PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Ekki er hægt að sýna „{0}“ núna.</value></data>
@@ -5761,7 +5760,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
     <value>3D-líkön af leikjastýringum (Xbox 360, Steam Deck) og líkana- og hreyfimyndakóði 3D-sýnarinnar, eftir CasperH2O, Lesueur Benjamin og trippyone. Einnig viðmiðun fyrir skýrslu og afkóðun snertisvörunar Steam Deck, slökkviskýrslu Steam Controller (2015), vöktunarlista yfir bakgrunnsþjónustur handtölva, tímasetningu uppfærsluleitar og endurræsingu tengja á USB-tengistöð, með 500 ms millibili, sem tengir falda USB-leikjastýringu aftur svo forrit sem opnuðu hana fyrst missi hana.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D-skýringarmyndir af leikjastýringum (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), eftir AL2009man.</value>
+    <value>2D-skýringarmyndir af leikjastýringum (Xbox 360, Xbox Series, DualSense), eftir AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Skipanamálfræði og reglur um skiptingu á hlutverkum línunnar Twitch-spjall, flutt yfir í C#, og WLG-áferð vefstýringarinnar, eftir Yuriy (KLAVIATURKIN).</value></data>

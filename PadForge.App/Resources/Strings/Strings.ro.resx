@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Ediții speciale</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Combinațiile dvs. de culori</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Doar în vizualizarea 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Nu este o combinație de culori</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Necesită un PadForge mai nou</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>„{0}” nu poate fi afișată acum.</value></data>
@@ -5761,7 +5760,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
     <value>Modele 3D de controlere (Xbox 360, Steam Deck) și codul de modelare și animație al vizualizării 3D, de CasperH2O, Lesueur Benjamin, trippyone. Este și referința pentru decodarea raportului și a hapticii Steam Deck, raportul de oprire al Steam Controller (2015), lista de daemoni urmăriți pe PC-urile portabile, temporizarea verificării actualizărilor și repornirea portului de hub, la 500 ms distanță, care reconectează un controler USB ascuns, astfel încât programele care l-au deschis primele îl pierd.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Scheme 2D de controlere (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), de AL2009man.</value>
+    <value>Scheme 2D de controlere (Xbox 360, Xbox Series, DualSense), de AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Gramatica comenzilor și regulile de alternare a turelor ale rândului Chat Twitch, portate în C#, și finisajul WLG al controlerului web, de Yuriy (KLAVIATURKIN).</value></data>

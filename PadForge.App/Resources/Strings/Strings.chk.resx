@@ -2110,7 +2110,6 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Ekkewe special edition</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Om kewe colorway</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D view chék</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Esap eú colorway</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>A lamot eú PadForge minefé</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” ese tongeni pwá iei.</value></data>

@@ -5321,7 +5321,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
     <value>3D કંટ્રોલર મૉડલ (Xbox 360, Steam Deck) અને 3D વ્યૂનો મૉડલ તથા એનિમેશન કોડ, CasperH2O, Lesueur Benjamin, trippyone દ્વારા. સાથે Steam Deck રિપોર્ટ અને હૅપ્ટિક ડીકોડ, Steam Controller (2015) પાવર-ઓફ રિપોર્ટ, હૅન્ડહેલ્ડ ડેમન વૉચ લિસ્ટ, અપડેટ ચેકનો સમય, અને 500 ms ના અંતરે હબ પોર્ટ સાયકલ માટેનો સંદર્ભ, જે છુપાવેલા USB કંટ્રોલરને ફરી કનેક્ટ કરે છે, જેથી તેને પહેલા ખોલનારા પ્રોગ્રામ તેને ગુમાવે.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D કંટ્રોલર સ્કીમેટિક (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), AL2009man દ્વારા.</value>
+    <value>2D કંટ્રોલર સ્કીમેટિક (Xbox 360, Xbox Series, DualSense), AL2009man દ્વારા.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch ચેટ પંક્તિના કમાન્ડ વ્યાકરણ અને વારાફરતીના નિયમો, C# માં પોર્ટ કરેલા, અને વેબ કંટ્રોલરનું WLG ફિનિશ, Yuriy (KLAVIATURKIN) દ્વારા.</value></data>
@@ -6489,7 +6489,6 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>સ્પેશિયલ એડિશન</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>તમારી રંગ યોજનાઓ</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>સ્ટાન્ડર્ડ</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>ફક્ત 3D દૃશ્ય</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>રંગ યોજના નથી</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>નવા PadForge ની જરૂર છે</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” હમણાં બતાવી શકાતી નથી.</value></data>

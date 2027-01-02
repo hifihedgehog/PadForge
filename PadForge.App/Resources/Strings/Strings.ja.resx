@@ -675,7 +675,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>特別版</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>自分のカラーバリエーション</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>標準</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D 表示のみ</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>カラーバリエーションではありません</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>新しいバージョンの PadForge が必要です</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>「{0}」は現在表示できません。</value></data>
@@ -5705,7 +5704,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
     <value>3D コントローラーモデル (Xbox 360、Steam Deck) と 3D ビューのモデルおよびアニメーションのコード。CasperH2O、Lesueur Benjamin、trippyone による。Steam Deck のレポートと触覚のデコード、Steam Controller (2015) の電源オフレポート、監視するハンドヘルド常駐プロセスの一覧、アップデート確認のタイミング、そして隠した USB コントローラーを接続し直して先に開いていたプログラムから切り離すハブポートの再起動 (間隔 500 ms) の参照元でもあります。</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D コントローラー図（Xbox 360、Xbox One S、Xbox Series、DualShock 4、DualSense）。作者: AL2009man。</value>
+    <value>2D コントローラー図（Xbox 360、Xbox Series、DualSense）。作者: AL2009man。</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch チャット行のコマンド文法とターン制ルール（C# に移植）、および Web コントローラーの WLG フィニッシュ。作者: Yuriy (KLAVIATURKIN)。</value></data>

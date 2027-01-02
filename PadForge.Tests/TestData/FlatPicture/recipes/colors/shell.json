@@ -1,0 +1,15 @@
+{
+ "padforgeShell": 1,
+ "family": "XboxSeries",
+ "name": "colors",
+ "colors": {
+  "shell": "#D83B01",
+  "back": "#FFFFFF",
+  "sticks": "#000000",
+  "signs": "none",
+  "arrows": "#FFD400",
+  "letters": "none",
+  "letterB": "#00B7C3",
+  "mark": "none"
+ }
+}

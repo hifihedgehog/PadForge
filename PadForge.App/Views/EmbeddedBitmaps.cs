@@ -39,6 +39,14 @@ namespace PadForge.Views
         /// (TouchZones): the decoded picture is not kept.</summary>
         internal static BitmapImage LoadUncached(string resourcePath)
         {
+            using var stream = Open(resourcePath);
+            return stream != null ? FromStream(stream) : null;
+        }
+
+        /// <summary>A file of the 2D art as it is packed, or null when the
+        /// program has none of that name.</summary>
+        internal static System.IO.Stream Open(string resourcePath)
+        {
             var asm = System.Reflection.Assembly.GetExecutingAssembly();
             // WPF resources live in "<assemblyname>.g.resources" and are keyed
             // by the forward-slash lowercase path.
@@ -52,10 +60,16 @@ namespace PadForge.Views
             // One lookup now, in the form the resource table actually uses.
             var rm = new System.Resources.ResourceManager(
                 asm.GetName().Name + ".g", asm);
-            using var stream = rm.GetStream(
+            return rm.GetStream(
                 resourcePath.Replace('\\', '/').ToLowerInvariant());
-            return stream != null ? FromStream(stream) : null;
         }
+
+        /// <summary>A picture that holds numbers and no colors, decoded as it
+        /// was written: in the format its file has and with no color
+        /// profile.</summary>
+        internal static BitmapSource Decode(System.IO.Stream stream)
+            => BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat | BitmapCreateOptions.IgnoreColorProfile,
+                BitmapCacheOption.OnLoad).Frames[0];
 
         private static BitmapImage FromStream(System.IO.Stream stream)
         {

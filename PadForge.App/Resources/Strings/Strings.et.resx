@@ -5323,7 +5323,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
     <value>Kontrollerite 3D-mudelid (Xbox 360, Steam Deck) ning 3D-vaate mudeli- ja animatsioonikood, autorid CasperH2O, Lesueur Benjamin, trippyone. Ühtlasi viide Steam Decki aruande ja haptika dekodeerimisele, Steam Controlleri (2015) väljalülitusaruandele, pihuarvuti deemonite jälgimisloendile, värskenduste kontrolli ajastusele ja jaoturi pordi 500 ms vahega taaskäivitamisele, mis ühendab peidetud USB-kontrolleri uuesti, nii et programmid, mis selle esimesena avasid, kaotavad selle.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Kontrollerite 2D-skeemid (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), autor AL2009man.</value>
+    <value>Kontrollerite 2D-skeemid (Xbox 360, Xbox Series, DualSense), autor AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch'i vestluse rea käskude grammatika ja järjekorra reeglid, porditud C#-i, ning veebikontrolleri WLG viimistlus, autor Yuriy (KLAVIATURKIN).</value></data>
@@ -6488,7 +6488,6 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Eriväljaanded</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Teie värvilahendused</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standardne</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Ainult 3D-vaates</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Pole värvilahendus</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Vajab PadForge'i uuemat versiooni</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Värvilahendust „{0}“ ei saa praegu kuvada.</value></data>

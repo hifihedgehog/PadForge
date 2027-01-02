@@ -56,7 +56,7 @@ namespace PadForge.Tests
             return (r / n, g / n, b / n);
         }
 
-        /// <summary>The pack press blue, which every Valve layout lights in.
+        /// <summary>The press blue, which every Valve layout lights in.
         /// tools/flat_art.py has it as PRESS.</summary>
         private static void AssertPressBlue(string resourcePath)
         {
@@ -64,7 +64,7 @@ namespace PadForge.Tests
             Assert.True(mean.B > 200 && mean.G > 170 && mean.R < 90,
                 resourcePath + " means RGB " + mean.R.ToString("F0") + ","
                 + mean.G.ToString("F0") + "," + mean.B.ToString("F0")
-                + ", which is not the pack press blue");
+                + ", which is not the press blue");
         }
 
         /// <summary>Every pad names its click by the layout own convention,
@@ -164,14 +164,14 @@ namespace PadForge.Tests
                 "the 2026 pad top edge is level, so the area is not canted");
         }
 
-        /// <summary>The Deck triggers light in the pack blue. An older set
+        /// <summary>The Deck triggers light in the press blue. An older set
         /// gave them their silhouette at rest, in body gray, so a Deck trigger
         /// hovered or pulled filled gray while every other control on the same
         /// layout lit blue.</summary>
         [Theory]
         [InlineData("SD_LeftTrigger.png")]
         [InlineData("SD_RightTrigger.png")]
-        public void TheDeckTriggersLightInThePackBlue(string file)
+        public void TheDeckTriggersLightInThePressBlue(string file)
             => AssertPressBlue("2DModels/STEAMDECK/" + file);
 
         /// <summary>The Deck rear buttons light in the same blue. They once
@@ -182,7 +182,7 @@ namespace PadForge.Tests
         [InlineData("SD_Paddle2.png")]
         [InlineData("SD_Paddle3.png")]
         [InlineData("SD_Paddle4.png")]
-        public void TheDeckRearButtonsLightInThePackBlue(string file)
+        public void TheDeckRearButtonsLightInThePressBlue(string file)
             => AssertPressBlue("2DModels/STEAMDECK/" + file);
 
         /// <summary>Every Valve layout press sprite is the same blue, so no
@@ -193,7 +193,7 @@ namespace PadForge.Tests
         [InlineData("STEAMDECK")]
         [InlineData("STEAMCONTROLLER")]
         [InlineData("STEAMCONTROLLER2")]
-        public void EveryValvePressSpriteIsThePackBlue(string model)
+        public void EveryValvePressSpriteIsThePressBlue(string model)
         {
             var entry = Valve.Single(v => v.Model == model);
             foreach (var ov in entry.Overlays)

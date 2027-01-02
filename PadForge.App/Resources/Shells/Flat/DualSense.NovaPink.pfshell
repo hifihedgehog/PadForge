@@ -1,0 +1,21 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "NovaPink",
+  "colors": {
+    "shell": "#EC419D",
+    "back": "#D9348D",
+    "buttons": "#E14597",
+    "dpad": "#E14597",
+    "touchpad": "#EA3F9B",
+    "small": "#EC419D",
+    "signs": "#FCB8E9",
+    "letterA": "#FF86CE",
+    "letterB": "#FF86CE",
+    "letterX": "#FF86CE",
+    "letterY": "#FF86CE",
+    "backsigns": "#D792B8",
+    "arrows": "#FF86CE",
+    "mute": "#7F7F7F"
+  }
+}

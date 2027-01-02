@@ -5307,7 +5307,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
     <value>3D-Controller-Modeller (Xbox 360, Steam Deck) an de Modell- an Animatiounscode vun der 3D-Usiicht, vu CasperH2O, Lesueur Benjamin, trippyone. Och d'Referenz fir d'Report- an Haptik-Dekodéierung vum Steam Deck, den Ausschalt-Report vum Steam Controller (2015), d'Iwwerwaachungslëscht fir Handheld-Daemonen, den Timing vun der Update-Kontroll an den Neistart vum Hub-Port, 500 ms auserneen, deen e verstoppten USB-Controller nei verbënnt, sou datt Programmer, déi en als éischt opgemaach hunn, en verléieren.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D-Controller-Schemaen (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), vun AL2009man.</value>
+    <value>2D-Controller-Schemaen (Xbox 360, Xbox Series, DualSense), vun AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>D'Befeelsgrammatik an d'Reegele fir d'Ofwiessele vun der Twitch-Chat-Zeil, op C# portéiert, an de WLG-Finish vum Web-Controller, vum Yuriy (KLAVIATURKIN).</value></data>
@@ -6472,7 +6472,6 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Speziell Editiounen</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Är Faarfvarianten</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Nëmmen an der 3D-Vue</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Keng Faarfvariant</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Brauch e méi neie PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>„{0}“ ka grad net gewise ginn.</value></data>

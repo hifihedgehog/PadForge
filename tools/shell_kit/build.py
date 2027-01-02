@@ -221,7 +221,7 @@ def views(fam, names=None, W=2048, without=()):
                 else:
                     c = np.clip((P[:, :, 0] - lo[0]) / (hi[0] - lo[0]), 0.0005, 0.9995) / 2; bk = np.concatenate([to_the_back(m) for _, _, m, _ in L])[np.maximum(f, 0)]; uv = np.stack([np.where(bk, 1 - c, c), np.clip((hi[2] - P[:, :, 2]) / (hi[2] - lo[2]), 0.0005, 0.9995)], 2)
             buf[layer] = dict(uv=(np.clip(uv, 0, 0.99999) * 65535).astype(np.uint16), part=np.where(q, pid[np.maximum(f, 0)], -1).astype(np.int16), reg=np.where(q, reg[np.maximum(f, 0)], 0).astype(np.uint8), shade=sh.astype(np.float16), spec=sp.astype(np.float16))
-        d = f"{CACHE}/view-{fam}-{name}" + "".join("-no" + n for n in sorted(without)); os.makedirs(d, exist_ok=True)
+        d = view_folder(fam, name, without); os.makedirs(d, exist_ok=True)
         for layer, B in buf.items():
             for k, v in B.items(): np.save(f"{d}/{layer}-{k}.npy", v)
         json.dump(dict(crop=[int(c) for c in crop], scale=float(s), size=[w, h], parts=[[n, k] for n, _, k in ps], layers=list(buf)), open(f"{d}/view.json", "w"))

@@ -1,0 +1,24 @@
+{
+ "padforgeShell": 1,
+ "family": "Xbox360",
+ "name": "fronts",
+ "colors": {
+  "shell": "#107C10",
+  "back": "#5E5E5E",
+  "letterX": "#0078D7"
+ },
+ "front": {
+  "picture": "front.png",
+  "on": [
+   "shell",
+   "sticks"
+  ]
+ },
+ "back": {
+  "picture": "back.png",
+  "on": [
+   "back",
+   "dpad"
+  ]
+ }
+}

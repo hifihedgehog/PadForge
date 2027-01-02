@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Special Editions</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Your Colorways</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D view only</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Not a colorway</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Needs a newer PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” can’t be shown now.</value></data>
@@ -5782,7 +5781,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
     <value>3D controller models (Xbox 360, Steam Deck) and the 3D view’s model and animation code, by CasperH2O, Lesueur Benjamin, trippyone. Also the reference for the Steam Deck report and haptic decode, the Steam Controller (2015) power-off report, the handheld daemon watch list, the update check timing, and the hub port cycle, 500 ms apart, that reconnects a hidden USB controller so programs that opened it first lose it.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D controller schematics (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), by AL2009man.</value>
+    <value>2D controller schematics (Xbox 360, Xbox Series, DualSense), by AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>The Twitch Chat row’s command grammar and turn-taking rules, ported to C#, and the web controller’s WLG finish, by Yuriy (KLAVIATURKIN).</value></data>

@@ -250,7 +250,7 @@ namespace PadForge.Views
 
         private void AddElement(Elem el, string displayName)
         {
-            // The overlay is the pack's highlight ART (cyan fill at half
+            // The overlay is the 2D view's highlight ART (cyan fill at half
             // alpha inside a solid cyan stroke), shown by OPACITY exactly
             // as ControllerModel2DView shows its element overlays: 0.4 for
             // hover, full when the element is active.
@@ -664,7 +664,7 @@ namespace PadForge.Views
         }
 
         /// <summary>Digital elements: shown at full opacity while pressed,
-        /// hidden otherwise, hover at the pack's 0.4. Analog elements do not
+        /// hidden otherwise, hover at the 2D view's 0.4. Analog elements do not
         /// come through here at all; they fill (see <see cref="SetFill"/>).</summary>
         private void SetOverlay(string key, bool lit, string flashElem)
         {
@@ -683,7 +683,7 @@ namespace PadForge.Views
             // flash target (ControllerModel2DView.SetOverlayVisible).
             if (FlashOwnsRegion(key)) { img.Opacity = 0.0; return; }
             if (lit) { img.Opacity = 1.0; return; }
-            // 0.4 is the pack's hover convention (ControllerModel2DView).
+            // 0.4 is the 2D view's hover (ControllerModel2DView).
             img.Opacity = _hoverTarget == key ? 0.4 : 0.0;
         }
 

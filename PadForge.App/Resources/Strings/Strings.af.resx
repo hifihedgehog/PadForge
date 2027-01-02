@@ -6298,7 +6298,6 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Spesiale uitgawes</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Jou kleurstelle</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standaard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Slegs in 3D-aansig</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Nie 'n kleurstel nie</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Benodig 'n nuwer PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” kan nie nou gewys word nie.</value></data>
@@ -7460,7 +7459,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Maak die kieslys oop of toe wanneer die drukvenster eindig ná een druk van Maak oop met. ’n Tweede druk binne die venster kanselleer dit.</value></data>
   <data name="About_LibinputDesc" xml:space="preserve"><value>Snelheidskurwe vir die sleepvlak-wyseraanwending vir raakplaat-na-muis-uitvoer. C#-poort van libinput se raakplaat-versnellingsprofiel.</value></data>
   <data name="About_HandheldCompanionDesc" xml:space="preserve"><value>3D-beheerdermodelle (Xbox 360, Steam Deck) en die 3D-aansig se model- en animasiekode, deur CasperH2O, Lesueur Benjamin, trippyone. Ook die verwysing vir die Steam Deck-verslag en haptiese ontsyfering, die Steam Controller (2015) afskakelverslag, die handheld-daemon-kyklys, die opdateringkontrole-tydsberekening en die naafpoortsiklus, 500 ms uitmekaar, wat 'n versteekte USB-beheerder herkoppel sodat programme wat dit eerste oopgemaak het dit verloor.</value></data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>2D-beheerderskemas (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), deur AL2009man.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>2D-beheerderskemas (Xbox 360, Xbox Series, DualSense), deur AL2009man.</value></data>
   <data name="About_DuaLibDesc" xml:space="preserve"><value>DualSense-uitvoerverslag-greepkaart en Sony scePad-semantiek deur WujekFoliarz, wat PadForge se effek- en klankskrywers onderlê.</value></data>
   <data name="About_Ds5BridgeDesc" xml:space="preserve"><value>Klankroeteringspatroon met domkrag-bespeuring deur SundayMoments, die verwysing agter Volg Koptelefoondomkrag. As dokumentasie gelees.</value></data>
   <data name="About_QrCodeGenDesc" xml:space="preserve"><value>Greepmodus-QR-enkodeerder vir die Webbeheerder se adresse, oorgedra uit Nayuki se verwysingsimplementering.</value></data>

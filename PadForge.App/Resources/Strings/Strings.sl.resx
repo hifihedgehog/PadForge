@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Posebne izdaje</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Vaše barvne sheme</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standardna</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Samo v 3D pogledu</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ni barvna shema</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Potrebuje novejši PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Sheme „{0}“ zdaj ni mogoče prikazati.</value></data>
@@ -5761,7 +5760,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
     <value>3D-modeli krmilnikov (Xbox 360, Steam Deck) ter koda modela in animacije za 3D-pogled. Avtorji: CasperH2O, Lesueur Benjamin, trippyone. Poleg tega referenca za dekodiranje poročil in haptike Steam Deck, poročilo za izklop krmilnika Steam Controller (2015), seznam spremljanih demonov ročnih naprav, časovanje preverjanja posodobitev in ponovni zagon vrat zvezdišča v razmiku 500 ms, ki znova poveže skriti krmilnik USB, da ga programi, ki so ga odprli prej, izgubijo.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D-sheme krmilnikov (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense). Avtor: AL2009man.</value>
+    <value>2D-sheme krmilnikov (Xbox 360, Xbox Series, DualSense). Avtor: AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Slovnica ukazov in pravila izmeničnega igranja v vrstici Klepet Twitch, prenesena v C#, ter dodelava WLG spletnega krmilnika. Avtor: Yuriy (KLAVIATURKIN).</value></data>

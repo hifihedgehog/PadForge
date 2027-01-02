@@ -3640,7 +3640,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   </data>
   <data name="About_LibinputDesc" xml:space="preserve"><value>Courbe ya accélération ya pointeur ya trackpad mpo na sortie uta pavé tactile kino souris. Port na C# ya profil accel ya touchpad ya libinput.</value></data>
   <data name="About_HandheldCompanionDesc" xml:space="preserve"><value>Ba modèle 3D ya manette (Xbox 360, Steam Deck) mpe code ya modèle mpe animation ya vue 3D, na CasperH2O, Lesueur Benjamin, trippyone. Ezali mpe référence mpo na rapport ya Steam Deck mpe décodage ya haptique, rapport ya kozimisa ya Steam Controller (2015), liste ya daemon handheld oyo etalaka, ntango ya kotala mise à jour, mpe cycle ya port ya hub, 500 ms na kati, oyo ezongisaka manette USB oyo ebombami mpo ba programme oyo efungolaki yango liboso ebungisa yango.</value></data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Ba schéma 2D ya manette (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), na AL2009man.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>Ba schéma 2D ya manette (Xbox 360, Xbox Series, DualSense), na AL2009man.</value></data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Grammaire ya ba commande mpe mibeko ya kozwa tour ya molongo Chat Twitch, ebongolami na C#, mpe finition WLG ya web controller, na Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve"><value>Documentation ya protocole audio ya DualShock 4: ba paramètre SBC mpe disposition ya ba paquet, na khallmark. Documentation kaka.</value></data>
@@ -5273,7 +5273,6 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Ba édition spéciale</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Ba coloris na yo</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standard</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Kaka na vue 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ezali coloris te</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Esengi PadForge ya sika koleka</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” ekoki komonana sikoyo te.</value></data>

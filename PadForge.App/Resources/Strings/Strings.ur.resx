@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>خصوصی ایڈیشن</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>آپ کی رنگ کی اسکیمیں</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>معیاری</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>صرف 3D منظر میں</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>رنگ کی اسکیم نہیں ہے</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>نئے ورژن کا PadForge درکار ہے</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” ابھی دکھائی نہیں جا سکتی۔</value></data>
@@ -5761,7 +5760,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
     <value>3D کنٹرولر ماڈلز (Xbox 360، Steam Deck) اور 3D منظر کا ماڈل اور اینیمیشن کوڈ، از CasperH2O، Lesueur Benjamin، trippyone۔ یہ Steam Deck رپورٹ اور ہیپٹک ڈی کوڈ، Steam Controller (2015) کی پاور آف رپورٹ، ہینڈ ہیلڈ ڈیمن کی نگرانی کی فہرست، اپ ڈیٹ چیک کی ٹائمنگ، اور 500 ملی سیکنڈ کے وقفے والے ہب پورٹ سائیکل کا بھی حوالہ ہے، جو چھپے ہوئے USB کنٹرولر کو دوبارہ منسلک کرتا ہے تاکہ اسے پہلے کھولنے والے پروگرام اسے کھو دیں۔</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D کنٹرولر خاکے (Xbox 360، Xbox One S، Xbox Series، DualShock 4، DualSense)، از AL2009man۔</value>
+    <value>2D کنٹرولر خاکے (Xbox 360، Xbox Series، DualSense)، از AL2009man۔</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch چیٹ قطار کی کمانڈ گرامر اور باری کے قواعد، C# میں پورٹ کیے گئے، اور ویب کنٹرولر کی WLG فنش، از Yuriy (KLAVIATURKIN)۔</value></data>

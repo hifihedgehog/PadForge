@@ -107,8 +107,8 @@ namespace PadForge.Tests
         }
 
         /// <summary>C / GL / GR exist only on the Switch 2 wire. The original
-        /// Pro Controller has no art for them either (its asset set is the
-        /// pack's own, untouched), so the map must refuse them for it.</summary>
+        /// Pro Controller does not have them and its picture shows none, so
+        /// the map must refuse them for it.</summary>
         [Theory]
         [InlineData("ButtonC")]
         [InlineData("LeftPaddle")]

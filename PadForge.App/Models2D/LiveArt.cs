@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using PadForge.Common;
+using PadForge.Common.Shells;
 using PadForge.Views;
 
 namespace PadForge.Models2D
@@ -77,21 +78,9 @@ namespace PadForge.Models2D
             string folder = StagePictures.FolderOf(path);
             if (folder.Length == 0) return null;
             var (_, width, height, overlays, travel) = StagePictures.LayoutOf(folder);
-            BitmapSource body = EmbeddedBitmaps.Load(path);
+            BitmapSource body = FlatPicture.Load(path);
             if (body == null || width <= 0 || height <= 0) return null;
-
-            // The finish the path is the body of, for the art it swaps
-            // (ControllerModel2DView.BuildCanvas, Resolve).
-            Colorway2D finish = null;
-            var (_, set) = Controller2DColorways.For(folder);
-            if (set != null)
-                foreach (var each in set)
-                    if (string.Equals("2DModels/" + folder + "/" + each.BaseFile, path, StringComparison.OrdinalIgnoreCase))
-                    {
-                        finish = each;
-                        break;
-                    }
-            string Resolve(string file) => finish != null && finish.Overrides.TryGetValue(file, out var swapped) ? swapped : file;
+            string look = FlatPicture.LookIn(path);
 
             // The page keeps one picture for each name, the last of the
             // name, and it is that one the page shows and hides.
@@ -133,7 +122,7 @@ namespace PadForge.Models2D
             }
             void Add(OverlayElement part, Kind kind, int bit, bool left)
             {
-                var art = EmbeddedBitmaps.Load("2DModels/" + folder + "/" + Resolve(part.ImageFile));
+                var art = FlatPicture.Load(FlatPicture.PathIn("2DModels/" + folder + "/" + part.ImageFile, look));
                 if (art != null) drawn.Add((new Rect(part.X, part.Y, part.Width, part.Height), kind, bit, left, art));
             }
 

@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using PadForge.Common.Shells;
 
 namespace PadForge.Common
 {
@@ -97,6 +98,37 @@ namespace PadForge.Common
                 return copy;
             }
             catch (Exception ex) when (IsOfThePicture(ex)) { return null; }
+        }
+
+        /// <summary>The same picture as 0xAARRGGBB in a block, never scaled
+        /// up. One that fits the box, stands upright and brings no color
+        /// profile goes from the file into the block and stands nowhere else
+        /// in memory. Null when the bytes hold no picture WPF
+        /// decodes.</summary>
+        internal static PixelBlock BlockFromBytes(byte[] bytes, int maxWidth, int maxHeight, int maxSide, out int width, out int height)
+        {
+            width = height = 0;
+            if (bytes == null || bytes.Length == 0) return null;
+            PixelBlock made = null;
+            try
+            {
+                using var stream = new MemoryStream(bytes, writable: false);
+                var frames = BitmapDecoder.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.None).Frames;
+                if (frames.Count == 0) return null;
+                BitmapSource picture = frames[0];
+                if (picture.PixelWidth > maxWidth || picture.PixelHeight > maxHeight || frames[0].ColorContexts != null || TurnOf(frames[0]) != 1)
+                    picture = FromBytes(bytes, maxWidth, maxHeight, scaleUp: false, maxSide);
+                if (picture == null) return null;
+                made = new PixelBlock(picture.PixelWidth * picture.PixelHeight);
+                made.Take(picture);
+                (width, height) = (picture.PixelWidth, picture.PixelHeight);
+                return made;
+            }
+            catch (Exception ex) when (IsOfThePicture(ex))
+            {
+                made?.Free();
+                return null;
+            }
         }
 
         /// <summary>Whether the bytes hold a picture that

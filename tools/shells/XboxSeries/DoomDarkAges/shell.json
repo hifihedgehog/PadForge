@@ -12,6 +12,10 @@
     "middle": "#5E5F61",
     "small": "#626365",
     "guide": "#8A8C8E",
+    "letterA": "#3F4E2A",
+    "letterB": "#42542C",
+    "letterX": "#4C5F32",
+    "letterY": "#4A5D31",
     "mark": "#FFFFFF",
     "signs": "#2A2B2C",
     "backsigns": "#4B4C4E"

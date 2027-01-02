@@ -9,15 +9,16 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using PadForge.Common.Shells;
+using PadForge.Models2D;
 using PadForge.Models3D;
 
 namespace PadForge.Common
 {
     /// <summary>The small pictures in the colorway list: the controller in
-    /// each of its colorways. They are made when the list opens, one after
-    /// another on a thread of their own, those the user looks at first, and
-    /// kept. A picture of one of the user's files is made again when the
-    /// file changed.</summary>
+    /// each of its colorways, as the view beside the list shows it. They are
+    /// made when the list opens, one after another on a thread of their own,
+    /// those the user looks at first, and kept. A picture of one of the
+    /// user's files is made again when the file changed.</summary>
     internal static class ColorwayPictures
     {
         /// <summary>The room a picture has in a line of the list. It is made
@@ -27,9 +28,10 @@ namespace PadForge.Common
         // The size the model is drawn at. The controller is cut out of it.
         private const int DrawWidth = 528, DrawHeight = 348;
 
-        // With the user's file a picture was made of, whose own pictures can
-        // take 24 MB. The list of the files holds it, and this does not.
-        private static readonly ConcurrentDictionary<(string Family, string Id), (WeakReference<ShellDefinition> Of, ImageSource Picture)> s_made = new();
+        // By what is drawn (ViewOf) and the colorway. With the user's file a
+        // picture was made of, whose own pictures can take 24 MB. The list of
+        // the files holds it, and this does not.
+        private static readonly ConcurrentDictionary<(string View, string Id), (WeakReference<ShellDefinition> Of, ImageSource Picture)> s_made = new();
 
         // One list draws at a time.
         private static readonly object s_turn = new();
@@ -39,9 +41,15 @@ namespace PadForge.Common
         private static int s_list, s_used;
         private static Thread s_worker;
 
-        /// <summary>What draws a colorway. A test puts its own here.</summary>
+        /// <summary>What draws a family's model in a colorway. A test puts
+        /// its own here.</summary>
         internal static Func<string, string, BitmapSource> Draw = (family, id)
             => ControllerStill.Small(family, id, DrawWidth, DrawHeight);
+
+        /// <summary>What draws a folder's 2D art in a colorway. A test puts
+        /// its own here.</summary>
+        internal static Func<string, string, BitmapSource> DrawFlat = (folder, id)
+            => SmallArt.Of(folder, id, Width * 2, Height * 2);
 
         /// <summary>What gives the memory back. A test puts its own
         /// here.</summary>
@@ -55,8 +63,10 @@ namespace PadForge.Common
         /// makes the others, until <paramref name="stop"/> says so. The next
         /// one is always the nearest to the line the user looks at, whose
         /// number <paramref name="at"/> tells on any thread. The lines are
-        /// told on <paramref name="tell"/>'s thread.</summary>
-        internal static void Fill(string family, IReadOnlyList<ColorwayChoice> choices, Func<int> at, Dispatcher tell, CancellationToken stop)
+        /// told on <paramref name="tell"/>'s thread. The pictures show the
+        /// family's model, or the 2D art of <paramref name="folder"/> when
+        /// one is named.</summary>
+        internal static void Fill(string family, IReadOnlyList<ColorwayChoice> choices, Func<int> at, Dispatcher tell, CancellationToken stop, string folder = null)
         {
             Interlocked.Increment(ref s_list);
             // The pictures of files that are on the list no more.
@@ -66,7 +76,7 @@ namespace PadForge.Common
             for (int i = 0; i < choices.Count; i++)
             {
                 if (choices[i].Fault != ShellFault.None) continue;
-                if (Kept(family, choices[i]) is { } kept) choices[i].Picture = kept;
+                if (Kept(family, folder, choices[i]) is { } kept) choices[i].Picture = kept;
                 else wanted.Add((i, choices[i]));
             }
             if (wanted.Count == 0) return;
@@ -78,15 +88,15 @@ namespace PadForge.Common
                     {
                         if (stop.IsCancellationRequested) return;
                         Volatile.Write(ref s_used, 1);
-                        using var device = SceneDevice.Open();
-                        var shared = wanted.Select(w => ColorwayChoices.PicturedOn(family, w.Choice)).Distinct().Select(Shared).ToArray();
+                        using var device = folder == null ? SceneDevice.Open() : null;
+                        object shared = folder == null ? Shared(family) : null;
                         while (wanted.Count > 0 && !stop.IsCancellationRequested)
                         {
                             int looked = at();
                             var next = wanted.MinBy(w => Math.Abs(w.Line - looked));
                             wanted.Remove(next);
                             var choice = next.Choice;
-                            var picture = Kept(family, choice) ?? Make(family, choice);
+                            var picture = Kept(family, folder, choice) ?? Make(family, folder, choice);
                             if (picture != null) tell.BeginInvoke(DispatcherPriority.Background, () => choice.Picture = picture);
                         }
                         GC.KeepAlive(shared);
@@ -122,9 +132,13 @@ namespace PadForge.Common
             });
         }
 
-        private static ImageSource Kept(string family, ColorwayChoice choice)
+        /// <summary>A family's model and its 2D art can have one
+        /// name.</summary>
+        private static string ViewOf(string family, string folder) => folder == null ? family : folder + "/";
+
+        private static ImageSource Kept(string family, string folder, ColorwayChoice choice)
         {
-            if (!s_made.TryGetValue((family, choice.Id), out var made)) return null;
+            if (!s_made.TryGetValue((ViewOf(family, folder), choice.Id), out var made)) return null;
             ShellDefinition of = null;
             if (made.Of != null && !made.Of.TryGetTarget(out of)) return null;
             return ReferenceEquals(of, FileOf(family, choice)) ? made.Picture : null;
@@ -154,14 +168,14 @@ namespace PadForge.Common
             }
         }
 
-        private static ImageSource Make(string family, ColorwayChoice choice)
+        private static ImageSource Make(string family, string folder, ColorwayChoice choice)
         {
             var of = FileOf(family, choice);
             if (choice.IsFile && of == null) return null;
             try
             {
-                var picture = Shrink(StagePictures.Fit(Draw(ColorwayChoices.PicturedOn(family, choice), choice.Id)));
-                if (picture != null) s_made[(family, choice.Id)] = (of == null ? null : new(of), picture);
+                var picture = folder != null ? DrawFlat(folder, choice.Id) : StagePictures.Fit(Draw(family, choice.Id), Width * 2, Height * 2, out _);
+                if (picture != null) s_made[(ViewOf(family, folder), choice.Id)] = (of == null ? null : new(of), picture);
                 return picture;
             }
             catch (Exception error)
@@ -169,20 +183,6 @@ namespace PadForge.Common
                 System.Diagnostics.Debug.WriteLine("[ColorwayPictures] no picture of " + choice.Name + ": " + error.Message);
                 return null;
             }
-        }
-
-        private static BitmapSource Shrink(BitmapSource picture)
-        {
-            if (picture == null) return null;
-            double scale = Math.Min(1.0, Math.Min(Width * 2.0 / picture.PixelWidth, Height * 2.0 / picture.PixelHeight));
-            var visual = new DrawingVisual();
-            RenderOptions.SetBitmapScalingMode(visual, BitmapScalingMode.HighQuality);
-            int w = Math.Max(1, (int)Math.Round(picture.PixelWidth * scale)), h = Math.Max(1, (int)Math.Round(picture.PixelHeight * scale));
-            using (var dc = visual.RenderOpen()) dc.DrawImage(picture, new System.Windows.Rect(0, 0, w, h));
-            var small = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
-            small.Render(visual);
-            small.Freeze();
-            return small;
         }
 
         /// <summary>Forgets every picture, for a test.</summary>

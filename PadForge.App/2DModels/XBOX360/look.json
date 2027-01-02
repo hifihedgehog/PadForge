@@ -1,0 +1,335 @@
+{
+ "colors": {
+  "shell": "#E4E5E2",
+  "bumpers": "#E4E5E2",
+  "triggers": "#E4E5E2",
+  "small": "#E4E5E2",
+  "middle": "#6E7371",
+  "dpad": "#707572",
+  "sticks": "#5C6260",
+  "guide": "#D2D3D3",
+  "mark": "#6FA02C",
+  "rings": "#1C1D1F",
+  "lightstrip": "#35D050",
+  "signs": "#A1A29F",
+  "letterA": "#A8CF50",
+  "letterB": "#FF7E5C",
+  "letterX": "#70AEF2",
+  "letterY": "#FFDC5A",
+  "buttons": "#5E9C08"
+ },
+ "pictures": {
+  "XB360_base": [
+   {
+    "region": "middle",
+    "step": -0.76
+   },
+   {
+    "region": "middle",
+    "step": 0.0
+   },
+   {
+    "region": "middle",
+    "step": -0.18
+   },
+   {
+    "region": "bumpers",
+    "step": -0.76
+   },
+   {
+    "region": "bumpers",
+    "step": 0.0
+   },
+   {
+    "region": "bumpers",
+    "step": 0.08
+   },
+   {
+    "region": "bumpers",
+    "step": -0.07
+   },
+   {
+    "region": "shell",
+    "step": -0.76
+   },
+   {
+    "region": "shell",
+    "step": 0.0
+   },
+   {
+    "region": "shell",
+    "step": -0.07
+   },
+   {
+    "region": "shell",
+    "step": -0.14
+   },
+   {
+    "region": "shell",
+    "step": 0.08
+   },
+   {
+    "region": "middle",
+    "step": -0.28
+   },
+   {
+    "color": "#141517"
+   },
+   {
+    "region": "middle",
+    "step": 0.05
+   },
+   {
+    "color": "#3A4043"
+   },
+   {
+    "region": "bumpers",
+    "step": -0.45
+   },
+   {
+    "region": "shell",
+    "step": -0.2
+   },
+   {
+    "region": "sticks",
+    "step": -0.45
+   },
+   {
+    "region": "sticks",
+    "step": -0.62
+   },
+   {
+    "region": "dpad",
+    "step": -0.2
+   },
+   {
+    "region": "dpad",
+    "step": -0.45
+   },
+   {
+    "region": "dpad",
+    "step": 0.0
+   },
+   {
+    "region": "rings",
+    "step": -0.4
+   },
+   {
+    "region": "lightstrip",
+    "step": 0.0
+   },
+   {
+    "region": "rings",
+    "step": 0.05
+   },
+   {
+    "region": "rings",
+    "step": -0.6
+   },
+   {
+    "region": "guide",
+    "step": -0.1
+   },
+   {
+    "region": "guide",
+    "step": -0.26
+   },
+   {
+    "region": "guide",
+    "step": 0.5
+   },
+   {
+    "region": "mark",
+    "step": 0.0
+   },
+   {
+    "region": "small",
+    "step": -0.76
+   },
+   {
+    "region": "small",
+    "step": 0.0
+   },
+   {
+    "region": "small",
+    "step": -0.14
+   },
+   {
+    "region": "signs",
+    "step": 0.0
+   },
+   {
+    "region": "buttons",
+    "step": -0.35,
+    "plain": "#5E9C08"
+   },
+   {
+    "region": "buttons",
+    "step": 0.0,
+    "plain": "#5E9C08"
+   },
+   {
+    "region": "buttons",
+    "step": 0.22,
+    "plain": "#5E9C08"
+   },
+   {
+    "region": "letterA",
+    "step": 0.0
+   },
+   {
+    "region": "buttons",
+    "step": -0.35,
+    "plain": "#DC1A0A"
+   },
+   {
+    "region": "buttons",
+    "step": 0.0,
+    "plain": "#DC1A0A"
+   },
+   {
+    "region": "buttons",
+    "step": 0.22,
+    "plain": "#DC1A0A"
+   },
+   {
+    "region": "letterB",
+    "step": 0.0
+   },
+   {
+    "region": "buttons",
+    "step": -0.35,
+    "plain": "#1160CC"
+   },
+   {
+    "region": "buttons",
+    "step": 0.0,
+    "plain": "#1160CC"
+   },
+   {
+    "region": "buttons",
+    "step": 0.22,
+    "plain": "#1160CC"
+   },
+   {
+    "region": "letterX",
+    "step": 0.0
+   },
+   {
+    "region": "buttons",
+    "step": -0.35,
+    "plain": "#F79E08"
+   },
+   {
+    "region": "buttons",
+    "step": 0.0,
+    "plain": "#F79E08"
+   },
+   {
+    "region": "buttons",
+    "step": 0.22,
+    "plain": "#F79E08"
+   },
+   {
+    "region": "letterY",
+    "step": 0.0
+   }
+  ],
+  "XB360_LeftTrigger": [
+   {
+    "region": "triggers",
+    "step": -0.76
+   },
+   {
+    "region": "triggers",
+    "step": 0.08
+   },
+   {
+    "region": "triggers",
+    "step": -0.14
+   },
+   {
+    "region": "triggers",
+    "step": -0.45
+   }
+  ],
+  "XB360_RightTrigger": [
+   {
+    "region": "triggers",
+    "step": -0.76
+   },
+   {
+    "region": "triggers",
+    "step": 0.08
+   },
+   {
+    "region": "triggers",
+    "step": -0.14
+   },
+   {
+    "region": "triggers",
+    "step": -0.45
+   }
+  ],
+  "XB360_LeftStick": [
+   {
+    "region": "sticks",
+    "step": -0.76
+   },
+   {
+    "region": "sticks",
+    "step": 0.08
+   },
+   {
+    "region": "sticks",
+    "step": -0.12
+   },
+   {
+    "region": "sticks",
+    "step": -0.16
+   },
+   {
+    "region": "sticks",
+    "step": -0.06
+   },
+   {
+    "region": "sticks",
+    "step": -0.42
+   },
+   {
+    "region": "sticks",
+    "step": 0.2
+   }
+  ],
+  "XB360_RightStick": [
+   {
+    "region": "sticks",
+    "step": -0.76
+   },
+   {
+    "region": "sticks",
+    "step": 0.08
+   },
+   {
+    "region": "sticks",
+    "step": -0.12
+   },
+   {
+    "region": "sticks",
+    "step": -0.16
+   },
+   {
+    "region": "sticks",
+    "step": -0.06
+   },
+   {
+    "region": "sticks",
+    "step": -0.42
+   },
+   {
+    "region": "sticks",
+    "step": 0.2
+   }
+  ]
+ }
+}

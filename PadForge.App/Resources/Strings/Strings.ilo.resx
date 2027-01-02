@@ -3235,7 +3235,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="About_Ds4Mac" xml:space="preserve">
     <value>ds4mac</value>
   </data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>2D a schematic ti controller (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), inaramid ni AL2009man.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>2D a schematic ti controller (Xbox 360, Xbox Series, DualSense), inaramid ni AL2009man.</value></data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve"><value>Dokumentasion ti audio protocol ti DualShock 4: dagiti parameter ti SBC ken layout ti packet, inaramid ni khallmark. Dokumentasion laeng.</value></data>
   <data name="Starter_Desktop_Description" xml:space="preserve"><value>Usarem ti Windows manipud iti sofa. Cursor, scroll, ken click kadagiti trigger.</value></data>
@@ -4741,7 +4741,6 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Dagiti espesial nga edision</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Dagiti kombinasionmo ti maris</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Estandar</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Para iti 3D laeng</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Saan a kombinasion ti maris</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Masapul ti nabarbaro a PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Saan a maipakita ita ti “{0}”.</value></data>

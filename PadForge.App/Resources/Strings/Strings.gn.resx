@@ -3033,7 +3033,6 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Edición especial kuéra</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Nde sa'y joaju kuéra</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Estándar</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D jehechápe añoite</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ndaha'éi sa'y joaju</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Oikotevẽ PadForge ipyahuvéva</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” ndaikatúi ojehechauka ko'ágã.</value></data>

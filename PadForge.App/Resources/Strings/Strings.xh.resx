@@ -4381,7 +4381,6 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Iintlobo ezikhethekileyo</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Imibala yakho</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Eqhelekileyo</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Kumbono we-3D kuphela</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ayiyomibala</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Idinga i-PadForge entsha kunale</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Imibala “{0}” ayinakuboniswa ngoku.</value></data>

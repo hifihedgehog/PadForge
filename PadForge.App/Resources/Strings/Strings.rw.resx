@@ -3819,7 +3819,6 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Izasohotse mu buryo bwihariye</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Imvange zawe z'amabara</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Bisanzwe</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Mu ishusho ya 3D gusa</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Si uruvange rw'amabara</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Bisaba PadForge nshya kurushaho</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>“{0}” ntishobora kwerekanwa ubu.</value></data>

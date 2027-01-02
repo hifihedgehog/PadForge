@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Erikoisversiot</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Omat väritykset</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Vakio</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Vain 3D-näkymässä</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Ei väritys</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Vaatii uudemman PadForge-version</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Väritystä ”{0}” ei voi näyttää nyt.</value></data>
@@ -5761,7 +5760,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
     <value>3D-ohjainmallit (Xbox 360, Steam Deck) sekä 3D-näkymän malli- ja animaatiokoodi, tekijät CasperH2O, Lesueur Benjamin, trippyone. Myös viitteenä Steam Deckin raportin ja haptiikan dekoodaukselle, Steam Controller (2015) -ohjaimen virrankatkaisuraportille, käsikonsolin taustaprosessien tarkkailuluettelolle, päivitystarkistuksen ajoitukselle sekä keskittimen porttien uudelleenkäynnistykselle 500 ms:n välein, joka yhdistää piilotetun USB-ohjaimen uudelleen niin, että sen ensin avanneet ohjelmat menettävät sen.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D-ohjainkaaviot (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), tekijä AL2009man.</value>
+    <value>2D-ohjainkaaviot (Xbox 360, Xbox Series, DualSense), tekijä AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch-chat-rivin komentokielioppi ja vuorottelusäännöt, siirretty C#:lle, sekä web-ohjaimen WLG-viimeistely, tekijä Yuriy (KLAVIATURKIN).</value></data>

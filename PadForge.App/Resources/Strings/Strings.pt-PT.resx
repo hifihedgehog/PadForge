@@ -5328,7 +5328,7 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
     <value>Modelos 3D de comandos (Xbox 360, Steam Deck) e o código de modelos e de animação da vista 3D, de CasperH2O, Lesueur Benjamin e trippyone. É também a referência para a descodificação dos relatórios e da háptica da Steam Deck, para o relatório de desligar do Steam Controller (2015), para a lista de daemons de PCs portáteis vigiados, para a temporização da procura de atualizações e para o ciclo da porta do hub, com 500 ms de intervalo, que volta a ligar um comando USB oculto de modo que os programas que o abriram primeiro o percam.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Esquemas 2D de comandos (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), de AL2009man.</value>
+    <value>Esquemas 2D de comandos (Xbox 360, Xbox Series, DualSense), de AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>A gramática de comandos e as regras de alternância de turnos da linha Chat do Twitch, portadas para C#, e o acabamento WLG do Comando web, de Yuriy (KLAVIATURKIN).</value></data>
@@ -6489,7 +6489,6 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Edições especiais</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Os seus esquemas de cores</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Padrão</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Apenas na vista 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>Não é um esquema de cores</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Requer um PadForge mais recente</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Não é possível mostrar “{0}” agora.</value></data>

@@ -1184,7 +1184,6 @@
   <data name="Colorway_GroupEditions" xml:space="preserve"><value>Edycje specjalne</value></data>
   <data name="Colorway_GroupYours" xml:space="preserve"><value>Twoje kolorystyki</value></data>
   <data name="Colorway_Standard" xml:space="preserve"><value>Standardowa</value></data>
-  <data name="Colorway_In3DOnly" xml:space="preserve"><value>Tylko widok 3D</value></data>
   <data name="Colorway_NotAColorway" xml:space="preserve"><value>To nie kolorystyka</value></data>
   <data name="Colorway_NeedsNewer" xml:space="preserve"><value>Wymaga nowszej wersji PadForge</value></data>
   <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>Nie można teraz pokazać kolorystyki „{0}”.</value></data>
@@ -5761,7 +5760,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
     <value>Modele 3D kontrolerów (Xbox 360, Steam Deck) oraz kod modeli i animacji widoku 3D. Autorzy: CasperH2O, Lesueur Benjamin, trippyone. Także wzorzec dla dekodowania raportów i haptyki Steam Deck, raportu wyłączania kontrolera Steam Controller (2015), listy obserwowanych demonów handheldów, harmonogramu sprawdzania aktualizacji oraz cyklu portu huba w odstępie 500 ms, który ponownie łączy ukryty kontroler USB, aby programy, które otworzyły go wcześniej, straciły do niego dostęp.</value>
   </data>
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>Schematy 2D kontrolerów (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense). Autor: AL2009man.</value>
+    <value>Schematy 2D kontrolerów (Xbox 360, Xbox Series, DualSense). Autor: AL2009man.</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="About_ForgePlayDesc" xml:space="preserve"><value>Gramatyka poleceń i zasady kolejności tur dla wiersza Czat Twitch, przeniesione do C#, oraz wykończenie WLG kontrolera webowego. Autor: Yuriy (KLAVIATURKIN).</value></data>

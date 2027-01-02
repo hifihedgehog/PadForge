@@ -43,10 +43,14 @@ LIN = ((np.arange(256) / 255) ** 2.2).astype(np.float32)
 
 
 def gone(fam, look):
-    """Names of the parts that the shell leaves out, made ready without them"""
-    out = left_out(look.get("recipe") or {})
+    """Names of the parts that the shell leaves out, and of the letters that are pieces of their caps' meshes, made ready without them"""
+    out = left_out(look.get("recipe") or {}); names = set()
     if not out: return ()
-    names = tuple(sorted(n for n, m, _ in parts(fam) if NAMES[int(np.bincount(region_of(fam, n, m)).argmax())] in out))
+    for n, m, _ in parts(fam):
+        there = region_of(fam, n, m); most = NAMES[int(np.bincount(there).argmax())]
+        if most in out: names.add(n)
+        elif most == "buttons": names |= {NAMES[i] for i in np.unique(there)} & out
+    names = tuple(sorted(names))
     there = view_folder(fam, "angle", names) + "/view.json"
     if names and not (os.path.exists(there) and os.path.getmtime(there) > newest(fam)):
         import build; build.views(fam, without=names)

@@ -162,10 +162,10 @@ namespace PadForge.Common.Shells
 
         /// <summary>Whether a shell leaves the signs of a region out. A
         /// color of the region's own comes before what the name it shares
-        /// says, as in <see cref="ColorOf"/>. It counts for a sign that is a
-        /// part of its own on the model. One that is printed into a family's
-        /// picture stays, and the shell can bring a picture of its
-        /// own.</summary>
+        /// says, as in <see cref="ColorOf"/>. A sign that is a part of its
+        /// own goes from the model, a letter of the Xbox Series from its
+        /// cap's mesh (<see cref="ShellCaps"/>), and one in the picture of
+        /// the signs is clear there.</summary>
         internal static bool LeavesOut(ShellDefinition shell, int region)
         {
             if (shell.LeftOut.Count == 0 || region < IndexOfSigns || region > IndexOfArrows) return false;
@@ -216,8 +216,8 @@ namespace PadForge.Common.Shells
             return other != null && shell.Colors.TryGetValue(other, out Color shared) ? shared : null;
         }
 
-        internal const int IndexOfShell = 1, IndexOfBack = 2, IndexOfMiddle = 3, IndexOfTouchpad = 9, IndexOfGuide = 11, IndexOfGrips = 12, IndexOfSigns = 14,
-            IndexOfLetterA = 15, IndexOfBackSigns = 20, IndexOfArrows = 21, IndexOfMute = 22;
+        internal const int IndexOfShell = 1, IndexOfBack = 2, IndexOfMiddle = 3, IndexOfButtons = 4, IndexOfTouchpad = 9, IndexOfGuide = 11, IndexOfGrips = 12,
+            IndexOfSigns = 14, IndexOfLetterA = 15, IndexOfBackSigns = 20, IndexOfArrows = 21, IndexOfMute = 22;
 
         /// <summary>The family key in its own spelling, or null for a family
         /// PadForge has no model of.</summary>

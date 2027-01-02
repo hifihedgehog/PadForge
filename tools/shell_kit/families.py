@@ -13,7 +13,8 @@ def by_piece(mesh, table, default=0):
     """Region per triangle from the size order of the connected pieces."""
     lab = components(mesh); A = area(mesh); ks = sorted(range(lab.max() + 1), key=lambda i: -A[lab == i].sum())
     out = np.full(len(mesh), default, np.uint8)
-    for k, r in table.items(): out[lab == ks[k]] = r
+    for k, r in table.items():
+        if k < len(ks): out[lab == ks[k]] = r
     return out
 
 

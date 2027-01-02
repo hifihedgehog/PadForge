@@ -9,6 +9,7 @@
 // stem/base click groups). Colorway atlas sets: Carbon Black and
 // Robot White, with more variants sharing this mesh.
 
+using System.Linq;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 using PadForge.Common.Shells;
@@ -115,6 +116,8 @@ namespace PadForge.Models3D
                 DefaultMaterials[child] = MaterialBody;
             }
 
+            if (look != null) LeaveLettersOut(look.Shell);
+
             if (HasCustomShell(appearance))
             {
                 // Custom shell art uses the Carbon mesh's UV layout.
@@ -184,6 +187,34 @@ namespace PadForge.Models3D
                 ApplyMaterial(TransparentTrim, MaterialTransparent);
                 DefaultMaterials[TransparentTrim] = MaterialTransparent;
                 model3DGroup.Children.Add(TransparentTrim);
+            }
+        }
+
+        /// <summary>Takes the letters off that a shell leaves out
+        /// (<see cref="ShellCaps"/>). Some controllers have blank
+        /// buttons.</summary>
+        private void LeaveLettersOut(ShellDefinition shell)
+        {
+            int letter = ShellRegions.IndexOfLetterA;
+            foreach (string button in new[] { "ButtonA", "ButtonB", "ButtonX", "ButtonY" })
+            {
+                if (!ShellRegions.LeavesOut(shell, letter++) || !ButtonMap.TryGetValue(button, out var groups)) continue;
+                foreach (var group in groups)
+                    foreach (var child in group.Children)
+                        if (child is GeometryModel3D { Geometry: MeshGeometry3D mesh } part)
+                        {
+                            // Every model shares the file's mesh, so this one
+                            // gets a mesh of its own over the same corners.
+                            var cap = new MeshGeometry3D
+                            {
+                                Positions = mesh.Positions,
+                                Normals = mesh.Normals,
+                                TextureCoordinates = mesh.TextureCoordinates,
+                                TriangleIndices = new Int32Collection(mesh.TriangleIndices.Take(ShellCaps.Triangles * 3)),
+                            };
+                            cap.Freeze();
+                            part.Geometry = cap;
+                        }
             }
         }
 

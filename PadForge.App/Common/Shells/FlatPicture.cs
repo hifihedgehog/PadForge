@@ -258,6 +258,8 @@ namespace PadForge.Common.Shells
             internal bool IsGone, IsSign, OnFront, OnBack, OnLayout;
         }
 
+        private static bool IsLetter(int region) => region is >= ShellRegions.IndexOfLetterA and < ShellRegions.IndexOfLetterA + 4;
+
         private static bool IsSign(int region) => region is >= ShellRegions.IndexOfSigns and <= ShellRegions.IndexOfArrows;
 
         /// <summary>Whether dark print shows better on a color than light
@@ -273,7 +275,7 @@ namespace PadForge.Common.Shells
             try
             {
                 var coats = new Coat[paints.Length];
-                bool front = false, back = false, layout = false;
+                bool front = false, back = false, layout = false, blank = false;
                 for (int i = 0; i < paints.Length; i++)
                 {
                     int region = paints[i].Region;
@@ -293,7 +295,11 @@ namespace PadForge.Common.Shells
                     front |= coats[i].OnFront;
                     back |= coats[i].OnBack;
                     layout |= coats[i].OnLayout;
+                    blank |= coats[i].IsGone && IsLetter(region);
                 }
+                // The cap below a letter that goes is found by its place on
+                // the model.
+                bool places = front || back || layout && blank;
 
                 // Everything that is not in memory yet is read at once, each
                 // file on a thread of its own.
@@ -303,7 +309,7 @@ namespace PadForge.Common.Shells
                     if (wanted && !what.IsValueCreated) reads.Add(() => _ = what.Value);
                 }
                 Want(sheet.Shares, true);
-                Want(sheet.Front, front || back);
+                Want(sheet.Front, places);
                 Want(sheet.Atlas, layout);
                 Want(sheet.Signs, dress.Signs != null);
                 Want(dress.Front, front);
@@ -313,7 +319,7 @@ namespace PadForge.Common.Shells
                 Together(reads);
 
                 BitmapSource picture = null;
-                Paint(new Layers(sheet.Shares.Value, front || back ? sheet.Front.Value : null, layout ? sheet.Atlas.Value : null,
+                Paint(new Layers(sheet.Shares.Value, places ? sheet.Front.Value : null, layout ? sheet.Atlas.Value : null,
                     dress.Signs == null ? null : sheet.Signs.Value, dress, coats), made => picture = made);
                 PixelStore.Keep(dress, dress.Size, Most);
                 PixelStore.Keep(sheet, sheet.Size, Most);
@@ -389,7 +395,7 @@ namespace PadForge.Common.Shells
             if ((coat.OnFront || coat.OnBack) && layers.Front != null)
             {
                 uint on = layers.Front.Pixels[i];
-                if (on >> 26 == coat.Region || on >> 26 == FlatArt.Any)
+                if (on >> 26 == coat.Region || on >> 26 == FlatArt.Any || IsBelow(on, ref coat, layers.Dress))
                 {
                     var place = PlaceOf(on);
                     if (coat.OnFront) laid |= Over(layers.Dress.Front.Value.At(place), ref color);
@@ -400,10 +406,17 @@ namespace PadForge.Common.Shells
             {
                 uint at = layers.Atlas.Pixels[i];
                 if (at >> 26 == coat.Region) laid |= Over(layers.Dress.Layout.Value.At(PlaceOf(at)), ref color);
+                else if (IsBelow(at, ref coat, layers.Dress))
+                    laid |= Over(layers.Dress.Layout.Value.At(ShellCaps.Below((int)(at >> 26), PlaceOf(layers.Front.Pixels[i]))), ref color);
             }
             if (laid) color = Lift(color);
             return laid;
         }
+
+        /// <summary>Whether a paint is the cap below a letter that
+        /// goes.</summary>
+        private static bool IsBelow(uint place, ref Coat coat, Dress dress)
+            => coat.Region == ShellRegions.IndexOfButtons && IsLetter((int)(place >> 26)) && dress.Gone[place >> 26];
 
         private static bool Over(Vector4 top, ref Vector3 under)
         {

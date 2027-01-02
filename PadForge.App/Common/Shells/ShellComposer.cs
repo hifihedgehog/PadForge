@@ -271,6 +271,12 @@ namespace PadForge.Common.Shells
             private readonly uint[][] _plain = new uint[256][];
             private readonly Side[] _front = new Side[256], _back = new Side[256];
             private bool _sides;
+            /// <summary>By region: whether the picture of the signs is clear
+            /// there, since the shell leaves the sign out.</summary>
+            private readonly bool[] _clear = new bool[256];
+            /// <summary>The caps whose letter the shell leaves out
+            /// (<see cref="ShellCaps"/>).</summary>
+            private Vector2[] _blank = Array.Empty<Vector2>();
             private PixelBlock _layout;
             /// <summary>Signs that lie over the finished body, or null.</summary>
             private PixelBlock _printed;
@@ -295,14 +301,19 @@ namespace PadForge.Common.Shells
             /// is no picture.</summary>
             internal bool TakePictures(ShellDefinition shell)
             {
+                _blank = ShellCaps.BlankIn(shell);
                 if (!Take(shell.Front, _front, mirrored: false) || !Take(shell.Back, _back, mirrored: true)) return false;
                 return shell.LayoutBytes == null || (_layout = Whole(shell.LayoutBytes)) != null;
             }
 
             /// <summary>Puts the shell's own picture of the signs in the
-            /// place of the family's. False when it is no picture.</summary>
+            /// place of the family's, without the signs the shell leaves out.
+            /// False when it is no picture.</summary>
             internal bool TakeSigns(ShellDefinition shell)
-                => shell.SignsBytes == null || (_under = Whole(shell.SignsBytes)) != null;
+            {
+                for (int r = 1; r < ShellRegions.Names.Length; r++) _clear[r] = ShellRegions.LeavesOut(shell, r);
+                return shell.SignsBytes == null || (_under = Whole(shell.SignsBytes)) != null;
+            }
 
             internal void TakePrinted(PixelBlock signs) => _own.Add(_printed = signs);
 
@@ -357,6 +368,13 @@ namespace PadForge.Common.Shells
                 {
                     uint under = own[i];
                     int region = regions[i];
+                    if (_clear[region]) continue;
+                    int shade = detail[i];
+                    if (_blank.Length > 0 && region == ShellRegions.IndexOfButtons && IsBlank((i + 0.5f) / width, (from / width + 0.5f) / _map.Height))
+                    {
+                        under = under & 0xFF000000 | ShellCaps.Color;
+                        shade = ShellCaps.Shade;
+                    }
                     uint laid = layout.IsEmpty || region == 0 ? 0 : layout[i], sign = signs.IsEmpty ? 0 : signs[i];
                     bool above = laid >> 24 != 0 || sign >> 24 != 0;
                     if (region == 0 && !above)
@@ -368,18 +386,27 @@ namespace PadForge.Common.Shells
                     uint alpha = under & 0xFF000000;
                     if (front == null && back == null && !above)
                     {
-                        made[i] = _colored[region] ? alpha | _plain[region][detail[i]] : under;
+                        made[i] = _colored[region] ? alpha | _plain[region][shade] : under;
                         continue;
                     }
 
                     Vector3 color = _colored[region] ? _color[region] : Rgb(under);
                     if (front != null) color = Over(front.At(places[i]), color);
                     if (back != null) color = Over(back.At(places[i]), color);
-                    if (_colored[region]) color = Vector3.Min(color * (detail[i] / 128f), new Vector3(255));
+                    if (_colored[region]) color = Vector3.Min(color * (shade / 128f), new Vector3(255));
                     if (laid >> 24 != 0) color = Mix(Rgb(laid), color, (laid >> 24) / 255f);
                     if (sign >> 24 != 0) color = Mix(Rgb(sign), color, (sign >> 24) / 255f);
                     made[i] = alpha | Texel(color);
                 }
+            }
+
+            /// <summary>Whether a texel lies on a cap without its
+            /// letter.</summary>
+            private bool IsBlank(float x, float y)
+            {
+                foreach (Vector2 middle in _blank)
+                    if (Vector2.DistanceSquared(new Vector2(x, y), middle) < ShellCaps.Radius * ShellCaps.Radius) return true;
+                return false;
             }
 
             private static Vector3 Rgb(uint texel) => new(texel >> 16 & 255, texel >> 8 & 255, texel & 255);

@@ -999,7 +999,7 @@ namespace PadForge.Tests
                 var flat = ColorwayChoices.For2D(FlatFamily, FlatFolder);
                 Assert.Equal(ColorwayChoices.For(FlatFamily).Select(c => (c.Id, c.Name, c.Group, c.Note, c.Tip, c.IsOwn)),
                     flat.Select(c => (c.Id, c.Name, c.Group, c.Note, c.Tip, c.IsOwn)));
-                Assert.Equal(new[] { red }, flat.Where(c => c.IsOwn).Select(c => c.Id));
+                Assert.Equal(new[] { red }, flat.Where(c => ShellCatalog.IsUserId(c.Id)).Select(c => c.Id));
                 Assert.DoesNotContain(flat, c => c.HasNote);
 
                 var pad = FlatPad();

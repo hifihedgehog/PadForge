@@ -193,8 +193,10 @@ def light(fam, P, N, n=900, K=110):
 
 
 def views(fam, names=None, W=2048, without=()):
-    """without: names of parts that are not there, for a shell that leaves a printed sign out. Its views stand in a folder of their own."""
+    """without: names of parts that are not there, and of letters that are pieces of their caps' meshes, for a shell that leaves a printed sign out. Its views stand in a folder of their own."""
     os.makedirs(f"{KIT}/{fam}", exist_ok=True); lo, hi = box(fam); ps = [p for p in parts(fam) if p[0] not in without]
+    left = [NAMES.index(n) for n in without if n in NAMES]
+    if left: ps = [(n, Mesh(*(a[~np.isin(region_of(fam, n, m), left)] for a in (m.v, m.uv, m.vn, m.vi))), k) for n, m, k in ps]
     for name in (names or VIEWS):
         yaw, pitch = VIEWS[name]; M = rot(yaw, pitch); allv = np.concatenate([m.v.reshape(-1, 3) for _, m, k in ps]) @ M.T
         if name in ("front", "back"):

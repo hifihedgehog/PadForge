@@ -39,6 +39,28 @@ def left_out(r):
     C = r.get("colors", {}); return {n for n in NAMES[1:] if (C.get(n) or C.get(GROUPS.get(n, ""))) == "none"}
 
 
+# The caps of the Xbox Series below their letters A, B, X and Y: the middle of each face as one looks straight at the model, and in the
+# atlas, both 0 to 1. The family's picture and its fine shading hold the letter's shadow there (the program's ShellCaps.cs).
+CAPS = {"letterA": ((0.75346, 0.36674), (0.03796, 0.65402)), "letterB": ((0.82181, 0.26429), (0.95903, 0.78236)),
+        "letterX": ((0.68665, 0.26414), (0.97058, 0.64406)), "letterY": ((0.75366, 0.16224), (0.19773, 0.67244))}
+CAP_RADIUS, CAP_SCALE, CAP_COLOR = 42 / 2048, (0.6296, 0.4068), (44, 44, 44)
+
+
+def below(letter, x, y):
+    """The place in the atlas of the cap below a letter, for a place on the model"""
+    (mx, my), (ax, ay) = CAPS[letter]; return ax + (x - mx) * CAP_SCALE[0], ay + (y - my) * CAP_SCALE[1]
+
+
+def even_caps(r, base, det):
+    """Base picture and fine shading with an even cap where the shell leaves the letter out"""
+    gone = [n for n in CAPS if n in left_out(r)] if r["family"] == "XboxSeries" else []
+    if not gone: return base, det
+    base, det = base.copy(), det.copy(); h, w = det.shape; y, x = np.mgrid[:h, :w]
+    for n in gone:
+        ax, ay = CAPS[n][1]; q = np.hypot((x + 0.5) / w - ax, (y + 0.5) / h - ay) < CAP_RADIUS; base[q, :3] = CAP_COLOR; det[q] = 128
+    return base, det
+
+
 def picture(folder, name):
     return np.ascontiguousarray(np.asarray(Image.open(f"{folder}/{name}").convert("RGBA")))
 
@@ -107,6 +129,7 @@ def paint(base, fam, kind, C, r=None, folder=None):
     if M is None: return base
     reg, det, place = M; n = len(NAMES); has = np.array([c is not None for c in C.values()]); col = np.array([c if c is not None else np.zeros(3) for c in C.values()], np.float32); on = {}; pic = {}
     if base.shape[:2] != reg.shape: base = np.asarray(Image.fromarray(base).resize(reg.shape[::-1], Image.LANCZOS))
+    if r and kind == "body": base, det = even_caps(r, base, det)
     for side in ("front", "back"):
         on[side] = np.zeros(n, bool); pic[side] = NONE; q = r.get(side) if r else None
         if q:
@@ -121,6 +144,13 @@ def paint(base, fam, kind, C, r=None, folder=None):
     return out
 
 
+def without(fam, signs, r):
+    """A picture of the signs, clear where the shell leaves one out"""
+    gone = [NAMES.index(n) for n in left_out(r)]
+    if gone: signs = signs.copy(); signs[np.isin(maps(fam, "decal")[0], gone)] = 0
+    return signs
+
+
 def compose(folder):
     """The finished pictures of a recipe: {body, decal, trans, stick}, as arrays"""
     r = recipe(folder); fam = r["family"]; F = FAMILIES[fam]; C = colors(r); d = f"{MODELS}/{F['dir']}"; out = dict(recipe=r)
@@ -129,10 +159,10 @@ def compose(folder):
     out["body"] = paint(rgb(f"{d}/{F['atlas']}"), fam, "body", C, r, folder)
     D = dict(C); D[11] = C[11] if C[11] is not None else C[1]                  # the X of the Xbox button without a color of its own is the shell's
     own = r.get("signs")                                                      # a picture in the layout of Decal.png that takes its place before the colors go in
-    if F.get("decal"): out["decal"] = paint(np.asarray(Image.open(f"{folder}/{own}" if own else f"{d}/{F['decal']}").convert("RGBA")), fam, "decal", D)
+    if F.get("decal"): out["decal"] = without(fam, paint(np.asarray(Image.open(f"{folder}/{own}" if own else f"{d}/{F['decal']}").convert("RGBA")), fam, "decal", D), r)
     if F.get("label"): out["decal"] = np.asarray(Image.open(f"{d}/{F['label']}").convert("RGBA"))
     if F.get("printed"):                                                    # signs that are printed into the atlas: put together like Decal.png, then laid on the body
-        q = paint(np.asarray(Image.open(f"{folder}/{own}" if own else f"{MAPS}/{fam}/Shell/Signs.png").convert("RGBA")), fam, "decal", D).astype(np.float32); a = q[:, :, 3:4] / 255; out["body"] = (q[:, :, :3] * a + out["body"] * (1 - a) + 0.5).astype(np.uint8)
+        q = without(fam, paint(np.asarray(Image.open(f"{folder}/{own}" if own else f"{MAPS}/{fam}/Shell/Signs.png").convert("RGBA")), fam, "decal", D), r).astype(np.float32); a = q[:, :, 3:4] / 255; out["body"] = (q[:, :, :3] * a + out["body"] * (1 - a) + 0.5).astype(np.uint8)
     if F.get("trans"): out["trans"] = paint(np.asarray(Image.open(f"{d}/{F['trans']}").convert("RGBA")), fam, "trans", C)
     if F.get("plain"):                                                      # parts beside the atlas: the color of their region, or their own
         out["plain"] = {}

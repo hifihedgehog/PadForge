@@ -123,6 +123,10 @@ def look(folder, name, colorway):
                     fits = (region[here] == NUMBER[name_]) | (region[here] == art.ANY)
                     p = read(picture, x[here[fits]], y[here[fits]])
                     c[fits] = p[:, :3] + c[fits] * (1 - p[:, 3:])
+                    for letter in gone & compose.CAPS.keys() if name_ == "buttons" else ():     # the cap below a letter that goes
+                        fits = region[here] == NUMBER[letter]
+                        p = read(picture, *(compose.below(letter, fronts[1][here[fits]], fronts[2][here[fits]]) if on is None else (x[here[fits]], y[here[fits]])))
+                        c[fits] = p[:, :3] + c[fits] * (1 - p[:, 3:])
             out[here] = art.Tone(name_, paint["step"]).on(art.lift(c))
         return out
 

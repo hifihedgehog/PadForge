@@ -35,6 +35,9 @@ FAMILIES = ['XboxSeries', 'Xbox360', 'DS3', 'DS4', 'DualSense', 'DualSenseEdge',
 COLORS = ['shell', 'back', 'middle', 'buttons', 'dpad', 'sticks', 'bumpers', 'triggers', 'touchpad', 'small',
           'guide', 'grips', 'rings', 'signs', 'letters', 'letterA', 'letterB', 'letterX', 'letterY', 'mark',
           'backsigns', 'arrows', 'mute', 'lightstrip']
+# The signs a shell can leave out with "none" in the place of a color: a special edition has its own print
+# where the plain controller has the maker's logo.
+SIGNS = ['signs', 'letters', 'letterA', 'letterB', 'letterX', 'letterY', 'mark', 'backsigns', 'arrows']
 # The key order ShellFile.ManifestBytes writes.
 FIELDS = ['padforgeShell', 'family', 'name', 'author', 'about', 'gloss', 'colors', 'front', 'back', 'layout', 'signs']
 FIXED_DATE = (1980, 1, 1, 0, 0, 0)
@@ -68,7 +71,7 @@ def read(folder, family):
     for name, color in shell.get('colors', {}).items():
         if name not in COLORS:
             fail(where, 'no color goes under the name ' + name)
-        if not re.fullmatch('#[0-9A-Fa-f]{6}', color):
+        if not (color == 'none' and name in SIGNS) and not re.fullmatch('#[0-9A-Fa-f]{6}', color):
             fail(where, name + ' is no color: ' + color)
     pictures = {}
     for field in ('front', 'back', 'layout', 'signs'):
@@ -101,7 +104,7 @@ def read(folder, family):
     # Empty fields stay out, as ShellFile leaves them out.
     kept = {k: shell[k] for k in FIELDS if k in shell and shell[k] not in ('', None, 0, 0.0, {})}
     if 'colors' in kept:
-        kept['colors'] = {n: kept['colors'][n].upper() for n in COLORS if n in kept['colors']}
+        kept['colors'] = {n: kept['colors'][n] if kept['colors'][n] == 'none' else kept['colors'][n].upper() for n in COLORS if n in kept['colors']}
     return kept, pictures, edition
 
 

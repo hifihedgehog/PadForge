@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Media;
 
 namespace PadForge.Common.Shells
@@ -65,6 +66,12 @@ namespace PadForge.Common.Shells
             get => _colors;
             set => _colors = value ?? NoColors;
         }
+
+        /// <summary>The names of the signs the shell leaves out, which a file
+        /// says with "none" in the place of a color. A special edition has
+        /// its own print where the plain controller has the maker's
+        /// logo.</summary>
+        internal IReadOnlyList<string> LeftOut = Array.Empty<string>();
 
         internal ShellPicture Front, Back;
 
@@ -145,6 +152,32 @@ namespace PadForge.Common.Shells
             for (int i = 1; i < Names.Length; i++)
                 if (string.Equals(Names[i], name, StringComparison.OrdinalIgnoreCase)) return i;
             return 0;
+        }
+
+        /// <summary>Whether a name is one of the printed signs: the letters,
+        /// the logos and the arrows. A shell can leave them out. Every other
+        /// region is a part of the controller itself.</summary>
+        internal static bool IsSign(string name)
+            => string.Equals(name, Letters, StringComparison.OrdinalIgnoreCase) || IndexOf(name) is >= IndexOfSigns and <= IndexOfArrows;
+
+        /// <summary>Whether a shell leaves the signs of a region out. A
+        /// color of the region's own comes before what the name it shares
+        /// says, as in <see cref="ColorOf"/>. It counts for a sign that is a
+        /// part of its own on the model. One that is printed into a family's
+        /// picture stays, and the shell can bring a picture of its
+        /// own.</summary>
+        internal static bool LeavesOut(ShellDefinition shell, int region)
+        {
+            if (shell.LeftOut.Count == 0 || region < IndexOfSigns || region > IndexOfArrows) return false;
+            bool Says(string name) => shell.LeftOut.Contains(name, StringComparer.OrdinalIgnoreCase) && !shell.Colors.ContainsKey(name);
+            if (Says(Names[region])) return true;
+            if (shell.Colors.ContainsKey(Names[region])) return false;
+            return region switch
+            {
+                >= IndexOfLetterA and < IndexOfLetterA + 4 => Says(Letters),
+                IndexOfBackSigns or IndexOfArrows => Says(Signs),
+                _ => false,
+            };
         }
 
         /// <summary>A color name in its own spelling, or null for a name no

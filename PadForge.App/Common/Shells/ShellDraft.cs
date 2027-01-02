@@ -95,6 +95,7 @@ namespace PadForge.Common.Shells
         internal const int PictureWidth = 2048;
 
         private readonly Dictionary<string, Color> _colors = new(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> _leftOut = new(StringComparer.OrdinalIgnoreCase);
         private readonly ShellDefinition _from;
         private State _saved;
 
@@ -121,6 +122,7 @@ namespace PadForge.Common.Shells
             Family = ShellRegions.FamilyKey(family) ?? family;
             _from = from ?? new ShellDefinition { Family = Family };
             foreach (var color in _from.Colors) _colors[color.Key] = color.Value;
+            _leftOut.UnionWith(_from.LeftOut);
             Gloss = _from.Gloss;
             Fill(Front, _from.Front);
             Fill(Back, _from.Back);
@@ -170,13 +172,19 @@ namespace PadForge.Common.Shells
 
         /// <summary>Sets a part's color, or with null leaves the part as it
         /// is. The color for all letters replaces the ones they have by
-        /// themselves, since a letter's own would keep hiding it.</summary>
+        /// themselves, since a letter's own would keep hiding it. A sign the
+        /// file leaves out comes back either way.</summary>
         internal void SetColor(string name, Color? color)
         {
             if (color is { } set) _colors[name] = Color.FromRgb(set.R, set.G, set.B);
             else _colors.Remove(name);
+            _leftOut.Remove(name);
             if (string.Equals(name, ShellRegions.Letters, StringComparison.OrdinalIgnoreCase))
-                foreach (var letter in ShellParts.Letters) _colors.Remove(letter);
+                foreach (var letter in ShellParts.Letters)
+                {
+                    _colors.Remove(letter);
+                    _leftOut.Remove(letter);
+                }
         }
 
         // ─────────────────────────────────────────────
@@ -216,6 +224,7 @@ namespace PadForge.Common.Shells
             shell.About = ShellFile.Clean(About, MaxAbout);
             shell.Gloss = Math.Clamp(Gloss, 0, 1);
             shell.Colors = new Dictionary<string, Color>(_colors, StringComparer.OrdinalIgnoreCase);
+            shell.LeftOut = _leftOut.ToArray();
             shell.Front = Side(Front, "front", cut);
             shell.Back = Side(Back, "back", cut);
             shell.LayoutBytes = Layout;
@@ -238,7 +247,8 @@ namespace PadForge.Common.Shells
             byte[] Front, ShellPlacement FrontPlace, string FrontOn, byte[] Back, ShellPlacement BackPlace, string BackOn, byte[] Layout);
 
         private State Now() => new(Name ?? string.Empty, Author ?? string.Empty, About ?? string.Empty, Math.Round(Gloss, 3),
-            string.Join(",", _colors.OrderBy(c => c.Key, StringComparer.OrdinalIgnoreCase).Select(c => c.Key.ToLowerInvariant() + "=" + c.Value)),
+            string.Join(",", _colors.Select(c => (Name: c.Key, Value: c.Value.ToString())).Concat(_leftOut.Select(n => (Name: n, Value: "none")))
+                .OrderBy(c => c.Name, StringComparer.OrdinalIgnoreCase).Select(c => c.Name.ToLowerInvariant() + "=" + c.Value)),
             Front.Bytes, Front.Placement, Front.Bytes == null ? string.Empty : Front.OnText(),
             Back.Bytes, Back.Placement, Back.Bytes == null ? string.Empty : Back.OnText(), Layout);
     }

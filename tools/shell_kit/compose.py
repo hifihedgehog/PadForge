@@ -30,8 +30,13 @@ def colors(r):
     """Index of the region -> color"""
     C = r.get("colors", {}); out = {}
     for i, n in enumerate(NAMES):
-        v = C.get(n) or C.get(GROUPS.get(n, "")); out[i] = hexrgb(v) if v else None
+        v = C.get(n) or C.get(GROUPS.get(n, "")); out[i] = hexrgb(v) if v and v != "none" else None
     return out
+
+
+def left_out(r):
+    """Names of the signs the shell leaves out: "mark": "none" takes the printed logo away"""
+    C = r.get("colors", {}); return {n for n in NAMES[1:] if (C.get(n) or C.get(GROUPS.get(n, ""))) == "none"}
 
 
 def picture(folder, name):
@@ -49,7 +54,7 @@ def maps(fam, kind="body"):
     if not os.path.exists(f"{d}/{a}"): return None
     reg = np.asarray(Image.open(f"{d}/{a}")); det = np.asarray(Image.open(f"{d}/{b}").convert("L")); c = f"{CACHE}/place-{fam}-{kind}.npy"
     place = None
-    if kind == "body" and not (os.path.exists(c) and os.path.getmtime(c) > os.path.getmtime(f"{d}/{a}")):
+    if kind == "body" and not (os.path.exists(c) and os.path.getmtime(c) > max(os.path.getmtime(f"{d}/{a}"), newest(fam))):
         L = layout(fam, kind); _, idx, _ = widen(L["reg"], L["part"] >= 0); lo, hi = box(fam); q = L["pos"][idx[0], idx[1]]
         place = np.stack([(q[:, :, 0] - lo[0]) / (hi[0] - lo[0]), (hi[2] - q[:, :, 2]) / (hi[2] - lo[2])], 2).astype(np.float32); own = f"{c}.{os.getpid()}.npy"; np.save(own, place)
         try: os.replace(own, c)

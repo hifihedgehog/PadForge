@@ -456,12 +456,15 @@ namespace PadForge.Tests
             {
                 ["shell"] = Red, ["mark"] = Blue, ["backsigns"] = Red, ["arrows"] = Blue, ["mute"] = Red, ["lightstrip"] = Blue, ["somethingNew"] = Red,
             };
+            file.LeftOut = new[] { "signs" };
             file.SignsBytes = Picture(32, 32, clearCorner: true);
             file.SignsName = "signs.png";
             var draft = ShellDraft.Open(ShellFile.Parse(ShellFile.Serialize(file)));
             draft.SetColor("shell", Blue);
+            Assert.Equal(new[] { "signs" }, Through(draft).LeftOut);
             draft.SetColor("signs", Red);
             var read = Through(draft);
+            Assert.Empty(read.LeftOut);
             Assert.Equal(Blue, read.Colors["shell"]);
             Assert.Equal(Red, read.Colors["signs"]);
             Assert.Equal(Blue, read.Colors["mark"]);
@@ -471,6 +474,28 @@ namespace PadForge.Tests
             Assert.Equal(Blue, read.Colors["lightstrip"]);
             Assert.Equal(Red, read.Colors["somethingNew"]);
             Assert.Equal(file.SignsBytes, read.SignsBytes);
+        }
+
+        /// <summary>A file can leave a printed sign out. The builder keeps
+        /// that, and a color for the sign, or for all letters, brings the
+        /// sign back.</summary>
+        [Fact]
+        public void ASignThatAFileLeavesOutStaysOut_UntilItGetsAColor()
+        {
+            var file = Mine("Without signs");
+            file.LeftOut = new[] { "mark", "letterA" };
+            var draft = ShellDraft.Open(ShellFile.Parse(ShellFile.Serialize(file)));
+            Assert.False(draft.IsChanged);
+            Assert.Equal(new[] { "letterA", "mark" }, Through(draft).LeftOut.OrderBy(n => n));
+            draft.SetColor(ShellRegions.Letters, Blue);
+            Assert.True(draft.IsChanged);
+            var read = Through(draft);
+            Assert.Equal(new[] { "mark" }, read.LeftOut);
+            Assert.False(ShellRegions.LeavesOut(read, ShellRegions.IndexOf("letterA")));
+            Assert.Equal(Blue, ShellRegions.ColorOf(read, ShellRegions.IndexOf("letterA")));
+
+            var copy = ShellDraft.New("XboxSeries", "Copy", file);
+            Assert.Equal(new[] { "letterA", "mark" }, Through(copy).LeftOut.OrderBy(n => n));
         }
 
         [Fact]

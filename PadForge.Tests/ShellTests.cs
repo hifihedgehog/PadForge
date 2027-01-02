@@ -51,7 +51,8 @@ namespace PadForge.Tests
             Id = "file:test",
             Family = family,
             Name = "Test",
-            Colors = colors.ToDictionary(c => c.Name, c => Rgb(c.Color), StringComparer.OrdinalIgnoreCase),
+            Colors = colors.Where(c => c.Color != "none").ToDictionary(c => c.Name, c => Rgb(c.Color), StringComparer.OrdinalIgnoreCase),
+            LeftOut = colors.Where(c => c.Color == "none").Select(c => c.Name).ToArray(),
         };
 
         private static byte[] Png(int width, int height, Func<int, int, uint> texel)
@@ -589,6 +590,24 @@ namespace PadForge.Tests
             }
         });
 
+        /// <summary>The guide button of the Xbox 360 controller shines in
+        /// blue on some special editions: its X and the lit quarter of the
+        /// ring take a color each, and stay green without one.</summary>
+        [Fact]
+        public void TheXAndTheLightOfTheXbox360GuideButtonTakeAColor() => RunSta(() =>
+        {
+            Assert.Equal(ShellRegions.IndexOf("mark"), ControllerModelBase.RegionOfPart("Xbox360", "SpecialLED"));
+            Assert.Equal(ShellRegions.IndexOf("lightstrip"), ControllerModelBase.RegionOfPart("Xbox360", "SpecialRingLit"));
+            using var blue = Worn(Shell("Xbox360", ("shell", "#5C6866"), ("mark", "#01FE02"), ("lightstrip", "#03FD04")), "Xbox360");
+            using var other = Worn(Shell("Xbox360", ("shell", "#5C6866")), "Xbox360");
+            var colors = PlainColors(blue);
+            Assert.Equal((1, 1), (colors.Count(c => c == Rgb("#01FE02")), colors.Count(c => c == Rgb("#03FD04"))));
+            Assert.DoesNotContain(Rgb("#6FA02C"), colors);
+            Assert.DoesNotContain(Rgb("#35D050"), colors);
+            Assert.Contains(Rgb("#6FA02C"), PlainColors(other));
+            Assert.Contains(Rgb("#35D050"), PlainColors(other));
+        });
+
         public static TheoryData<string, string, string, int> SignsBesideAnAtlas() => new()
         {
             { "DualSenseEdge", "Decal-Back", "backsigns", 1 },
@@ -613,6 +632,64 @@ namespace PadForge.Tests
             Assert.Equal(parts, PlainColors(worn).Count(c => c == Rgb("#01FE02")));
             Assert.Equal(PlainColors(plain), PlainColors(other));
         });
+
+        /// <summary>A special edition has its own print where the plain
+        /// controller has the maker's logo. "none" in the place of a color
+        /// takes the sign off the model, and nothing else.</summary>
+        [Theory]
+        [MemberData(nameof(SignsBesideAnAtlas))]
+        public void ASignBesideAnAtlasCanBeLeftOut(string family, string part, string region, int parts) => RunSta(() =>
+        {
+            _ = part;
+            using var without = Worn(Shell(family, ("shell", "#6A2FB0"), (region, "none")), family);
+            using var with = Worn(Shell(family, ("shell", "#6A2FB0"), (region, "#01FE02")), family);
+            var left = Geometry(with.model3DGroup).Where(g => PlainColor(g.Material) != Rgb("#01FE02")).Select(g => g.Geometry.Bounds).ToArray();
+            Assert.Equal(parts, Geometry(with.model3DGroup).Count() - left.Length);
+            Assert.Equal(left, Geometry(without.model3DGroup).Select(g => g.Geometry.Bounds));
+        });
+
+        /// <summary>The signs of the families without an atlas are parts in
+        /// their buttons, and they go the same way.</summary>
+        [Fact]
+        public void SignsInTheirButtonsCanBeLeftOut() => RunSta(() =>
+        {
+            foreach (string family in new[] { "Xbox360", "SteamController", "SteamController2", "SteamDeck" })
+            {
+                using var without = Worn(Shell(family, ("signs", "none"), ("letters", "none"), ("mark", "none")), family);
+                using var with = Worn(Shell(family, ("signs", "#01FE02"), ("letters", "#01FE02"), ("mark", "#01FE02")), family);
+                var left = Geometry(with.model3DGroup).Where(g => PlainColor(g.Material) is not { } color || (color.R, color.G, color.B) != (1, 0xFE, 2)).Select(g => g.Geometry.Bounds).ToArray();
+                Assert.True(left.Length < Geometry(with.model3DGroup).Count(), family + " has signs");
+                Assert.Equal(left, Geometry(without.model3DGroup).Select(g => g.Geometry.Bounds));
+            }
+        });
+
+        /// <summary>"none" stands for a printed sign alone. A part of the
+        /// controller that says it makes the file no shell, and so does any
+        /// other word.</summary>
+        [Fact]
+        public void OnlyASignCanBeLeftOut()
+        {
+            static ShellDefinition Of(string colors)
+                => ShellFile.Parse(Encoding.UTF8.GetBytes("{\"padforgeShell\":1,\"family\":\"SwitchPro\",\"name\":\"x\",\"colors\":{" + colors + "}}"));
+            foreach (string name in ShellRegions.ColorNames)
+            {
+                var read = Of($"\"{name}\":\"none\"");
+                bool sign = name.StartsWith("letter", StringComparison.Ordinal) || name is "signs" or "mark" or "backsigns" or "arrows";
+                Assert.Equal(sign ? ShellFault.None : ShellFault.NotAShell, read.Fault);
+                if (sign) Assert.Equal(new[] { name }, read.LeftOut);
+            }
+            Assert.Equal(ShellFault.NotAShell, Of("\"mark\":\"nothing\"").Fault);
+
+            // The marks on the back and the arrows follow the name for all
+            // signs, and a color of their own comes before it.
+            var shared = Of("\"signs\":\"none\",\"arrows\":\"#01FE02\"");
+            Assert.True(ShellRegions.LeavesOut(shared, ShellRegions.IndexOf("signs")));
+            Assert.True(ShellRegions.LeavesOut(shared, ShellRegions.IndexOf("backsigns")));
+            Assert.False(ShellRegions.LeavesOut(shared, ShellRegions.IndexOf("arrows")));
+            Assert.False(ShellRegions.LeavesOut(shared, ShellRegions.IndexOf("mark")));
+            Assert.Null(ShellRegions.ColorOf(shared, ShellRegions.IndexOf("signs")));
+            Assert.Equal(shared.LeftOut, ShellFile.Parse(ShellFile.Serialize(shared)).LeftOut);
+        }
 
         private static readonly string[] PartFamilies = { "Xbox360", "SteamController", "SteamController2", "SteamDeck" };
 

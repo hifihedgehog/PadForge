@@ -35,6 +35,10 @@ namespace PadForge.Common.Shells
         /// names.</summary>
         private const int MaxRegion = 40, MaxColors = 64;
 
+        /// <summary>What a file says in the place of a color for a sign that
+        /// the shell leaves out (<see cref="ShellDefinition.LeftOut"/>).</summary>
+        private const string LeftOut = "none";
+
         /// <summary>The shell in a file. Never throws: a file that is not
         /// there or is no shell comes back with its fault set and the
         /// file's name. One with a picture that cannot be painted is no
@@ -255,10 +259,17 @@ namespace PadForge.Common.Shells
             {
                 if (colors.ValueKind != JsonValueKind.Object) return null;
                 var read = new Dictionary<string, Color>(StringComparer.OrdinalIgnoreCase);
+                var leftOut = new List<string>();
                 foreach (var property in colors.EnumerateObject())
                 {
                     if (property.Value.ValueKind == JsonValueKind.Null) continue;
                     string known = ShellRegions.ColorName(property.Name);
+                    if (ShellRegions.IsSign(known) && property.Value.ValueKind == JsonValueKind.String
+                        && string.Equals(property.Value.GetString(), LeftOut, StringComparison.OrdinalIgnoreCase))
+                    {
+                        leftOut.Add(known);
+                        continue;
+                    }
                     // A color that is there and is no color makes the file no
                     // shell. Under a name this PadForge does not know it is
                     // left out.
@@ -272,6 +283,7 @@ namespace PadForge.Common.Shells
                     if (name != null && (known != null || read.Count < MaxColors)) read[name] = color;
                 }
                 shell.Colors = read;
+                shell.LeftOut = leftOut;
             }
 
             if (!Side(root, "front", ShellRegions.Shell, out shell.Front) || !Side(root, "back", ShellRegions.Back, out shell.Back)) return null;
@@ -381,11 +393,14 @@ namespace PadForge.Common.Shells
                 if (!string.IsNullOrEmpty(shell.Author)) writer.WriteString("author", shell.Author);
                 if (!string.IsNullOrEmpty(shell.About)) writer.WriteString("about", shell.About);
                 if (shell.Gloss > 0) writer.WriteNumber("gloss", Math.Round(shell.Gloss, 3));
-                if (shell.Colors.Count > 0)
+                if (shell.Colors.Count > 0 || shell.LeftOut.Count > 0)
                 {
                     writer.WriteStartObject("colors");
+                    // A color comes before "none" under the same name: the
+                    // builder gave it one.
                     foreach (var name in ShellRegions.ColorNames)
                         if (shell.Colors.TryGetValue(name, out Color color)) writer.WriteString(name, ThemeColor.Format(color));
+                        else if (shell.LeftOut.Contains(name, StringComparer.OrdinalIgnoreCase)) writer.WriteString(name, LeftOut);
                     foreach (var (name, color) in shell.Colors)
                         if (ShellRegions.ColorName(name) == null) writer.WriteString(name, ThemeColor.Format(color));
                     writer.WriteEndObject();

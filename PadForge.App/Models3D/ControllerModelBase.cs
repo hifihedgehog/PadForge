@@ -1098,6 +1098,7 @@ namespace PadForge.Models3D
         /// without a given rider stay valid.</summary>
         protected void AttachRiderDecal(Model3DGroup host, string filename, Material material, bool covering = false)
         {
+            if (_shell != null && ShellRegions.LeavesOut(_shell.Shell, RegionOfPart(_shell.Shell.Family, Path.GetFileNameWithoutExtension(filename)))) return;
             var rider = TryLoadModel(filename);
             if (rider == null) return;
             var geos = new System.Collections.Generic.List<GeometryModel3D>();
@@ -1174,6 +1175,9 @@ namespace PadForge.Models3D
             ("Back", ShellRegions.Small), ("Start", ShellRegions.Small), ("OEM1", ShellRegions.Small), ("PowerButton", ShellRegions.Small),
             ("VolumeUp", ShellRegions.Small), ("VolumeDown", ShellRegions.Small),
             ("SpecialRing", ShellRegions.Rings), ("SpecialIcon", ShellRegions.Guide), ("Special", ShellRegions.Guide),
+            // The X of the Xbox 360's guide button, and the quarter of its
+            // ring that is lit. Some special editions shine in blue.
+            ("SpecialLED", ShellRegions.Mark), ("SpecialRingLit", ShellRegions.LightStrip),
             (ShellAtlasMap.GlossyField, ShellRegions.Shell), ("MainBody-Charger", ShellRegions.Middle), ("LeftGrip", ShellRegions.Back), ("RightGrip", ShellRegions.Back),
             ("LeftShoulderBottom", ShellRegions.Back), ("RightShoulderBottom", ShellRegions.Back),
         };
@@ -1229,10 +1233,16 @@ namespace PadForge.Models3D
                         files[file] = Path.GetFileNameWithoutExtension(name.Substring(at + folder.Length));
 
             var linings = new Model3DGroup();
+            var leftOut = new List<Model3D>();
             foreach (var child in model3DGroup.Children)
             {
                 if (child is not Model3DGroup group || !s_parsedBy.TryGetValue(group, out var file) || !files.TryGetValue(file, out string part)
                     || !DefaultMaterials.TryGetValue(group, out var own)) continue;
+                if (ShellRegions.LeavesOut(shell, RegionOfPart(shell.Family, part)))
+                {
+                    leftOut.Add(group);
+                    continue;
+                }
                 // A part with a picture beside an atlas has the atlas, which
                 // is the shell's already, or a print of its own.
                 var plain = PlainColorOf(own);
@@ -1268,6 +1278,7 @@ namespace PadForge.Models3D
                 PaintBelowSigns(group, own is DiffuseMaterial && art.Body == null ? ShellLook.Shine(painted, shell.Gloss) : painted);
             }
             if (linings.Children.Count > 0) model3DGroup.Children.Add(linings);
+            foreach (var sign in leftOut) model3DGroup.Children.Remove(sign);
 
             void PaintBelowSigns(Model3DGroup group, Material material, Material inside = null)
             {

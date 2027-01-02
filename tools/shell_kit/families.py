@@ -139,9 +139,12 @@ DS3_SIGNS = [(20, 864, 80, 1064, 115), (20, 866, 161, 1028, 189), (14, 1092, 69,
 
 
 def switch2_body(m):
-    """The plate with the buttons is the shell, the front below it with the grips the grips, the rear the back, and the light rail under the bumpers the middle."""
+    """The plate with the buttons is the shell, the front below it with the grips the grips, the rear the back, and the light rail under the bumpers the middle, with the sync button in it."""
     lab = components(m); ch = charts(m); A = area(m); n = face_normal(m); ks = sorted(range(lab.max() + 1), key=lambda i: -A[lab == i].sum()); out = np.zeros(len(m), np.uint8)
     out[lab == ks[1]] = 1; out[lab == ks[2]] = 3
+    for k in ks[3:]:
+        v = m.v[lab == k].reshape(-1, 3); lo, hi = v.min(0), v.max(0)
+        if lo[0] > -12.6 and hi[0] < -8.9 and lo[2] > 46: out[lab == k] = 3
     for k in np.unique(ch[lab == ks[0]]):
         s = (ch == k) & (lab == ks[0]); q = (n[s] * A[s][:, None]).sum(0); out[s] = 2 if q[1] > 0 else 12
     return out
@@ -230,12 +233,12 @@ FAMILIES = {
                           trans_parts=["MuteButton"], skip=["Motor*"], detail={"*": ("DualSenseEdge/Edge/Body.jpg", None)}, ref_by_part=(3,), touch_detail=edge_strip),
     "Xbox360": dict(dir="XBOX360", part_colors=True, trans_parts=["B?Button"], halves=["MainBody", "MotorLeft", "MotorRight"],
                     parts={**COMMON, "MainBody": halves, "MotorLeft": halves, "MotorRight": halves, "MainBody-Charger": 3, "LeftShoulderBottom": 2, "RightShoulderBottom": 2, "B1-Symbol": LA, "B2-Symbol": LB, "B3-Symbol": LX, "B4-Symbol": LY, "B?Button": 4,
-                           "SpecialRing": 13, "SpecialRingLit": 0, "SpecialLED": 0, "ButtonGaps": 0, "ShellSigns": 14, "BackIcon": 14, "StartIcon": 14},
+                           "SpecialRing": 13, "SpecialRingLit": STRIP, "SpecialLED": MARK, "ButtonGaps": 0, "ShellSigns": 14, "BackIcon": 14, "StartIcon": 14},
                     own={"*": "#707477", "MainBody": "#E4E5E2", "MotorLeft": "#E4E5E2", "MotorRight": "#E4E5E2", "LeftShoulderBottom": "#E4E5E2", "RightShoulderBottom": "#E4E5E2", "L1": "#E4E5E2", "R1": "#E4E5E2", "Back": "#E4E5E2", "Start": "#E4E5E2",
                          "Special": "#D2D3D3", "SpecialLED": "#6FA02C", "SpecialRing": "#1C1D1F", "SpecialRingLit": "#35D050", "ShellSigns": "#A1A29F", "BackIcon": "#A1A29F", "StartIcon": "#A1A29F", "ButtonGaps": "#1C1D1F",
                          "B1": "#5E9C08", "B2": "#DC1A0A", "B3": "#1160CC", "B4": "#F79E08", "B1-Symbol": "#A8CF50", "B2-Symbol": "#FF7E5C", "B3-Symbol": "#70AEF2", "B4-Symbol": "#FFDC5A",
                          "B1Button": "#5E9C083C", "B2Button": "#DC1A0A3C", "B3Button": "#1160CC3C", "B4Button": "#F79E083C"}),
-    "SwitchPro": dict(dir="SwitchPro", atlas="SwitchPro_Diffuse.jpg",
+    "SwitchPro": dict(dir="SwitchPro", atlas="SwitchPro_Diffuse.jpg", dots=("SwitchPro/SwitchPro_Diffuse.jpg", 12),
                       parts={**COMMON, "MainBody": SWITCH_BODY, "TopPiece": SWITCH_TOP, "StickRings": 13, "Capture": 10, "SyncButton": 10, "HomeRing": 0, "LampWindow": 0, "Logo": MARK, "BackPrint": BACK, **NINTENDO, "DPad*-Symbol": ARROW, "LED?": 0, "ChargeLamp": 0, "InnerLiner": 0},
                       plain={"Logo": "#1A1A1B", "BackPrint": "#2B2C2E", "B?-Symbol": "#C6C8C9", "DPad*-Symbol": "#B4B7B9", "LED1": "#2196F3", "LED?": "#2C2D30", "ChargeLamp": "#2C2D30", "InnerLiner": "#08080A"}, detail={"*": ("SwitchPro/SwitchPro_Diffuse.jpg", None)}, ref_by_part=(6,), clean=switch_opaque),
     "Switch2Pro": dict(dir="Switch2Pro", atlas="Switch2Pro_Diffuse.jpg",
@@ -287,9 +290,14 @@ def region_of(fam, name, mesh):
     return r(mesh) if callable(r) else np.full(len(mesh), r, np.uint8)
 
 
+def newest(fam):
+    """When the newest mesh of the family was written: what is stored of an older one is made anew."""
+    return max(os.path.getmtime(p) for p in __import__("glob").glob(folder(fam) + "/*.obj"))
+
+
 def layout(fam, kind="body", size=2048):
     """The atlas of one kind drawn triangle by triangle: region, part number, place on the model and normal per texel."""
-    c = f"{CACHE}/layout-{fam}-{kind}-{size}.npz"; new = max(os.path.getmtime(p) for p in [__file__] + __import__("glob").glob(folder(fam) + "/*.obj"))
+    c = f"{CACHE}/layout-{fam}-{kind}-{size}.npz"; new = max(os.path.getmtime(__file__), newest(fam))
     if os.path.exists(c) and os.path.getmtime(c) > new: z = np.load(c); return {k: z[k] for k in z.files}
     ps = [(n, m) for n, m, k in parts(fam) if k == kind]
     reg = np.zeros((size, size), np.uint8); part = np.full((size, size), -1, np.int16); pos = np.zeros((size, size, 3), np.float32); nor = np.zeros((size, size, 3), np.float32)

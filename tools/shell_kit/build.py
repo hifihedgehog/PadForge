@@ -25,6 +25,17 @@ def seen(fam, n=1000):
     return out
 
 
+def dots(light, det, reg, r):
+    """The dots of region `r`, as the plain atlas has them. The map's own making takes small things out, prints and dots alike, so a colored handle came out smooth.
+    Each dot is a small bright point with little shade beside it, as in photos of colored handles."""
+    from scipy.ndimage import distance_transform_edt
+    m = reg == r; near = distance_transform_edt(~m, return_indices=True)[1]                                       # outside the region the nearest texel of it, so that no edge is a dot
+    light = light[near[0], near[1]]; soft = cv2.GaussianBlur(det.astype(np.float32)[near[0], near[1]], (0, 0), 7)
+    around = cv2.GaussianBlur(cv2.medianBlur(np.clip(light * 3, 0, 255).astype(np.uint8), 23).astype(np.float32) / 3, (0, 0), 4); d = light / np.maximum(around, 1) - 1
+    up = np.clip(d, 0, None); up *= 1.5 * np.clip(up / np.percentile(up[m], 99.7), 0, 1) ** 1.5
+    return np.where(m, np.clip(soft * (1 + up + 0.5 * np.clip(d, None, 0)), 0, 255), det)
+
+
 def regions(fam):
     F = FAMILIES[fam]
     if F.get("own_shading"): return regions_ds3(fam)
@@ -63,7 +74,9 @@ def regions(fam):
             det[t] = np.clip(d, 0, 255)[t]; info[f"{NAMES[r]}{'' if part_ is None else '/' + names[part_]}"] = (src, c, round(float(ref), 1), int(t.sum()))
     det = np.where(k, det[idx[0], idx[1]], 128); det = np.where(reg == 0, 128, det)
     if "touch_detail" in F: det = F["touch_detail"](det, L, reg)
-    reg, det = hidden.through(fam, reg, det); Image.fromarray(reg).save(f"{dst}/Regions.png", optimize=True)
+    reg, det = hidden.through(fam, reg, det)
+    if "dots" in F: det = dots(rgb(f"{MODELS}/{F['dots'][0]}").astype(np.float32).mean(2), det, reg, F["dots"][1])
+    Image.fromarray(reg).save(f"{dst}/Regions.png", optimize=True)
     Image.fromarray(np.clip(det + 0.5, 0, 255).astype(np.uint8)).save(f"{dst}/Detail.jpg", quality=93, optimize=True)
     for q in ("Regions.png", "Detail.jpg"): open(f"{KIT}/{fam}/{q}", "wb").write(open(f"{dst}/{q}", "rb").read())
     print(fam, "regions", {NAMES[r]: int((L["reg"] == r).sum()) for r in np.unique(L["reg"])}); print("  detail", info)
@@ -179,8 +192,9 @@ def light(fam, P, N, n=900, K=110):
 
 
 
-def views(fam, names=None, W=2048):
-    os.makedirs(f"{KIT}/{fam}", exist_ok=True); lo, hi = box(fam); ps = parts(fam)
+def views(fam, names=None, W=2048, without=()):
+    """without: names of parts that are not there, for a shell that leaves a printed sign out. Its views stand in a folder of their own."""
+    os.makedirs(f"{KIT}/{fam}", exist_ok=True); lo, hi = box(fam); ps = [p for p in parts(fam) if p[0] not in without]
     for name in (names or VIEWS):
         yaw, pitch = VIEWS[name]; M = rot(yaw, pitch); allv = np.concatenate([m.v.reshape(-1, 3) for _, m, k in ps]) @ M.T
         if name in ("front", "back"):
@@ -207,12 +221,12 @@ def views(fam, names=None, W=2048):
                 else:
                     c = np.clip((P[:, :, 0] - lo[0]) / (hi[0] - lo[0]), 0.0005, 0.9995) / 2; bk = np.concatenate([to_the_back(m) for _, _, m, _ in L])[np.maximum(f, 0)]; uv = np.stack([np.where(bk, 1 - c, c), np.clip((hi[2] - P[:, :, 2]) / (hi[2] - lo[2]), 0.0005, 0.9995)], 2)
             buf[layer] = dict(uv=(np.clip(uv, 0, 0.99999) * 65535).astype(np.uint16), part=np.where(q, pid[np.maximum(f, 0)], -1).astype(np.int16), reg=np.where(q, reg[np.maximum(f, 0)], 0).astype(np.uint8), shade=sh.astype(np.float16), spec=sp.astype(np.float16))
-        d = f"{CACHE}/view-{fam}-{name}"; os.makedirs(d, exist_ok=True)
+        d = f"{CACHE}/view-{fam}-{name}" + "".join("-no" + n for n in sorted(without)); os.makedirs(d, exist_ok=True)
         for layer, B in buf.items():
             for k, v in B.items(): np.save(f"{d}/{layer}-{k}.npy", v)
         json.dump(dict(crop=[int(c) for c in crop], scale=float(s), size=[w, h], parts=[[n, k] for n, _, k in ps], layers=list(buf)), open(f"{d}/view.json", "w"))
-        if name in ("front", "back"): outline(fam, name, buf, crop, ps)
-    places(fam)
+        if name in ("front", "back") and not without: outline(fam, name, buf, crop, ps)
+    if not without: places(fam)
 
 
 def outline(fam, name, buf, crop, ps):

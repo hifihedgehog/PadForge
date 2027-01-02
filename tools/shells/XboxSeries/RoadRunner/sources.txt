@@ -18,4 +18,5 @@ https://i.ebayimg.com/images/g/504AAeSw1cJqfxyC/s-l1600.jpg
 Announcement: https://news.xbox.com/en-us/2021/07/01/xbox-nike-launch-exclusive-space-jam-bundle-on-nike-snkrs-app/
 
 How the art was made: the photos were laid on the frame through a fitted camera only to measure places, sizes and colors. Clouds, ropes, burst, ball, letters, the film's logo and its frame were then drawn again as flat shapes and lines. front.png, back.png, layout.png and signs.png hold no pixel of a photo.
-front.png is the face with the directional pad, back.png the logo on the battery door, layout.png the two rails of the grips, the sticks and the triggers, each side in its own colors, signs.png the knurled rims and the trigger dots.
+front.png is the face with the directional pad, back.png the logo on the battery door, layout.png the steep side walls of the front shell (the left one after the Complex photo, the right one after the studio photo of Nike), the two rails of the grips, the sticks and the triggers, each side in its own colors, signs.png the knurled rims and the trigger dots.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

@@ -1,0 +1,32 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Trolli",
+  "author": "PadForge",
+  "credits": "Made for the 20 Xbox Series S consoles that Trolli and Xbox gave away in October 2021. Design and marks: Trolli, a brand of Ferrara, with Microsoft and Xbox.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#A78FC0",
+    "back": "#A78FC0",
+    "grips": "#A78FC0",
+    "dpad": "#3A3A3A",
+    "guide": "#F5F5F5",
+    "mark": "#161617",
+    "backsigns": "#57476B"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

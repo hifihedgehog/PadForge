@@ -85,6 +85,11 @@ namespace PadForge.Services.RemotePlay.Sound
         /// clock.</summary>
         private const long MostSilence = 10 * Packet;
 
+        /// <summary>A step of more than this between two packets moves the
+        /// viewers' timestamps (<see cref="MediaSender.SendAudio"/>). Shorter
+        /// ones do not, so they add up.</summary>
+        private const long Step = 2 * Packet;
+
         /// <summary>Another output is ready to be heard by then.</summary>
         private const long Settling = 200 * MediaClock.Millisecond;
 
@@ -114,6 +119,7 @@ namespace PadForge.Services.RemotePlay.Sound
         private readonly object _bringing = new();
         private readonly Func<ISoundCapture> _open, _openPast, _openWithout;
         private readonly PlayedHere _here;
+        private readonly Func<long> _clock;
         private volatile Listener[] _listeners = [];
         private bool _runs;
         /// <summary>The one that is to take the present one's
@@ -142,13 +148,17 @@ namespace PadForge.Services.RemotePlay.Sound
         /// <summary>When the open one was found to be out of date, or
         /// 0.</summary>
         private long _changedAt;
-        /// <summary>The moment up to which the viewers have sound, or 0 before
-        /// there was any.</summary>
+        /// <summary>The moment up to which the PC was heard, or 0 before there
+        /// was any sound.</summary>
         private long _until;
-        /// <summary>How far the last pause's silence reached into the sound
-        /// after it, which is less than 10 ms. Both went out, so the viewers have
-        /// that much more than the time that passed.</summary>
-        private long _tooMuch;
+        /// <summary>Where the last piece that went out ends. That is after
+        /// <see cref="_until"/> when the silence before it reached into
+        /// it.</summary>
+        private long _end;
+        /// <summary>How much more sound the viewers have than the time that
+        /// passed, or less when it is below 0. They count its samples, and each
+        /// piece begins where its thread found it.</summary>
+        private long _ahead;
 
         /// <param name="open">Test seam: what opens the PC's sound.</param>
         /// <param name="openPast">Test seam: what opens the sound that a mute
@@ -156,8 +166,12 @@ namespace PadForge.Services.RemotePlay.Sound
         /// <param name="openWithout">Test seam: what opens the sound without
         /// PadForge's own.</param>
         /// <param name="here">Test seam: the windows that play here.</param>
-        internal PcSound(Func<ISoundCapture> open = null, Func<ISoundCapture> openPast = null, Func<ISoundCapture> openWithout = null, PlayedHere here = null)
+        /// <param name="clock">Test seam: the clock of the sound's
+        /// thread.</param>
+        internal PcSound(Func<ISoundCapture> open = null, Func<ISoundCapture> openPast = null, Func<ISoundCapture> openWithout = null, PlayedHere here = null,
+            Func<long> clock = null)
         {
+            _clock = clock ?? (() => MediaClock.Now);
             (_open, _openPast) = (open ?? SoundCapture.Open, openPast ?? SoundCapture.OpenPastMute);
             (_openWithout, _here) = (openWithout ?? SoundCapture.OpenWithoutPadForge, here ?? PlayedHere.Shared);
         }
@@ -297,7 +311,7 @@ namespace PadForge.Services.RemotePlay.Sound
                 {
                     if (e.Message != _said) SdlDiagLog.WriteLine("REMOTE PLAY sound: " + (_said = e.Message));
                     // An open one was cut off, as when its output is unplugged.
-                    Close(MediaClock.Now + (_capture != null ? Settling : Retry));
+                    Close(_clock() + (_capture != null ? Settling : Retry));
                 }
             }
         }
@@ -312,8 +326,8 @@ namespace PadForge.Services.RemotePlay.Sound
         /// <summary>One packet, or one wait for it.</summary>
         private void Turn()
         {
-            long now = MediaClock.Now;
-            if (_opus == null) (_opus, _until, _tooMuch, _fills, _swap, _sinceBeat) = (new RtpOpus[Enum.GetValues<SoundKind>().Length], 0, 0, false, null, 0);
+            long now = _clock();
+            if (_opus == null) (_opus, _until, _end, _ahead, _fills, _swap, _sinceBeat) = (new RtpOpus[Enum.GetValues<SoundKind>().Length], 0, 0, 0, false, null, 0);
             if (_next != null)
             {
                 Close(0);
@@ -350,29 +364,40 @@ namespace PadForge.Services.RemotePlay.Sound
             else
             {
                 Thread.Sleep(PacketMillis);
-                now = MediaClock.Now;
+                now = _clock();
             }
             if (!sound.IsEmpty)
             {
                 _channels = _capture.Channels;
                 // After a stall some of it is from after that moment, but none is from after this one.
-                long length = Length(sound.Length / _channels), begin = Math.Max(_until, now - length), end = Math.Min(begin + length, MediaClock.Now);
-                if (_fills) _tooMuch = begin + length - end;
-                (_until, _fills) = (end, false);
+                long length = Length(sound.Length / _channels), begin = Math.Max(_until, now - length);
+                if (_fills) Silence(begin);
+                (_until, _fills) = (Math.Min(begin + length, _clock()), false);
                 Push(sound, begin);
             }
             else if (_until != 0 && now - _until >= (_fills ? Packet : Gap))
             {
-                // A new pause is shorter by what the last one had too much. Otherwise each would leave the sound later on a linked PC.
-                long from = Math.Max(_fills ? _until : _until + _tooMuch, now - MostSilence);
-                int samples = (int)((now - from) * RtpOpus.SampleRate / MediaClock.Second);
-                for (int at = 0, n; at < samples; at += n)
-                {
-                    n = Math.Min(samples - at, RtpOpus.FrameSamples);
-                    Push(s_silence.AsSpan(0, n * _channels), from + Length(at));
-                }
-                (_until, _fills) = (from + Length(samples), true);
+                Silence(now);
+                _fills = true;
             }
+        }
+
+        /// <summary>Silence up to that moment. It is as much longer or shorter as
+        /// the viewers have too little sound or too much, because nobody hears it
+        /// there. Otherwise a thread that is late now and then would leave them
+        /// further behind the clock with each short sound.</summary>
+        private void Silence(long to)
+        {
+            // More than one step comes from a sound device whose clock is not quite the PC's. The viewers follow that while the sound plays.
+            _ahead = Math.Clamp(_ahead, MediaClock.Millisecond - Step, Step - MediaClock.Millisecond);
+            long from = Math.Max(_end + _ahead, to - MostSilence);
+            int samples = (int)((to - from) * RtpOpus.SampleRate / MediaClock.Second);
+            for (int at = 0, n; at < samples; at += n)
+            {
+                n = Math.Min(samples - at, RtpOpus.FrameSamples);
+                Push(s_silence.AsSpan(0, n * _channels), from + Length(at));
+            }
+            _until = from + Length(samples);
         }
 
         /// <summary>How long so many samples of one channel are.</summary>
@@ -382,6 +407,9 @@ namespace PadForge.Services.RemotePlay.Sound
         /// takes, in that kind's own number of channels.</summary>
         private void Push(ReadOnlySpan<float> sound, long time)
         {
+            long step = time - _end;
+            if (Math.Abs(step) <= Step) _ahead -= step;
+            _end = time + Length(sound.Length / _channels);
             while (!sound.IsEmpty)
             {
                 if (_sinceBeat == 0) Choose();

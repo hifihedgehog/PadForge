@@ -55,7 +55,6 @@ CREDIT = "Steam Deck mesh from Handheld Companion, CC BY-NC-SA 4.0"
 MADE = "by tools/steam_deck_signs.py"
 
 FRONT = dict(axes=((1, 0, 0), (0, 0, 1)), viewer=(0, -1, 0))
-BACK = dict(axes=((-1, 0, 0), (0, 0, 1)), viewer=(0, 1, 0))
 
 LIFT = 0.06                 # how far a seam or a sign stands above its part, in mm
 GROOVE = 0.30               # how deep the letters are engraved, in mm

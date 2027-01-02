@@ -5,7 +5,9 @@ using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using System.Threading;
 using System.Windows.Media;
+using System.Windows.Threading;
 using PadForge.Common.Themes;
 
 namespace PadForge.Common.Shells
@@ -35,7 +37,8 @@ namespace PadForge.Common.Shells
 
         /// <summary>The shell in a file. Never throws: a file that is not
         /// there or is no shell comes back with its fault set and the
-        /// file's name.</summary>
+        /// file's name. One with a picture that cannot be painted is no
+        /// shell either, since no controller could wear it.</summary>
         internal static ShellDefinition Read(string path)
         {
             var broken = new ShellDefinition { Name = FileStem(path), Path = path, Fault = ShellFault.Unreadable };
@@ -63,6 +66,11 @@ namespace PadForge.Common.Shells
                     if (read != data.Length) return broken;
                 }
                 var shell = Parse(data);
+                if (shell.Fault == ShellFault.None && !PicturesOpen(shell))
+                {
+                    broken.Fault = ShellFault.NotAShell;
+                    return broken;
+                }
                 shell.Path = path;
                 if (string.IsNullOrEmpty(shell.Name)) shell.Name = FileStem(path);
                 return shell;
@@ -75,6 +83,31 @@ namespace PadForge.Common.Shells
                 broken.Fault = SafeExists(path) ? ShellFault.Unreadable : ShellFault.Missing;
                 return broken;
             }
+        }
+
+        /// <summary>Whether every picture of a shell opens and has no side too
+        /// long to be painted. Their headers alone are read.</summary>
+        private static bool PicturesOpen(ShellDefinition shell)
+        {
+            if (!shell.HasPictures) return true;
+            bool Open() => new[] { shell.Front?.Bytes, shell.Back?.Bytes, shell.LayoutBytes, shell.SignsBytes }
+                .All(picture => picture == null || BoundedBitmap.Opens(picture, ShellComposer.LongestSide));
+            if (!Thread.CurrentThread.IsThreadPoolThread) return Open();
+            // A picture is a dispatcher object, and opening one gives the
+            // thread a dispatcher with a hidden window. A file that changed is
+            // read on a thread of the pool, which would keep it, so a thread
+            // that ends with it opens the pictures.
+            bool open = false;
+            var opener = new Thread(() =>
+            {
+                open = Open();
+                Dispatcher.FromThread(Thread.CurrentThread)?.InvokeShutdown();
+            })
+            { IsBackground = true, Name = "Shell pictures" };
+            opener.SetApartmentState(ApartmentState.STA);
+            opener.Start();
+            opener.Join();
+            return open;
         }
 
         private static string FileStem(string path)
@@ -413,8 +446,5 @@ namespace PadForge.Common.Shells
             }
             return buffer.ToArray();
         }
-
-        /// <summary>Writes the shell to a file, whole or not at all.</summary>
-        internal static void Write(ShellDefinition shell, string path) => ThemeFile.WriteBytes(path, Serialize(shell));
     }
 }

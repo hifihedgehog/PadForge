@@ -52,18 +52,7 @@ namespace PadForge.Common
             if (bytes == null || bytes.Length == 0 || maxWidth <= 0 || maxHeight <= 0) return null;
             try
             {
-                long width, height;
-                int turn;
-                using (var header = new MemoryStream(bytes, writable: false))
-                {
-                    var frames = BitmapDecoder.Create(header, BitmapCreateOptions.DelayCreation,
-                        BitmapCacheOption.None).Frames;
-                    if (frames.Count == 0) return null;
-                    width = frames[0].PixelWidth;
-                    height = frames[0].PixelHeight;
-                    turn = TurnOf(frames[0]);
-                }
-                if (width <= 0 || height <= 0 || width > maxSide || height > maxSide) return null;
+                if (HeaderOf(bytes, maxSide) is not var (width, height, turn)) return null;
                 // The box is for the picture as it stands upright.
                 bool onItsSide = turn >= 5;
                 if (onItsSide) (width, height) = (height, width);
@@ -108,6 +97,29 @@ namespace PadForge.Common
                 return copy;
             }
             catch (Exception ex) when (IsOfThePicture(ex)) { return null; }
+        }
+
+        /// <summary>Whether the bytes hold a picture that
+        /// <see cref="FromBytes"/> does not refuse by its header: one that
+        /// opens and has no side longer than <paramref name="maxSide"/>. Never
+        /// throws.</summary>
+        internal static bool Opens(byte[] bytes, int maxSide)
+        {
+            try { return bytes != null && HeaderOf(bytes, maxSide) != null; }
+            catch (Exception) { return false; }
+        }
+
+        /// <summary>The size of a picture in pixels and how it is turned, as
+        /// its header has them. Null when a side is longer than
+        /// <paramref name="maxSide"/>.</summary>
+        private static (long Width, long Height, int Turn)? HeaderOf(byte[] bytes, int maxSide)
+        {
+            using var header = new MemoryStream(bytes, writable: false);
+            var frames = BitmapDecoder.Create(header, BitmapCreateOptions.DelayCreation, BitmapCacheOption.None).Frames;
+            if (frames.Count == 0) return null;
+            int width = frames[0].PixelWidth, height = frames[0].PixelHeight;
+            if (width <= 0 || height <= 0 || width > maxSide || height > maxSide) return null;
+            return (width, height, TurnOf(frames[0]));
         }
 
         /// <summary>A picture a caller decoded itself, turned the way the

@@ -47,7 +47,6 @@ is kept.
 import numpy as np
 import os
 import io
-import sys
 import time
 import cv2
 import scipy.ndimage as nd

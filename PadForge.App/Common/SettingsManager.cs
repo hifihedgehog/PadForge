@@ -1312,7 +1312,14 @@ namespace PadForge.Common.Input
                             ps.TouchpadY2 = "Touchpad 1 Finger 0 Y";
                             ps.TouchpadContact2 = "Touchpad 1 Finger 0 Down";
                         }
-                        MapValve("RightTouchpadClick", Extra(17) ?? "Touchpad 1 Click");
+                        // The 2015 Steam Controller has one place for this
+                        // click and the right stick's. A setting holds one
+                        // input there, and a device with both keeps its
+                        // stick's in it. The pad's comes beside it in the
+                        // slot's rows (DeviceService.GiveRightTrackpad).
+                        if (Models2D.NintendoPreviewMap.SharedPlaceOf(profileId) is not { } shared
+                            || RightPadClickOf(ud) == null || ps.GetRawMapping(shared.Raw).Length == 0)
+                            MapValve("RightTouchpadClick", Extra(17) ?? "Touchpad 1 Click");
                     }
 
                     // Capacitive sensors: the Deck's and the 2026 pad's stick
@@ -1862,6 +1869,14 @@ namespace PadForge.Common.Input
                 .Select(map => CreateDefaultPadSetting(ud, Engine.VirtualControllerType.Extended, deck, null, map).GetRawMapping(place))
                 .FirstOrDefault(input => input.Length > 0) ?? click;
         }
+
+        /// <summary>The input of the right trackpad's click for a device whose
+        /// right trackpad is no part of its right stick
+        /// (<see cref="UserDevice.HasRightTrackpad"/>), null for any
+        /// other.</summary>
+        internal static string RightPadClickOf(UserDevice ud)
+            => ud?.HasRightTrackpad == true && ud.DeviceObjects?.Any(o => o != null
+                && (o.ObjectType & DeviceObjectTypeFlags.PushButton) != 0 && o.InputIndex == 17) == true ? "Button 17" : null;
 
         /// <summary>The move of what a slot keeps beside its rows, for after
         /// they have landed (<see cref="MoveRawRows"/>): a device's own entries,

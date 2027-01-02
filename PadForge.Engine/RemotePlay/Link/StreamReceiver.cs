@@ -90,10 +90,11 @@ internal sealed class StreamReceiver
     private int _missingCount, _mostMissing = LeastMissing;
     private double _trip = -1, _tripVariation;
 
-    // When packets came, by the number that all streams share.
+    // When packets came, by the number that all streams share. The next list begins with _runNext. That goes back to a packet that was overtaken, and
+    // as far as _runBefore at most, where what was new in the last report began. What is new in the next one begins with _runEnd.
     private readonly (long Number, uint Time)[] _arrivals = new (long, uint)[Slots];
     private readonly PacketArrival[] _list = new PacketArrival[MostInOneList];
-    private long _runNext, _runHighest = -1;
+    private long _runNext, _runBefore, _runEnd, _runHighest = -1;
     private byte _listNumber;
 
     private long _nextList, _nextQuiet, _listedBytes;
@@ -250,9 +251,14 @@ internal sealed class StreamReceiver
             if (id == _runningId && length == 2 && at + 3 <= extensions.Length)
             {
                 long n = Extend(_runHighest, BinaryPrimitives.ReadUInt16BigEndian(extensions[(at + 1)..]));
-                if (_runHighest < 0) _runNext = n;
+                ref var arrival = ref _arrivals[n & Slots - 1];
+                // Its sender has made up for it by now, or it is the second copy of a packet of sound, where the first one counts.
+                if (n < _runBefore || arrival.Number >= n) return;
+                // The next list goes back to one that was overtaken and names what came behind it once more, as a browser's does
+                // (libwebrtc modules/remote_bitrate_estimator/transport_sequence_number_feedback_generator.cc).
+                _runNext = _runHighest < 0 ? n : Math.Min(_runNext, n);
                 _runHighest = Math.Max(_runHighest, n);
-                _arrivals[n & Slots - 1] = (n, (uint)(now / 2500));    // in units of 250 microseconds
+                arrival = (n, (uint)(now / 2500));                     // in units of 250 microseconds
                 return;
             }
             at += 1 + length;
@@ -636,6 +642,7 @@ internal sealed class StreamReceiver
         _nextList = now + ListInterval;
         _nextQuiet = now + QuietInterval;
         _runNext = Math.Max(_runNext, _runHighest - Slots + 1);        // what is older is not remembered
+        if (arrived) (_runBefore, _runEnd) = (_runEnd, _runHighest + 1);
         do
         {
             int o = _highest < 0 ? RtcpWriter.ReceiverReport(_out, Self) : RtcpWriter.ReceiverReport(_out, Self, AboutThePicture(now));

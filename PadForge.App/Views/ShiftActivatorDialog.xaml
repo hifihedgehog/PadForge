@@ -416,7 +416,7 @@
                         <TextBlock Text="{Binding Pad_Lighting_Hex, Source={x:Static strings:Strings.Instance}}"
                                    VerticalAlignment="Center" Margin="12,0,10,0"/>
                         <ui:TextBox x:Name="ColorHexBox" Style="{StaticResource DialogTextBox}" Width="110"
-                                    Typography.NumeralAlignment="Tabular"
+                                    Typography.NumeralAlignment="Tabular" common:TextDirection.HoldsNumber="True"
                                     PlaceholderText="{Binding Common_None, Source={x:Static strings:Strings.Instance}}"
                                     KeyDown="ColorHexBox_KeyDown" LostFocus="ColorHexBox_LostFocus"
                                     ToolTip="{Binding Pad_Lighting_HexTooltip, Source={x:Static strings:Strings.Instance}}"

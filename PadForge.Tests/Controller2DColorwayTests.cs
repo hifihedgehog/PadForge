@@ -1,9 +1,13 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using PadForge.Models2D;
+using PadForge.Services;
+using PadForge.Views;
 using Xunit;
 
 namespace PadForge.Tests
@@ -185,6 +189,54 @@ namespace PadForge.Tests
                     }
                 }
             }
+        }
+
+        /// <summary>Every picture in 2DModels has a reader. The project packs
+        /// the whole folder into the program, so a picture nothing asks for
+        /// ships too. The names come from the places that put them together:
+        /// the layouts, the colorways, the phone page's finishes and light
+        /// masks, the touchpad's press, the mouse and the VR controllers. Case
+        /// does not count, as in the lookup of a resource.</summary>
+        [Fact]
+        public void EveryPictureHasAReader()
+        {
+            const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Static;
+            var read = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            var page = typeof(WebControllerServer);
+            var withFinish = page.GetMethod("WithFinish", hidden).CreateDelegate<Func<string, string, string>>();
+            foreach (object layout in (Array)page.GetField("LayoutDefs", hidden).GetValue(null))
+            {
+                T Get<T>(string field) => (T)layout.GetType().GetField(field).GetValue(layout);
+                string folder = Get<string>("Folder"), root = "2DModels/" + folder + "/";
+                var stock = Get<OverlayElement[]>("Overlays").Select(o => o.ImageFile).Where(f => !string.IsNullOrEmpty(f))
+                    .Select(f => root + f).Append(Get<string>("BasePath")).ToList();
+                read.UnionWith(stock);
+                foreach (string finish in Get<string[]>("Finishes"))
+                    read.UnionWith(stock.Select(f => withFinish(f, finish)));
+                foreach (var colorway in Controller2DColorways.For(folder).Set ?? Array.Empty<Colorway2D>())
+                    read.UnionWith(colorway.Overrides.Values.Append(colorway.BaseFile).Select(f => root + f));
+                read.Add(root + ControllerModel2DView.TouchpadClickSprite(folder));
+            }
+            foreach (object light in ((IDictionary)page.GetField("LightingDefs", hidden).GetValue(null)).Values)
+                read.UnionWith((((string Image, double X, double Y, double W, double H)[])light.GetType().GetField("Lightbar").GetValue(light))
+                    .Select(mask => mask.Image));
+
+            read.UnionWith(typeof(MouseArt).GetFields(hidden).Where(f => f.IsLiteral && f.FieldType == typeof(string))
+                .Select(f => (string)f.GetRawConstantValue()).Where(v => v.EndsWith(".png", StringComparison.Ordinal)).Select(v => MouseArt.Dir + v));
+
+            // The two hands: the base, a cap for each stick and the parts.
+            const string hands = "2DModels/VRCONTROLLER/";
+            read.UnionWith(new[] { "VRController_base.png", "VRController_L_StickCap.png", "VRController_R_StickCap.png" }.Select(f => hands + f));
+            foreach (object part in (Array)typeof(VRPreviewView).GetField("Elements", hidden).GetValue(null))
+                read.Add(hands + part.GetType().GetProperty("File").GetValue(part) + ".png");
+
+            string models = Path.Combine(RepoRoot(), "PadForge.App", "2DModels");
+            var there = Directory.GetFiles(models, "*.png", SearchOption.AllDirectories)
+                .Select(f => "2DModels/" + Path.GetRelativePath(models, f).Replace('\\', '/')).ToList();
+            Assert.NotEmpty(there);
+            var unread = there.Where(f => !read.Contains(f)).OrderBy(f => f, StringComparer.Ordinal).ToList();
+            Assert.True(unread.Count == 0, unread.Count + " pictures ship and nothing reads them:\n" + string.Join("\n", unread));
         }
 
         private static HashSet<string> RestFiles(OverlayElement[] overlays)

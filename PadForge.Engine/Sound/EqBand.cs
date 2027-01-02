@@ -56,9 +56,9 @@ namespace PadForge.Engine.Sound
         /// ignore it.</summary>
         public static bool HasGain(EqBandType type) => type is EqBandType.Peaking or EqBandType.LowShelf or EqBandType.HighShelf;
 
-        public EqBand Clone() => new EqBand
-        {
-            Enabled = Enabled, Type = Type, FrequencyHz = FrequencyHz, GainDb = GainDb, Q = Q,
-        };
+        /// <summary>Whether it lies over everything that a sound of that rate
+        /// has, and changes nothing in it. At half the rate and above, only a low
+        /// shelf and a high pass change what is below them.</summary>
+        public bool IsAbove(int sampleRate) => FrequencyHz >= sampleRate / 2f && Type is not (EqBandType.LowShelf or EqBandType.HighPass);
     }
 }

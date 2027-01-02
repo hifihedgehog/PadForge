@@ -1776,6 +1776,75 @@ namespace PadForge.Tests
             return end > start ? license.Substring(start, end - start) : license.Substring(start);
         }
 
+        /// <summary>
+        /// The owners of the names, logos and designs in the list of colorways
+        /// are credited. LICENSE names them from A to Z after Microsoft and
+        /// Sony, and the About text gives the same names in the same order in
+        /// every language that has it.
+        ///
+        /// <para>The designs say whose they are: "Batman is a mark of DC
+        /// Comics" in the credits of a shell.json, and the two notes beside the
+        /// Razer controllers, whose art lies with the models. Each owner they
+        /// name stands in LICENSE.</para>
+        /// </summary>
+        [Fact]
+        public void TheMakersOfTheColorwaysAreCredited()
+        {
+            string license = Regex.Replace(Text("LICENSE"), @"\s+", " ");
+            Match part = Regex.Match(license, @" Colorways The colors and special editions .*? they were made for: (?<makers>.*?) They keep their own terms ");
+            Assert.True(part.Success, "LICENSE has no list of the colorways' makers");
+            string[] makers = Regex.Split(part.Groups["makers"].Value, ", | and ");
+            Assert.Equal(makers.OrderBy(m => m.ToLowerInvariant(), StringComparer.Ordinal), makers);
+            string[] named = makers.Prepend("Sony Interactive Entertainment").Prepend("Microsoft").ToArray();
+
+            // One or several owners: "marks of Square Enix, Armor Project and
+            // Bird Studio". A name that another "mark of" follows in the same
+            // sentence is no owner but the next thing owned.
+            const string Name = @"[A-Z][\w']*(?: [A-Z][\w']*)*";
+            const string Owned = @"\bmarks? of (?<owner>" + Name + @")(?:(?:, | and )(?<owner>" + Name + @")(?![^.]*\bmarks? of ))*";
+            const string Noted = @"belong to (?<owner>" + Name + @")\.|(?<owner>" + Name + @") and Xbox marks belong to their respective owners";
+            var owners = new SortedDictionary<string, string>(StringComparer.Ordinal);
+            void Read(string file, string text, string pattern)
+            {
+                foreach (Match m in Regex.Matches(text, pattern))
+                    foreach (Capture owner in m.Groups["owner"].Captures)
+                        owners.TryAdd(Regex.Replace(owner.Value, " AG$", string.Empty), file);
+            }
+
+            string root = Path.GetDirectoryName(AuditDelta20260823Tests.FindRepoFile("LICENSE"));
+            foreach (string file in Directory.GetFiles(Path.Combine(root, "tools", "shells"), "shell.json", SearchOption.AllDirectories))
+                using (var design = System.Text.Json.JsonDocument.Parse(File.ReadAllText(file)))
+                    Read(Path.GetRelativePath(root, file), design.RootElement.GetProperty("credits").GetString(), Owned);
+            foreach (string note in new[] { Path.Combine("Sonic", "README.md"), "RAZER-SKINS.md" })
+                Read(note, Text("PadForge.App", "3DModels", "XboxSeries", note), Noted);
+
+            // Positive control: both kinds of text still name their owners.
+            Assert.True(owners.Count >= 15 && owners.ContainsKey("Capcom") && owners.ContainsKey("Marvel"),
+                "read only these owners: " + string.Join(", ", owners.Keys));
+            var missing = owners.Where(o => !named.Contains(o.Key) && !named.Contains(o.Key + ".")).Select(o => o.Key + " (" + o.Value + ")").ToList();
+            Assert.True(missing.Count == 0, "LICENSE names no such maker of a colorway: " + string.Join(", ", missing));
+
+            string about = string.Join(", ", named);
+            var different = LocaleParityTests.Locales.Prepend("en")
+                .Where(l => LocaleFiles.Read(LocaleFiles.FileOfTag(l)).TryGetValue("About_ColorwaysDesc", out string text) && text != about).ToList();
+            Assert.True(different.Count == 0, "the About text names other makers than LICENSE in: " + string.Join(", ", different));
+        }
+
+        /// <summary>The sources of a design give addresses, and where there
+        /// is none they say what the photo is. The photos are not in the
+        /// repository, and neither is the compare.png that the shell kit makes
+        /// of one, so no line sends a reader to them.</summary>
+        [Fact]
+        public void TheSourcesOfTheColorwaysNameNoFileOutsideTheRepository()
+        {
+            string root = Path.GetDirectoryName(AuditDelta20260823Tests.FindRepoFile("LICENSE"));
+            string[] sources = Directory.GetFiles(Path.Combine(root, "tools", "shells"), "sources.txt", SearchOption.AllDirectories);
+            Assert.NotEmpty(sources);
+            var outside = sources.SelectMany(f => File.ReadLines(f).Where(l => Regex.IsMatch(l, @"(?<![\w/])ref/|\bcompare\.png"))
+                .Select(l => Path.GetRelativePath(root, f) + ": " + l)).ToList();
+            Assert.True(outside.Count == 0, string.Join("\n", outside));
+        }
+
         private static string ResxValue(string resx, string key)
         {
             var m = Regex.Match(resx, "<data name=\"" + Regex.Escape(key) + "\"[^>]*>\\s*<value>(.*?)</value>", RegexOptions.Singleline);

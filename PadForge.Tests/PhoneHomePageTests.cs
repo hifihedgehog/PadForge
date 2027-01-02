@@ -45,14 +45,16 @@ namespace PadForge.Tests
         // The server's layouts and their finishes, read the way
         // BrowserGamepadForwardingTests reads _targetInputMap.
         internal static Dictionary<string, string[]> LayoutDefs()
+            => Defs().Cast<object>().ToDictionary(def => Of<string>(def, "TypeKey"), def => Of<string[]>(def, "Finishes"));
+
+        private static Array Defs()
         {
             var field = typeof(WebControllerServer).GetField("LayoutDefs", BindingFlags.NonPublic | BindingFlags.Static);
             Assert.NotNull(field);
-            var served = new Dictionary<string, string[]>();
-            foreach (object def in (Array)field.GetValue(null))
-                served[(string)def.GetType().GetField("TypeKey").GetValue(def)] = (string[])def.GetType().GetField("Finishes").GetValue(def);
-            return served;
+            return (Array)field.GetValue(null);
         }
+
+        private static T Of<T>(object def, string field) => (T)def.GetType().GetField(field).GetValue(def);
 
         // The page script with its start line swapped for an export, run in Jint
         // as TouchpadConnectionLifetimeTests runs touchpad.html.
@@ -120,12 +122,52 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>The server draws every finish whose art ships. A layout
+        /// names exactly those its folder has a picture of the controller
+        /// in.</summary>
+        [Fact]
+        public void EachLayoutNamesTheFinishesItsFolderHas()
+        {
+            var wrong = new List<string>();
+            foreach (object def in Defs())
+            {
+                string plain = Path.Combine(RepoRoot(), "PadForge.App", Of<string>(def, "BasePath"));
+                string stem = Path.GetFileNameWithoutExtension(plain) + "_";
+                string has = Listed(Directory.GetFiles(Path.GetDirectoryName(plain), stem + "*.png").Select(file => Path.GetFileNameWithoutExtension(file)[stem.Length..]));
+                string names = Listed(Of<string[]>(def, "Finishes"));
+                if (names != has) wrong.Add($"{Of<string>(def, "TypeKey")} names [{names}] and its folder has [{has}]");
+            }
+            Assert.True(wrong.Count == 0, string.Join(". ", wrong));
+
+            static string Listed(IEnumerable<string> finishes) => string.Join(", ", finishes.OrderBy(finish => finish, StringComparer.Ordinal));
+        }
+
+        /// <summary>The dots have the names of the 2D view. WLG is a finish of
+        /// the web pages alone.</summary>
+        [Fact]
+        public void TheFinishDotsHaveTheNamesOfThe2DView()
+        {
+            var finishes = JsonDocument.Parse(Js(PageScript(), "JSON.stringify(window.homeTest.FINISHES)")).RootElement;
+            foreach (object def in Defs())
+            {
+                string key = Of<string>(def, "TypeKey");
+                if (!finishes.TryGetProperty(key, out var dots)) continue;
+                var set = PadForge.Models2D.Controller2DColorways.For(Of<string>(def, "Folder")).Set;
+                foreach (var dot in dots.EnumerateArray())
+                {
+                    string id = dot[0].GetString();
+                    string name = id == "" ? set[0].Name : set.FirstOrDefault(colorway => colorway.Id == id)?.Name ?? "WLG";
+                    Assert.Equal((key, id, name), (key, id, dot[1].GetString()));
+                }
+            }
+        }
+
         [Fact]
         public void TheFinishDotsAreTheFinishesTheServerDraws()
         {
             var served = LayoutDefs();
-            // Positive control: four layouts have finishes of their own.
-            Assert.Equal(4, served.Count(s => s.Value.Length > 0));
+            // Positive control: six layouts have finishes of their own.
+            Assert.Equal(6, served.Count(s => s.Value.Length > 0));
             var finishes = JsonDocument.Parse(Js(PageScript(), "JSON.stringify(window.homeTest.FINISHES)")).RootElement;
             foreach (var (key, keys) in served)
             {

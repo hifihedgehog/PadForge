@@ -40,7 +40,7 @@ namespace PadForge.Common
             var (family, set) = Controller2DColorways.For(folder);
             if (set == null || set.Length == 0) return BasePath(folder);
             var chosen = set[0];
-            string wanted = family != null ? finishOf?.Invoke(family) : null;
+            string wanted = family != null ? Shells.ColorwayChoices.DrawnId(folder, finishOf?.Invoke(family)) : null;
             if (wanted != null)
                 foreach (var finish in set)
                     if (finish.Id == wanted) { chosen = finish; break; }
@@ -159,12 +159,17 @@ namespace PadForge.Common
 
         private static readonly ConcurrentDictionary<(string, string), Still> s_stills = new();
 
+        /// <summary>How many times in a row a model could not be drawn. Gone
+        /// once its still is made.</summary>
+        private static readonly ConcurrentDictionary<(string, string), int> s_failed = new();
+
         /// <summary>What draws a model's still. A test puts its own here.</summary>
         internal static Func<string, string, BitmapSource> DrawStill = ControllerStill.Render;
 
         /// <summary>The still of a family's model in a finish, as the stage
         /// shows it, when it has been made. A model that could not be drawn
-        /// has been made too, as nothing, and the stage keeps its 2D art.</summary>
+        /// in three tries has been made too, as nothing, and the stage keeps
+        /// its 2D art.</summary>
         internal static bool TryGetStill(string family, string finish, out ImageSource color, out ImageSource gray)
         {
             bool made = s_stills.TryGetValue((family, finish ?? string.Empty), out var still);
@@ -204,7 +209,9 @@ namespace PadForge.Common
         /// gray copy, once for each model and finish, and again for a card
         /// that asks for a model that was let go. A model takes up to
         /// a second and a half to draw, so the interface asks through
-        /// <see cref="MakeStillOnAWorker"/>. Returns the live model it made,
+        /// <see cref="MakeStillOnAWorker"/>. One that fails, as while the
+        /// displays are set up after sign-in, leaves nothing the first two
+        /// times, and the card asks again. Returns the live model it made,
         /// which whoever asked holds until the cards have it, or
         /// null.</summary>
         internal static LiveModel MakeStill(string family, string finish)
@@ -233,7 +240,9 @@ namespace PadForge.Common
             catch (Exception error)
             {
                 System.Diagnostics.Debug.WriteLine("[StagePictures] no still of " + family + ": " + error.Message);
+                if (s_failed.AddOrUpdate(key, 1, static (_, times) => times + 1) < 3) return null;
             }
+            s_failed.TryRemove(key, out _);
             // The user saved the shell's file again while it was drawn. The
             // card asks again and gets the new one.
             if (file != null && !ReferenceEquals(file, Shells.ShellCatalog.Find(family, finish))) return null;
@@ -286,10 +295,16 @@ namespace PadForge.Common
         {
             foreach (var key in s_stills.Keys)
                 if (Shells.ShellCatalog.IsUserId(key.Item2)) s_stills.TryRemove(key, out _);
+            // The changed file has its three tries again.
+            s_failed.Clear();
         }
 
         /// <summary>Forgets every still, for a test.</summary>
-        internal static void ForgetStills() => s_stills.Clear();
+        internal static void ForgetStills()
+        {
+            s_stills.Clear();
+            s_failed.Clear();
+        }
 
         /// <summary>The base art of a folder with one finish, as the 2D
         /// view's own table has it (ControllerModel2DView.BuildCanvas).</summary>

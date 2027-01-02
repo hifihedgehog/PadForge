@@ -226,6 +226,10 @@ namespace PadForge.Views
                 return;
             }
 
+            // In a picture too short for all labels the picked control's own
+            // comes first.
+            if (e.PropertyName == nameof(PadViewModel.PickedTarget)) Dispatcher.Invoke(LayoutAnnotations);
+
             _dirty = true;
         }
 
@@ -249,7 +253,7 @@ namespace PadForge.Views
             if (set != null)
             {
                 colorway = set[0].Id;
-                string chosen = _vm.GetModelAppearance(famKey);
+                string chosen = ColorwayChoices.DrawnId(needed, _vm.GetModelAppearance(famKey));
                 foreach (var c in set)
                     if (c.Id == chosen) { colorway = c.Id; break; }
             }

@@ -208,7 +208,7 @@ namespace PadForge.Services.RemotePlay
                 var farewell = TimeSpan.Zero;
                 await foreach (var news in line.News.ReadAllAsync(over.Token).ConfigureAwait(false))
                 {
-                    await SayAsync(socket, _words.Words(news), over.Token).ConfigureAwait(false);
+                    await SayAsync(socket, _words.Words(news, line), over.Token).ConfigureAwait(false);
                     if (!offered && news.Pad != null)
                     {
                         offered = true;

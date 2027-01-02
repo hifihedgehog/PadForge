@@ -108,7 +108,7 @@ Switch layouts at any time by going back to the home page.
 
 ### Finishes
 
-Xbox 360, Xbox Series X|S, DualShock 4, and DualSense come in several finishes. Pick one of those layouts and a **Finish** row of color dots shows under the tiles. The Xbox 360 row has the default and **WLG**. Tap a dot, then **Continue**, and the layout opens with the art drawn in that finish.
+Xbox 360, Xbox One, Xbox Series X|S, DualShock 4, DualSense, and DualSense Edge come in several finishes. Pick one of those layouts and a **Finish** row of color dots shows under the tiles. The Xbox 360 row has **White**, **Black** and **WLG**. Tap a dot, then **Continue**, and the layout opens with the art drawn in that finish.
 
 ### Lights, on the page
 
@@ -324,9 +324,9 @@ PadForge forwards rumble to the browser, which uses the device's vibration suppo
 
 ## The one-time refresh
 
-Tap a gamepad layout and the page refreshes once before the controller appears. That happens on any browser, and it is expected. The controller works normally after it.
+Tap a gamepad layout and the page refreshes once before the controller appears. That is expected, and the controller works normally after it. A browser that blocks cookies and site data opens the page without the refresh.
 
-The refresh works around an iOS Safari bug. On iOS, the connection fails on the first load when the page is reached by tapping a link, and a reload clears it. Chrome, Firefox, Edge, and Chrome on Android do not have that bug, but they still do the single refresh. The builder does not do it at all. The Touchpad page does the same single refresh.
+The refresh works around an iOS Safari bug. On iOS, the connection fails on the first load when the page is reached by tapping a link, and a reload clears it. On an iPhone that blocks cookies and site data, reload a page that does not connect. Chrome, Firefox, Edge, and Chrome on Android do not have that bug, but they still do the single refresh. The builder does not do it at all. The Touchpad page does the same single refresh.
 
 ---
 

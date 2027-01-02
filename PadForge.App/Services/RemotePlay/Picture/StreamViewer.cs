@@ -268,7 +268,12 @@ namespace PadForge.Services.RemotePlay.Picture
             if (hdr) pictures.Work.ToP010(e.Picture, surface, width, height);
             else pictures.Work.ToNv12(e.Picture, surface, width, height);
             pictures.Gpu.Flush();
-            if (hdr) e.Light = pictures.Light;
+            if (hdr)
+            {
+                // The light goes out ahead of a whole picture alone, and another display of the same size and rate keeps the encoder.
+                if (e.Light is { } former && !former.AsSpan().SequenceEqual(pictures.Light)) Volatile.Write(ref _wantsWhole, 1);
+                e.Light = pictures.Light;
+            }
 
             long number = e.Number + 1;
             bool whole = Interlocked.Exchange(ref _wantsWhole, 0) != 0;

@@ -114,7 +114,7 @@ namespace PadForge.Services.RemotePlay
                     {
                         // While nobody takes what a page does, the other PC forgets what of it still waits there, as the rest of a long text.
                         if (slot == null && news.Input is { } on) talk.Input = on && news.State != RemotePlayState.Waiting ? page : null;
-                        var words = link._words.Words(news);
+                        var words = link._words.Words(news, line);
                         if (news.End != null) talk.End(words.ToJsonString());
                         else if (slot is not { } number || news.State != RemotePlayState.Allowed) talk.Say(words.ToJsonString());
                         else if (talk.OpenStream(number) is { } way)
@@ -138,7 +138,7 @@ namespace PadForge.Services.RemotePlay
                 }
             }
 
-            private void End(RemotePlayEnd why) => talk.End(link._words.Words(new RemotePlayNews(null, why, default)).ToJsonString());
+            private void End(RemotePlayEnd why) => talk.End(link._words.Words(new RemotePlayNews(null, why, default), null).ToJsonString());
 
             private void Start(LinkStream way, long length)
             {

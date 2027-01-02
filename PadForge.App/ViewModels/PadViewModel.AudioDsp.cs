@@ -158,7 +158,7 @@ namespace PadForge.ViewModels
             cfg.AudioEqPreampDb = preamp;
             cfg.AudioEqEnabled = true;
             SetEqImportStatus(Strings.Counted(nameof(Strings.Pad_Audio_EqImport_Ok_Format),
-                                              bands.Count, preamp, sourceLabel));
+                                              bands.Count, cfg.AudioEqPreampDb, sourceLabel));
         }
 
         /// <summary>Test seam (InternalsVisibleTo PadForge.Tests). Both import
@@ -275,22 +275,16 @@ namespace PadForge.ViewModels
     /// encoded again where it is kept, which is what makes the grid an
     /// editor of the saved setting rather than a view over a throwaway copy.
     ///
-    /// <para>Clamps match the engine's. A band the UI accepts but the DSP
-    /// silently rejects is a worse experience than one the UI refuses.</para></summary>
+    /// <para>Clamps match the engine's, for a band out of a file or a saved
+    /// setting too. A band the UI accepts but the DSP silently rejects is a
+    /// worse experience than one the UI refuses.</para></summary>
     public partial class EqBandVm : FiniteObservableObject
     {
         /// <summary>Called after each change, while the row belongs to a
         /// list.</summary>
         internal Action Push;
 
-        public EqBandVm(EqBand b)
-        {
-            _enabled = b.Enabled;
-            _type = b.Type;
-            _frequencyHz = b.FrequencyHz;
-            _gainDb = b.GainDb;
-            _q = b.Q;
-        }
+        public EqBandVm(EqBand b) => (Enabled, Type, FrequencyHz, GainDb, Q) = (b.Enabled, b.Type, b.FrequencyHz, b.GainDb, b.Q);
 
         /// <summary>Public twin of <see cref="ToBand"/> for the curve control,
         /// which lives in another namespace and needs the band to compute the

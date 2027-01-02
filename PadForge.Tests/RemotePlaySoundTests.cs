@@ -141,15 +141,19 @@ namespace PadForge.Tests
         private sealed class Viewer : IRtpPath, IDisposable
         {
             private readonly List<(long At, uint Stamp, byte[] Opus)> _heard = new();
-            private readonly long _start = MediaClock.Now;
+            private readonly Func<long> _clock;
+            private readonly long _start;
             private readonly uint _startStamp;
             internal readonly MediaSender Sender;
 
             /// <param name="rate">What its line carries.</param>
-            internal Viewer(int rate = 8_000_000)
+            /// <param name="clock">A made-up one.</param>
+            internal Viewer(int rate = 8_000_000, Func<long> clock = null)
             {
+                _clock = clock ?? (() => MediaClock.Now);
+                _start = _clock() - Second;
                 Sender = new MediaSender(this, Plan(111), new RateControl(rate, rate));
-                // A packet of a known moment tells which moment each later timestamp stands for.
+                // A packet of a known moment tells which moment each later timestamp stands for. It lies a second back, because over less than 20 ms the sender only counts on.
                 Sender.SendAudio(new byte[1], _start);
                 _startStamp = _heard[0].Stamp;
                 _heard.Clear();
@@ -158,7 +162,7 @@ namespace PadForge.Tests
             public int MaxPacket => 1200;
             public void SendRtp(byte[] packet, int length)
             {
-                lock (_heard) _heard.Add((MediaClock.Now, BinaryPrimitives.ReadUInt32BigEndian(packet.AsSpan(4)), packet[12..length]));
+                lock (_heard) _heard.Add((_clock(), BinaryPrimitives.ReadUInt32BigEndian(packet.AsSpan(4)), packet[12..length]));
             }
             public void SendRtcp(byte[] packet, int length) { }
             public void Dispose() => Sender.Dispose();
@@ -295,37 +299,48 @@ namespace PadForge.Tests
         }
 
         /// <summary>An output with short sounds that hands over nothing between
-        /// them. Each begins at a moment of its own, and each 10 ms come when they
-        /// are over.</summary>
-        private sealed class ShortSounds : ISoundCapture
+        /// them. Each begins at a moment of its own, and each 10 ms are there when
+        /// they are over. One read brings all that is there, with the moment of
+        /// the read, as <see cref="SoundCapture"/> does.</summary>
+        /// <param name="every">How many milliseconds after one the next begins. With 30 there is no pause.</param>
+        private class ShortSounds(int every = 97) : ISoundCapture
         {
-            /// <summary>One every 97 ms, 30 ms long.</summary>
-            private const long Every = 97 * Millisecond, Long = 30 * Millisecond, Piece = 10 * Millisecond;
-            private readonly float[] _noise = new float[RtpOpus.FrameSamples * RtpOpus.Channels];
-            private readonly long _began = MediaClock.Now;
+            /// <summary>Each is 30 ms long.</summary>
+            private const long Long = 30 * Millisecond, Piece = 10 * Millisecond, Pieces = Long / Piece;
+            private readonly float[] _noise = Noise();
+            private long _began;
             private readonly MediaWait _wait = new();
             private long _piece;
             internal volatile bool Closed;
 
-            internal ShortSounds()
+            private static float[] Noise()
             {
                 var random = new Random(1);
-                foreach (ref float sample in _noise.AsSpan()) sample = random.NextSingle() - 0.5f;
+                var noise = new float[RtpOpus.SampleRate * RtpOpus.Channels];
+                foreach (ref float sample in noise.AsSpan()) sample = random.NextSingle() - 0.5f;
+                return noise;
             }
+
+            internal virtual long Now => MediaClock.Now;
+            protected virtual void Wait(long until) => _wait.Until(until);
 
             public bool Changed => false;
             public bool WithoutPadForge => false;
             public long TakenAt { get; private set; }
 
+            /// <summary>When the next 10 ms are there.</summary>
+            private long Ready => _began + _piece / Pieces * every * Millisecond + (_piece % Pieces + 1) * Piece;
+
             public ReadOnlySpan<float> Read(int millis)
             {
-                const long Pieces = Long / Piece;
-                long ready = _began + _piece / Pieces * Every + (_piece % Pieces + 1) * Piece, until = MediaClock.Now + millis * Millisecond;
-                _wait.Until(Math.Min(ready, until));
-                TakenAt = MediaClock.Now;
-                if (TakenAt < ready) return default;
-                _piece++;
-                return _noise;
+                if (_began == 0) _began = Now;
+                Wait(Math.Min(Ready, Now + millis * Millisecond));
+                // On a busy PC its thread stands still at times. Here it does so for 60 ms as every tenth sound begins, and then all of that sound is there.
+                if (_piece > 0 && _piece % (10 * Pieces) == 0 && Now >= Ready) Wait(Ready + 60 * Millisecond);
+                TakenAt = Now;
+                int samples = 0;
+                for (; Ready <= TakenAt; _piece++) samples += RtpOpus.FrameSamples * RtpOpus.Channels;
+                return _noise.AsSpan(0, samples);
             }
 
             public void Dispose()
@@ -333,6 +348,50 @@ namespace PadForge.Tests
                 Closed = true;
                 _wait.Dispose();
             }
+        }
+
+        /// <summary>The same on a made-up clock that only its reads move. Its
+        /// thread is late in each of them, mostly by less than the average and now
+        /// and then by far more.</summary>
+        private sealed class LateSounds(int seed, int late, int every) : ShortSounds(every)
+        {
+            private readonly Random _random = new(seed);
+            private long _now = Second;
+
+            internal override long Now => _now;
+            protected override void Wait(long until) => _now = Math.Max(_now, until) - (long)(Math.Log(1 - _random.NextDouble()) * late * Millisecond);
+        }
+
+        /// <summary>A thread that reads late puts each sound a little after its
+        /// moment, and the viewers' timestamps do not follow a step of 20 ms or
+        /// less. Nothing of that is left after the next pause. Otherwise they would
+        /// be further behind the clock with each short sound, by 200 ms in these
+        /// four seconds when the thread is late by 6 ms on average. Without a
+        /// pause they only count.</summary>
+        [Theory]
+        [InlineData(1, 97)]
+        [InlineData(3, 97)]
+        [InlineData(6, 97)]
+        [InlineData(10, 97)]
+        [InlineData(6, 30)]
+        public void AThreadThatReadsLate_LeavesTheSoundWhereTheClockIs(int late, int every)
+        {
+            var grew = new List<long>();
+            for (int seed = 0; seed < 20; seed++)
+            {
+                var ear = new LateSounds(seed, late, every);
+                var sound = new PcSound(() => ear, clock: () => ear.Now);
+                using var viewer = new Viewer(clock: () => ear.Now);
+                sound.Listen(viewer.Sender, true);
+                viewer.Hears(400);
+                sound.Listen(viewer.Sender, false);
+                Until(() => ear.Closed);
+                var delays = viewer.Delays().Take(400).ToList();
+                grew.Add((delays.Take(50).Min() - delays.TakeLast(50).Min()) / Millisecond);
+                var steps = viewer.Heard.Take(400).Select(h => h.Stamp).ToList();
+                Assert.All(steps.Zip(steps.Skip(1), (a, b) => (int)(b - a)), step => Assert.InRange(step, 480, every == 30 ? 480 : 96_000));
+            }
+            Assert.True(grew.Min() >= -100 && grew.Max() <= 15, string.Join(" ", grew));
         }
 
         /// <summary>The silence of a pause reaches into the first 10 ms of the
@@ -350,11 +409,9 @@ namespace PadForge.Tests
             sound.Listen(viewer.Sender, false);
             Until(() => ear.Closed);
             AssertSteady(viewer);
-            var heard = viewer.Heard;
-            // Each packet has 10 ms, so there are as many as the time has. One that came on time stands for those that a busy PC sent late.
-            long Ahead(IEnumerable<int> packets) => packets.Max(i => i * 10 * Millisecond - (heard[i].At - heard[0].At));
-            long grew = Ahead(Enumerable.Range(heard.Count - 50, 50)) - Ahead(Enumerable.Range(0, 50));
-            Assert.InRange(grew / Millisecond, -100, 15);
+            // With more sound than the time has, the packets come ever earlier for their timestamps. One that came on time stands for those that a busy PC sent late.
+            var delays = viewer.Delays();
+            Assert.InRange((delays.Take(50).Min() - delays.TakeLast(50).Min()) / Millisecond, -100, 15);
         }
 
         /// <summary>The packets follow the clock, one every 10 ms. A busy PC

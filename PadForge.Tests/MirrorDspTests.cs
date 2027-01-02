@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using PadForge.Common.Input;
 using PadForge.Engine.Sound;
 using Xunit;
 
@@ -272,22 +273,54 @@ namespace PadForge.Tests
 
         // ───────────────────────── parametric EQ ─────────────────────────
 
-        [Fact]
-        public void Eq_NoBands_IsInactive()
+        /// <summary>What a pad's sound is set to. A ceiling of 0 is the limiter
+        /// switched off.</summary>
+        public sealed record Pad(string Bands = null, float PreampDb = 0, int Crossfeed = 0, int CutHz = 700, double FeedDb = 4.5, int Ceiling = 0)
         {
-            var eq = new ParametricEqStage();
-            eq.SetBands(Array.Empty<EqBand>(), Rate);
-            Assert.False(eq.Active);
+            internal void Bring(MirrorChain chain) =>
+                chain.Configure(Crossfeed, false, Bands, PreampDb, Ceiling > 0, Ceiling, CutHz, FeedDb);
         }
+
+        /// <summary>The sound on its way to a controller: 10 ms at a time, and
+        /// past a chain that has nothing to do.</summary>
+        private static float[] Play(MirrorChain chain, float[] sound)
+        {
+            for (int at = 0; at < sound.Length; at += 960)
+            {
+                var read = sound.AsSpan(at, Math.Min(960, sound.Length - at));
+                if (chain.Active) chain.Process(read, read.Length / 2);
+            }
+            return sound;
+        }
+
+        /// <summary>A tone of 0.3 on the left side alone, so that crossfeed has
+        /// something to do.</summary>
+        private static float[] Tone(double hz, int from, int frames)
+        {
+            var sound = new float[frames * 2];
+            for (int i = 0; i < frames; i++) sound[i * 2] = (float)(0.3 * Math.Sin(2 * Math.PI * hz * (from + i) / Rate));
+            return sound;
+        }
+
+        /// <summary>A pad's chain with these bands alone, behind the 20 ms in
+        /// which they come in.</summary>
+        private static MirrorChain Equalizer(params EqBand[] bands)
+        {
+            var chain = new MirrorChain(Rate);
+            new Pad(EqBandCodec.Encode(bands)).Bring(chain);
+            Play(chain, new float[2 * Rate / 50]);
+            return chain;
+        }
+
+        [Fact]
+        public void Eq_NoBands_IsInactive() => Assert.False(Equalizer().Active);
 
         /// <summary>A 0 dB peaking band is the identity, so it is dropped
         /// rather than costing a biquad per sample per channel.</summary>
         [Fact]
         public void Eq_ZeroGainPeak_IsDropped()
         {
-            var eq = new ParametricEqStage();
-            eq.SetBands(new[] { new EqBand { Type = EqBandType.Peaking, FrequencyHz = 1000, GainDb = 0f } }, Rate);
-            Assert.False(eq.Active);
+            Assert.False(Equalizer(new EqBand { Type = EqBandType.Peaking, FrequencyHz = 1000, GainDb = 0f }).Active);
         }
 
         /// <summary>A boost at the band frequency raises that tone's level,
@@ -315,8 +348,7 @@ namespace PadForge.Tests
             }
             var wet = (float[])dry.Clone();
 
-            var eq = new ParametricEqStage();
-            eq.SetBands(new[] { new EqBand { Type = EqBandType.Peaking, FrequencyHz = f, GainDb = gainDb, Q = 1.0f } }, Rate);
+            var eq = Equalizer(new EqBand { Type = EqBandType.Peaking, FrequencyHz = f, GainDb = gainDb, Q = 1.0f });
             Assert.True(eq.Active);
             eq.Process(wet, n2);
 
@@ -329,17 +361,14 @@ namespace PadForge.Tests
         [Fact]
         public void Eq_DisabledBand_IsSkipped()
         {
-            var eq = new ParametricEqStage();
-            eq.SetBands(new[] { new EqBand { Enabled = false, Type = EqBandType.Peaking, FrequencyHz = 1000, GainDb = 12f } }, Rate);
-            Assert.False(eq.Active);
+            Assert.False(Equalizer(new EqBand { Enabled = false, Type = EqBandType.Peaking, FrequencyHz = 1000, GainDb = 12f }).Active);
         }
 
-        /// <summary>How many dB louder the stage plays a tone of that
-        /// frequency, from its answer to one single sample.</summary>
+        /// <summary>How many dB louder a pad with that band plays a tone of
+        /// that frequency, from its answer to one single sample.</summary>
         private static double PlayedDb(EqBand band, double hz)
         {
-            var eq = new ParametricEqStage();
-            eq.SetBands(new[] { band }, Rate);
+            var eq = Equalizer(band);
             var buf = new float[Rate * 2];
             buf[0] = buf[1] = 1f;
             eq.Process(buf, Rate);
@@ -386,8 +415,7 @@ namespace PadForge.Tests
             foreach (var type in new[] { EqBandType.LowShelf, EqBandType.HighShelf })
                 foreach (float gain in new[] { gainDb, -gainDb })
                 {
-                    var eq = new ParametricEqStage();
-                    eq.SetBands(new[] { new EqBand { Type = type, FrequencyHz = 1000f, GainDb = gain, Q = q } }, Rate);
+                    var eq = Equalizer(new EqBand { Type = type, FrequencyHz = 1000f, GainDb = gain, Q = q });
                     var buf = new float[4800 * 2];
                     for (int i = 0; i < 4800; i++) buf[i * 2] = buf[i * 2 + 1] = (float)(0.3 * Math.Sin(2 * Math.PI * 440 * i / Rate));
                     eq.Process(buf, 4800);
@@ -397,40 +425,45 @@ namespace PadForge.Tests
         }
 
         /// <summary>How far a tone of 0.3 moves from one sample to the next
-        /// at most: before the bands are set a second time, in the 20 ms after
-        /// it, and when it is over.</summary>
-        private static (double Before, double There, double After) Steps(double hz, EqBand[] first, EqBand[] second)
+        /// at most, on either side: before the pad is set a second time, in the
+        /// 20 ms after it, and when it is over.</summary>
+        private static (double Before, double There, double After) Steps(double hz, Pad first, Pad second)
         {
             const int n = 24000;
             double before = 0, there = 0, after = 0;
             // The second setting comes at several places of the wave.
             for (int at = n / 2; at < n / 2 + 500; at += 41)
             {
-                var buf = new float[n * 2];
-                for (int i = 0; i < n; i++) buf[i * 2] = buf[i * 2 + 1] = (float)(0.3 * Math.Sin(2 * Math.PI * hz * i / Rate));
-                var eq = new ParametricEqStage();
-                eq.SetBands(first, Rate);
-                eq.Process(buf.AsSpan(0, at * 2), at);
-                eq.SetBands(second, Rate);
-                eq.Process(buf.AsSpan(at * 2), n - at);
-                for (int i = n / 4; i < n; i++)
+                var chain = new MirrorChain(Rate);
+                first.Bring(chain);
+                var sound = Play(chain, Tone(hz, 0, at));
+                second.Bring(chain);
+                sound = sound.Concat(Play(chain, Tone(hz, at, n - at))).ToArray();
+                for (int i = n / 4 * 2; i < n * 2; i++)
                 {
-                    double step = Math.Abs(buf[i * 2] - buf[i * 2 - 2]);
-                    if (i < at) before = Math.Max(before, step);
-                    else if (i < at + Rate / 50) there = Math.Max(there, step);
-                    else if (i > n - n / 5) after = Math.Max(after, step);
+                    double step = Math.Abs(sound[i] - sound[i - 2]);
+                    if (i < at * 2) before = Math.Max(before, step);
+                    else if (i < (at + Rate / 50) * 2) there = Math.Max(there, step);
+                    else if (i > (n - n / 5) * 2) after = Math.Max(after, step);
                 }
             }
             return (before, there, after);
         }
 
-        private static EqBand[] Headphone(float shelfHz = 105f, float shelfDb = 6.4f, float peakHz = 1928f) => new[]
+        private static void AssertNoJump(string what, double hz, Pad first, Pad second)
+        {
+            var (before, there, after) = Steps(hz, first, second);
+            Assert.True(there <= Math.Max(before, after) * 1.25, $"{what}, {hz} Hz: a step of {there} where {before} and {after} are the most");
+        }
+
+        // The first bands of AutoEq's profile for the Sennheiser HD 800.
+        private static Pad Headphone(float shelfHz = 105f, float shelfDb = 6.4f, float peakHz = 1928f, int bands = 4) => new(EqBandCodec.Encode(new[]
         {
             new EqBand { Type = EqBandType.LowShelf, FrequencyHz = shelfHz, GainDb = shelfDb, Q = 0.7f },
             new EqBand { FrequencyHz = peakHz, GainDb = 3.5f, Q = 1.28f },
             new EqBand { FrequencyHz = 176f, GainDb = -2f, Q = 0.58f },
             new EqBand { Type = EqBandType.HighShelf, FrequencyHz = 10000f, GainDb = -4.2f, Q = 0.7f },
-        };
+        }[..bands]));
 
         /// <summary>The worker of the controllers' sound hands a pad its
         /// settings again every five seconds. Filters that have heard nothing
@@ -453,11 +486,10 @@ namespace PadForge.Tests
         [Fact]
         public void TheChain_TheSameSettingsAgain_ChangeNoSample()
         {
-            static void Configure(PadForge.Common.Input.MirrorChain chain) =>
-                chain.Configure(CrossfeedStage.Custom, false, Headphone(), -3f, true, 0.5f, Rate, 650f, 9.5f);
-            PadForge.Common.Input.MirrorChain once = new(), again = new();
-            Configure(once);
-            Configure(again);
+            var pad = Headphone() with { PreampDb = -3, Crossfeed = CrossfeedStage.Custom, CutHz = 650, FeedDb = 9.5, Ceiling = 50 };
+            MirrorChain once = new(Rate), again = new(Rate);
+            pad.Bring(once);
+            pad.Bring(again);
             var random = new Random(5);
             for (int block = 0; block < 40; block++)
             {
@@ -465,7 +497,7 @@ namespace PadForge.Tests
                 for (int i = 0; i < a.Length; i++) a[i] = (float)(random.NextDouble() * 1.6 - 0.8);
                 var b = (float[])a.Clone();
                 once.Process(a, 480);
-                if (block % 3 == 1) Configure(again);
+                if (block % 3 == 1) pad.Bring(again);
                 again.Process(b, 480);
                 Assert.Equal(a, b);
             }
@@ -481,11 +513,133 @@ namespace PadForge.Tests
         [InlineData(3000)]
         public void Eq_ABandThatMoves_MakesNoJump(double hz)
         {
-            foreach (var moved in new[] { Headphone(shelfHz: 115f), Headphone(shelfDb: 7.4f), Headphone(peakHz: 2100f), Headphone()[..3] })
-            {
-                var (before, there, after) = Steps(hz, Headphone(), moved);
-                Assert.True(there <= Math.Max(before, after) * 1.25, $"{hz} Hz: a step of {there} where {before} and {after} are the most");
-            }
+            foreach (var moved in new[] { Headphone(shelfHz: 115f), Headphone(shelfDb: 7.4f), Headphone(peakHz: 2100f), Headphone(bands: 3) })
+                AssertNoJump("a band moves", hz, Headphone(), moved);
+        }
+
+        // ───────────────────────── the chain of a pad ─────────────────────────
+
+        private const string Shelf = "LSC:105:6:0.7:1", Peak = "PK:60:-9:1:1";
+
+        public static TheoryData<string, Pad, Pad> Changes => new()
+        {
+            { "the equalizer comes", new(), new(Shelf) },
+            { "the equalizer goes", new(Shelf), new() },
+            { "the equalizer goes before the limiter", new(Shelf, -3, Ceiling: 98), new(Ceiling: 98) },
+            { "a band goes", new(Shelf + "|" + Peak), new(Peak) },
+            { "the preamp", new(Shelf, -6), new(Shelf, 3) },
+            { "crossfeed comes", new(), new(Crossfeed: CrossfeedStage.JanMeier) },
+            { "crossfeed goes", new(Crossfeed: CrossfeedStage.JanMeier), new() },
+            { "another crossfeed", new(Crossfeed: CrossfeedStage.HighCrossfeed), new(Crossfeed: CrossfeedStage.JanMeier) },
+            { "crossfeed's cutoff", new(Crossfeed: CrossfeedStage.Custom), new(Crossfeed: CrossfeedStage.Custom, CutHz: 710) },
+            { "crossfeed's feed", new(Crossfeed: CrossfeedStage.Custom), new(Crossfeed: CrossfeedStage.Custom, FeedDb: 5) },
+            { "the limiter comes", new(), new(Ceiling: 20) },
+            { "the limiter goes", new(Ceiling: 20), new() },
+        };
+
+        /// <summary>Whatever the user changes while a controller plays comes in
+        /// over 20 ms, as in Remote Play. Without that way between them, a low
+        /// tone falls to half its height from one sample to the next when the
+        /// equalizer goes off.</summary>
+        [Theory]
+        [MemberData(nameof(Changes))]
+        public void TheChain_AChangeWhileItPlays_MakesNoJump(string what, Pad first, Pad second)
+        {
+            foreach (double hz in new[] { 50.0, 440 }) AssertNoJump(what, hz, first, second);
+        }
+
+        /// <summary>A chain with nothing switched on is passed over, so it does
+        /// not hear how the sound goes on and ends. What is switched on after
+        /// that begins anew. An equalizer that went on from the sound it heard
+        /// last would play the end of it into the silence.</summary>
+        [Theory]
+        [InlineData(Shelf)]
+        [InlineData("PK:31:6.9:1.41:1")]
+        [InlineData("PK:20:12:10:1")]
+        public void TheChain_SwitchedOnAgainInSilence_IsSilent(string bands)
+        {
+            var chain = new MirrorChain(Rate);
+            new Pad(bands).Bring(chain);
+            Play(chain, Tone(50, 0, 12100));
+            new Pad().Bring(chain);
+            Play(chain, Tone(50, 12100, 1540));
+            Assert.False(chain.Active);
+            new Pad(bands).Bring(chain);
+            Assert.Equal(0, Play(chain, new float[9600]).Max(Math.Abs));
+        }
+
+        /// <summary>While nobody changes a setting, each sample is what the
+        /// preamp, crossfeed, the equalizer and the limiter make of it one after
+        /// the other, with each filter's result rounded to single precision. A
+        /// band at 24 kHz and above plays at the highest frequency a band may
+        /// have.</summary>
+        [Fact]
+        public void TheChain_PlaysItsPartsOneAfterTheOther()
+        {
+            const string bands = Shelf + "|" + Peak + "|PK:30000:6:1:1|LP:26000:0:0.7:1|HSC:10000:-4.2:0.7:1";
+            var chain = new MirrorChain(Rate);
+            new Pad(bands, -3.5f, CrossfeedStage.Custom, 650, 9.5, 60).Bring(chain);
+            var crossfeed = new CrossfeedStage();
+            crossfeed.SetParams(CrossfeedStage.Custom, Rate, 650, 9.5f);
+            var highest = EqBandCodec.Decode(bands.Replace(":30000:", ":21600:").Replace(":26000:", ":21600:"));
+            var filters = new EqFilters(EqFilters.Of(highest, Rate), 2, single: true);
+            var limiter = new LimiterStage();
+            limiter.SetParams(true, 0.6f, Rate);
+            float preamp = (float)Math.Pow(10, -3.5 / 20);
+
+            var random = new Random(11);
+            int heard = 0;
+            // The Bluetooth of a DualSense takes 512 frames at a time, and some more or fewer when it catches up.
+            foreach (int frames in new[] { 480, 512, 516, 508 })
+                for (int read = 0; read < 20; read++, heard += frames)
+                {
+                    var sound = new float[frames * 2];
+                    for (int i = 0; i < sound.Length; i++) sound[i] = (float)(random.NextDouble() * 1.8 - 0.9);
+                    var parts = sound.Select(v => v * preamp).ToArray();
+                    crossfeed.Process(parts, frames);
+                    filters.Process(parts);
+                    limiter.Process(parts, frames);
+                    chain.Process(sound, frames);
+                    // The settings come in over the first 20 ms.
+                    if (heard >= Rate / 50) Assert.Equal(parts, sound);
+                }
+        }
+
+        /// <summary>A pad gets its settings again every five seconds, and the
+        /// same ones make nothing new.</summary>
+        [Fact]
+        public void TheChain_TheSameSettingsAgain_AllocateNothing()
+        {
+            var chain = new MirrorChain(Rate);
+            var pad = Headphone() with { PreampDb = -3, Crossfeed = CrossfeedStage.Custom, CutHz = 650, FeedDb = 9.5, Ceiling = 50 };
+            const int times = 2000;
+            for (int i = 0; i < times; i++) pad.Bring(chain);
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            for (int i = 0; i < times; i++) pad.Bring(chain);
+            long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+            // The smallest object takes 24 bytes, and the runtime may make something of its own once.
+            Assert.True(allocated < 24 * times, $"{allocated} bytes for {times} times");
+        }
+
+        /// <summary>With nothing switched on there is nothing to do, and neither
+        /// is there 20 ms after the last thing was switched off. Crossfeed is for
+        /// headphones, so for a speaker it is nothing either.</summary>
+        [Fact]
+        public void TheChain_WithNothingSwitchedOn_HasNothingToDo()
+        {
+            var chain = new MirrorChain(Rate);
+            Assert.False(chain.Active);
+            new Pad().Bring(chain);
+            Assert.False(chain.Active);
+            chain.Configure(CrossfeedStage.JanMeier, true, string.Empty, 0, false, 98);
+            Assert.False(chain.Active);
+
+            new Pad(Shelf, -3, CrossfeedStage.JanMeier, Ceiling: 98).Bring(chain);
+            Assert.True(chain.Active);
+            Play(chain, Tone(50, 0, 4800));
+            new Pad().Bring(chain);
+            Play(chain, Tone(50, 4800, 960));
+            Assert.False(chain.Active);
         }
 
         // ───────────────────────── limiter ─────────────────────────
@@ -511,6 +665,40 @@ namespace PadForge.Tests
 
             foreach (var v in buf)
                 Assert.True(Math.Abs(v) <= 0.9f + 1e-6f, $"limiter let {v} through a 0.9 ceiling");
+        }
+
+        /// <summary>The limiter leaves a frame alone in which it has nothing to
+        /// do. Each sample is the same as if it had worked on all of them, in a
+        /// quiet sound, in a loud one, on the way from one to the other, and next
+        /// to a sample that is no number.</summary>
+        [Fact]
+        public void Limiter_PlaysEachSampleAsItsFormulaSays()
+        {
+            const int n = 48000;
+            const float ceiling = 0.9f;
+            var random = new Random(23);
+            var sound = new float[n * 2];
+            for (int i = 0; i < sound.Length; i++) sound[i] = (float)((random.NextDouble() * 2 - 1) * (1 + 0.6 * Math.Sin(2 * Math.PI * i / 30000)));
+            (sound[40000], sound[40001], sound[40004], sound[40005], sound[60000]) = (2, float.NaN, 3, -0f, float.NegativeInfinity);
+
+            float attack = 1f - (float)Math.Exp(-1.0 / (1.0 * 0.001 * Rate)), release = 1f - (float)Math.Exp(-1.0 / (80.0 * 0.001 * Rate)), env = 0;
+            var formula = (float[])sound.Clone();
+            int alone = 0, held = 0;
+            for (int i = 0; i < n; i++)
+            {
+                float peak = Math.Max(Math.Abs(formula[i * 2]), Math.Abs(formula[i * 2 + 1]));
+                env += (peak > env ? attack : release) * (peak - env);
+                float gain = env > ceiling ? ceiling / env : 1f;
+                for (int side = 0; side < 2; side++) formula[i * 2 + side] = Math.Clamp(formula[i * 2 + side] * gain, -ceiling, ceiling);
+                if (gain == 1f && peak <= ceiling) alone++; else held++;
+                if (i % 480 == 479 && (!float.IsFinite(env) || env < 1e-20f)) env = 0;
+            }
+
+            var limiter = new LimiterStage();
+            limiter.SetParams(true, ceiling, Rate);
+            for (int at = 0; at < n; at += 480) limiter.Process(sound.AsSpan(at * 2, 960), 480);
+            Assert.Equal(formula.Select(BitConverter.SingleToInt32Bits), sound.Select(BitConverter.SingleToInt32Bits));
+            Assert.True(alone > n / 10 && held > n / 10, $"{alone} frames alone and {held} held");
         }
 
         /// <summary>Disabled is bit-exact passthrough.</summary>
@@ -547,30 +735,29 @@ namespace PadForge.Tests
 
         // ───────────── the contract every stage owes the lane ─────────────
 
-        /// <summary>Frame count preserved and the span length untouched, for
-        /// every stage. The Bluetooth lane rate-matches against an adaptive
-        /// cushion, so a stage that changed the frame count would not merely
-        /// sound wrong, it would fight that control loop.</summary>
+        /// <summary>As many frames as went in come out, and what lies behind
+        /// them in the buffer stays. The Bluetooth lane rate-matches against an
+        /// adaptive cushion, so a stage that changed the frame count would not
+        /// merely sound wrong, it would fight that control loop.</summary>
         [Fact]
         public void EveryStage_PreservesFrameCount()
         {
             const int n = 777;
-            var stages = new ISoundStage[]
-            {
-                Make(() => { var c = new CrossfeedStage(); c.SetParams(CrossfeedStage.HighEasy, Rate); return c; }),
-                Make(() => { var e = new ParametricEqStage(); e.SetBands(new[] { new EqBand { FrequencyHz = 800, GainDb = 6f } }, Rate); return e; }),
-                Make(() => { var l = new LimiterStage(); l.SetParams(true, 0.9f, Rate); return l; }),
-            };
-            foreach (var s in stages)
-            {
-                var buf = new float[n * 2];
-                for (int i = 0; i < buf.Length; i++) buf[i] = 0.25f;
-                int before = buf.Length;
-                s.Process(buf, n);
-                Assert.Equal(before, buf.Length);
-                Assert.All(buf, v => Assert.False(float.IsNaN(v) || float.IsInfinity(v)));
-            }
-            static ISoundStage Make(Func<ISoundStage> f) => f();
+            var crossfeed = new CrossfeedStage();
+            crossfeed.SetParams(CrossfeedStage.HighEasy, Rate);
+            var limiter = new LimiterStage();
+            limiter.SetParams(true, 0.9f, Rate);
+            var chain = new MirrorChain(Rate);
+            new Pad("PK:800:6:0.707:1", 2, CrossfeedStage.HighEasy, Ceiling: 20).Bring(chain);
+            foreach (var process in new Action<float[], int>[] { (b, f) => crossfeed.Process(b, f), (b, f) => limiter.Process(b, f), (b, f) => chain.Process(b, f) })
+                for (int times = 0; times < 3; times++)
+                {
+                    var buf = new float[(n + 10) * 2];
+                    Array.Fill(buf, 0.25f);
+                    process(buf, n);
+                    Assert.All(buf[..(n * 2)], v => Assert.True(float.IsFinite(v)));
+                    Assert.All(buf[(n * 2)..], v => Assert.Equal(0.25f, v));
+                }
         }
 
         // ───────────────────────── AutoEq import ─────────────────────────
@@ -632,9 +819,7 @@ Filter 4: OFF PK Fc 4000 Hz Gain 1.0 dB Q 2.00
         public void AutoEq_ParsedProfile_BuildsAWorkingEq()
         {
             var (bands, _) = AutoEqProfile.Parse(Sennheiser);
-            var eq = new ParametricEqStage();
-            eq.SetBands(bands, Rate);
-            Assert.True(eq.Active);
+            Assert.True(Equalizer(bands.ToArray()).Active);
         }
     }
 }

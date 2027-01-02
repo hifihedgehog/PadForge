@@ -105,9 +105,11 @@ namespace PadForge.Views
             SetSaving();
 
             // The preview's model asks the catalog as every model does. While
-            // the dialog is open the catalog answers with the draft.
-            _userShell = ShellCatalog.UserShell;
-            ShellCatalog.UserShell = id => id == PreviewId ? _shown : _userShell?.Invoke(id);
+            // the dialog is open the catalog answers with the draft. A thread
+            // that draws a card can still hold this answer when the dialog has
+            // closed, so the answer holds the user's files itself.
+            var files = _userShell = ShellCatalog.UserShell;
+            ShellCatalog.UserShell = id => id == PreviewId ? _shown : files?.Invoke(id);
 
             Loaded += (_, _) =>
             {
@@ -178,11 +180,11 @@ namespace PadForge.Views
             var letters = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
             var row = Row(s.ColorwayBuilder_EachLetter, null, letters, () =>
             {
-                foreach (var letter in ShellParts.LettersOf(_draft.Family)) _draft.SetColor(letter, null);
+                foreach (var letter in ShellParts.Letters) _draft.SetColor(letter, null);
                 ShowLetters();
                 QueuePreview();
             }, "Reset_?dialog_ColorwayEachLetter_59208");
-            foreach (var letter in ShellParts.LettersOf(_draft.Family))
+            foreach (var letter in ShellParts.Letters)
             {
                 string word = ShellParts.LetterLabel(_draft.Family, letter);
                 var shade = new Shade { Part = letter, Label = s.ColorwayBuilder_EachLetter + ", " + word, Row = row };
@@ -215,8 +217,9 @@ namespace PadForge.Views
             MakeSwatch(shade);
             shade.Hex = new Wpf.Ui.Controls.TextBox
             {
-                Style = (Style)FindResource("DialogTextBox"), Width = 116, MaxLength = 7, PlaceholderText = Strings.Instance.ColorwayBuilder_AsIs,
+                Style = (Style)FindResource("DialogTextBox"), Width = 136, MaxLength = 7, PlaceholderText = Strings.Instance.ColorwayBuilder_AsIs,
             };
+            TextDirection.SetHoldsNumber(shade.Hex, true);
             AutomationProperties.SetName(shade.Hex, shade.Label);
             shade.Hex.TextChanged += (_, _) => OnHexChanged(shade);
             shade.Hex.LostFocus += (_, _) => WriteHex(shade);
@@ -384,13 +387,14 @@ namespace PadForge.Views
 
         /// <summary>Takes a painted layout. A PNG or a JPEG goes into the
         /// file as it is. Another kind of picture, or one too large for a
-        /// file, is saved anew at the template's size. False when it is no
-        /// picture Windows reads.</summary>
+        /// file or too long to be painted, is saved anew at the template's
+        /// size. False when it is no picture Windows reads.</summary>
         internal bool TakeLayout(byte[] bytes)
         {
             if (ShellPictures.Read(bytes) == null) return false;
             bool png = bytes[0] == 0x89 && bytes[1] == 0x50, jpeg = bytes[0] == 0xFF && bytes[1] == 0xD8;
-            _draft.Layout = (png || jpeg) && bytes.Length <= ShellFile.MaxPictureBytes ? bytes
+            _draft.Layout = (png || jpeg) && bytes.Length <= ShellFile.MaxPictureBytes && BoundedBitmap.Opens(bytes, ShellComposer.LongestSide)
+                ? bytes
                 : ShellPictures.Encode(BoundedBitmap.FromBytes(bytes, ShellDraft.PictureWidth, ShellDraft.PictureWidth, scaleUp: false));
             ShowLayout();
             QueuePreview();

@@ -26,10 +26,12 @@ namespace PadForge.Engine.Sound
     {
         private const double TurnSeconds = 0.02;
 
-        /// <summary>So many frames go through the filters at once. After each
-        /// part they drop what is too small to hear.</summary>
-        private const int PartFrames = 128;
+        /// <summary>So many frames go through the filters at once, enough for
+        /// the 10 ms that an output takes at a time. After each part the filters
+        /// drop what is too small to hear.</summary>
+        private const int PartFrames = 512;
 
+        private readonly bool _controller;
         private readonly int _turnFrames;
         private readonly object _setting = new();
         private Settings _settings;
@@ -48,15 +50,20 @@ namespace PadForge.Engine.Sound
         /// <param name="rate">Samples a second.</param>
         /// <param name="channels">In one frame: 2, 6 or 8, in the order of
         /// Windows.</param>
-        public SoundShaper(int rate, int channels)
+        /// <param name="controller">The sound is a controller's. There each
+        /// filter's result is rounded to single precision, as NAudio's
+        /// BiQuadFilter does it, and a band at half the rate and above plays at
+        /// the highest frequency that a band may have. The equalizers that users
+        /// have saved for their controllers are made for that sound.</param>
+        public SoundShaper(int rate, int channels, bool controller = false)
         {
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(rate);
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(channels);
-            (Rate, Channels) = (rate, channels);
+            (Rate, Channels, _controller) = (rate, channels, controller);
             _turnFrames = Math.Max(1, (int)(rate * TurnSeconds));
             _old = new float[PartFrames * channels];
             _settings = Settings.Of(null, channels);
-            _now = _wanted = new Chain(_settings, rate, channels);
+            _now = _wanted = new Chain(_settings, rate, channels, controller);
         }
 
         public int Rate { get; }
@@ -75,7 +82,7 @@ namespace PadForge.Engine.Sound
             {
                 if (settings == _settings) return;
                 _settings = settings;
-                _wanted = new Chain(settings, Rate, Channels);
+                _wanted = new Chain(settings, Rate, Channels, _controller);
             }
         }
 
@@ -83,6 +90,7 @@ namespace PadForge.Engine.Sound
         /// other.</param>
         public void Process(Span<float> samples)
         {
+            bool active = Active;
             if (_forget)
             {
                 _forget = false;
@@ -105,6 +113,9 @@ namespace PadForge.Engine.Sound
                 else Turn(part);
                 samples = samples[part.Length..];
             }
+            // A caller may leave the sound that follows out of here, so what is set later does not go on from this one. By then
+            // another may play, or none.
+            if (active && !Active) _now.Forget();
         }
 
         /// <summary>Forgets the sound that was there before. Any thread may
@@ -155,21 +166,20 @@ namespace PadForge.Engine.Sound
             private readonly EqFilters _filters;
             private readonly LimiterStage _limiter;
 
-            public Chain(Settings settings, int rate, int channels)
+            public Chain(Settings settings, int rate, int channels, bool controller)
             {
                 _channels = channels;
                 _preamp = (float)Math.Pow(10, settings.PreampDb / 20);
                 _crossfeed.SetParams(settings.Crossfeed, rate, settings.CutHz, settings.FeedDb);
                 var bands = EqBandCodec.Decode(settings.Bands);
-                // A band at half the rate and above lies over everything there is to hear. Only a low shelf and a high pass change what is
-                // below them.
-                bands.RemoveAll(band => band.FrequencyHz >= rate / 2f && band.Type is not (EqBandType.LowShelf or EqBandType.HighPass));
-                _filters = new EqFilters(EqFilters.Of(bands, rate), channels);
+                if (!controller) bands.RemoveAll(band => band.IsAbove(rate));
+                _filters = new EqFilters(EqFilters.Of(bands, rate), channels, single: controller);
                 _limiter = new LimiterStage(channels);
                 _limiter.SetParams(settings.Ceiling > 0, settings.Ceiling, rate);
+                Changes = _preamp != 1 || _crossfeed.Active || _filters.Count > 0 || _limiter.Active;
             }
 
-            public bool Changes => _preamp != 1 || _crossfeed.Active || _filters.Count > 0 || _limiter.Active;
+            public bool Changes { get; }
 
             public void GoOnFrom(Chain before)
             {

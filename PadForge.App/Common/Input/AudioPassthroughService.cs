@@ -203,7 +203,7 @@ namespace PadForge.Common.Input
             /// per-channel history, and two DualSense on one slot must not
             /// share it. Reconfigured on the worker, read on the render or BT
             /// thread, never rebuilt from the audio path.</summary>
-            public readonly MirrorChain Dsp = new();
+            public readonly MirrorChain Dsp = new(Rate);
 
             /// <summary>The resolved capture feeding this sink's mirror, or
             /// null (mirror off / source unavailable / own endpoint).</summary>
@@ -3629,7 +3629,7 @@ namespace PadForge.Common.Input
                     if (cfg == null)
                     {
                         sk.ResolvedPath = 0;
-                        sk.Dsp.Configure(0, true, null, 0, false, 1f, Rate);
+                        sk.Dsp.Configure(CrossfeedStage.Off, true, null, 0, false, 100);
                         continue;
                     }
                     var c = cfg.Value;
@@ -3646,10 +3646,10 @@ namespace PadForge.Common.Input
                         : IsStereoHeadphoneRoute(resolved);
                     sk.Dsp.Configure(
                         c.Crossfeed, !stereoHeadphones,
-                        c.EqOn ? EqBandCodec.Decode(c.Bands) : null,
+                        c.EqOn ? c.Bands : null,
                         c.EqOn ? (float)c.PreampDb : 0f,
-                        c.LimOn, c.Ceiling / 100f, Rate,
-                        c.CutHz, (float)c.FeedDb);
+                        c.LimOn, c.Ceiling,
+                        c.CutHz, c.FeedDb);
                 }
             }
 

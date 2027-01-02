@@ -420,8 +420,17 @@ namespace PadForge.Tests
                 // store still names the port whose rule goes with them.
                 bool doorsOffFirst = false;
                 settings.TurnWebDoorsOff = () => doorsOffFirst = web.On && web.Grants.Count > 0;
+                // A window that shows another PC writes that one down when it
+                // closes, so it closes first.
+                bool windowsClosed = false;
+                settings.CloseWatchWindows = () =>
+                {
+                    windowsClosed = true;
+                    watched.Keep(new PadForge.Services.RemotePlay.Watch.WatchData { Peer = "AB12" });
+                };
                 settings.ResetToDefaults();
                 Assert.True(doorsOffFirst);
+                Assert.True(windowsClosed);
                 string window = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.Web.cs");
                 Assert.Contains("_settingsService.TurnWebDoorsOff = () =>", window);
                 Assert.Contains("if (WebAccessStore.Shared.NetworkOn) _webDoor?.TurnNetworkOff();", window);

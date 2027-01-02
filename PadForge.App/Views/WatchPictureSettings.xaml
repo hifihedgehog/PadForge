@@ -131,7 +131,7 @@
 
                 <TextBlock Grid.Row="10" Style="{StaticResource Label}" Text="{Binding Watch_Fit, Source={x:Static strings:Strings.Instance}}"/>
                 <Border Grid.Row="10" Grid.Column="1" Style="{StaticResource SegmentTrack}" HorizontalAlignment="Left">
-                    <StackPanel Orientation="Horizontal">
+                    <WrapPanel>
                         <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Fit" Tag="{x:Static play:RemotePlayFit.Whole}" Checked="Fit_Checked"
                                      IsChecked="{Binding Fit, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayFit.Whole}}"
                                      AutomationProperties.AutomationId="Watch_Fit_Whole">
@@ -142,7 +142,7 @@
                                      AutomationProperties.AutomationId="Watch_Fit_Fill">
                             <TextBlock Text="{Binding Watch_Fit_Fill, Source={x:Static strings:Strings.Instance}}"/>
                         </RadioButton>
-                    </StackPanel>
+                    </WrapPanel>
                 </Border>
 
                 <TextBlock Grid.Row="11" Style="{StaticResource Label}" Text="{Binding Watch_Pointer, Source={x:Static strings:Strings.Instance}}"/>

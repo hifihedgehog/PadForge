@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Automation.Peers;
@@ -350,6 +351,90 @@ namespace PadForge.Tests
             Assert.Equal((width, before), (wide.ActualWidth, At(wide)));
         });
 
+        /// <summary>In the smallest window both ways to show the picture are
+        /// whole, in the longest words too.</summary>
+        [Fact]
+        public void ThePicturesSettings_FitASmallWindow() => InEveryLanguage((rig, language) =>
+        {
+            var small = rig.Open(new WatchPictureSettings(), 460, 280);
+            foreach (string id in new[] { "Watch_Fit_Whole", "Watch_Fit_Fill" })
+            {
+                var choice = Find<RadioButton>(small, id);
+                // What a choice wants, and what its track shows of it.
+                var track = (Border)VisualTreeHelper.GetParent(VisualTreeHelper.GetParent(choice));
+                double right = choice.TranslatePoint(new Point(choice.ActualWidth, 0), track).X;
+                Assert.True(right <= track.ActualWidth, $"{language}: {id} ends at {right} in {track.ActualWidth}");
+            }
+        }, "en", "de", "ml", "ta", "el", "ar");
+
+        /// <summary>The bar of a full screen on the smallest display: Stop and
+        /// the button that leaves the full screen are whole in every language.
+        /// The slider gives way, and is there at its own width where the bar
+        /// has room. Then the words that leave the full screen end in an
+        /// ellipsis. 42 of the display go to the bar's edges.</summary>
+        [Fact]
+        public void TheBar_KeepsStopOnASmallDisplay() => Run(rig =>
+        {
+            WatchBar Bar(double width)
+            {
+                var opened = rig.Open(new WatchBar { InFullScreen = true }, width, 48);
+                // While the picture shows there is no panel, and the bar has Stop.
+                typeof(WatchSession).GetProperty(nameof(WatchSession.Panel)).SetValue(rig.Session, null);
+                opened.HorizontalAlignment = HorizontalAlignment.Stretch;
+                opened.UpdateLayout();
+                return opened;
+            }
+            var wide = Bar(938);
+            var volume = Find<Slider>(wide, "Watch_Volume");
+            Assert.Equal(96, volume.ActualWidth);
+            Assert.Equal(42, volume.TranslatePoint(default, wide).X);
+            Assert.Equal(146, Find<ButtonBase>(wide, "Watch_SoundSettings").TranslatePoint(default, wide).X);
+
+            var bar = Bar(460 - 42);
+            var before = System.Globalization.CultureInfo.CurrentUICulture;
+            int cut = 0;
+            try
+            {
+                foreach (string language in LanguageCatalog.All.Select(l => l.Tag))
+                {
+                    Strings.ChangeCulture(System.Globalization.CultureInfo.GetCultureInfo(language));
+                    bar.UpdateLayout();
+                    var shown = Controls(bar).Where(c => AutomationProperties.GetAutomationId(c) is not "").ToList();
+                    foreach (string id in new[] { "Watch_Sound", "Watch_SoundSettings", "Watch_Settings", "Watch_LeaveFullScreen", "Watch_Stop" })
+                    {
+                        var button = shown.Single(c => AutomationProperties.GetAutomationId(c) == id);
+                        double left = button.TranslatePoint(default, bar).X, right = button.TranslatePoint(new Point(button.ActualWidth, 0), bar).X;
+                        Assert.True(left >= 0 && right <= bar.ActualWidth + 0.5, $"{language}: {id} stands from {left} to {right} in {bar.ActualWidth}");
+                    }
+                    // A slider too short to use is not there.
+                    Assert.All(shown.OfType<Slider>(), slider => Assert.True(slider.ActualWidth >= 32, $"{language}: the slider is {slider.ActualWidth} wide"));
+                    if (!shown.OfType<Slider>().Any()) cut++;
+                }
+            }
+            finally
+            {
+                Strings.ChangeCulture(before);
+            }
+            Assert.True(cut > 0, "every language has room, and the test proves nothing");
+        });
+
+        private static void InEveryLanguage(Action<Rig, string> test, params string[] languages) => Run(rig =>
+        {
+            var before = System.Globalization.CultureInfo.CurrentUICulture;
+            try
+            {
+                foreach (string language in languages)
+                {
+                    Strings.ChangeCulture(System.Globalization.CultureInfo.GetCultureInfo(language));
+                    test(rig, language);
+                }
+            }
+            finally
+            {
+                Strings.ChangeCulture(before);
+            }
+        });
+
         private static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
         {
             for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
@@ -385,6 +470,34 @@ namespace PadForge.Tests
             // Another output has nothing to say of it.
             rig.Session.Output.Take(Speakers, "Speakers", 2);
             Assert.Equal(Visibility.Collapsed, flyout.ImportStatus.Visibility);
+        });
+
+        /// <summary>The bar makes the sound settings anew each time they are
+        /// opened. What was closed goes, though the session still has the bands
+        /// that its curve drew.</summary>
+        [Fact]
+        public void SoundSettingsThatWereClosed_AreLetGo() => Run(rig =>
+        {
+            rig.Session.Output.Take(Headphones, "Headphones", 2);
+            rig.Session.Output.Shape.AddEqBandCommand.Execute(null);
+            WeakReference first = Opened(rig), second = Opened(rig);
+            for (int i = 0; i < 20 && first.IsAlive; i++)
+            {
+                rig.Settle();
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+            }
+            Assert.Equal((false, true), (first.IsAlive, second.IsAlive));
+
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            static WeakReference Opened(Rig rig)
+            {
+                var bar = rig.Window.Strip;
+                bar.DataContext = rig.Session;
+                bar.SoundSettingsButton.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+                rig.Settle();
+                return new WeakReference(((Panel)bar.Flyout.Child).Children.OfType<WatchSoundSettings>().Single());
+            }
         });
 
         // ─────────────────────────────────────────────

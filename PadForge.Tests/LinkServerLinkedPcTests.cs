@@ -39,14 +39,13 @@ namespace PadForge.Tests
             public readonly ConcurrentQueue<(string Display, StreamViewer Viewer)> Watched = new();
             public readonly RemotePlayLink Link;
             public readonly int Port;
+            public volatile RemotePlayDisplay[] Displays = [new(FirstDisplay, 2560, 1600, true), new(SecondDisplay, 1920, 1080, false)];
             /// <summary>The newest talk of another PC.</summary>
             public volatile LinkTalk Talk;
 
             public Shown(Func<string, IPAddress> addressOf = null, PcSound sound = null, TouchOutput touches = null, RemotePlayDesktop desktop = null)
             {
-                var host = new RemotePlayHost(Sessions,
-                    () => new RemotePlayDisplay[] { new(FirstDisplay, 2560, 1600, true), new(SecondDisplay, 1920, 1080, false) },
-                    (display, viewer) => Watched.Enqueue((display, viewer)), sound, touches, desktop);
+                var host = new RemotePlayHost(Sessions, () => Displays, (display, viewer) => Watched.Enqueue((display, viewer)), sound, touches, desktop);
                 using var free = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
                 free.Bind(new IPEndPoint(IPAddress.Loopback, 0));
                 Port = ((IPEndPoint)free.LocalEndPoint).Port;
@@ -175,6 +174,83 @@ namespace PadForge.Tests
             Assert.True(await Until(() => watch.State == LinkWatchState.Ended), watch.State.ToString());
             Assert.Equal(("paused", 3600), (watch.Why, watch.Seconds));
             Assert.Empty(pc.Sessions.Entries);
+        }
+
+        /// <summary>A place at another PC whose window shows that one.</summary>
+        private sealed class Television : IDisposable
+        {
+            private readonly LinkWatch _watch;
+            public readonly ConcurrentQueue<JsonElement> Said = new();
+            public StreamViewer Viewer;
+
+            private Television(LinkServer there) => _watch = new LinkWatch(() => there, there.ConnectedFingerprints()[0], 1600, 900, 60)
+            {
+                Ask = () => new JsonObject { ["name"] = "Television", ["viewer"] = "tv1", ["pad"] = null, ["controllers"] = false },
+                MessageArrived = json => Said.Enqueue(JsonDocument.Parse(json).RootElement),
+            };
+
+            public static async Task<Television> OfAsync(LinkServer there, Shown pc)
+            {
+                await LinkAsync(there, pc.Server);
+                var television = new Television(there);
+                Assert.True(await television.Until(() => television._watch.State == LinkWatchState.Waiting), television._watch.State.ToString());
+                pc.Allow();
+                Assert.True(await television.Until(() => pc.Watched.Count == 1), television._watch.State.ToString());
+                Assert.True(pc.Watched.TryDequeue(out var watched));
+                television.Viewer = watched.Viewer;
+                return television;
+            }
+
+            public Task<bool> Until(Func<bool> done) => WaitUntil(() => { _watch.Tick(MediaClock.Now); return done(); }, 5000);
+
+            /// <summary>Its window is minimized, or back again.</summary>
+            public async Task RestsAsync(bool on)
+            {
+                Assert.True(_watch.Say(on ? "{\"type\":\"rest\",\"on\":true}" : "{\"type\":\"rest\",\"on\":false}"));
+                Assert.True(await Until(() => Viewer.Resting == on));
+            }
+
+            public void Dispose() => _watch.Dispose();
+        }
+
+        /// <summary>A display of this PC gets another size and rate while a linked PC
+        /// watches it, and one more is plugged in. That PC hears of them once, in a word
+        /// of its own, and its stream goes on. "allowed" would open another
+        /// one.</summary>
+        [Fact]
+        public async Task OtherDisplaysHere_AreSaidToALinkedPc()
+        {
+            using var watches = PlayServer();
+            using var pc = new Shown();
+            using var television = await Television.OfAsync(watches, pc);
+            var (said, viewer) = (television.Said, television.Viewer);
+            viewer.DisplaysChanged();                                 // the capture began, and the displays are the ones that were said
+            pc.Displays = [new(FirstDisplay, 1280, 720, true, 60), pc.Displays[1], new(@"\\.\DISPLAY3", 3840, 2160, false, 144)];
+            viewer.DisplaysChanged();
+            viewer.DisplaysChanged();
+            viewer.Held(true);
+            Assert.True(await television.Until(() => Of(said.Last(), "type") == "held"));
+            Assert.Equal(["allowed", "displays", "held"], said.Select(m => Of(m, "type")).SkipWhile(type => type == "waiting"));
+            Assert.Equal("""[{"id":"\\\\.\\DISPLAY1","width":1280,"height":720,"main":true,"rate":60},{"id":"\\\\.\\DISPLAY2","width":1920,"height":1080,"main":false,"rate":0},{"id":"\\\\.\\DISPLAY3","width":3840,"height":2160,"main":false,"rate":144}]""",
+                said.ElementAt(said.Count - 2).GetProperty("displays").GetRawText());
+            Assert.Equal((false, 0), (viewer.Ended, pc.Watched.Count));
+        }
+
+        /// <summary>The window is minimized, and a display goes. The display's thread
+        /// tells nobody who rests. Where somebody else looks on, the capture goes on, so
+        /// nothing tells it later either. It hears of the displays once it is
+        /// back.</summary>
+        [Fact]
+        public async Task AWindowThatComesBack_HearsOfOtherDisplays()
+        {
+            using var watches = PlayServer();
+            using var pc = new Shown();
+            using var television = await Television.OfAsync(watches, pc);
+            await television.RestsAsync(true);
+            pc.Displays = [pc.Displays[0]];
+            await television.RestsAsync(false);
+            Assert.True(await television.Until(() => Of(television.Said.Last(), "type") == "displays"));
+            Assert.Equal(FirstDisplay, Of(Assert.Single(television.Said.Last().GetProperty("displays").EnumerateArray()), "id"));
         }
 
         /// <summary>A linked PC decodes HEVC alone, and the graphics card here has
@@ -544,7 +620,7 @@ namespace PadForge.Tests
             using var pc = new Shown();
             await LinkAsync(watches, pc.Server);
             var viewer = new Behind(watches);
-            Assert.True(viewer.Talk.Say("""{"type":"ask","name":"Den","stream":{"slot":3,"width":2560,"height":1440,"rate":239.96}}"""));
+            Assert.True(viewer.Talk.Say("""{"type":"ask","name":"Den","stream":{"slot":3,"width":2560,"height":1440,"rate":239.96,"soundFrames":4}}"""));
             viewer.Hears("waiting");
             pc.Allow();
             Assert.Equal(240, viewer.Hears("allowed").GetProperty("stream").GetProperty("rate").GetInt32());

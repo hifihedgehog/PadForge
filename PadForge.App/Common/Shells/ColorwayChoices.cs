@@ -128,8 +128,20 @@ namespace PadForge.Common.Shells
             => new(ControllerModelBase.FirstAppearance(family).Id, Strings.Instance.Colorway_Standard, ColorwayGroup.Colors,
                 tip: StoryOf(KeyOf(family), ControllerModelBase.FirstAppearance(family).Id), isOwn: true);
 
+        /// <summary>The id of the 2D art that shows a slot's colorway. The
+        /// blue of 2016 and the red of 2017 stand in the art of the Xbox One
+        /// controller under the ids of two later colors, and the 3D view has
+        /// both under ids of their own.</summary>
+        internal static string DrawnId(string folder, string id) => folder != "XBOXONE" ? id : id switch
+        {
+            "Blue" => "ShockBlue",
+            "Red" => "PulseRed",
+            _ => id,
+        };
+
         /// <summary>What the 2D view offers: the colorways it has art for,
-        /// and the one the slot wears when only the 3D view can show it.
+        /// and the one the slot wears when only the 3D view can show it. The
+        /// line of the one it wears has the id the slot stores.
         /// <paramref name="folder"/> is the folder of that art.</summary>
         internal static List<ColorwayChoice> For2D(string family, string folder, string chosen)
         {
@@ -138,9 +150,9 @@ namespace PadForge.Common.Shells
             string first = ControllerModelBase.FirstAppearance(family).Id;
             // The 3D view shows the Xbox One S controller as the one of the
             // Series consoles. Its art here is its own, and so is its story.
-            string told = folder == "XBOXONE" ? "XboxOne" : KeyOf(family);
+            string told = folder == "XBOXONE" ? "XboxOne" : KeyOf(family), worn = DrawnId(folder, chosen);
             var choices = (Controller2DColorways.For(folder).Set ?? Array.Empty<Colorway2D>())
-                .Select((drawn, i) => new ColorwayChoice(drawn.Id, drawn.Name, KindOf(drawn.Id, Array.Empty<ShellCatalog.Listing>()),
+                .Select((drawn, i) => new ColorwayChoice(drawn.Id == worn ? chosen : drawn.Id, drawn.Name, KindOf(drawn.Id, Array.Empty<ShellCatalog.Listing>()),
                     tip: (i == 0 ? Told(told, drawn.Id) ?? Told(told, first) : null) ?? StoryOf(told, drawn.Id), isOwn: i == 0)).ToList();
             if (choices.Count == 0) choices.Add(Standard(family));
             if (!string.IsNullOrEmpty(chosen) && chosen != first && choices.All(c => c.Id != chosen)

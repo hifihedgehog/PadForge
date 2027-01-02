@@ -121,6 +121,40 @@ namespace PadForge.Tests
             Assert.Equal(hdr, Convert.ToHexString(packet).Contains(Convert.ToHexString(light[3..24])));
         }
 
+        /// <summary>The light goes out ahead of a key picture alone. Another display
+        /// of the same size and rate can take the place of the one that is watched, and
+        /// the encoder stays. So its first picture is a key picture. The light that was
+        /// there before, read anew, costs none.</summary>
+        [Fact]
+        public void AnotherLight_ComesWithAKeyPicture()
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var packets = new Packets();
+            var viewer = rig.Watch(maker, hevc: true, packets);
+            viewer.Wish = WithHdr(viewer.Wish);
+            var sender = (MediaSender)Get(viewer, "_sender");
+            // Whether the light of a display that is so bright went out with what it shows.
+            bool Brings(float nits)
+            {
+                byte[] light = new DisplayLight((0.68f, 0.32f), (0.265f, 0.69f), (0.15f, 0.06f), (0.3127f, 0.329f), 0.005f, nits).Said();
+                Put(rig.Pictures, "Light", light);
+                Show(rig, true);
+                int took = maker.Shows?.Took ?? 0;
+                packets.Rtp.Clear();
+                rig.Until(() =>
+                {
+                    sender.Pump(MediaClock.Now);
+                    return maker.Shows is { Plan.Hdr: true } shows && shows.Took > took && !packets.Rtp.IsEmpty && rig.Rests(viewer);
+                });
+                return packets.Rtp.Any(packet => Convert.ToHexString(packet).Contains(Convert.ToHexString(light[3..24])));
+            }
+            Assert.True(Brings(1000));
+            Assert.False(Brings(1000));
+            Assert.True(Brings(400));
+            Assert.Single(maker.Made);
+        }
+
         /// <summary>An older card's encoder for HEVC has 8 bits alone. They get
         /// their try at once, and the viewer's encoder stays when the card is asked
         /// for 10 again after a minute, and after two. When the card refuses 8 bits

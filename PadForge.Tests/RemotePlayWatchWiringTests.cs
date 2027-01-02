@@ -91,7 +91,7 @@ namespace PadForge.Tests
 
         /// <summary>PadForge's own end closes the windows before it saves, so
         /// where they stood is kept too, and before the link to the other PCs
-        /// ends, so those hear of it.</summary>
+        /// ends, so those hear of it. Reset to Defaults closes them too.</summary>
         [Fact]
         public void TheWindows_CloseBeforeTheSaveAndTheLinksEnd()
         {
@@ -101,6 +101,7 @@ namespace PadForge.Tests
             Assert.InRange(At("_settingsService.Save();"), 1, At("_inputService?.Dispose();") - 1);
             string hooks = OffLimitsSource.Read("PadForge.App/MainWindow.RemotePlay.cs");
             Assert.Contains("WatchStore.Shared.Changed += () => _settingsService?.MarkDirty();", hooks);
+            Assert.Contains("_settingsService.CloseWatchWindows = _watchWindows.CloseAll;", hooks);
             // A file that was loaded is not to be saved again.
             Assert.Contains("WatchOutputs.Shared.Changed += id => { if (id != null) _settingsService?.MarkDirty(); };", hooks);
         }

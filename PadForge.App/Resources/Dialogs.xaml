@@ -202,6 +202,7 @@
          tabular digits at rest, the raised fill under the pointer, and the
          field's fill with a cold edge with the keyboard's focus. -->
     <Style x:Key="DialogValueEdit" TargetType="TextBox">
+        <Setter Property="common:TextDirection.HoldsNumber" Value="True"/>
         <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="TextAlignment" Value="Right"/>

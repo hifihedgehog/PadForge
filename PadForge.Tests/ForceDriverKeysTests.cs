@@ -17,11 +17,12 @@ namespace PadForge.Tests
     /// PadForge 7.1.1 with Logitech's software installed: a virtual G27 got no
     /// force of a game, while a virtual G25 and G29 did.
     ///
-    /// <para>Both hives are a key of the test's own. <see cref="OpenedByAGame"/>
-    /// is what dinput8.dll does at every open, measured with its own function:
-    /// each key and value of the machine's that the user's lacks is copied, what
-    /// is there stays, and the copy ends at a volatile key it cannot add
-    /// to.</para>
+    /// <para>Every hive is a key of the test's own: the machine's, that of the
+    /// user at the desktop, and that of the administrator whose password started
+    /// PadForge. <see cref="OpenedByAGame"/> is what dinput8.dll does at every
+    /// open, measured with its own function: each key and value of the machine's
+    /// that the user's lacks is copied, what is there stays, and the copy ends at
+    /// a volatile key it cannot add to.</para>
     /// </summary>
     public sealed class ForceDriverKeysTests : IDisposable
     {
@@ -32,24 +33,27 @@ namespace PadForge.Tests
         private const string Force = G27 + @"\" + ForceDriverKeys.ForceKey;
 
         private readonly string _root = @"Software\PadForgeTests\ForceDriverKeys-" + Guid.NewGuid().ToString("N");
-        private readonly RegistryKey _user, _machine;
+        private const string AtTheDesktop = "S-1-5-21-1-2-3-1001", Administrator = "S-1-5-21-1-2-3-500";
+        private readonly RegistryKey _users, _user, _own, _machine;
+        private string _shellUser = AtTheDesktop;
         private bool? _realOneNeedsIt = false;
         private int _asked;
 
         public ForceDriverKeysTests()
         {
-            _user = Registry.CurrentUser.CreateSubKey(_root + @"\user", writable: true);
+            _users = Registry.CurrentUser.CreateSubKey(_root + @"\users", writable: true);
+            _user = _users.CreateSubKey(AtTheDesktop, writable: true);
+            _own = _users.CreateSubKey(Administrator, writable: true);
             _machine = Registry.CurrentUser.CreateSubKey(_root + @"\machine", writable: true);
         }
 
         public void Dispose()
         {
-            _user.Dispose();
-            _machine.Dispose();
+            foreach (var hive in new[] { _users, _user, _own, _machine }) hive.Dispose();
             Registry.CurrentUser.DeleteSubKeyTree(_root, throwOnMissingSubKey: false);
         }
 
-        private ForceDriverKeys Keys() => new(_user, _machine, (_, _) => { Interlocked.Increment(ref _asked); return _realOneNeedsIt; });
+        private ForceDriverKeys Keys() => new(() => _shellUser, _users, _own, _machine, (_, _) => { Interlocked.Increment(ref _asked); return _realOneNeedsIt; });
 
         /// <summary>What Logitech's software leaves for a wheel that was connected.</summary>
         private static void RegisterMakersDriver(RegistryKey hive, string driverClass = Makers)
@@ -151,6 +155,74 @@ namespace PadForge.Tests
             Assert.Equal(Makers, DriverOfGames());
             Assert.Equal(machine, Everything(_machine));
             Assert.Equal(machine, Everything(_user));
+        }
+
+        /// <summary>Someone signed in to a standard account gives an
+        /// administrator's password at PadForge's start. PadForge is the
+        /// administrator then, and the games are not.</summary>
+        [Fact]
+        public void TheKeyGoesToTheUserAtTheDesktop_NotToTheAccountPadForgeRunsAs()
+        {
+            RegisterMakersDriver(_machine);
+            var keys = Keys();
+            keys.Hold(this, 0x046D, 0xC29B);
+            OpenedByAGame();
+            Assert.Equal(ForceDriverKeys.WindowsClass, DriverOfGames());
+            Assert.Empty(Everything(_own));
+
+            // The start after a run that crashed.
+            Assert.Equal(1, Keys().TakeAwayLeftovers());
+            OpenedByAGame();
+            Assert.Equal(Makers, DriverOfGames());
+            keys.Drop(this);
+
+            keys.Hold(this, 0x046D, 0xC29B);
+            Assert.Equal(ForceDriverKeys.WindowsClass, DriverOfGames());
+            keys.Drop(this);
+            OpenedByAGame();
+            Assert.Equal(Makers, DriverOfGames());
+            Assert.Empty(Everything(_own));
+        }
+
+        /// <summary>Windows shows no desktop yet, or its user's hive is not
+        /// loaded.</summary>
+        [Theory]
+        [InlineData(null)]
+        [InlineData("S-1-5-21-1-2-3-1002")]
+        public void WithoutAUserAtTheDesktopTheKeyGoesToPadForgesOwn(string shellUser)
+        {
+            _shellUser = shellUser;
+            RegisterMakersDriver(_machine);
+            var keys = Keys();
+            keys.Hold(this, 0x046D, 0xC29B);
+            Assert.NotEmpty(Everything(_own));
+            Assert.Empty(Everything(_user));
+            keys.Drop(this);
+            Assert.Empty(Everything(_own));
+        }
+
+        /// <summary>The desktop comes while a key stands in PadForge's own
+        /// hive. Every key is taken from the hive it was written to, and the
+        /// next one goes to the user at the desktop.</summary>
+        [Fact]
+        public void ADesktopThatComesLaterGetsTheNextKey()
+        {
+            RegisterMakersDriver(_machine);
+            using (RegistryKey g25 = _machine.CreateSubKey(ForceDriverKeys.OemPath + @"\VID_046D&PID_C299\" + ForceDriverKeys.ForceKey)) g25.SetValue("CLSID", Makers);
+            _shellUser = null;
+            var keys = Keys();
+            object first = new(), second = new();
+            keys.Hold(first, 0x046D, 0xC29B);
+            _shellUser = AtTheDesktop;
+            keys.Hold(second, 0x046D, 0xC299);
+            keys.Drop(first);
+            keys.Drop(second);
+            Assert.Empty(Everything(_own));
+            Assert.Empty(Everything(_user));
+
+            keys.Hold(first, 0x046D, 0xC29B);
+            Assert.Equal(ForceDriverKeys.WindowsClass, DriverOfGames());
+            Assert.Empty(Everything(_own));
         }
 
         [Fact]

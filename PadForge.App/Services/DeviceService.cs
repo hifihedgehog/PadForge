@@ -694,6 +694,11 @@ namespace PadForge.Services
         /// the default gave the row counts, and the new preset maps it
         /// nowhere.</para>
         ///
+        /// <para>On the 2015 Steam Controller the right stick's click and the
+        /// right trackpad's have one place. There a cleared one counts by its
+        /// input on a device with two touchpads, so that the other can still
+        /// have the place.</para>
+        ///
         /// <para>The outgoing preset may have no row for what was cleared on
         /// an earlier one. Each device's setting keeps it from one change to
         /// the next (<see cref="UserSetting.UnmappedInputs"/>). A control
@@ -709,6 +714,7 @@ namespace PadForge.Services
             bool fromNamed = Named(fromProfileId), toNamed = Named(toProfileId), byRole = fromNamed && toNamed;
             var rows = RowsOf(padIndex);
             var shared = Models2D.NintendoPreviewMap.SharedPlaceOf(fromProfileId);
+            string sharedNext = Models2D.NintendoPreviewMap.SharedPlaceOf(toProfileId)?.Raw;
 
             foreach (var us in SettingsManager.GetSettingsForSlot(padIndex))
             {
@@ -816,7 +822,9 @@ namespace PadForge.Services
                 // input the automap gives it. The place two controls share
                 // stands for the control of each input the device has there
                 // (SettingsManager.ControlOf). Empty it stands for the one it
-                // was before, or the one the automap's input belongs to.
+                // was before, else for both with a device that has both
+                // clicks, and for the one the automap's input belongs to with
+                // any other.
                 System.Collections.Generic.IEnumerable<(string Control, string Input)> StandsFor(string target, string input)
                 {
                     if (target != shared?.Raw)
@@ -824,24 +832,35 @@ namespace PadForge.Services
                         yield return (fromNamed ? Models2D.NintendoPreviewMap.ToPreview(target, fromProfileId) : null, input);
                         yield break;
                     }
-                    string device = us.InstanceGuid.ToString();
+                    string device = us.InstanceGuid.ToString(), stick = SettingsManager.StickClickOf(ud), pad = SettingsManager.RightPadClickOf(ud);
                     var row = rows?.Find(r => r?.Target == target && string.Equals(r.LayerMask ?? "Base", "Base", StringComparison.Ordinal));
                     var there = (row?.Sources ?? new()).Where(s => Guid.TryParse(s?.DeviceGuid, out var reads) && reads == us.InstanceGuid)
                         .Select(s => s.Descriptor)
                         .Append(PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(ps.GetRawMapping(target), out _, out _))
                         .Where(i => !string.IsNullOrEmpty(i))
                         .Select(i => SettingsManager.ControlOf(row, device, i, shared)).Distinct().ToList();
-                    if (there.Count == 0) there.Add(row?.ControlBefore() ?? SettingsManager.ControlOf(null, device, input, shared));
+                    if (there.Count == 0)
+                    {
+                        if (row?.ControlBefore() is { } before) there.Add(before);
+                        else if (pad != null && stick.Length > 0) there.AddRange(new[] { shared.Shares, shared.Named });
+                        else there.Add(SettingsManager.ControlOf(null, device, input, shared));
+                    }
                     foreach (string control in there)
-                        yield return (control, control == shared.Shares && SettingsManager.StickClickOf(ud) is { Length: > 0 } stick ? stick : input);
+                        yield return (control, control == shared.Shares ? stick.Length > 0 ? stick : input : pad ?? input);
                 }
 
                 // The new preset leaves a control it has empty. A numbered one
                 // has none, and there the input counts in the control's place.
+                // It counts as well on the one place of the two right clicks,
+                // which the other click can still have with two touchpads.
                 foreach (var (control, input) in controls)
                 {
                     if (SurfaceTargets.Contains(control)) stay.Targets.Add(control);
-                    else if (toNamed && Models2D.NintendoPreviewMap.ToRaw(control, toProfileId) is { } target) stay.Targets.Add(target);
+                    else if (toNamed && Models2D.NintendoPreviewMap.ToRaw(control, toProfileId) is { } target)
+                    {
+                        if (target == sharedNext && ud.CapTouchpadCount > 1) stay.Inputs.Add(input);
+                        else stay.Targets.Add(target);
+                    }
                     else if (fromNamed && !toNamed) Note(input, byTheUser: true);
                 }
                 stay.Inputs.UnionWith(unmapped.Where(e => e.Value).Select(e => e.Key));
@@ -983,12 +1002,18 @@ namespace PadForge.Services
                 }.Distinct())
                 {
                     var made = RawDefault(ud, map, fromProfileId, fromLayout, set.Rows);
-                    // Where an earlier preset's two clicks became one, the right
-                    // stick's kept the place the automap gives the pad's. That is
-                    // no change of the user's.
-                    if (shared != null && SettingsManager.StickClickOf(ud) is { Length: > 0 } stick
-                        && ReadsOnBase(set.Rows, us.InstanceGuid, t => t == shared.Raw, i => i == stick)) made[shared.Raw] = stick;
-                    var sources = SourcesAsMade(set.Rows, us.InstanceGuid, made);
+                    // The one place of the right stick's click and the right
+                    // trackpad's reads both on a device that has both. It reads
+                    // one of them where the user cleared the other on an
+                    // earlier preset, where that preset's two became one, and
+                    // on an assignment of a PadForge that gave it one. None of
+                    // that is a change of the user's on this preset.
+                    string pad = shared == null ? null : SettingsManager.RightPadClickOf(ud);
+                    bool OnShared(string input) => !string.IsNullOrEmpty(input)
+                        && ReadsOnBase(set.Rows, us.InstanceGuid, t => t == shared?.Raw, i => i == input);
+                    if (shared != null && SettingsManager.StickClickOf(ud) is var stick && OnShared(stick)) made[shared.Raw] = stick;
+                    else if (OnShared(pad)) made[shared.Raw] = pad;
+                    var sources = SourcesAsMade(set.Rows, us.InstanceGuid, made, pad == null ? null : (shared.Raw, pad));
                     if (sources == null) continue;
                     var next = RawDefault(ud, map, toProfileId, toLayout);
                     if (made.Count == next.Count && !made.Except(next).Any()
@@ -1038,13 +1063,16 @@ namespace PadForge.Services
         /// Null when the device has none, or one the user bound, tuned or
         /// put on a shift layer, or one on a row that combines its inputs in
         /// another way than a second input's row starts with
-        /// (<see cref="CombinesAsMade"/>): a row taken off loses its way.</summary>
+        /// (<see cref="CombinesAsMade"/>): a row taken off loses its
+        /// way.</summary>
+        /// <param name="beside">A second input that the automap gives one of the
+        /// rows.</param>
         private static System.Collections.Generic.HashSet<MappingSource> SourcesAsMade(
             System.Collections.Generic.IEnumerable<MappingRow> rows, Guid device,
-            System.Collections.Generic.Dictionary<string, string> made)
+            System.Collections.Generic.Dictionary<string, string> made, (string Target, string Input)? beside = null)
         {
             var sources = new System.Collections.Generic.HashSet<MappingSource>();
-            var seen = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+            var seen = new System.Collections.Generic.HashSet<(string Target, string Input)>();
             foreach (var row in rows)
             {
                 if (row?.Sources == null || row.Target == null || !SettingsManager.IsRawPosition(row.Target)) continue;
@@ -1052,8 +1080,9 @@ namespace PadForge.Services
                 {
                     if (source == null || !Guid.TryParse(source.DeviceGuid, out var reads) || reads != device) continue;
                     if (!string.Equals(row.LayerMask ?? "Base", "Base", StringComparison.Ordinal)
-                        || !CombinesAsMade(row) || !seen.Add(row.Target)
-                        || !made.TryGetValue(row.Target, out string input) || !IsPlain(source, input)) return null;
+                        || !CombinesAsMade(row) || !seen.Add((row.Target, source.Descriptor))
+                        || !(made.TryGetValue(row.Target, out string input) && IsPlain(source, input)
+                            || row.Target == beside?.Target && IsPlain(source, beside?.Input))) return null;
                     sources.Add(source);
                 }
             }
@@ -1309,7 +1338,7 @@ namespace PadForge.Services
                 us.PadSettingChecksum = existing.PadSettingChecksum;
                 if (ud.IsTwoPadPhone && added.Contains(AutoMappedInputs.SecondTouchpad)
                     && SettingsManager.SlotMappingSets?.ElementAtOrDefault(us.MapTo) is { Authoritative: false } set)
-                    mapped |= GiveRightTrackpad(set, us.InstanceGuid, profileId);
+                    mapped |= GiveRightTrackpad(set, us, profileId);
             }
             return mapped;
         }
@@ -1320,12 +1349,14 @@ namespace PadForge.Services
         /// the left trackpad's, and the click where a controller has one place
         /// for two. That is the PlayStation touchpad's own, and the 2015 Steam
         /// Controller's for its right stick and right trackpad. A row the user
-        /// set is left alone.</summary>
+        /// set is left alone, and a click the user cleared on a numbered preset
+        /// gets no place on the 2015 Steam Controller
+        /// (<see cref="UserSetting.UnmappedInputs"/>).</summary>
         /// <returns>True when a row changed.</returns>
-        internal static bool GiveRightTrackpad(MappingSet set, Guid device, string profileId = null)
+        internal static bool GiveRightTrackpad(MappingSet set, UserSetting us, string profileId = null)
         {
-            string guid = device.ToString(), sharedClick = NintendoPreviewMap.ResolveAlias(profileId, "RightThumbButton") == "RightTouchpadClick"
-                ? NintendoPreviewMap.ToRaw("RightTouchpadClick", profileId) : null;
+            string guid = us.InstanceGuid.ToString(), sharedClick = NintendoPreviewMap.ResolveAlias(profileId, "RightThumbButton") == "RightTouchpadClick"
+                && !UnmappedInputsOf(us).GetValueOrDefault("Button 17") ? NintendoPreviewMap.ToRaw("RightTouchpadClick", profileId) : null;
             bool changed = false;
             foreach (var (target, was, right, beside) in new[]
             {
@@ -1582,6 +1613,16 @@ namespace PadForge.Services
 
             var freshPs = DefaultOn(ud, map, outputType, profileId);
             if (freshPs == null) return;
+            // The automap gives the one place of the two right clicks on the
+            // 2015 Steam Controller to the stick's, for a device that has both.
+            // With that one cleared the trackpad's takes it, and with both
+            // cleared it stays empty below.
+            if (cleared != null && NintendoPreviewMap.SharedPlaceOf(profileId) is { } shared
+                && SettingsManager.RightPadClickOf(ud) is { } pad && cleared.Inputs.Contains(freshPs.GetRawMapping(shared.Raw)))
+            {
+                freshPs.SetRawMapping(shared.Raw, pad);
+                freshPs.FlushRawMappings();
+            }
             MergeEmptyFrom(existingPs, freshPs, cleared?.Targets
                 .Concat(RawRowsOf(freshPs).Where(e => cleared.Inputs.Contains(e.Value)).Select(e => e.Key)).ToArray());
         }

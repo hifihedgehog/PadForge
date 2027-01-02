@@ -708,7 +708,7 @@ def label():
         big = Image.new("L", (int(f.getlength(text)) + 200, 640), 0)
         ImageDraw.Draw(big).text((100, 60), text, font=f, fill=255, stroke_width=more)
         left, _, right, _ = big.getbbox()
-        kx, ky = (x1 - x0) * k / (right - left), (foot - top) * k / (capital[3] - capital[1])
+        ky = (foot - top) * k / (capital[3] - capital[1])
         big = big.crop((left, 0, right, 640)).resize((round((x1 - x0) * k), round(640 * ky)), Image.LANCZOS)
         spot = round(x0 * k), round(top * k - (60 + capital[1]) * ky)
         ink.paste(Image.composite(big, ink.crop((*spot, spot[0] + big.width, spot[1] + big.height)), big), spot)

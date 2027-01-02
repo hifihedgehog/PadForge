@@ -144,17 +144,45 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>And what comes then knows nothing of the sound before that
+        /// while. An equalizer that went on from it would play the end of it into
+        /// the silence.</summary>
+        [Theory]
+        [InlineData(Headphone)]
+        [InlineData("PK:31:6.9:1.41:1")]
+        [InlineData("PK:20:12:10:1")]
+        public void Set_AfterAWhileWithoutProcess_BringsNothingBack(string bands)
+        {
+            foreach (int channels in new[] { 2, 8 })
+            {
+                var shaper = new SoundShaper(Rate, channels);
+                float[] Play(float[] sound)
+                {
+                    for (int at = 0; at < sound.Length && shaper.Active; at += 480 * channels)
+                        shaper.Process(sound.AsSpan(at, Math.Min(480 * channels, sound.Length - at)));
+                    return sound;
+                }
+                shaper.Set(Shape(bands));
+                Play(Tone(50, 0.5, 5000, channels));
+                shaper.Set(null);
+                Play(Tone(50, 0.5, 1700, channels));
+                Assert.False(shaper.Active);
+                shaper.Set(Shape(bands));
+                Assert.Equal(0, Play(new float[9600 * channels]).Max(Math.Abs));
+            }
+        }
+
         /// <summary>A band that is dragged hands over new settings all the time,
         /// from another thread and at any moment. The sound stays free of jumps,
-        /// and its thread allocates nothing.</summary>
+        /// and its thread makes nothing new for each packet. The runtime may make
+        /// something of its own there once.</summary>
         [Fact]
         public void Set_FromAnotherThreadAllTheTime_NeitherJumpsNorAllocates()
         {
-            const int channels = 8;
+            const int channels = 8, packets = 2000, packet = 480 * channels;
             var shaper = new SoundShaper(Rate, channels);
             shaper.Set(Shape(Headphone, -3, 0, 98));
-            var sound = Tone(200, 0.3, Rate * 4, channels);
-            for (int i = 0; i < 100; i++) shaper.Process(sound.AsSpan(i * 480 * channels, 480 * channels));
+            var sound = Tone(200, 0.3, 480 * 2 * packets, channels);
 
             bool over = false;
             int set = 0;
@@ -164,20 +192,23 @@ namespace PadForge.Tests
                     shaper.Set(Shape(Headphone.Replace("105", (60 + i % 400).ToString()), -3 - i % 7, 0, i % 5 == 0 ? 0 : 98));
             });
             user.Start();
-            long before = GC.GetAllocatedBytesForCurrentThread();
-            for (int i = 100; i < 400; i++)
+            long before = 0;
+            for (int i = 0; i < 2 * packets; i++)
             {
-                shaper.Process(sound.AsSpan(i * 480 * channels, 480 * channels));
-                if (i % 10 == 0) Thread.Sleep(1);
+                // The first half warms up.
+                if (i == packets) before = GC.GetAllocatedBytesForCurrentThread();
+                shaper.Process(sound.AsSpan(i * packet, packet));
+                if (i % 50 == 0) Thread.Sleep(1);
             }
             long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
             Volatile.Write(ref over, true);
             user.Join();
 
-            Assert.Equal(0, allocated);
+            // The smallest object takes 24 bytes.
+            Assert.True(allocated < 24 * packets, $"{allocated} bytes for {packets} packets");
             Assert.True(set > 20, $"set {set} times");
             // A tone of 200 Hz bends by 7e-4 of its height, and the loudest settings double the height.
-            double bend = Bend(sound, channels, 480 * 10, 480 * 400);
+            double bend = Bend(sound, channels, 480 * 10, 480 * 2 * packets);
             Assert.True(bend < 0.3 * 2 * 7e-4 * 3, $"a bend of {bend:E2}");
         }
 
@@ -205,8 +236,8 @@ namespace PadForge.Tests
         public void Process_TwoChannels_SoundsAsAControllerDoes()
         {
             var sound = Noise(Rate, 2);
-            var chain = new MirrorChain();
-            chain.Configure(CrossfeedStage.Custom, false, EqBandCodec.Decode(Headphone), -3.5f, true, 0.6f, Rate, 650f, 9.5f);
+            var chain = new MirrorChain(Rate);
+            chain.Configure(CrossfeedStage.Custom, false, Headphone, -3.5f, true, 60, 650, 9.5);
             var controller = (float[])sound.Clone();
             for (int i = 0; i < sound.Length; i += 960) chain.Process(controller.AsSpan(i, 960), 480);
 

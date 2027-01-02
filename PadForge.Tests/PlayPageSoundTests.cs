@@ -208,6 +208,7 @@ namespace PadForge.Tests
         [InlineData("  preamp: 1.5 db\nfilter 10: on peq fc 60 hz\nFilter 2: ON XX Fc 90 Hz Gain 1 dB Q 1\nFilter 3: ON NO Fc 1.2.3 Hz\nFilter 4: ON HPQ Fc 20 Hz Q 0\nFilter 5: ON LP Fc 15000.126 Hz Gain 1.2.3 dB Q 1.23456")]
         [InlineData("Preamp: -1,5 dB\nPreamp: -2 dB\nFilter: ON PK Fc 1,000 Hz Gain -3,5 dB BW Oct 1.5\nFilter 2: ON LS 6dB Fc 90 Hz Gain 4 dB\nFilter 3: ON HS Fc 9000 Hz Gain -4 dB Q 0.6\nFilter 4: ON LSC Fc 100 Hz Gain 3 dB\nFilter 5: ON NO Fc 50 Hz\nFilter 6: ON PK Fc 1e3 Hz Gain +2 dB")]
         [InlineData("Channel: R\nPreamp: -9 dB\nFilter 1: ON PK Fc 300 Hz Gain 1 dB Q 1\nChannel: L\nFilter 2: ON PK Fc 400 Hz Gain 1 dB Q 1\nChannel: all\nPreamp: 1 dB")]
+        [InlineData("Filter 1: ON PK Fc 24000 Hz Gain 6 dB Q 1\nFilter 2: ON LSC Fc 24000 Hz Gain 2 dB Q 0.7\nFilter 3: ON HSC Fc 30000 Hz Gain 2 dB Q 0.7\nFilter 4: ON HP Fc 30000 Hz Q 0.7\nFilter 5: ON LP Fc 30000 Hz\nFilter 6: ON NO Fc 24000 Hz\nFilter 7: ON PK Fc 23999 Hz Gain 40 dB Q 30")]
         [InlineData("GraphicEQ: ; nothing 12")]
         [InlineData("")]
         public void AnAutoEqProfile_IsReadAsPadForgeReadsIt(string text)
@@ -452,6 +453,11 @@ namespace PadForge.Tests
             Node.prototype.setPointerCapture = function () { };
             Node.prototype.remove = function () { var me = this; this.parentNode.children = this.parentNode.children.filter(function (c) { return c !== me; }); };
             var equalizer, shapePage = document.getElementById("shape"), $ = document.getElementById;
+            // What a browser tells of the size of an element, after the script that changed it.
+            var sized = [];
+            function ResizeObserver(act) { this.observe = function (node) { sized.push({ node: node, width: node.clientWidth, act: act }); }; }
+            window.ResizeObserver = ResizeObserver;
+            function paint() { sized.forEach(function (s) { if (s.width !== s.node.clientWidth) { s.width = s.node.clientWidth; s.act([]); } }); }
             shapePage.hidden = true;
             equalizer = PlayEqualizer({ shape: shape, set: function (change) { Object.assign(shape, change); } });
             function dots() { return $("curve").children.filter(function (c) { return c.className.indexOf("dot") === 0; }); }
@@ -459,6 +465,21 @@ namespace PadForge.Tests
             function key(name, shift) { return fire(document.activeElement, "keydown", { key: name, shiftKey: !!shift }).defaultPrevented; }
             fire($("shapeOpen"), "click");
             """);
+
+        /// <summary>The button beside Sound names what is on. With nothing on it
+        /// says Settings, since the name of an effect would read as the one that is
+        /// on. What a screen reader says has the same words in it.</summary>
+        [Theory]
+        [InlineData("{ eq: false }", "Settings", "Sound settings")]
+        [InlineData("{ eq: false, limiter: false }", "Settings", "Sound settings")]
+        [InlineData("{ }", "EQ", "Sound settings, on: EQ")]
+        [InlineData("{ eq: false, crossfeed: 1 }", "Crossfeed", "Sound settings, on: Crossfeed")]
+        [InlineData("{ crossfeed: 1, ceiling: 90 }", "EQ + Crossfeed + Limiter", "Sound settings, on: EQ + Crossfeed + Limiter")]
+        public void TheButtonBesideSound_NamesWhatIsOn(string shape, string says, string spoken)
+        {
+            var page = Surface(shape);
+            Assert.Equal((says, spoken), (page.Text("$('shapeOpen').textContent"), page.Text("$('shapeOpen').getAttribute('aria-label')")));
+        }
 
         /// <summary>A point of the curve goes with a finger or the mouse, and by
         /// keys. A tenth of the curve's width is an octave, and a sixth of its
@@ -494,6 +515,26 @@ namespace PadForge.Tests
             Assert.Equal("PK:1000:8:1:1", page.Text("shape.bands"));
         }
 
+        /// <summary>A computer's browser takes the menu's scroll bar from the
+        /// curve's width. It comes with one more band, or with a part of the page
+        /// that opens without a script. The band at 1000 Hz stays on the line of 1k
+        /// at each width.</summary>
+        [Fact]
+        public void TheGridAndTheCurve_HaveOneWidth()
+        {
+            var page = Surface("{ bands: 'PK:1000:0:1:1' }").Run("""
+                function line(name) { return $("grid").children.filter(function (c) { return c.textContent === name; })[0].getAttribute("x"); }
+                function off() { return Math.abs(parseFloat(line("1k")) - parseFloat(dots()[0].style.left)); }
+                """);
+            Assert.InRange(page.Number("off()"), 0, 1);
+            page.Run("$('curve').at.width -= 15; fire($('bandAdd'), 'click'); paint()");
+            Assert.Equal(22 + 585 * Math.Log10(50) / 3, page.Number("parseFloat(dots()[0].style.left)"), 6);
+            Assert.InRange(page.Number("off()"), 0, 1);
+            page.Run("$('curve').at.width -= 200; paint()");
+            Assert.Equal(22 + 385 * Math.Log10(50) / 3, page.Number("parseFloat(dots()[0].style.left)"), 6);
+            Assert.InRange(page.Number("off()"), 0, 1);
+        }
+
         /// <summary>Reset, Clear and an import replace what took minutes to make,
         /// so each can be taken back. Text without a filter changes nothing and
         /// says so.</summary>
@@ -522,6 +563,19 @@ namespace PadForge.Tests
             page.Run("$('shapeBack').focus()");
             page.Run("$('shapeBack').parentNode = shapePage; key('Escape')");
             Assert.Equal((true, true), (page.Is("shapePage.hidden"), page.Is("document.activeElement === $('shapeOpen')")));
+        }
+
+        /// <summary>A file may ask for more than a filter and the preamp take,
+        /// and so may a number in a band's row. What the page keeps and says is
+        /// what is heard.</summary>
+        [Fact]
+        public void AnImportBeyondTheLimits_IsShownAsItSounds()
+        {
+            var page = Surface("{}").Run("$('importText').value = 'Preamp: -35 dB\\nFilter 1: ON PK Fc 47 Hz Gain -40 dB Q 30\\nFilter 2: ON PK Fc 23000 Hz Gain 3 dB Q 0.01\\nFilter 3: ON PK Fc 30000 Hz Gain 3 dB Q 1'; fire($('importGo'), 'click')");
+            Assert.Equal(("PK:47:-30:20:1|PK:21600:3:0.05:1", -30), (page.Text("shape.bands"), page.Number("shape.preamp")));
+            Assert.Equal("Imported 2 bands with a −30.0 dB preamp.", page.Text("$('importNote').textContent"));
+            page.Run("var fields = $('bands').children[1].children[1].children.map(function (label) { return label.children[0]; }); ['5', '99', '99'].forEach(function (typed, i) { fields[i].value = typed; fire(fields[i], 'change'); })");
+            Assert.Equal("PK:47:-30:20:1|PK:10:30:20:1", page.Text("shape.bands"));
         }
 
         /// <summary>At an address without a certificate no browser has sound

@@ -18,7 +18,7 @@ namespace PadForge.Common.Shells
 
         /// <summary>The parts of a family that take a color, in the order
         /// they are shown: the case, what lies in it, then the marks. The
-        /// letters are not among them (<see cref="LettersOf"/>).</summary>
+        /// letters are not among them (<see cref="Letters"/>).</summary>
         internal static IReadOnlyList<string> Of(string family) => ShellRegions.FamilyKey(family) switch
         {
             "XboxSeries" or "Switch2Pro" => Case(ShellRegions.Grips, ShellRegions.Middle),
@@ -69,10 +69,6 @@ namespace PadForge.Common.Shells
             };
             return Of(family).Where(p => p != ShellRegions.Signs && p != own).ToArray();
         }
-
-        /// <summary>The marks of the four face buttons, by the names a shell
-        /// gives them.</summary>
-        internal static IReadOnlyList<string> LettersOf(string family) => Letters;
 
         /// <summary>What stands on a face button of this family. The names
         /// go by place: letterA is the lowest button, letterB the right

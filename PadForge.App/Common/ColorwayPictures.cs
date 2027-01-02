@@ -27,7 +27,9 @@ namespace PadForge.Common
         // The size the model is drawn at. The controller is cut out of it.
         private const int DrawWidth = 528, DrawHeight = 348;
 
-        private static readonly ConcurrentDictionary<(string Family, string Id), (ShellDefinition Of, ImageSource Picture)> s_made = new();
+        // With the user's file a picture was made of, whose own pictures can
+        // take 24 MB. The list of the files holds it, and this does not.
+        private static readonly ConcurrentDictionary<(string Family, string Id), (WeakReference<ShellDefinition> Of, ImageSource Picture)> s_made = new();
 
         // One list draws at a time.
         private static readonly object s_turn = new();
@@ -57,6 +59,9 @@ namespace PadForge.Common
         internal static void Fill(string family, IReadOnlyList<ColorwayChoice> choices, Func<int> at, Dispatcher tell, CancellationToken stop)
         {
             Interlocked.Increment(ref s_list);
+            // The pictures of files that are on the list no more.
+            foreach (var made in s_made)
+                if (made.Value.Of?.TryGetTarget(out _) == false) s_made.TryRemove(made);
             var wanted = new List<(int Line, ColorwayChoice Choice)>();
             for (int i = 0; i < choices.Count; i++)
             {
@@ -118,7 +123,12 @@ namespace PadForge.Common
         }
 
         private static ImageSource Kept(string family, ColorwayChoice choice)
-            => s_made.TryGetValue((family, choice.Id), out var made) && ReferenceEquals(made.Of, FileOf(family, choice)) ? made.Picture : null;
+        {
+            if (!s_made.TryGetValue((family, choice.Id), out var made)) return null;
+            ShellDefinition of = null;
+            if (made.Of != null && !made.Of.TryGetTarget(out of)) return null;
+            return ReferenceEquals(of, FileOf(family, choice)) ? made.Picture : null;
+        }
 
         /// <summary>The file a user's colorway is read from now. Another
         /// object once the file changed.</summary>
@@ -151,7 +161,7 @@ namespace PadForge.Common
             try
             {
                 var picture = Shrink(StagePictures.Fit(Draw(ColorwayChoices.PicturedOn(family, choice), choice.Id)));
-                if (picture != null) s_made[(family, choice.Id)] = (of, picture);
+                if (picture != null) s_made[(family, choice.Id)] = (of == null ? null : new(of), picture);
                 return picture;
             }
             catch (Exception error)

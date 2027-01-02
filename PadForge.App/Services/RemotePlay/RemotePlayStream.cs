@@ -55,6 +55,11 @@ namespace PadForge.Services.RemotePlay
         /// with no lock held.</summary>
         internal Action<bool> Held;
 
+        /// <summary>The PC's displays may be others now. Called with the lock of the
+        /// sessions when somebody is back at the device's page, and else with no lock
+        /// held.</summary>
+        internal Action DisplaysChanged;
+
         /// <param name="path">Carries the packets.</param>
         /// <param name="hangUp">Ends the connection.</param>
         /// <param name="profile">The first four digits of the H.264 profile the
@@ -109,9 +114,13 @@ namespace PadForge.Services.RemotePlay
             lock (_gate)
             {
                 _resting = on;
+                // The display's thread says nothing to a viewer that rests, so the pick may stand for another display by now. The viewer goes there
+                // before it wakes up, or a picture of the former one could still go out.
+                if (!on && _view != null) Look();
                 if (_viewer != null) _viewer.Resting = on;
                 Listen();
             }
+            if (!on) DisplaysChanged?.Invoke();
         }
 
         public void Fit(LinkStreamWish room)
@@ -140,7 +149,10 @@ namespace PadForge.Services.RemotePlay
         private void Look()
         {
             if (_ended) return;
-            var wish = StreamWish.Of(_view, _room, _hevc);
+            // A PadForge up to 7.1.1 asks for as many pictures as its display shows, and was made for a sender that stops at 120. When it does not keep up
+            // it has one step down, to 60.
+            var room = _linked && _room.SoundFrames == 1 ? _room with { Rate = Math.Min(_room.Rate, QualityLimits.SureFps) } : _room;
+            var wish = StreamWish.Of(_view, room, _hevc);
             string display = _host.DisplayOf(_view.Display);
             if (_viewer != null && display == _display)
             {
@@ -159,7 +171,7 @@ namespace PadForge.Services.RemotePlay
                 Failed?.Invoke(why);
             };
             _viewer.Held = on => Held?.Invoke(on);
-            _viewer.DisplaysChanged = () => { lock (_gate) Look(); };
+            _viewer.DisplaysChanged = () => { lock (_gate) Look(); DisplaysChanged?.Invoke(); };
             _sender.KeyFrameWanted = _viewer.WantWhole;
             if (_connected) _viewer.Connected();
             _host.Show(display, _viewer);

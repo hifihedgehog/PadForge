@@ -12,6 +12,7 @@ using PadForge.Engine;
 using PadForge.Models2D;
 using PadForge.Resources.Strings;
 using PadForge.ViewModels;
+using Wpf.Ui.Appearance;
 
 namespace PadForge.Views
 {
@@ -66,6 +67,10 @@ namespace PadForge.Views
 
         public TouchSensorStrip()
         {
+            // The sensors stand as on the controller, the left ones at the
+            // left, in a right-to-left language too, as the picture over them
+            // and its labels do.
+            _panel.FlowDirection = FlowDirection.LeftToRight;
             Content = _panel;
             Visibility = Visibility.Collapsed;
             AutomationProperties.SetAutomationId(this, "TouchSensorStrip");
@@ -238,7 +243,8 @@ namespace PadForge.Views
             {
                 string label = LabelOf(role);
                 var text = new TextBlock { Text = label, FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
-                text.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
+                // The words keep the language's direction.
+                text.SetBinding(FlowDirectionProperty, new System.Windows.Data.Binding(nameof(FlowDirection)) { Source = this });
                 var capsule = new Border
                 {
                     Child = text,
@@ -280,12 +286,20 @@ namespace PadForge.Views
         }
 
         /// <summary>One capsule's look: the flash while its row records, ember
-        /// while its output is on, a warm edge under the pointer.</summary>
+        /// while its output is on, a warm edge under the pointer. On a fill the
+        /// words have the ink of an ember button. Under a contrast theme the
+        /// fill is the highlight's, and that ink the highlight's text, so a
+        /// capsule whose row records changes between the highlight and its
+        /// look at rest.</summary>
         private void Paint(string role)
         {
             if (!_capsules.TryGetValue(role, out var capsule)) return;
             bool flashing = _flashRole == role && _flashOn;
-            capsule.Background = flashing ? FlashBrush : IsOn(role) ? LitBrush : RestBrush;
+            bool contrast = ApplicationThemeManager.GetAppTheme() == ApplicationTheme.HighContrast;
+            bool lit = flashing || (IsOn(role) && !(contrast && _flashRole == role));
+            if (lit && contrast) capsule.SetResourceReference(Border.BackgroundProperty, "EmberBrush");
+            else capsule.Background = flashing ? FlashBrush : lit ? LitBrush : RestBrush;
+            ((TextBlock)capsule.Child).SetResourceReference(TextBlock.ForegroundProperty, lit ? "EmberInkBrush" : "TextFillColorPrimaryBrush");
             capsule.BorderBrush = _hovered.Contains(role) || _flashRole == role ? HoverBrush : EdgeBrush;
         }
 

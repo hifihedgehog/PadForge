@@ -117,10 +117,11 @@ namespace PadForge.Services
 
         /// <summary>The controller picture page's view of a slot (#555): its
         /// combined output, the drawing its virtual controller wears and the
-        /// finish the pad page shows. Null while the slot is off. Called on
-        /// the page's socket task, so it reads only fields written whole (a
-        /// string, an enum, a struct copy), and the server catches a throw
-        /// from a collection the UI changes underneath.</summary>
+        /// finish the pad page shows, by the id its 2D art has. Null while the
+        /// slot is off. Called on the page's socket task, so it reads only
+        /// fields written whole (a string, an enum, a struct copy), and the
+        /// server catches a throw from a collection the UI changes
+        /// underneath.</summary>
         internal WebControllerServer.DisplayFrame? DisplayFrameFor(int slot)
         {
             var im = _inputManager;
@@ -134,7 +135,7 @@ namespace PadForge.Services
             var type = pad.OutputType;
             var (name2D, _) = HMaestroProfileCatalog.ResolveAssetFolders(profileId, type);
             var (family, set) = PadForge.Models2D.Controller2DColorways.For(name2D);
-            string finish = family != null && set != null ? pad.GetModelAppearance(family) ?? string.Empty : string.Empty;
+            string finish = (family != null && set != null ? Common.Shells.ColorwayChoices.DrawnId(name2D, pad.GetModelAppearance(family)) : null) ?? string.Empty;
             // A shell file of the user's is named by its path, which stays on
             // this PC. The web page has no art for it either way.
             if (Common.Shells.ShellCatalog.IsUserId(finish)) finish = string.Empty;

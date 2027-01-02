@@ -50,7 +50,8 @@ namespace PadForge.Engine.Sound
         /// <summary>Returns the parsed bands and the preamp in dB. Unknown
         /// filter types and malformed lines are skipped rather than throwing:
         /// a pasted profile is user input, and one odd line should not lose
-        /// the other twenty. Several preamps add up. Where a file has other
+        /// the other twenty. A band over everything there is to hear is left
+        /// out like them. Several preamps add up. Where a file has other
         /// filters for each ear, the left one's count, because the bands here
         /// are for all channels.</summary>
         public static (List<EqBand> Bands, float PreampDb) Parse(string text)
@@ -76,6 +77,7 @@ namespace PadForge.Engine.Sound
                     preamp += offset;
                 }
             }
+            bands.RemoveAll(band => band.IsAbove(EqBand.EditorSampleRate));
             return (bands, (float)preamp);
         }
 

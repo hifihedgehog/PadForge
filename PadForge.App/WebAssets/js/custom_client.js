@@ -37,9 +37,15 @@
         return crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2);
     }
 
+    // A browser that keeps nothing for the page throws, and the id is a new
+    // one on each visit then.
     function loadClientId(key) {
-        var v = sessionStorage.getItem(key);
-        if (!v) { v = newClientId(); sessionStorage.setItem(key, v); }
+        var v = null;
+        try { v = sessionStorage.getItem(key); } catch (e) { }
+        if (!v) {
+            v = newClientId();
+            try { sessionStorage.setItem(key, v); } catch (e) { }
+        }
         return v;
     }
 
@@ -51,7 +57,7 @@
 
     function rekeyClientIdFor(realId) {
         clientId = loadClientId("padforge_custom_" + realId);
-        sessionStorage.removeItem("padforge_custom_new");
+        try { sessionStorage.removeItem("padforge_custom_new"); } catch (e) { }
     }
 
     var hands = PadWidgets.hands(send);

@@ -91,11 +91,6 @@ namespace PadForge.Models3D
             ShoulderTriggerRotationPointCenterRightMillimeter = new Vector3D( 49.4f, 4.99f, 41.0f);
             TriggerMaxAngleDeg = 16.0f;
 
-            UpwardVisibilityRotationAxisLeft  = new Vector3D(1, 0, 0);
-            UpwardVisibilityRotationAxisRight = new Vector3D(1, 0, 0);
-            UpwardVisibilityRotationPointLeft  = new Vector3D(-49.6f, -15.0f, 48.0f);
-            UpwardVisibilityRotationPointRight = new Vector3D( 49.6f, -15.0f, 48.0f);
-
             // ── DualSense-specific meshes ───────────────
             Touchpad = LoadModel("Touchpad.obj");
             ClickMap[Touchpad] = "TouchpadClick";

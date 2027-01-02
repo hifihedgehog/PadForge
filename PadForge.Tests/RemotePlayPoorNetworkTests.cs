@@ -86,6 +86,80 @@ namespace PadForge.Tests
                 Assert.Equal([720], run.Pictures.Where(p => p.Time - run.Pictures[0].Time > 5 * MediaClock.Second).Select(p => p.Lines).Distinct());
         }
 
+        /// <summary>A game on a display of 120 Hz now and then leaves its PC time for
+        /// half of the pictures. By those a larger size would do, and soon it would
+        /// have to have twice as many. So the size goes by what the display draws, and
+        /// stays.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AGameAt120_KeepsItsSizeWhenItsPcIsBusy(bool pc)
+        {
+            var runs = Watch(pc, n => (n.Codec, n.Dear, n.Width, n.Height, n.Fps, n.Kbit, n.Trip, n.Jitter, n.Buffer, n.Manages)
+                = (PictureCodec.Hevc, (0.026, 0.215), 2560, 1440, 120, _ => 2500, 30, 3, 128_000, t => t % 20 < 12 ? double.PositiveInfinity : 55), 120, dice: 6);
+            foreach (var run in runs) Assert.InRange(Changes(run, 60).Count, 0, 2);
+        }
+
+        /// <summary>The seconds at which the size changed from then on, and whether
+        /// it got larger.</summary>
+        private static List<(double At, bool Larger)> Changes(PoorNetwork run, double from = 0)
+            => run.Pictures.Zip(run.Pictures.Skip(1)).Where(p => p.First.Lines != p.Second.Lines)
+                .Select(p => ((p.Second.Time - run.Pictures[0].Time) / (double)MediaClock.Second, p.Second.Lines > p.First.Lines)).Where(c => c.Item1 > from).ToList();
+
+        /// <summary>Noise, rain or film grain make the pictures of a game larger than
+        /// <see cref="PadForge.Services.RemotePlay.Picture.PictureLines.Least"/> says, whatever the encoder is asked for.
+        /// Then the line seems to have enough for a size, and its pictures take more.
+        /// It comes back after some seconds, and each time it was too much that takes
+        /// longer. A size that lasted for more than ten seconds leaves the wait as it
+        /// was.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ASizeWhosePicturesTakeTooMuch_ComesAgainLaterEachTime(bool pc)
+        {
+            var runs = Watch(pc, n => (n.Codec, n.Dear, n.Kbit, n.Trip, n.Jitter, n.Buffer) = (PictureCodec.Hevc, (0.036, 0.3), _ => 1350, 30, 3, 128_000), 180, dice: 6);
+            foreach (var run in runs)
+            {
+                var changes = Changes(run);
+                var waits = changes.Zip(changes.Skip(1)).Where(c => !c.First.Larger && c.Second.Larger).Select(c => c.Second.At - c.First.At).ToList();
+                Assert.InRange(waits.Count, 2, 7);
+                Assert.InRange(waits[0], 2, 6);
+                Assert.All(waits.Zip(waits.Skip(1)), w => Assert.True(w.Second > w.First - 1, string.Join(" ", waits)));
+                Assert.InRange(waits[^1], 20, 67);
+            }
+        }
+
+        /// <summary>Such a wait may last a minute. When the line gets half as fast
+        /// again meanwhile it has enough for those pictures too, and the larger size
+        /// is there within ten seconds and stays.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ALineThatGetsFaster_BringsASizeThatWasTooMuch(bool pc)
+        {
+            var faster = new double[7];
+            var runs = Enumerable.Range(1, 6).Select(dice => new PoorNetwork(dice) { IsPc = pc, Codec = PictureCodec.Hevc, Dear = (0.036, 0.3), Trip = 30, Jitter = 3, Buffer = 128_000 }).ToArray();
+            Parallel.For(0, runs.Length, i =>
+            {
+                int had = 0;
+                faster[i] = double.PositiveInfinity;
+                runs[i].Kbit = at => at < faster[i] ? 1350 : 2000;
+                runs[i].Look = n =>
+                {
+                    int lines = n.Pictures.Count == 0 ? 0 : n.Pictures[^1].Lines;
+                    if (lines < had && n.Seconds > 50) faster[i] = Math.Min(faster[i], n.Seconds + 2);
+                    had = lines;
+                };
+                runs[i].Run(150);
+            });
+            for (int i = 0; i < runs.Length; i++)
+            {
+                var (at, larger) = Assert.Single(Changes(runs[i], faster[i]));
+                Assert.True(larger);
+                Assert.InRange(at - faster[i], 0, 10);
+            }
+        }
+
         /// <summary>A desktop in which a line of text grows has its full size within
         /// a few seconds on a thin line too, or the largest one whose key picture the
         /// line carries in about a second. Then it stays. Once nothing changes any
@@ -274,8 +348,8 @@ namespace PadForge.Tests
             Assert.InRange(Mid(seen.Select(s => s.Delay.Half)), 0, late);
         }
 
-        private static PoorNetwork.Seen[] WatchIn8K(bool hevc, int mbit, double trip, double loss, double late = 0)
-            => Watch(false, n => (n.Codec, n.Width, n.Height, n.Picked, n.Kbit, n.Buffer, n.Trip, n.Loss, n.Late, n.LateMs) =
+        private static PoorNetwork.Seen[] WatchIn8K(bool pc, bool hevc, int mbit, double trip, double loss, double late = 0)
+            => Watch(pc, n => (n.Codec, n.Width, n.Height, n.Picked, n.Kbit, n.Buffer, n.Trip, n.Loss, n.Late, n.LateMs) =
                 (hevc ? PictureCodec.Hevc : PictureCodec.H264, 7680, 4320, (0, 120, mbit * 1_000_000), _ => 940_000, 4_000_000, trip, loss, late, 3), 11).Select(r => r.From()).ToArray();
 
         /// <summary>A browser has places for 2,048 packets behind one that is
@@ -292,22 +366,25 @@ namespace PadForge.Tests
         [InlineData(false, 800, 30, 0.0002)]
         public void AFastLineThatLosesAFewPackets_KeepsMovingInABrowser(bool hevc, int mbit, double trip, double loss)
         {
-            var seen = WatchIn8K(hevc, mbit, trip, loss);
+            var seen = WatchIn8K(false, hevc, mbit, trip, loss);
             Assert.InRange(Mid(seen.Select(s => s.Often)), 60, 125);
             Assert.InRange(Mid(seen.Select(s => s.Longest)), 0, 200);
         }
 
-        /// <summary>Without loss a browser has all of it, also where packets come
-        /// behind some that left after them. Those are no lost ones, so none goes
-        /// twice for them on a far way.</summary>
+        /// <summary>Without loss a viewer has all of it, also where packets come
+        /// behind some that left after them. Those are no lost ones, so not every
+        /// packet goes twice for them on a far way. A linked PC asks for each of them
+        /// at once, and the answers take their part.</summary>
         [Theory]
-        [InlineData(400, 50, 0)]
-        [InlineData(400, 50, 0.05)]
-        [InlineData(200, 100, 0.05)]
-        public void AFastLineWithoutLoss_IsUsedInABrowser(int mbit, double trip, double late)
+        [InlineData(false, 400, 50, 0)]
+        [InlineData(false, 400, 50, 0.05)]
+        [InlineData(false, 200, 100, 0.05)]
+        [InlineData(true, 400, 50, 0.05)]
+        [InlineData(true, 200, 100, 0.05)]
+        public void AFastLineWithoutLoss_IsUsed(bool pc, int mbit, double trip, double late)
         {
-            var seen = WatchIn8K(true, mbit, trip, 0, late);
-            Assert.InRange(Mid(seen.Select(s => s.Kbit)), 950 * mbit, 1100 * mbit);
+            var seen = WatchIn8K(pc, true, mbit, trip, 0, late);
+            Assert.InRange(Mid(seen.Select(s => s.Kbit)), (pc ? 900 : 950) * mbit, 1100 * mbit);
             Assert.InRange(Mid(seen.Select(s => s.Often)), 115, 125);
         }
 
@@ -510,6 +587,28 @@ namespace PadForge.Tests
             Assert.InRange(Again(12, 29), 0.9, 1.2);
             Assert.InRange(Again(32, 39), 0, 0.15);
             Assert.InRange((at[39].Bits - at[32].Bits) / 7, 1.5 * (at[29].Bits - at[12].Bits) / 17, 500_000);
+        }
+
+        /// <summary>The second picture waits until the first one has told how fast a
+        /// far way is. That took two seconds where packets of the first one came
+        /// behind later ones, and where the list that names them got lost. With
+        /// these dice one of the two happens.</summary>
+        /// <param name="numberedSound">False as in Firefox, where no other list
+        /// shows that one got lost.</param>
+        /// <param name="late">The share of the packets that come 3 ms late.</param>
+        /// <param name="key">Bits that each pixel of the first picture takes at
+        /// least. Some make it a large one.</param>
+        [Theory]
+        [InlineData(false, true, 0.05, 0, 0, 9)]
+        [InlineData(true, true, 0.05, 0, 0, 42)]
+        [InlineData(false, true, 0, 0.02, 0.4, 32)]
+        [InlineData(true, true, 0, 0.02, 0, 39)]
+        [InlineData(false, false, 0, 0.02, 0.4, 18)]
+        public void OverAFarWay_TheSecondPictureComesSoon(bool pc, bool numberedSound, double late, double loss, double key, int dice)
+        {
+            var run = new PoorNetwork(dice, numberedSound) { IsPc = pc, Kbit = _ => 20_000, Trip = 100, Late = late, LateMs = 3, Loss = loss, Dear = (0, key) }.Run(3);
+            var shown = run.Pictures.Where(p => p.Shown >= 0).Take(2).Select(p => p.Shown).ToArray();
+            Assert.InRange((shown[1] - shown[0]) / MediaClock.Millisecond, 0, 700);
         }
 
         /// <summary>In HEVC the same line has a picture of more lines, or the same

@@ -568,11 +568,21 @@ namespace PadForge.Common
         // window text, as its usual fill is, so the knob takes the window's.
         private const string ContrastSwitchKnobKey = "SwitchOffKnobBrush";
 
+        // What wpf-ui's menus and lists take from colors its contrast
+        // dictionaries leave at pure red (HCWhite.xaml:555-640): the words of
+        // an item that is off, which its templates read as a color and not as
+        // a brush (MenuItem.xaml), a menu's line, the wash on the item under
+        // the pointer or pressed, and the words of a pressed one.
+        private const string ContrastDisabledTextColorKey = "TextFillColorDisabled";
+        private static readonly string[] ContrastMenuTextKeys = { "MenuBarItemBorderBrush", "MenuBarItemTextForegroundPressed" };
+        private static readonly string[] ContrastMenuWashKeys = { "MenuBarItemBackgroundSelected", "MenuBarItemBackgroundPressed" };
+
         // The keys only the contrast look sets: PadForge's own looks take
         // them from App.xaml or from wpf-ui's Light and Dark dictionaries, so
         // they come off when high contrast does.
-        private static readonly string[] ContrastOnlyKeys = new[] { "EmberBrush", "Ember66Brush", "EmberTintBrush", "ColdTintBrush", ContrastControlHoverKey, ContrastSwitchKnobKey, PickLineKey }
-            .Concat(ContrastControlButtonTextKeys).Concat(ContrastControlWindowTextKeys).Concat(ContrastControlGrayTextKeys).ToArray();
+        private static readonly string[] ContrastOnlyKeys = new[] { "EmberBrush", "Ember66Brush", "EmberTintBrush", "ColdTintBrush", ContrastControlHoverKey, ContrastSwitchKnobKey, PickLineKey, ContrastDisabledTextColorKey }
+            .Concat(ContrastControlButtonTextKeys).Concat(ContrastControlWindowTextKeys).Concat(ContrastControlGrayTextKeys)
+            .Concat(ContrastMenuTextKeys).Concat(ContrastMenuWashKeys).ToArray();
 
         /// <summary>
         /// The look under Windows' high contrast, over whatever look the user
@@ -599,6 +609,9 @@ namespace PadForge.Common
             foreach (var key in ContrastControlButtonTextKeys) SetBrush(key, c.ButtonText);
             foreach (var key in ContrastControlWindowTextKeys) SetBrush(key, c.WindowText);
             foreach (var key in ContrastControlGrayTextKeys) SetBrush(key, c.GrayText);
+            res[ContrastDisabledTextColorKey] = c.GrayText;
+            foreach (var key in ContrastMenuTextKeys) SetBrush(key, c.WindowText);
+            foreach (var key in ContrastMenuWashKeys) SetBrush(key, Color.FromArgb(0x2E, c.GrayText.R, c.GrayText.G, c.GrayText.B));
             SetBrush(ContrastControlHoverKey, c.Window);
             SetBrush(ContrastSwitchKnobKey, c.Window);
             SetBrush("ControlStrokeColorDefaultBrush", c.ButtonText);

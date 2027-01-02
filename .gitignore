@@ -99,6 +99,11 @@ publish_output/
 __pycache__/
 *.pyc
 
+# What the shell kit writes beside each design (tools/shell_kit)
+tools/shells/*/*/out/
+tools/shells/*/*/preview-*.png
+tools/shells/*/*/compare.png
+
 
 # Scratch files dropped in the repo root (not PadForge sources)
 /tmpworkflow-v1.0.json

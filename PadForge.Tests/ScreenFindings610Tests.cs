@@ -795,6 +795,45 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>A drag of PadForge's own needs WPF's drop on the window,
+        /// so no target takes the shell's drop while it lasts. What shows once
+        /// it is over takes the drop, a target that came into view meanwhile
+        /// too, and one that went out of view does not.</summary>
+        [Fact]
+        public void ATargetThatShowsDuringADragOfPadForges_TakesTheShellsDropAfterIt()
+        {
+            AsCopyWithRights((dispatcher, file) =>
+            {
+                var (stays, goes, comes) = (new Border { Width = 150, Height = 200 }, new Border { Width = 150, Height = 200 },
+                    new Border { Width = 150, Height = 200, Visibility = Visibility.Collapsed });
+                var window = new Window
+                {
+                    Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { stays, goes, comes } },
+                    Width = 600, Height = 400, Left = -10000, Top = -10000, ShowActivated = false, ShowInTaskbar = false,
+                };
+                var got = new List<string>();
+                var drops = new[] { new ShellDrop(stays, _ => { }), new ShellDrop(goes, _ => { }), new ShellDrop(comes, got.AddRange) };
+                bool[] Taking() => drops.Select(d => d.IsTaking).ToArray();
+                try
+                {
+                    window.Show();
+                    Settle(window);
+                    Assert.Equal(new[] { true, true, false }, Taking());
+                    ShellDrop.PauseFor(() =>
+                    {
+                        goes.Visibility = Visibility.Collapsed;
+                        comes.Visibility = Visibility.Visible;
+                        Settle(window);
+                        Assert.Equal(new[] { false, false, false }, Taking());
+                    });
+                    Assert.Equal(new[] { true, false, true }, Taking());
+                    DropOn(window, comes, Middle(comes), file);
+                    Assert.Equal(new[] { file }, got);
+                }
+                finally { window.Close(); }
+            });
+        }
+
         /// <summary>The Profiles page's tile and cards take the shell's drop
         /// and import the file as their OLE drop does.</summary>
         [Fact]

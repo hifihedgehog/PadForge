@@ -438,6 +438,49 @@ namespace PadForge.Tests
             Is(400, 1_850_000);
         }
 
+        /// <summary>A full buffer throws packets away while a queue stands, and a lower
+        /// rate ends that. So it holds no browser back for half a minute, also where
+        /// the queue is gone by the time the last of them are missed.</summary>
+        [Fact]
+        public void WhatAFullBufferThrewAway_HoldsNoBrowserBack()
+        {
+            var rate = new RateControl(400_000_000, 8_000_000) { Keeps = 2048 };
+            var way = new Heard(rate, 50);
+            double queue = 0;
+            way.Send(12, 900, () => 0);
+            way.Send(0.25, 300, () => queue += 17, lost: 20);
+            Assert.InRange(rate.Target, 100_000_000, 300_000_000);
+            way.Send(12, 900, () => 0);
+            Assert.InRange(rate.Target, 388_000_000, 400_000_000);
+        }
+
+        /// <summary>After a lost packet a picture for a browser over a near way may
+        /// have 1.3 MB in place of 1.84. Once the way is clean it may have all of them
+        /// again. An encoder opens anew for each other number, so there is one change
+        /// down and one up.</summary>
+        [Fact]
+        public void OnceTheWayIsClean_APictureMayBeAsLargeAsBefore()
+        {
+            var rate = new RateControl(800_000_000, 8_000_000) { Keeps = 2048 };
+            var way = new Heard(rate, 8);
+            var sizes = new List<int>();
+            void Send(double seconds, int lost = 0)
+            {
+                for (double until = way.Now / (double)MediaClock.Second + seconds; way.Now / (double)MediaClock.Second < until - 0.01;)
+                {
+                    way.Send(0.05, 900, () => 0, lost: lost);
+                    int size = rate.MostPicture(way.Now);
+                    if (sizes.Count == 0 || sizes[^1] != size) sizes.Add(size);
+                }
+            }
+            Send(12);
+            Send(0.05, 1);
+            Send(35);
+            Assert.Equal(3, sizes.Count);
+            Assert.Equal((1_843_200, 1_843_200), (sizes[0], sizes[2]));
+            Assert.InRange(sizes[1], 1_250_000, 1_310_000);
+        }
+
         /// <summary>A packet that comes behind some that left after it may be missing
         /// in one list and stand in the next one. It is not lost, so on a far way
         /// none goes twice for it. One that never comes is.</summary>

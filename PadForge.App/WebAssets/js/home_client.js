@@ -16,18 +16,23 @@
     // and the names are Models2D/Controller2DColorways.cs's. WLG is Yuriy's
     // finish from ForgePlay (#555).
     var FINISHES = {
-        xbox360: [["", "White", "#f3f5f8"], ["WLG", "WLG", WLG]],
+        xbox360: [["", "White", "#f3f5f8"], ["Black", "Black", "#1b1b1b"], ["WLG", "WLG", WLG]],
         xboxseries: [["", "Robot White", "#f3f5f8"], ["Carbon", "Carbon Black", "#1b1f26"],
             ["DeepPink", "Deep Pink", "#f06aa0"], ["ElectricVolt", "Electric Volt", "#d9e63a"],
             ["PulseRed", "Pulse Red", "#c93030"], ["ShockBlue", "Shock Blue", "#2f6fd6"],
             ["WLG", "WLG", WLG]],
+        xboxone: [["", "White", "#f3f5f8"], ["Carbon", "Black", "#1b1f26"],
+            ["PulseRed", "Red", "#ab3f45"], ["ShockBlue", "Blue", "#099ff8"]],
         ds4: [["", "Jet Black", "#1b1f26"], ["GlacierWhite", "Glacier White", "#e8e8e8"],
             ["Gold", "Gold", "#c9a227"], ["MagmaRed", "Magma Red", "#c0392b"],
             ["MidnightBlue", "Midnight Blue", "#1f3a93"]],
         dualsense: [["", "White", "#f3f5f8"], ["CosmicRed", "Cosmic Red", "#b0233a"],
             ["GalacticPurple", "Galactic Purple", "#7b6bb7"], ["Midnight", "Midnight Black", "#23272f"],
             ["NovaPink", "Nova Pink", "#f7a8c4"], ["StarlightBlue", "Starlight Blue", "#7fb2d9"],
-            ["WLG", "WLG", WLG]]
+            ["WLG", "WLG", WLG]],
+        dualsenseedge: [["", "White", "#f3f5f8"], ["CosmicRed", "Cosmic Red", "#aa1450"],
+            ["GalacticPurple", "Galactic Purple", "#493199"], ["Midnight", "Midnight Black", "#222428"],
+            ["NovaPink", "Nova Pink", "#d94e9a"], ["StarlightBlue", "Starlight Blue", "#6dbaf0"]]
     };
 
     // A custom pad's picture: the builder's card icon (#296 phase 4).

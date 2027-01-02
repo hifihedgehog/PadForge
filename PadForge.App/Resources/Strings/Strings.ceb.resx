@@ -6609,7 +6609,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="ColorwayStory_XboxSeries_SportBlue" xml:space="preserve"><value>Ikatulong disenyo sa seryeng Sport, nga gipahibalo panahon sa gamescom niadtong Agosto 2019 ug gibaligya sugod niadtong Septiyembre 17. Ang hitsura sa serye gikuha sa mga sinina nga pang-sports.</value></data>
   <data name="ColorwayStory_XboxSeries_SportRed" xml:space="preserve"><value>Ikaduhang disenyo sa seryeng Sport, nga gipadala sa mga tindahan sa tibuok kalibotan sugod niadtong Marso 5, 2019. Usa ka charging stand sa samang pula ang misunod sa Amihanang Amerika niadtong Mayo.</value></data>
   <data name="ColorwayStory_XboxSeries_SportWhite" xml:space="preserve"><value>Gisugdan niini ang seryeng Sport sa Estados Unidos ug Kanada niadtong Hulyo 31, 2018, ug sa tibuok kalibotan niadtong Agosto 7. Ang puti mao ra ang gigamit sa Xbox Design Lab alang sa mga custom nga controller.</value></data>
-  <data name="ColorwayStory_XboxSeries_StormBreaker" xml:space="preserve"><value>Mogawas ang pilak nga mga dahon sa pattern kon ituyok kining controller sa kahayag. Gipagawas kini niadtong Septiyembre 9, 2025, ug mao ang bugtong disenyo nga Breaker nga walay transparent nga atubangan.</value></data>
+  <data name="ColorwayStory_XboxSeries_StormBreaker" xml:space="preserve"><value>Mogawas ang pilak nga mga dahon sa pattern kon ituyok kining controller sa kahayag. Usa sa tulo ka disenyo nga Breaker nga gipagawas niadtong Septiyembre 9, 2025.</value></data>
   <data name="ColorwayStory_XboxSeries_StormGray" xml:space="preserve"><value>Miabot lamang uban sa usa ka Xbox One S sa samang abohon, sa usa ka set nga adunay FIFA 17 o Battlefield 1. Sa Estados Unidos, ang set nga adunay Battlefield 1 gibaligya sugod niadtong Nobyembre 1, 2016.</value></data>
   <data name="ColorwayStory_XboxSeries_StormcloudVapor" xml:space="preserve"><value>Ang mga panganod ug ang unoson nga kalangitan naghatag sa ideya alang niining controller sa Agosto 2023. Ang swirl niini lahi sa matag controller, ug lima pa ka pattern sa ingon niini nga matang ang misunod niadtong Enero 2024.</value></data>
   <data name="ColorwayStory_XboxSeries_StormcloudVaporDesignLab" xml:space="preserve"><value>Usa ka special edition ang nagpaila niining swirl niadtong Agosto 2023. Niadtong Enero 2024, nahimo kining usa sa unom ka case nga Vapor alang sa mga custom nga controller gikan sa Xbox Design Lab.</value></data>
@@ -7187,7 +7187,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Labing gamay nga paglangan</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Balanse</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Labing maayo nga hulagway</value></data>
-  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Pasadya</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Custom</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Wala makaapas kini nga PC, busa mas gamay ang gipadala sa {0} niini. Pagpili og kalidad aron sulayan pag-usab ang bug-os nga hulagway.</value></data>
   <data name="Watch_Resolution" xml:space="preserve"><value>Resolusyon</value></data>
   <data name="Watch_Frames" xml:space="preserve"><value>Frame kada segundo</value></data>

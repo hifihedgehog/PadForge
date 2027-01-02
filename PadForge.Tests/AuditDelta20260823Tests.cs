@@ -65,26 +65,29 @@ namespace PadForge.Tests
 
         // ── the EQ reset actually drops history ─────────────────────────────
 
-        private static List<EqBand> OneLoudBand() => new()
+        /// <summary>A controller's chain with one loud band, behind the 20 ms
+        /// in which it comes in.</summary>
+        private static MirrorChain OneLoudBand(float hz = 200f)
         {
-            new EqBand { Type = EqBandType.Peaking, FrequencyHz = 200f, GainDb = 12f, Q = 0.7f },
-        };
-
-        private static ParametricEqStage StageFedABurst(bool reset)
-        {
-            var s = new ParametricEqStage();
-            s.SetBands(OneLoudBand(), 48000);
-            var burst = new float[512];
-            for (int i = 0; i < burst.Length; i++) burst[i] = i % 2 == 0 ? 0.9f : -0.9f;
-            s.Process(burst, burst.Length / 2);
-            if (reset) s.Reset();
-            return s;
+            var chain = new MirrorChain(48000);
+            chain.Configure(CrossfeedStage.Off, false, EqBandCodec.Encode([new EqBand { FrequencyHz = hz, GainDb = 12f, Q = 0.7f }]), 0, false, 100);
+            chain.Process(new float[2 * 960], 960);
+            return chain;
         }
 
-        private static (float[] Used, float[] Fresh) SilenceThrough(ParametricEqStage used)
+        private static MirrorChain ChainFedABurst(bool reset)
         {
-            var fresh = new ParametricEqStage();
-            fresh.SetBands(OneLoudBand(), 48000);
+            var chain = OneLoudBand();
+            var burst = new float[512];
+            for (int i = 0; i < burst.Length; i++) burst[i] = i % 2 == 0 ? 0.9f : -0.9f;
+            chain.Process(burst, burst.Length / 2);
+            if (reset) chain.Reset();
+            return chain;
+        }
+
+        private static (float[] Used, float[] Fresh) SilenceThrough(MirrorChain used)
+        {
+            var fresh = OneLoudBand();
             var a = new float[256];
             var b = new float[256];
             used.Process(a, a.Length / 2);
@@ -94,23 +97,23 @@ namespace PadForge.Tests
 
         /// <summary>Reset used to build a new holder around the SAME
         /// BiQuadFilter instances, so it carried their history and reset
-        /// nothing while reading as though it had. The proof is a stage fed a
-        /// loud burst then reset: it must agree with a stage that never heard
+        /// nothing while reading as though it had. The proof is a chain fed a
+        /// loud burst then reset: it must agree with a chain that never heard
         /// the burst at all.</summary>
         [Fact]
         public void EqReset_DropsFilterHistory()
         {
-            var (a, b) = SilenceThrough(StageFedABurst(reset: true));
+            var (a, b) = SilenceThrough(ChainFedABurst(reset: true));
             for (int i = 0; i < a.Length; i++) Assert.Equal(b[i], a[i], 6);
         }
 
         /// <summary>The positive control the assertion above needs: without
-        /// the reset the two stages genuinely differ, so "they agree" is not
-        /// vacuously true of a stage that does nothing.</summary>
+        /// the reset the two chains genuinely differ, so "they agree" is not
+        /// vacuously true of a chain that does nothing.</summary>
         [Fact]
         public void EqReset_WithoutIt_TheHistoryIsAudible()
         {
-            var (a, b) = SilenceThrough(StageFedABurst(reset: false));
+            var (a, b) = SilenceThrough(ChainFedABurst(reset: false));
             bool differs = false;
             for (int i = 0; i < a.Length && !differs; i++)
                 if (Math.Abs(a[i] - b[i]) > 1e-6f) differs = true;
@@ -132,13 +135,8 @@ namespace PadForge.Tests
 
             // And the DSP honors the same number: a band pinned at the
             // ceiling still compiles into a live filter, which it can only do
-            // if the stage does not reject it.
-            var stage = new ParametricEqStage();
-            stage.SetBands(new List<EqBand>
-            {
-                new EqBand { Type = EqBandType.Peaking, FrequencyHz = vm.FrequencyHz, GainDb = 6f, Q = 1f },
-            }, 48000);
-            Assert.True(stage.Active);
+            // if the chain does not reject it.
+            Assert.True(OneLoudBand(vm.FrequencyHz).Active);
         }
 
         // ── the band-type picker is localized ───────────────────────────────

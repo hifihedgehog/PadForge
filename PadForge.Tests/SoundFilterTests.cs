@@ -1,4 +1,5 @@
 using NAudio.Dsp;
+using PadForge.Common.Input;
 using PadForge.Engine.Sound;
 
 namespace PadForge.Tests;
@@ -61,11 +62,13 @@ public class SoundFilterTests
                 foreach (float q in new[] { 0.1f, 0.707f, 1.8f, 10f })
                 {
                     var band = new EqBand { Type = type, FrequencyHz = hz, GainDb = gain, Q = q };
-                    var stage = new ParametricEqStage();
-                    stage.SetBands([band], Rate);
+                    var chain = new MirrorChain(Rate);
+                    chain.Configure(CrossfeedStage.Off, false, EqBandCodec.Encode([band]), 0, false, 100);
+                    // A band comes in over 20 ms. Silence takes it there, and its filter has heard nothing yet.
+                    chain.Process(new float[2 * Rate / 50], Rate / 50);
                     var heard = new float[sound.Length * 2];
                     for (int i = 0; i < sound.Length; i++) (heard[i * 2], heard[i * 2 + 1]) = (sound[i], -sound[i]);
-                    stage.Process(heard, sound.Length);
+                    chain.Process(heard, sound.Length);
 
                     BiQuadFilter left = NAudioFilter(band), right = NAudioFilter(band);
                     for (int i = 0; i < sound.Length; i++)

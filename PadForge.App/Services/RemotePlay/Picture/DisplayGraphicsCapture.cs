@@ -178,11 +178,18 @@ namespace PadForge.Services.RemotePlay.Picture
                 if (texture == 0) return ScreenGrabResult.Lost;
                 try { pictures.Keep(texture, WindowsCaptureGrabber.IdentityRotation, _watch.SdrWhite); }
                 finally { Release(ref texture); }
-                pictures.Drew(drawn, times);
+                Tell(pictures, drawn, times);
                 if (!moved) pictures.Time = frame.SystemRelativeTime.Ticks;
                 return ScreenGrabResult.Frame;
             }
         }
+
+        /// <summary>Says how many pictures there were since the last look, and what
+        /// each of them drew.</summary>
+        /// <param name="drawn">The pixels of all of them added up, or less than 0
+        /// where Windows does not say. One after the other can draw the same place, so
+        /// it may be more than the display has.</param>
+        internal static void Tell(DisplayPictures pictures, long drawn, int times) => pictures.Drew(drawn < 0 ? drawn : drawn / times, times);
 
         /// <summary>True when the picture looks different for the
         /// pointer.</summary>

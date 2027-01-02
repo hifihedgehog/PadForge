@@ -216,6 +216,7 @@ namespace PadForge.Services.RemotePlay.Watch
                     break;
                 case "input": _input = IsOn(message, "on"); break;
                 case "held": _held = IsOn(message, "on"); break;
+                case "displays": Offer(message); break;
                 default: return;
             }
             Refresh();
@@ -512,13 +513,14 @@ namespace PadForge.Services.RemotePlay.Watch
             PickPicture(name, value != picked, view => change(view, value));
         }
 
-        /// <summary>The refresh rate of the display that this window is
-        /// on.</summary>
+        /// <summary>The refresh rate of the display that this window is on. Windows
+        /// cuts it, and it is whole again here, as the other PC's are.</summary>
         internal int Hertz
         {
             get => _hertz;
             set
             {
+                value = RemotePlayDisplay.Whole(value);
                 if (value == _hertz) return;
                 _hertz = value;
                 TakeChoices();

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
@@ -30,8 +31,8 @@ namespace PadForge.Common
     /// <para>A name that begins with a number goes into such a Run too.
     /// Unicode gives a number the direction of the Latin letters before it
     /// (rule W7), and where none stand before it the number goes its own way:
-    /// "64 Audio U12t.txt" in an Arabic or Hebrew line was drawn
-    /// "Audio U12t.txt 64". A name that begins with a letter, such as
+    /// WPF draws "360 Controller" in an Arabic or Hebrew line as
+    /// "Controller 360". A name that begins with a letter, such as
     /// "WH-1000XM5.txt", holds together by itself.</para>
     ///
     /// <para>Bind these in place of Text and ToolTip. New Inlines cost a
@@ -182,12 +183,15 @@ namespace PadForge.Common
 
         /// <summary>Narrows text[first..last], which holds no bracket and no
         /// right-to-left letter, to the name in it that the line would draw
-        /// with its number on the other side. The name is a file's, spaces and
-        /// all, where the words from the first number to the next comma or full
-        /// stop end in an extension, as in "64 Audio U12t.txt". Otherwise it is
-        /// the one word with the first letter, as in "64-bit". Numbers with
-        /// their units, such as "1920 x 1080", keep the line's order. False
-        /// when there is no such name.</summary>
+        /// with its number on the other side. The name ends before the next
+        /// comma or full stop, with the numbers in it: WPF draws one after a Run
+        /// in the line's direction. It begins with the first number where it is
+        /// a file's, as in "64 Audio U12t.txt", and where that number and a
+        /// space stand before a name (<see cref="IsNumberBeforeName"/>), as in
+        /// "360 Controller". Otherwise it begins with the word that has the
+        /// first letter, as in "64-bit Windows 11". Numbers with their units,
+        /// such as "1920 x 1080", keep the line's order. False when there is no
+        /// such name.</summary>
         private static bool FindNumberedName(string text, ref int first, ref int last)
         {
             while (first <= last && !IsLeftToRight(text[first]))
@@ -203,31 +207,67 @@ namespace PadForge.Common
                 end++;
             while (!IsLeftToRight(text[end]))
                 end--;
-            if (!EndsInAnExtension(text, first, end))
+            if (!EndsInAnExtension(text, first, end) && !IsNumberBeforeName(text, first, letter, end))
             {
-                int start = end = letter;
+                int start = letter;
                 while (start > first && !char.IsWhiteSpace(text[start - 1]))
                     start--;
-                while (end < last && !char.IsWhiteSpace(text[end + 1]))
-                    end++;
                 while (!IsLeftToRight(text[start]))
                     start++;
-                while (!IsLeftToRight(text[end]))
-                    end--;
                 first = start;
             }
             last = end;
 
             // A digit right before the letter stays with it, and so does one
-            // sign between two digits, as in "7.1" and "2027-01-01".
+            // sign between two digits.
             for (int k = first; k < letter; k++)
             {
-                if (!char.IsDigit(text[k])
-                    && !("+-.,:/".Contains(text[k]) && char.IsDigit(text[k - 1]) && char.IsDigit(text[k + 1])))
+                if (!IsOfNumber(text, k))
                     return true;
             }
             return false;
         }
+
+        /// <summary>Whether text[at], with a digit or a letter on either side,
+        /// is a digit or the one sign between two, as in "7.1" and
+        /// "2027-01-01".</summary>
+        private static bool IsOfNumber(string text, int at) => char.IsDigit(text[at])
+            || "+-.,:/".Contains(text[at]) && char.IsDigit(text[at - 1]) && char.IsDigit(text[at + 1]);
+
+        /// <summary>Whether text[first..last], whose first letter is at
+        /// <paramref name="letter"/>, is a number, a space and a name, as in
+        /// "360 Controller". The name's first word has a capital, then small
+        /// letters, and three letters at the least, which most units and "HID"
+        /// have not. A year before a name is none of it: "2021 Jan
+        /// Schmidt".</summary>
+        private static bool IsNumberBeforeName(string text, int first, int letter, int last)
+        {
+            int space = letter;
+            while (space > first && char.IsWhiteSpace(text[space - 1]))
+                space--;
+            for (int k = first; k < space; k++)
+            {
+                if (!IsOfNumber(text, k))
+                    return false;
+            }
+            int end = letter;
+            while (end <= last && char.IsLetter(text[end]))
+                end++;
+            if (space == letter || end - letter < 3 || !char.IsUpper(text[letter]) || !char.IsLower(text[letter + 1]))
+                return false;
+            ReadOnlySpan<char> number = text.AsSpan(first, space - first), word = text.AsSpan(letter, end - letter);
+            if (number.Length == 4 && (number.StartsWith("19") || number.StartsWith("20")) && char.IsDigit(number[2]) && char.IsDigit(number[3]))
+                return false;
+            foreach (string unit in CapitalUnits)
+            {
+                if (word.SequenceEqual(unit))
+                    return false;
+            }
+            return true;
+        }
+
+        // The units that look like a name's first word.
+        private static readonly string[] CapitalUnits = { "Kbit", "Mbit", "Gbit", "Kbps", "Mbps", "Gbps", "KiB", "MiB", "GiB", "TiB" };
 
         // The marks that end a part of a sentence, the Arabic comma, semicolon
         // and question mark and the Urdu full stop among them.

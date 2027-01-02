@@ -36,6 +36,7 @@ namespace PadForge
             WatchStore.Shared.Changed += () => _settingsService?.MarkDirty();
             WatchOutputs.Shared.Changed += id => { if (id != null) _settingsService?.MarkDirty(); };
             _watchWindows = new WatchWindows(() => _inputService?.Link, WatchStore.Shared);
+            if (_settingsService != null) _settingsService.CloseWatchWindows = _watchWindows.CloseAll;
             _viewModel.Settings.KnowsRemotePlay = fingerprint => _inputService?.Link?.KnowsRemotePlay(fingerprint) == true;
             _viewModel.Settings.PeerWatchRequested += _watchWindows.Show;
             _viewModel.Settings.PeerRenameRequested += _watchWindows.Rename;

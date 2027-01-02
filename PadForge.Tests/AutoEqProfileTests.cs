@@ -98,6 +98,22 @@ namespace PadForge.Tests
             Assert.All(bands, b => Assert.Equal((EqBandType.Peaking, 1.41f), (b.Type, b.Q)));
         }
 
+        /// <summary>At half the rate that bands are edited at, a filter has
+        /// nothing to hear. Only a low shelf and a high pass change what lies
+        /// below them, so a band of another type stays out.</summary>
+        [Theory]
+        [InlineData("PK", 1, 0)]
+        [InlineData("HSC", 1, 0)]
+        [InlineData("LP", 1, 0)]
+        [InlineData("NO", 1, 0)]
+        [InlineData("LSC", 1, 1)]
+        [InlineData("HP", 1, 1)]
+        public void ABandAboveEverythingThereIsToHear_StaysOut(string type, int below, int above)
+        {
+            Assert.Equal(below, AutoEqProfile.Parse($"Filter 1: ON {type} Fc 23999 Hz Gain 3 dB Q 1").Bands.Count);
+            Assert.Equal(above, AutoEqProfile.Parse($"Filter 1: ON {type} Fc 24000 Hz Gain 3 dB Q 1").Bands.Count);
+        }
+
         /// <summary>The bands that stand for a curve sound like it: at most 31
         /// of them, and at every frequency from 20 Hz to 20 kHz close to the
         /// level the file asks for.</summary>

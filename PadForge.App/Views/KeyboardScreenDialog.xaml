@@ -25,6 +25,7 @@
         <!-- A number, as the board draws one: 72 wide with its digits at
              the right. -->
         <Style x:Key="ScreenNumber" TargetType="ui:TextBox" BasedOn="{StaticResource DialogTextBox}">
+            <Setter Property="common:TextDirection.HoldsNumber" Value="True"/>
             <Setter Property="Width" Value="72"/>
             <Setter Property="Padding" Value="8,0"/>
             <Setter Property="TextAlignment" Value="Right"/>

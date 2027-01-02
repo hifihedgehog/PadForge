@@ -463,6 +463,11 @@ namespace PadForge.Tests
             // A finish the art does not have: the first.
             Assert.Equal("2DModels/XBOXSERIES/" + set[0].BaseFile,
                 StagePictures.PathFor("xbox-series-xs", VirtualControllerType.Xbox, _ => "no-such-finish"));
+            // The Xbox One controller's blue and red, which its art has under
+            // other ids than the 3D view.
+            foreach (var (chosen, drawn) in new[] { ("Blue", "ShockBlue"), ("Red", "PulseRed"), ("ShockBlue", "ShockBlue") })
+                Assert.Equal("2DModels/XBOXONE/XB1_S_base_" + drawn + ".png",
+                    StagePictures.PathFor("xbox-one-s", VirtualControllerType.Xbox, _ => chosen));
             // The same answer is the same string, so the card's lane makes none.
             Assert.Same(StagePictures.PathFor("xbox-series-xs", VirtualControllerType.Xbox, None),
                 StagePictures.PathFor("xbox-series-xs", VirtualControllerType.Xbox, None));
@@ -868,8 +873,8 @@ namespace PadForge.Tests
 
         /// <summary>A still is made once for each model and finish, cut and
         /// fit as the 2D art is and with a gray copy. A model that cannot be
-        /// drawn is made too, as nothing, so it is not tried again and the
-        /// card keeps its 2D art.</summary>
+        /// drawn is tried three times. Then it is made too, as nothing, and
+        /// the card keeps its 2D art.</summary>
         [Fact]
         public void AStillIsMadeOnce_AndAModelThatCannotBeDrawnIsNothing()
         {
@@ -917,12 +922,17 @@ namespace PadForge.Tests
                 Assert.True(StagePictures.TryGetStill("Test", null, out _, out _));
                 Assert.True(StagePictures.TryGetStill("Test", string.Empty, out _, out _));
 
+                for (int tries = 1; tries <= 2; tries++)
+                {
+                    StagePictures.MakeStill("Broken", null);
+                    Assert.False(StagePictures.TryGetStill("Broken", null, out _, out _), "try " + tries + " was the last");
+                }
                 StagePictures.MakeStill("Broken", null);
                 Assert.True(StagePictures.TryGetStill("Broken", null, out var broken, out var brokenGray));
                 Assert.Null(broken);
                 Assert.Null(brokenGray);
                 StagePictures.MakeStill("Broken", null);
-                Assert.Equal(3, drawn);
+                Assert.Equal(5, drawn);
             }
             finally
             {

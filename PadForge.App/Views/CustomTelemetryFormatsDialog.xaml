@@ -35,6 +35,7 @@
              buttons and no clear button. It stays a NumberBox, so it keeps
              its Minimum and Maximum. -->
         <Style x:Key="FormatNumberBox" TargetType="ui:NumberBox" BasedOn="{StaticResource {x:Type ui:NumberBox}}">
+            <Setter Property="common:TextDirection.HoldsNumber" Value="True"/>
             <Setter Property="SpinButtonPlacementMode" Value="Hidden"/>
             <Setter Property="ClearButtonEnabled" Value="False"/>
             <Setter Property="MinHeight" Value="34"/>
@@ -240,14 +241,14 @@
                                             Text="{Binding Key, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                             Visibility="{Binding IsJson, Converter={StaticResource BoolToVisibilityConverter}}"
                                             AutomationProperties.Name="{Binding Telemetry_Formats_ColKey, Source={x:Static strings:Strings.Instance}}"/>
-                                <ui:TextBox Grid.Column="8" Style="{StaticResource FieldBox}"
+                                <ui:TextBox Grid.Column="8" Style="{StaticResource FieldBox}" common:TextDirection.HoldsNumber="True"
                                             Text="{Binding Scale, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                             AutomationProperties.Name="{Binding Telemetry_Formats_ColScale, Source={x:Static strings:Strings.Instance}}"/>
-                                <ui:TextBox Grid.Column="10" Style="{StaticResource FieldBox}"
+                                <ui:TextBox Grid.Column="10" Style="{StaticResource FieldBox}" common:TextDirection.HoldsNumber="True"
                                             Text="{Binding Min, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                             IsEnabled="{Binding IsVariable}"
                                             AutomationProperties.Name="{Binding Telemetry_Formats_ColMin, Source={x:Static strings:Strings.Instance}}"/>
-                                <ui:TextBox Grid.Column="12" Style="{StaticResource FieldBox}"
+                                <ui:TextBox Grid.Column="12" Style="{StaticResource FieldBox}" common:TextDirection.HoldsNumber="True"
                                             Text="{Binding Max, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                             IsEnabled="{Binding IsVariable}"
                                             AutomationProperties.Name="{Binding Telemetry_Formats_ColMax, Source={x:Static strings:Strings.Instance}}"/>

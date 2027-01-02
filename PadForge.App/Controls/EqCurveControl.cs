@@ -151,21 +151,26 @@ namespace PadForge.Controls
             var c = (EqCurveControl)d;
             if (e.OldValue is ObservableCollection<EqBandVm> oldC)
             {
-                oldC.CollectionChanged -= c.OnCollectionChanged;
-                foreach (var b in oldC) b.PropertyChanged -= c.OnBandChanged;
+                CollectionChangedEventManager.RemoveHandler(oldC, c.OnCollectionChanged);
+                foreach (var b in oldC) c.Unwatch(b);
             }
             if (e.NewValue is ObservableCollection<EqBandVm> newC)
             {
-                newC.CollectionChanged += c.OnCollectionChanged;
-                foreach (var b in newC) b.PropertyChanged += c.OnBandChanged;
+                CollectionChangedEventManager.AddHandler(newC, c.OnCollectionChanged);
+                foreach (var b in newC) c.Watch(b);
             }
             c.InvalidateVisual();
         }
 
+        // The bands live longer than a flyout that shows them, and they hold no curve: a closed flyout goes with its own.
+        private void Watch(EqBandVm band) => PropertyChangedEventManager.AddHandler(band, OnBandChanged, string.Empty);
+
+        private void Unwatch(EqBandVm band) => PropertyChangedEventManager.RemoveHandler(band, OnBandChanged, string.Empty);
+
         private void OnCollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
-            if (e.OldItems != null) foreach (EqBandVm b in e.OldItems) b.PropertyChanged -= OnBandChanged;
-            if (e.NewItems != null) foreach (EqBandVm b in e.NewItems) b.PropertyChanged += OnBandChanged;
+            if (e.OldItems != null) foreach (EqBandVm b in e.OldItems) Unwatch(b);
+            if (e.NewItems != null) foreach (EqBandVm b in e.NewItems) Watch(b);
             InvalidateVisual();
         }
 

@@ -162,16 +162,20 @@ namespace PadForge.Views
             target.IsVisibleChanged += (_, _) => Follow();
         }
 
-        private static bool s_paused;
+        /// <summary>While PadForge drags something of its own, the targets
+        /// that asked meanwhile whether they take the shell's drop. Null at
+        /// any other time.</summary>
+        private static HashSet<ShellDrop> s_paused;
 
         /// <summary>Runs a drag of PadForge's own. Such a drag needs WPF's
         /// drop on the window, so the targets give the shell's drop back
-        /// for as long as it lasts.</summary>
+        /// for as long as it lasts. After it those that show take it, one
+        /// that came into view meanwhile too.</summary>
         internal static void PauseFor(Action drag)
         {
             var taking = new List<ShellDrop>();
             foreach (var targets in Taking.Values) taking.AddRange(targets);
-            s_paused = true;
+            var asked = s_paused = new HashSet<ShellDrop>();
             try
             {
                 foreach (var drop in taking) drop.Follow();
@@ -179,8 +183,8 @@ namespace PadForge.Views
             }
             finally
             {
-                s_paused = false;
-                foreach (var drop in taking) drop.Follow();
+                s_paused = null;
+                foreach (var drop in asked) drop.Follow();
             }
         }
 
@@ -193,7 +197,8 @@ namespace PadForge.Views
         /// visibility calls it.</summary>
         internal void Follow()
         {
-            bool want = !s_paused && _target.IsVisible && (_wanted?.Invoke() ?? true) && RunsWithRights();
+            s_paused?.Add(this);
+            bool want = s_paused == null && _target.IsVisible && (_wanted?.Invoke() ?? true) && RunsWithRights();
             if (want == (_source != null)) return;
             if (want)
             {

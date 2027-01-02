@@ -46,7 +46,7 @@ namespace PadForge.Tests
             public event PropertyChangedEventHandler PropertyChanged;
         }
 
-        private static void RunSta(Action body)
+        internal static void RunSta(Action body)
         {
             Exception failure = null;
             var t = new Thread(() =>
@@ -73,7 +73,7 @@ namespace PadForge.Tests
         /// this class failed whenever the start happened to run first. So the
         /// window's direction, language and Watch are set again after it
         /// loads.</para></summary>
-        private static Window Show(UIElement content, bool watch)
+        internal static Window Show(UIElement content, bool watch)
         {
             TextDirection.Start();
             var language = XmlLanguage.GetLanguage("ar");
@@ -92,7 +92,7 @@ namespace PadForge.Tests
             return window;
         }
 
-        private static void Drain(Window window)
+        internal static void Drain(Window window)
             => window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
 
         /// <summary>Where the character at <paramref name="index"/> starts, in
@@ -400,6 +400,38 @@ namespace PadForge.Tests
                         $"# at {X(watched, window, 0)}, 1 at {X(watched, window, 1)}");
                     // It keeps its place: the start side of its box, the right.
                     Assert.Equal(TextAlignment.Right, watched.TextAlignment);
+                }
+                finally { window.Close(); control.Close(); }
+            });
+        }
+
+        /// <summary>A bare number keeps its minus or plus before its digits. In
+        /// a right-to-left line WPF draws the sign after them.</summary>
+        [Theory]
+        [InlineData("-6.5")]
+        [InlineData("+3")]
+        [InlineData("\u22125%")]
+        [InlineData("12 / -3")]
+        public void ASignStaysBeforeItsNumber(string text)
+        {
+            RunSta(() =>
+            {
+                int sign = text.IndexOfAny(new[] { '-', '+', '\u2212' });
+                var watched = new TextBlock { Text = text, Width = 80, FontSize = 12 };
+                var plain = new TextBlock { Text = text, Width = 80, FontSize = 12 };
+                Window window = Show(watched, watch: true), control = Show(plain, watch: false);
+                try
+                {
+                    Assert.True(X(plain, control, sign) > X(plain, control, sign + 1),
+                        "unwatched, WPF draws the sign before the number now: the positive control is gone");
+                    Assert.True(X(watched, window, sign) < X(watched, window, sign + 1),
+                        $"the sign at {X(watched, window, sign)}, the number at {X(watched, window, sign + 1)}");
+                    Assert.Equal(TextAlignment.Right, watched.TextAlignment);
+
+                    // A number without a sign reads the same either way.
+                    watched.Text = "10-20";
+                    Drain(window);
+                    Assert.Equal(DependencyProperty.UnsetValue, watched.ReadLocalValue(FrameworkElement.FlowDirectionProperty));
                 }
                 finally { window.Close(); control.Close(); }
             });

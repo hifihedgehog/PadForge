@@ -197,6 +197,7 @@ namespace PadForge.Views
                 };
                 AutomationProperties.SetName(shade.Swatch, shade.Label + ", " + s.ThemeBuilder_PickColor);
                 shade.Hex = new Wpf.Ui.Controls.TextBox { Style = (Style)FindResource("DialogTextBox"), Width = 116, MaxLength = 7 };
+                TextDirection.SetHoldsNumber(shade.Hex, true);
                 AutomationProperties.SetName(shade.Hex, shade.Label);
                 var local = shade;
                 shade.Swatch.Checked += (_, _) => StartPicking(local);

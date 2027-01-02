@@ -140,6 +140,7 @@ namespace PadForge.Views
 
         public ControllerModelView()
         {
+            PadForge.Common.HelixFrames.Stop();
             InitializeComponent();
             // Rendering rides tree presence, matching MousePreviewControl. A
             // ctor-lifetime subscription to the STATIC CompositionTarget.Rendering

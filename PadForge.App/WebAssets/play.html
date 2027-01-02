@@ -375,6 +375,10 @@
         /* That page. It takes the menu's place, and its head stays in
            sight. */
         #menu.deep > :not(#shape) { display: none; }
+        /* The head lies over 58 pixels. A control that gets the focus stops
+           clear of them, with its ring. The head's own buttons are always in
+           sight, so nothing scrolls for them. */
+        #shape > :not(.mhead), #shape > :not(.mhead) * { scroll-margin-top: 58px; }
         #shape { display: flex; flex-direction: column; }
         #shape .mhead { position: sticky; z-index: 2; top: -6px; margin-top: -6px; gap: 8px; background: var(--card); }
         #shape .mhead button { flex: none; }
@@ -595,7 +599,7 @@
     <div class="row">
         <span id="soundName">Sound</span>
         <span class="slide">
-            <button id="shapeOpen" class="more" type="button">Equalizer</button>
+            <button id="shapeOpen" class="more" type="button">Settings</button>
             <button id="sound" class="switch" type="button" role="switch" aria-labelledby="soundName"></button>
         </span>
     </div>

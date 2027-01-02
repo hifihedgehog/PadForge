@@ -93,16 +93,15 @@ namespace PadForge.Engine.Sound
         }
 
         private int _level;
-        private int _rate;
         private float _a0Lo, _b1Lo, _a0Hi, _a1Hi, _b1Hi;
         // history[0] is the LEFT input's state, history[1] the RIGHT's.
         private float _lo0, _hi0, _lo1, _hi1;
 
         public bool Active => _level >= LowCrossfeed && _level <= MaxLevel;
 
-        private float _customCut, _customFeed;
-
-        /// <summary>Recomputes coefficients. Off the audio thread.
+        /// <summary>Computes the coefficients. Off the audio thread, before the
+        /// stage hears anything: other settings are another stage, which goes on
+        /// from this one.
         ///
         /// <para><paramref name="customCutHz"/> and
         /// <paramref name="customFeedDb"/> are used only at
@@ -116,20 +115,9 @@ namespace PadForge.Engine.Sound
             if (sampleRate < 1) return;
             if (level < LowCrossfeed || level > MaxLevel) { _level = Off; return; }
 
+            _level = level;
             float cut = (float)Math.Clamp(customCutHz, MinCutHz, MaxCutHz);
             float feed = (float)Math.Clamp(customFeedDb, MinFeedDb, MaxFeedDb);
-
-            // A preset only needs rebuilding when the level or rate moves.
-            // Custom also has to notice its own two knobs changing.
-            if (level == _level && sampleRate == _rate
-                && (level != Custom || (cut == _customCut && feed == _customFeed)))
-                return;
-
-            _level = level;
-            _rate = sampleRate;
-            _customCut = cut;
-            _customFeed = feed;
-
             var (fcLoF, feedDb) = level == Custom ? (cut, feed) : Levels[level];
             var (fcHi, gLo, gHi) = Derive(fcLoF, feedDb);
 
@@ -146,8 +134,6 @@ namespace PadForge.Engine.Sound
             _b1Hi = x;
             _a0Hi = (float)(1.0 - gHi * (1.0 - x)) * g;
             _a1Hi = -x * g;
-
-            Reset();
         }
 
         public void Reset() { _lo0 = _hi0 = _lo1 = _hi1 = 0f; }
@@ -191,9 +177,8 @@ namespace PadForge.Engine.Sound
         /// <summary>Denormals in a decaying IIR are a real penalty on the
         /// Atom x5-Z8350 in the perf floor, so history is flushed to zero
         /// rather than allowed to drift into the denormal range. A non-finite
-        /// history resets to zero too: one NaN sample latched all four, and
-        /// SetParams keeps them for an unchanged level, so the audio stayed
-        /// silent after the bad value was corrected.</summary>
+        /// history resets to zero too: one NaN sample latched all four, and the
+        /// audio stayed silent after the bad value was corrected.</summary>
         private static float Flush(float v) => !float.IsFinite(v) || Math.Abs(v) < 1e-20f ? 0f : v;
     }
 }

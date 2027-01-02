@@ -43,9 +43,6 @@ namespace PadForge.Engine.Sound
             return filters.ToArray();
         }
 
-        /// <summary>Whether its filters are these.</summary>
-        public bool Has(ReadOnlySpan<Biquad> filters) => filters.SequenceEqual(_filters);
-
         /// <summary>Begins where the one before it stands. A place that both
         /// have keeps its two samples. A filter that is new begins as though it
         /// had let everything through until now.</summary>

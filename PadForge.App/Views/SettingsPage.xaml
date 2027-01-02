@@ -58,6 +58,7 @@
                     <Setter Property="MinWidth" Value="0"/>
                 </Style>
             </Style.Resources>
+            <Setter Property="common:TextDirection.HoldsNumber" Value="True"/>
             <Setter Property="Width" Value="64"/>
             <Setter Property="MinHeight" Value="34"/>
             <Setter Property="Padding" Value="8,0"/>

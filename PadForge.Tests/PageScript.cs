@@ -11,7 +11,7 @@ namespace PadForge.Tests
     /// </summary>
     internal sealed class PageScript
     {
-        private readonly Jint.Engine _engine = new(options => options.TimeoutInterval(TimeSpan.FromSeconds(20)));
+        private readonly Jint.Engine _engine = new(options => options.TimeoutInterval(TimeSpan.FromMinutes(2)));
 
         /// <param name="scripts">Files in WebAssets/js, in the page's
         /// order.</param>

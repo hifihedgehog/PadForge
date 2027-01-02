@@ -10,11 +10,15 @@
          settings, where the keyboard and the mouse work, the picture's settings,
          full screen and Stop. The window has it twice, as a strip over the
          picture and as the bar that comes from the display's top edge in full
-         screen. -->
+         screen. On a display with no room for all of it the line of text
+         gives way first, then the slider, which the sound's settings have
+         too, and then the words that leave the full screen. Stop is always
+         whole. The slider's column has the room before the line's, up to its
+         full width. -->
     <Grid Height="48">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="1000*" MaxWidth="110"/>
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto"/>
@@ -39,7 +43,7 @@
                 </TextBlock.Style>
             </controls:GlyphText>
         </ToggleButton>
-        <Slider Grid.Column="1" Width="96" Margin="6,0,8,0" VerticalAlignment="Center"
+        <Slider x:Name="Volume" Grid.Column="1" Margin="6,0,8,0" VerticalAlignment="Center"
                 Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" SmallChange="5" LargeChange="10"
                 Value="{Binding Volume}" IsEnabled="{Binding Sound}"
                 AutomationProperties.AutomationId="Watch_Volume"
@@ -74,13 +78,16 @@
                    ToolTip="{Binding Main_FullScreen, Source={x:Static strings:Strings.Instance}}">
             <controls:GlyphText Text="&#xE740;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16"/>
         </ui:Button>
-        <ui:Button Grid.Column="5" Style="{StaticResource QuietButton}" Padding="12,0" Margin="4,0,0,0" VerticalAlignment="Center"
+        <ui:Button x:Name="LeaveButton" Grid.Column="5" Style="{StaticResource QuietButton}" Padding="12,0" Margin="4,0,0,0" VerticalAlignment="Center"
                    Click="FullScreen_Click"
                    Visibility="{Binding InFullScreen, ElementName=Self, Converter={StaticResource BoolToVisibilityConverter}}"
                    AutomationProperties.AutomationId="Watch_LeaveFullScreen"
-                   Content="{Binding Watch_LeaveFullScreen, Source={x:Static strings:Strings.Instance}}"/>
+                   AutomationProperties.Name="{Binding Watch_LeaveFullScreen, Source={x:Static strings:Strings.Instance}}"
+                   ToolTip="{Binding Watch_LeaveFullScreen, Source={x:Static strings:Strings.Instance}}">
+            <TextBlock Text="{Binding Watch_LeaveFullScreen, Source={x:Static strings:Strings.Instance}}" TextTrimming="CharacterEllipsis"/>
+        </ui:Button>
         <!-- The panel has a button of its own for the same. -->
-        <ui:Button Grid.Column="6" Style="{StaticResource QuietButton}" Padding="12,0" Margin="4,0,0,0" VerticalAlignment="Center"
+        <ui:Button x:Name="StopButton" Grid.Column="6" Style="{StaticResource QuietButton}" Padding="12,0" Margin="4,0,0,0" VerticalAlignment="Center"
                    Command="{Binding LeaveCommand}"
                    Visibility="{Binding Panel, Converter={StaticResource NullToCollapsedConverter}, ConverterParameter=Invert}"
                    AutomationProperties.AutomationId="Watch_Stop"

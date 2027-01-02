@@ -1475,7 +1475,7 @@
   <data name="ColorwayStory_XboxSeries_SportBlue" xml:space="preserve"><value>Sport 系列的第三款設計，2019 年 8 月在 gamescom 期間公布，9 月 17 日起販售。該系列的外觀取材自運動服飾。</value></data>
   <data name="ColorwayStory_XboxSeries_SportRed" xml:space="preserve"><value>Sport 系列的第二款設計，2019 年 3 月 5 日起出貨至全球商店。同款紅色的充電座於 5 月在北美接著推出。</value></data>
   <data name="ColorwayStory_XboxSeries_SportWhite" xml:space="preserve"><value>2018 年 7 月 31 日在美國和加拿大為 Sport 系列打頭陣，8 月 7 日在全球上市。這款白色與 Xbox Design Lab 客製化控制器使用的白色相同。</value></data>
-  <data name="ColorwayStory_XboxSeries_StormBreaker" xml:space="preserve"><value>在光線下轉動這款控制器時，圖案中會浮現銀色葉片。它於 2025 年 9 月 9 日推出，是唯一正面不透明的 Breaker 設計。</value></data>
+  <data name="ColorwayStory_XboxSeries_StormBreaker" xml:space="preserve"><value>在光線下轉動這款控制器時，圖案中會浮現銀色葉片。2025 年 9 月 9 日推出的三款 Breaker 設計之一。</value></data>
   <data name="ColorwayStory_XboxSeries_StormGray" xml:space="preserve"><value>僅隨同款灰色的 Xbox One S 推出，同捆組附 FIFA 17 或 Battlefield 1。在美國，Battlefield 1 同捆組自 2016 年 11 月 1 日起販售。</value></data>
   <data name="ColorwayStory_XboxSeries_StormcloudVapor" xml:space="preserve"><value>雲朵和暴風雨的天空啟發了 2023 年 8 月的這款控制器。每支的漩渦紋都不同，2024 年 1 月又推出了另外五款同類圖案。</value></data>
   <data name="ColorwayStory_XboxSeries_StormcloudVaporDesignLab" xml:space="preserve"><value>一款特別版於 2023 年 8 月首次帶來這款漩渦紋。2024 年 1 月，它成為 Xbox Design Lab 客製化控制器的六款 Vapor 外殼之一。</value></data>
@@ -5957,7 +5957,7 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   </data>
   <data name="About_ColoreDesc" xml:space="preserve"><value>用來印證 Razer 燈光所用 Razer Chroma REST API 訊框格式的參考資料，作者：Adam Hellberg 和 Brandon Scott。僅作為文件參考，未隨附任何程式碼。</value></data>
   <data name="About_Colorways" xml:space="preserve"><value>配色</value></data>
-  <data name="About_ColorwaysDesc" xml:space="preserve"><value>Microsoft, Sony Interactive Entertainment, 343 Industries, Activision, Arrowhead Game Studios, Bandai Namco, Bethesda, Bungie, Capcom, CD PROJEKT RED, Danjaq, Disney, Electronic Arts, Epic Games, Firewalk Studios, id Software, Insomniac Games, IO Interactive, Kojima Productions, Konami, LeBron James, LISA, Lucasfilm, Marvel, Mojang Studios, Naughty Dog, Nickelodeon, Obsidian Entertainment, OPI, Paramount, Pawprint Studio, Playground Games, Polyphony Digital, Porsche, Rare, Rebel Wolves, Rockstar Games, Santa Monica Studio, Square Enix, Sucker Punch Productions, Team Asobi, The Coalition, Viacom, Warner Bros.</value></data>
+  <data name="About_ColorwaysDesc" xml:space="preserve"><value>Microsoft, Sony Interactive Entertainment, 343 Industries, Activision, Armor Project, Arrowhead Game Studios, Bandai Namco, Bethesda, Bird Studio, Bungie, Capcom, CD PROJEKT RED, Danjaq, DC Comics, Disney, Electronic Arts, Epic Games, Firewalk Studios, id Software, Insomniac Games, IO Interactive, Kojima Productions, Konami, LeBron James, LISA, Lucasfilm, Marvel, Mojang Studios, Naughty Dog, Nickelodeon, Obsidian Entertainment, OPI, Paramount, Pawprint Studio, Playground Games, Polyphony Digital, Porsche, Rare, Razer, Rebel Wolves, Rockstar Games, Santa Monica Studio, SEGA, Square Enix, Sucker Punch Productions, Team Asobi, The Coalition, Viacom, Warner Bros.</value></data>
   <data name="About_LogitechLedRefs" xml:space="preserve">
     <value>Logitech LED SDK 參考資料</value>
   </data>

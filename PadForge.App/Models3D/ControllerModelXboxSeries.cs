@@ -92,11 +92,6 @@ namespace PadForge.Models3D
             // clear of the shell at full pull.
             TriggerMaxAngleDeg = 12.0f;
 
-            UpwardVisibilityRotationAxisLeft  = new Vector3D(1, 0, 0);
-            UpwardVisibilityRotationAxisRight = new Vector3D(1, 0, 0);
-            UpwardVisibilityRotationPointLeft  = new Vector3D(-37.4f, -15.0f, 48.0f);
-            UpwardVisibilityRotationPointRight = new Vector3D( 37.4f, -15.0f, 48.0f);
-
             // ── Series-specific meshes ──────────────────
             ShareButton = LoadModel("Share.obj");
             RegisterExtraButton("ButtonShare", ShareButton, enableShare);

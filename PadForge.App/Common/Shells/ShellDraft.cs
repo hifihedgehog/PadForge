@@ -116,9 +116,6 @@ namespace PadForge.Common.Shells
         /// Null for one that has none yet.</summary>
         internal string Path { get; private set; }
 
-        /// <summary>A shell that is new: it has no file yet.</summary>
-        internal bool IsNew => Path == null;
-
         private ShellDraft(string family, ShellDefinition from)
         {
             Family = ShellRegions.FamilyKey(family) ?? family;
@@ -179,7 +176,7 @@ namespace PadForge.Common.Shells
             if (color is { } set) _colors[name] = Color.FromRgb(set.R, set.G, set.B);
             else _colors.Remove(name);
             if (string.Equals(name, ShellRegions.Letters, StringComparison.OrdinalIgnoreCase))
-                foreach (var letter in ShellParts.LettersOf(Family)) _colors.Remove(letter);
+                foreach (var letter in ShellParts.Letters) _colors.Remove(letter);
         }
 
         // ─────────────────────────────────────────────

@@ -915,7 +915,7 @@ namespace PadForge.Tests
             // picture is sized from that, and adding a source never resizes
             // it. A change of the bar's height sizes the picture again while
             // the bar shows.
-            Assert.Matches(@"double bar = SteadyFoldedHeight\(vm\.ShowPictureBar, PlainBarHeight\(\), ref _barMeasured\);\s*double folded = SteadyFoldedHeight\(vm\.OutputTabVisible \|\| vm\.ShowMidiCard, FoldedOutputHeight\(\), ref _foldedOutputMeasured\);\s*double picture = PictureHeightFor\(viewport, around, bar, folded, VisualTreeHelper\.GetDpi\(ButtonsScroll\)\.DpiScaleY\);\s*ButtonsPictureRow\.Height = new GridLength\(picture\);", code);
+            Assert.Matches(@"double bar = SteadyFoldedHeight\(vm\.ShowPictureBar, PlainBarHeight\(\), ref _barMeasured\);\s*double folded = SteadyFoldedHeight\(vm\.OutputTabVisible \|\| vm\.ShowMidiCard, FoldedOutputHeight\(\), ref _foldedOutputMeasured\);\s*(//[^\n]*\n\s*)*double legend = Math\.Max\(ControllerModel2D\.LegendHeight, ControllerModel3D\.LegendHeight\);\s*double scale = VisualTreeHelper\.GetDpi\(ButtonsScroll\)\.DpiScaleY;\s*//[^\n]*\n\s*if \(legend > 0\) legend \+= Math\.Ceiling\(PictureGround\.BorderThickness\.Bottom \* scale\) / scale;\s*double picture = PictureHeightFor\(viewport, around, bar, folded, scale, legend\);\s*ButtonsPictureRow\.Height = new GridLength\(picture\);", code);
             Assert.Matches(@"if \(PictureBar == null \|\| PictureBar\.Visibility != Visibility\.Visible \|\| PictureBar\.ActualHeight <= 0\) return double\.NaN;\s*if \(PickedBlocks == null \|\| PickedBlocks\.Items\.Count != 1\) return double\.NaN;(\s*//[^\n]*)*\s*if \(DataContext is not PadViewModel \{ PickedRow: \{ \} row \} \|\| !IsPlainOneSource\(row\)\) return double\.NaN;\s*return PictureBar\.ActualHeight \+ PictureBar\.Margin\.Top \+ PictureBar\.Margin\.Bottom;", code);
             Assert.Contains("private double _barMeasured = PictureBarBaseHeight;", code);
             Assert.Equal("PictureBar_SizeChanged", (string)Named(page, "PictureBar").Attribute("SizeChanged"));
@@ -991,6 +991,12 @@ namespace PadForge.Tests
 
             // A short window keeps the least picture, and the page scrolls.
             Assert.Equal(200, PadForge.Views.PadPage.PictureHeightFor(300, 48, 142, 141, 1));
+            // The labels' height holds with nothing picked. A bar takes it
+            // back as far as the bar needs the room, never below the least.
+            Assert.Equal(340, PadForge.Views.PadPage.PictureHeightFor(406, 24, 0, 141, 1, 340));
+            Assert.Equal(200, PadForge.Views.PadPage.PictureHeightFor(406, 24, 251, 141, 1, 340));
+            Assert.Equal(238, PadForge.Views.PadPage.PictureHeightFor(406, 24, 142, 141, 1, 340));
+            Assert.Equal(340, PadForge.Views.PadPage.PictureHeightFor(765, 24, 251, 200, 1, 340));
 
             // A scale that is no scale counts as one.
             Assert.Equal(432, PadForge.Views.PadPage.PictureHeightFor(765, 48, 142, 141, 0));

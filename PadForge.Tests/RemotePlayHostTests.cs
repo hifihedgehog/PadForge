@@ -66,9 +66,6 @@ namespace PadForge.Tests
             return why;
         }
 
-        /// <summary>A device that waits for the user's answer gets none to its
-        /// offer, and neither does one that was refused. Its session stays as it
-        /// is, and no port is opened for it.</summary>
         /// <summary>A viewer gets three pictures in a hundred more than the
         /// display's rate at most (PicturePace). That has to be room for all that
         /// the display draws, also where Windows cut its rate to a whole
@@ -88,6 +85,9 @@ namespace PadForge.Tests
             Assert.True(rate * 1.03 >= draws);
         }
 
+        /// <summary>A device that waits for the user's answer gets none to its
+        /// offer, and neither does one that was refused. Its session stays as it
+        /// is, and no port is opened for it.</summary>
         [Fact]
         public void ADeviceThatMayNotWatch_GetsNoAnswer()
         {

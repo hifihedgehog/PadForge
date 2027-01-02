@@ -85,14 +85,18 @@
     <script>
     // iOS Safari: WebSocket upgrades fail after page navigation but work
     // after reload.  Auto-reload once on first navigation to work around this.
+    // A browser that keeps nothing for the page throws here, and the page goes
+    // on without the reload: nothing could say that it was done.
     (function() {
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-        if (nav && nav.type === 'navigate' && !sessionStorage.getItem('_tp_reloaded')) {
-            sessionStorage.setItem('_tp_reloaded', '1');
-            location.reload();
-            return;
-        }
-        sessionStorage.removeItem('_tp_reloaded');
+        try {
+            if (nav && nav.type === 'navigate' && !sessionStorage.getItem('_tp_reloaded')) {
+                sessionStorage.setItem('_tp_reloaded', '1');
+                location.reload();
+                return;
+            }
+            sessionStorage.removeItem('_tp_reloaded');
+        } catch (e) { }
     })();
     (function() {
         var ws = null;
@@ -114,10 +118,11 @@
         var clickTouchId = null;
 
         // Per-tab client identity (survives refresh, unique per tab and type).
-        var clientId = sessionStorage.getItem('padforge_client_id_touchpad');
+        var clientId = null;
+        try { clientId = sessionStorage.getItem('padforge_client_id_touchpad'); } catch (e) { }
         if (!clientId) {
             clientId = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2);
-            sessionStorage.setItem('padforge_client_id_touchpad', clientId);
+            try { sessionStorage.setItem('padforge_client_id_touchpad', clientId); } catch (e) { }
         }
 
         function connect() {

@@ -742,6 +742,39 @@ namespace PadForge.Tests
             Assert.Equal((240, true), (session.View.Lines, session.Resolutions.Contains("777p")));
         }
 
+        /// <summary>The display that shows here gets its full size and rate back, as
+        /// when a game there ends, and one more is plugged in. What can be picked
+        /// follows, what was picked stays, and so does all else that was
+        /// said.</summary>
+        [Fact]
+        public void OtherDisplaysThere_MoveWhatCanBePicked()
+        {
+            var rig = new Rig(new RemotePlayView { Custom = true, Lines = 720, Frames = 30 }).Playing(input: true);
+            var session = rig.Session;
+            session.Hertz = 240;
+            (string, string, string, string, int) Offers() => (session.Resolutions[^1], session.FrameRates[^1],
+                session.Resolutions[session.Resolution], session.FrameRates[session.FrameRate], session.Displays.Count);
+            rig.Says("""{"type":"allowed","input":true,"displays":[{"id":"\\\\.\\DISPLAY1","width":1280,"height":720,"main":true,"rate":60}]}""");
+            Assert.Equal(("720p", "60", "720p", "30", 2), Offers());
+            bool control = session.CanControl;
+            rig.Says("""{"type":"displays","displays":[{"id":"\\\\.\\DISPLAY1","width":3840,"height":2160,"main":true,"rate":144},{"id":"\\\\.\\DISPLAY2","width":1920,"height":1080,"rate":60}]}""");
+            Assert.Equal(("2160p (4K)", "144", "720p", "30", 3), Offers());
+            Assert.Equal((null, control), (rig.Panel, session.CanControl));
+        }
+
+        /// <summary>Windows cuts a rate of 143.86 to 143. The list ends with 144, as
+        /// the other PC says it of a display of its own, and that is the rate it
+        /// hears.</summary>
+        [Fact]
+        public void ARateThatWindowsCut_IsAWholeOneAgain()
+        {
+            var rig = new Rig(new RemotePlayView { Custom = true });
+            var session = rig.Session;
+            rig.Says("""{"type":"allowed","displays":[{"id":"\\\\.\\DISPLAY1","width":2560,"height":1440,"main":true,"rate":144}]}""");
+            session.Hertz = 143;
+            Assert.Equal(("144", 144), (session.FrameRates[^1], session.Room(1920, 1080).Rate));
+        }
+
         /// <summary>The room for the picture is the window's until the user picks a
         /// size or a rate. Then it is that one, with no end to the longer side, as
         /// a PadForge up to 7.1.1 reads it nowhere else. In both cases it is never

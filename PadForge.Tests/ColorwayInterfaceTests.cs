@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
 using System.Runtime.CompilerServices;
+using System.Text.Json;
 using System.Threading;
 using System.Windows;
 using System.Windows.Automation;
@@ -373,6 +375,63 @@ namespace PadForge.Tests
             }, "the colorway pictures test timed out");
         }
 
+        /// <summary>The picture of a user's file is kept as long as the file
+        /// does not change, and holds nothing of it. A file can bring 24 MB of
+        /// pictures, which leave memory with it when it is removed. Its
+        /// picture goes when the next list is filled.</summary>
+        [Fact]
+        public void AListsPictureDoesNotHoldTheFileItWasMadeOf()
+        {
+            With((folder, dispatcher) =>
+            {
+                var draw = ColorwayPictures.Draw;
+                int drawn = 0;
+                try
+                {
+                    ColorwayPictures.Forget();
+                    ColorwayPictures.Draw = (_, _) =>
+                    {
+                        Interlocked.Increment(ref drawn);
+                        return ShellPictures.Read(ColorwayTests.Picture());
+                    };
+                    var file = Removed(ColorwayTests.Write(folder, "mine.pfshell", ColorwayTests.Mine("Mine")), dispatcher);
+                    Assert.Equal(1, drawn);
+                    Until(dispatcher, () =>
+                    {
+                        GC.Collect();
+                        GC.WaitForPendingFinalizers();
+                        return !file.IsAlive;
+                    }, "the removed file is still in memory", 15);
+
+                    var made = (System.Collections.IDictionary)typeof(ColorwayPictures)
+                        .GetField("s_made", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).GetValue(null);
+                    Assert.Single(made.Keys);
+                    ColorwayPictures.Fill("XboxSeries", Array.Empty<ColorwayChoice>(), () => 0, dispatcher, CancellationToken.None);
+                    Assert.Empty(made.Keys);
+                }
+                finally
+                {
+                    ColorwayPictures.Draw = draw;
+                    ColorwayPictures.Forget();
+                }
+            }, "the removed file's picture test timed out");
+
+            // Lists a file, opens the list twice and takes the file off it.
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            static WeakReference Removed(string path, Dispatcher dispatcher)
+            {
+                var shell = UserShells.Register(path, out _);
+                for (int opened = 0; opened < 2; opened++)
+                {
+                    var lines = ColorwayChoices.For("XboxSeries").Where(c => c.IsFile).ToList();
+                    ColorwayPictures.Fill("XboxSeries", lines, () => 0, dispatcher, CancellationToken.None);
+                    Until(dispatcher, () => Assert.Single(lines).Picture != null, "the picture did not come");
+                }
+                UserShells.Unregister(shell.Id);
+                return new WeakReference(shell);
+            }
+        }
+
         /// <summary>The picture beside a line shows a controller that has the
         /// colorway in the 3D view, which the Edge has not for the colors
         /// only the DualSense came in. A controller's own look is always
@@ -709,6 +768,79 @@ namespace PadForge.Tests
             }, "the 2D colorway test timed out");
         }
 
+        /// <summary>The Xbox One controller in the blue or the red the 3D
+        /// view paints is drawn in those of its 2D art. Nothing under the
+        /// picker says otherwise, the colorway can be copied as in the 3D
+        /// view, and the slot keeps what it stores.</summary>
+        [Theory]
+        [InlineData("Blue", "ShockBlue")]
+        [InlineData("Red", "PulseRed")]
+        public void The2DViewDrawsTheXboxOnesBlueAndRed(string chosen, string drawn)
+        {
+            With((_, _) =>
+            {
+                var pad = new PadViewModel(0) { OutputType = VirtualControllerType.Xbox, ProfileId = "xbox-one-s" };
+                pad.SetModelAppearance("XboxSeries", chosen);
+                var view = new ControllerModel2DView();
+                view.Bind(pad);
+                var art = EmbeddedBitmaps.Load("2DModels/XBOXONE/XB1_S_base_" + drawn + ".png");
+                Assert.NotNull(art);
+                Assert.Contains(((Canvas)view.FindName("ModelCanvas")).Children.OfType<Image>(), i => ReferenceEquals(i.Source, art));
+                var picked = (ColorwayChoice)((ComboBox)view.FindName("AppearancePicker")).SelectedItem;
+                Assert.Equal((chosen, (string)null), (picked.Name, picked.Note));
+                Assert.Equal(Visibility.Collapsed, ((TextBlock)view.FindName("ColorwayNote")).Visibility);
+                var colorways = (ColorwayMenu)view.FindName("Colorways");
+                var menu = (ContextMenu)colorways.FindName("Menu");
+                menu.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent, menu));
+                Assert.True(((MenuItem)colorways.FindName("SaveCopyItem")).IsEnabled);
+                Assert.Equal(chosen, pad.GetModelAppearance("XboxSeries"));
+            }, "the 2D blue and red test timed out");
+        }
+
+        /// <summary>The page that shows a controller in a broadcast draws each
+        /// colorway as the 2D view does, the controller and what lies on it.
+        /// WLG is a finish of the web pages alone, with a picture of its own
+        /// for each part.</summary>
+        [Fact]
+        public void ThePicturePageDrawsEachColorwayAsThe2DViewDoes()
+        {
+            using var run = WebControllerPlainHttpTests.LoopbackRun.Start(localOnly: true);
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
+            // The server of a test is made without its pictures.
+            const System.Reflection.BindingFlags hidden = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Instance;
+            var server = typeof(PadForge.Services.WebControllerServer);
+            try
+            {
+                PageRenderDump.SetResourceAssembly(typeof(App).Assembly);
+                server.GetField("_imageCache", hidden).SetValue(run.Server, server.GetMethod("LoadImageCache", hidden).Invoke(null, null));
+            }
+            finally { PageRenderDump.SetResourceAssembly(null); }
+            foreach (string type in new[] { "dualsense", "xbox360", "xboxseries" }) Assert.All(Art(type, "WLG").Where(image => image.EndsWith(".png")), image => Assert.EndsWith("_WLG.png", image));
+
+            var other = new List<string>();
+            foreach (string folder in new[] { "DualSense", "DUALSENSEEDGE", "DS4", "XBOX360", "XBOXONE", "XBOXSERIES" })
+            {
+                string type = PadForge.Services.InputService.WebLayoutFor(folder), path = "2DModels/" + folder + "/";
+                var plain = Art(type, string.Empty).Skip(1).Select(image => image[path.Length..]).ToList();
+                Assert.NotEmpty(plain);
+                foreach (var colorway in Controller2DColorways.For(folder).Set)
+                {
+                    var wanted = plain.Select(file => path + (colorway.Overrides.TryGetValue(file, out var own) ? own : file)).Prepend(path + colorway.BaseFile);
+                    if (!Art(type, colorway.Id).SequenceEqual(wanted)) other.Add(folder + " in " + colorway.Id);
+                }
+            }
+            Assert.True(other.Count == 0, "the page draws other art than the 2D view: " + string.Join(", ", other));
+
+            // The pictures of a layout: the controller, then what lies on it.
+            string[] Art(string type, string finish)
+            {
+                using var answer = http.Send(new HttpRequestMessage(HttpMethod.Get, $"http://127.0.0.1:{run.MainPort}/api/layout?type={type}&finish={finish}"));
+                var layout = JsonSerializer.Deserialize<JsonElement>(answer.Content.ReadAsStream());
+                return layout.GetProperty("overlays").EnumerateArray().Select(o => o.GetProperty("image").GetString())
+                    .Prepend(layout.GetProperty("basePath").GetString()).ToArray();
+            }
+        }
+
         /// <summary>The line of text under the picker takes room at one edge
         /// of the picture, at the left in a right-to-left language. The labels
         /// there move down for it, and up again when it goes. Those at the
@@ -785,7 +917,7 @@ namespace PadForge.Tests
                 Assert.Equal(ShellParts.Of(family).Count + 2, rows.Count);
                 Assert.All(rows, row => Assert.Single(row.Children.OfType<SettingResetButton>()));
                 Assert.All(ShellParts.Of(family).Append(ShellRegions.Letters), part => Assert.Equal(string.Empty, Hex(dialog, part).Text));
-                Assert.All(ShellParts.LettersOf(family), letter =>
+                Assert.All(ShellParts.Letters, letter =>
                     Assert.NotNull(Swatch(dialog, S.ColorwayBuilder_EachLetter + ", " + ShellParts.LetterLabel(family, letter))));
                 // Every control of the dialog says what it is.
                 foreach (var control in Below<Control>(dialog).Where(c => c is ButtonBase or TextBox or Slider or ComboBox && c is not SettingResetButton))
@@ -1035,6 +1167,31 @@ namespace PadForge.Tests
             }, "the builder saving test timed out");
         }
 
+        /// <summary>A painted layout that is longer than PadForge paints with
+        /// is made smaller, so that the controller wears it. Any other goes
+        /// into the file as it came.</summary>
+        [Fact]
+        public void ALayoutThatIsTooLongIsMadeSmaller()
+        {
+            With((folder, _) =>
+            {
+                string said = null;
+                var dialog = Builder("DualSense");
+                dialog.Tell = why => said = why;
+                byte[] fits = ColorwayTests.Picture(16384, 16);
+                Assert.True(dialog.TakeLayout(fits));
+                Assert.Same(fits, dialog.Draft.Layout);
+
+                Assert.True(dialog.TakeLayout(ColorwayTests.Picture(20480, 80)));
+                Assert.True(dialog.TrySave(Path.Combine(folder, "long.pfshell")), said);
+                var listed = Assert.Single(UserShells.Files);
+                Assert.True(ShellComposer.Compose(listed) != null, "the controller cannot wear the layout");
+                var layout = ShellPictures.Read(listed.LayoutBytes);
+                Assert.Equal((ShellDraft.PictureWidth, 8), (layout.PixelWidth, layout.PixelHeight));
+                dialog.Close();
+            }, "the long layout test timed out");
+        }
+
         /// <summary>A file that could not be read again never takes the place
         /// of a good one, and the dialog says why nothing was saved.</summary>
         [Fact]
@@ -1133,6 +1290,25 @@ namespace PadForge.Tests
                 dropped.Close();
                 Assert.Equal((2, true), (asked, closed));
             }, "the builder leaving test timed out");
+        }
+
+        /// <summary>A card's picture is drawn on a thread of its own, which
+        /// can hold the catalog's answer of the open builder while the builder
+        /// closes. It finds the user's file all the same.</summary>
+        [Fact]
+        public void WhoeverAskedTheOpenBuilderStillFindsTheUsersFile()
+        {
+            With((folder, _) =>
+            {
+                string path = ColorwayTests.Write(folder, "mine.pfshell", ColorwayTests.Mine("Mine"));
+                Assert.NotNull(UserShells.Register(path, out var fault));
+                var dialog = Builder("XboxSeries");
+                var held = ShellCatalog.UserShell;
+                Assert.Equal("Mine", held(path)?.Name);
+                dialog.Close();
+                Assert.NotSame(held, ShellCatalog.UserShell);
+                Assert.Equal("Mine", held(path)?.Name);
+            }, "the closing builder test timed out");
         }
 
         /// <summary>The builder's controller wears the draft on both sides,

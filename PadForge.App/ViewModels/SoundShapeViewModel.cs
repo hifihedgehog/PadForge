@@ -74,7 +74,8 @@ namespace PadForge.ViewModels
                 try
                 {
                     EqEnabled = value.EqEnabled;
-                    Fill(EqBandCodec.Decode(value.EqBands));
+                    // The sound does without a band over everything there is to hear, so there is no row for it.
+                    Fill(EqBandCodec.Decode(value.EqBands).Where(band => !band.IsAbove(EqBand.EditorSampleRate)));
                     EqPreampDb = double.IsNaN(value.EqPreampDb) ? 0 : value.EqPreampDb;
                     CrossfeedLevel = value.CrossfeedLevel;
                     CrossfeedCutHz = value.CrossfeedCutHz;
@@ -205,7 +206,7 @@ namespace PadForge.ViewModels
                 EqPreampDb = preamp;
                 EqEnabled = true;
             });
-            EqImportStatus = Strings.Counted(nameof(Strings.Pad_Audio_EqImport_Ok_Format), bands.Count, preamp, from);
+            EqImportStatus = Strings.Counted(nameof(Strings.Pad_Audio_EqImport_Ok_Format), bands.Count, EqPreampDb, from);
         }
 
         private RelayCommand _resetEqCommand;

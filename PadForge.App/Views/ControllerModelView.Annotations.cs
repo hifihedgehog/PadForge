@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -103,6 +104,7 @@ namespace PadForge.Views
                     _annotationTimer?.Stop();
                     ClearAnnotationVisuals();
                     AnnotationCanvas.Visibility = Visibility.Collapsed;
+                    LegendHeight = 0;
                 }
                 UpdateAnnotationToggleChrome();
             }
@@ -211,6 +213,7 @@ namespace PadForge.Views
             _annotationHookedMappings = null;
             ClearAnnotationVisuals();
             _annotationsEnabled = false;
+            LegendHeight = 0;
             _annotationDragHidden = false;
             AnnotationCanvas.Visibility = Visibility.Collapsed;
             UpdateAnnotationToggleChrome();
@@ -730,9 +733,13 @@ namespace PadForge.Views
         /// DIPs. Local anchor via MeshCentroid, local→world via the same
         /// ModelVisual3D.Transform the hit-test path inverts in
         /// TransformToLocal, world→2D via Viewport3DHelper. Null when the
-        /// point sits behind the camera or the projection is degenerate.</summary>
-        private Point? ProjectAnnotationAnchor(Model3DGroup group)
+        /// point sits behind the camera or the projection is degenerate.
+        /// <paramref name="left"/> tells whether it lies left of the middle
+        /// of what the camera sees. A point in the exact middle, where the
+        /// transform leaves a trace of a unit, counts as right.</summary>
+        private Point? ProjectAnnotationAnchor(Model3DGroup group, out bool left)
         {
+            left = false;
             if (group == null)
                 return null;
 
@@ -748,6 +755,9 @@ namespace PadForge.Views
             {
                 if (Vector3D.DotProduct(world - cam.Position, cam.LookDirection) <= 0)
                     return null;
+                var right = Vector3D.CrossProduct(cam.LookDirection, cam.UpDirection);
+                right.Normalize();
+                left = Vector3D.DotProduct(world - cam.Position, right) < -1e-3;
             }
 
             var p = Viewport3DHelper.Point3DtoPoint2D(ModelViewPort.Viewport, world);
@@ -775,26 +785,55 @@ namespace PadForge.Views
 
             foreach (var chip in _annotationChips)
             {
-                var p = ProjectAnnotationAnchor(chip.Anchor);
+                var p = ProjectAnnotationAnchor(chip.Anchor, out bool left);
                 bool visible = p.HasValue
                     && p.Value.X >= 0 && p.Value.X <= w
                     && p.Value.Y >= 0 && p.Value.Y <= h;
                 chip.Visible = visible;
-                chip.Border.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
-                chip.Leader.Visibility = chip.Border.Visibility;
                 if (!visible)
+                {
+                    chip.Border.Visibility = chip.Leader.Visibility = Visibility.Collapsed;
                     continue;
+                }
 
                 chip.Projected = p.Value;
-                // Side by projected position, not model X, so the split stays
-                // correct after the user spins the model 180 degrees.
-                chip.LeftColumn = p.Value.X < w / 2;
+                // Side by where the camera sees the control, not by model
+                // X, so the split stays correct after the user spins the
+                // model 180 degrees. It does not come from the projected
+                // place, which moves with the picture's size.
+                chip.LeftColumn = left;
                 (chip.LeftColumn ? leftColumn : rightColumn).Add(chip);
             }
 
-            LayoutAnnotationColumn(leftColumn, leftSide: true, w, h);
-            LayoutAnnotationColumn(rightColumn, leftSide: false, w, h);
+            double height = Math.Max(
+                LayoutAnnotationColumn(leftColumn, leftSide: true, w, h),
+                LayoutAnnotationColumn(rightColumn, leftSide: false, w, h));
+            if (_cameraIsDefault && _modelYaw == 0 && _modelPitch == 0) LegendHeight = height;
         }
+
+        private double _legendHeight;
+
+        /// <summary>The least height in which every label stands clear of the
+        /// corners and of the row at the foot, 0 with the labels off. The
+        /// page gives the picture less while a picked control's bar needs the
+        /// room, and nothing here may depend on the height it gives, or the
+        /// two would change each other without end.
+        /// It is the height for the view the picture opens with. Turning the
+        /// controller moves labels from one side to the other, and a picture
+        /// that grew with it would move the page under the pointer.</summary>
+        internal double LegendHeight
+        {
+            get => _legendHeight;
+            private set
+            {
+                if (_legendHeight == value) return;
+                _legendHeight = value;
+                LegendHeightChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        /// <summary>Raised when <see cref="LegendHeight"/> changed.</summary>
+        internal event EventHandler LegendHeightChanged;
 
         /// <summary>How far down what stands in the picture's corner
         /// reaches: on one side this view's own buttons and the line of text
@@ -813,31 +852,54 @@ namespace PadForge.Views
         /// it can stand, clear of the chips around it, of what stands in the
         /// picture's corner (<see cref="LegendColumn.Tops"/>) and of the row
         /// at its foot (<see cref="LegendColumn.Foot"/>), in an order where no two leaders cross (<see cref="LegendColumn.Order"/>),
-        /// and draws each chip's leader to its control.</summary>
-        private void LayoutAnnotationColumn(List<AnnotationChip> chips, bool leftSide, double w, double h)
+        /// and draws each chip's leader to its control. In a picture too
+        /// short for them all it shows the ones <see cref="LegendColumn.Fit"/>
+        /// picks. Returns the least height of a picture the whole column has
+        /// room in, which does not depend on the height the picture
+        /// has.</summary>
+        private double LayoutAnnotationColumn(List<AnnotationChip> chips, bool leftSide, double w, double h)
         {
             if (chips.Count == 0)
-                return;
+                return 0;
 
             chips.Sort((a, b) => a.Projected.Y.CompareTo(b.Projected.Y));
+
+            double widest = 0;
+            var measureBounds = new Size(double.PositiveInfinity, double.PositiveInfinity);
+            foreach (var chip in chips)
+            {
+                // A collapsed chip has no width to measure.
+                if (chip.Border.Visibility == Visibility.Collapsed) chip.Border.Visibility = Visibility.Hidden;
+                chip.Border.Measure(measureBounds);
+                widest = Math.Max(widest, chip.Border.DesiredSize.Width);
+            }
+            double foot = LegendColumn.Foot(w, h, widest, _footRow), corner = CornerBottom(leftSide);
+            double whole = LegendColumn.HeightFor(chips.Count, corner) + (foot < h ? _footRow.Height : 0);
+
+            var targets = _vm.PickedTargets();
+            var (chipHeight, shown) = LegendColumn.Fit(chips.ConvertAll(c => targets.Contains(c.Row.TargetSettingName)), foot, corner);
+            for (int i = 0; i < chips.Count; i++)
+                chips[i].Border.Visibility = chips[i].Leader.Visibility = shown[i] ? Visibility.Visible : Visibility.Hidden;
+            chips = chips.Where((_, i) => shown[i]).ToList();
 
             var heights = new double[chips.Count];
             var anchors = new Point[chips.Count];
             var ends = new double[chips.Count];
-            double widest = 0;
-            var measureBounds = new Size(double.PositiveInfinity, double.PositiveInfinity);
             for (int i = 0; i < chips.Count; i++)
             {
                 var chip = chips[i];
+                chip.Border.Height = chipHeight;
+                // What a chip has over its least height is the room over and
+                // under its text.
+                double around = Math.Max(0, (chipHeight - LegendColumn.LeastChipHeight) / 2);
+                chip.Border.Padding = new Thickness(6, around, 6, around);
                 heights[i] = chip.Projected.Y;
                 anchors[i] = chip.Projected;
-                chip.Border.Measure(measureBounds);
                 double chipWidth = chip.Border.DesiredSize.Width;
-                widest = Math.Max(widest, chipWidth);
                 ends[i] = leftSide ? AnnotationEdgeMargin + chipWidth : w - AnnotationEdgeMargin - chipWidth;
             }
-            double[] y = LegendColumn.Tops(heights, LegendColumn.Foot(w, h, widest, _footRow), CornerBottom(leftSide));
-            int[] order = LegendColumn.Order(anchors, ends, y);
+            double[] y = LegendColumn.Tops(heights, foot, corner, chipHeight);
+            int[] order = LegendColumn.Order(anchors, ends, y, chipHeight);
 
             for (int place = 0; place < chips.Count; place++)
             {
@@ -857,8 +919,9 @@ namespace PadForge.Views
                 chip.Leader.X1 = chip.Projected.X;
                 chip.Leader.Y1 = chip.Projected.Y;
                 chip.Leader.X2 = ends[order[place]];
-                chip.Leader.Y2 = y[place] + AnnotationChipHeight / 2;
+                chip.Leader.Y2 = y[place] + chipHeight / 2;
             }
+            return whole;
         }
 
         // ─────────────────────────────────────────────

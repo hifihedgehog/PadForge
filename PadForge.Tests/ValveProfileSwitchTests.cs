@@ -1316,6 +1316,165 @@ namespace PadForge.Tests
                 rows.Select(r => (r.Target, r.LayerMask, r.NoInherit, r.Sources.Count)).OrderBy(r => r.Target, StringComparer.Ordinal));
         }
 
+        private const string Both = "RawBtn13=Button 17, RawBtn13=Button 9";
+
+        private static string RightClick(string rows)
+            => string.Join(", ", rows.Split(", ").Where(r => r.StartsWith("RawBtn13=", StringComparison.Ordinal)));
+
+        /// <summary>A Steam Deck on the 2015 preset has the clicks of its right
+        /// stick and its right trackpad on the one place. On the next preset it
+        /// has the rows that the gamepad with two touchpads has there, which the
+        /// automap makes the same way, and back on the 2015 preset both
+        /// clicks.</summary>
+        [Theory]
+        [InlineData(Deck)]
+        [InlineData(SC2026)]
+        [InlineData(SInput)]
+        [InlineData(Numbered)]
+        [InlineData("logitech-g29")]
+        public void BothRightClicksOfASteamDeckAreTheAutomaps(string next)
+        {
+            var all = Along(VirtualControllerType.Extended, "Steam Deck", false, SC2015, next);
+
+            Assert.Equal(Both, RightClick(all[0]));
+            Assert.Equal(Along(VirtualControllerType.Extended, "TouchpadX1", false, SC2015, next)[1], all[1]);
+            Assert.Contains("=Button 9", all[1]);
+        }
+
+        /// <summary>PadForge through 7.1.1 gave a Steam Deck the trackpad's
+        /// click alone on the 2015 preset. Those rows are the automap's too, and
+        /// a numbered preset maps the Deck again.</summary>
+        [Fact]
+        public void ARightClickFromBeforeBothIsStillTheAutomaps()
+        {
+            string made = Along(VirtualControllerType.Extended, "TouchpadX1", false, SC2015, Numbered)[1];
+            var pad = SlotOn(VirtualControllerType.Extended, SC2015, "Steam Deck", out var service);
+            SettingsManager.SlotMappingSets[Pad].Rows.Single(r => r.Target == "RawBtn13").Sources.RemoveAll(s => s.Descriptor != "Button 17");
+            Show(pad, service);
+            Assert.Equal("RawBtn13=Button 17", RightClick(Shown(pad)));
+
+            Pick(pad, service, Numbered);
+
+            Assert.Equal(made, Shown(pad));
+        }
+
+        /// <summary>The user empties the one place of both clicks. The next
+        /// preset has neither.</summary>
+        [Theory]
+        [InlineData(Deck)]
+        [InlineData(SInput)]
+        [InlineData(Numbered)]
+        public void BothRightClicksOfASteamDeckStayCleared(string next)
+        {
+            string made = Along(VirtualControllerType.Extended, "Steam Deck", false, SC2015, next)[1];
+            var pad = SlotOn(VirtualControllerType.Extended, SC2015, "Steam Deck", out var service);
+            ClearRow(pad, service, "RawBtn13");
+            Pick(pad, service, next);
+
+            var left = made.Split(", ").Where(r => !r.EndsWith("=Button 9", StringComparison.Ordinal) && !r.EndsWith("=Button 17", StringComparison.Ordinal));
+            Assert.Equal(string.Join(", ", left), Shown(pad));
+            Assert.NotEqual(made, Shown(pad));
+        }
+
+        /// <summary>A trackpad's click that the user took off a numbered preset
+        /// does not come back beside the right stick's.</summary>
+        [Fact]
+        public void ATrackpadClickClearedOnANumberedPresetStaysCleared()
+        {
+            var pad = SlotOn(VirtualControllerType.Extended, "logitech-g29", "Steam Deck", out var service);
+            Assert.Contains("RawBtn17=Button 17", Shown(pad));
+            ClearRow(pad, service, "RawBtn17");
+            Pick(pad, service, SC2015);
+
+            Assert.Equal("RawBtn13=Button 9", RightClick(Shown(pad)));
+        }
+
+        /// <summary>A numbered preset has a row for each of the two right
+        /// clicks of a Steam Deck, the 2015 preset one place for both. The
+        /// click the user left has that place without the one he cleared, and
+        /// each time he is back on the numbered preset its rows are as he left
+        /// them. On a gamepad without a right trackpad of its own the place
+        /// belongs to the one click that the automap puts there.</summary>
+        [Theory]
+        [InlineData("logitech-g29", "Steam Deck", Both)]
+        [InlineData("logitech-g29", "Steam Deck", "RawBtn13=Button 17", "RawBtn9")]
+        [InlineData("logitech-g29", "Steam Deck", "RawBtn13=Button 9", "RawBtn17")]
+        [InlineData("logitech-g29", "Steam Deck", "", "RawBtn9", "RawBtn17")]
+        [InlineData(Numbered, "Steam Deck", Both)]
+        [InlineData(Numbered, "Steam Deck", "RawBtn13=Button 17", "RawBtn9")]
+        [InlineData("logitech-g29", "RightThumbButton", "RawBtn13=Button 9")]
+        [InlineData("logitech-g29", "RightThumbButton", "", "RawBtn9")]
+        [InlineData("logitech-g29", "TouchpadX1", "RawBtn13=Button 17", "RawBtn9")]
+        [InlineData("logitech-g29", "TouchpadX1", "", "RawBtn17")]
+        public void ARightClickClearedOnANumberedPresetLeavesTheOtherThePlace(string numbered, string gamepad, string place, params string[] cleared)
+        {
+            var pad = SlotOn(VirtualControllerType.Extended, numbered, gamepad, out var service);
+            foreach (string target in cleared) ClearRow(pad, service, target);
+            string left = Shown(pad);
+
+            for (int time = 0; time < 2; time++)
+            {
+                Pick(pad, service, SC2015);
+                Assert.Equal(place, RightClick(Shown(pad)));
+                Pick(pad, service, numbered);
+                Assert.Equal(left, Shown(pad));
+            }
+        }
+
+        /// <summary>The same for a click cleared on the Deck's preset, whose
+        /// rows name their controls, with a numbered preset between it and the
+        /// 2015 one.</summary>
+        [Theory]
+        [InlineData("Steam Deck", Both)]
+        [InlineData("Steam Deck", "RawBtn13=Button 17", "RawBtn9")]
+        [InlineData("Steam Deck", "RawBtn13=Button 9", "RawBtn17")]
+        [InlineData("Steam Deck", "", "RawBtn9", "RawBtn17")]
+        [InlineData("TouchpadX1", "RawBtn13=Button 17", "RawBtn9")]
+        [InlineData("RightThumbButton", "", "RawBtn9")]
+        public void ARightClickClearedOnTheDeckPresetLeavesTheOtherThePlace(string gamepad, string place, params string[] cleared)
+        {
+            foreach (string between in new[] { "logitech-g29", Numbered })
+            {
+                var pad = SlotOn(VirtualControllerType.Extended, Deck, gamepad, out var service);
+                foreach (string target in cleared) ClearRow(pad, service, target);
+                string left = Shown(pad);
+
+                Pick(pad, service, between);
+                string there = Shown(pad);
+                Pick(pad, service, SC2015);
+                Assert.Equal((between, place), (between, RightClick(Shown(pad))));
+                Pick(pad, service, between);
+                Assert.Equal((between, there), (between, Shown(pad)));
+                Pick(pad, service, SC2015);
+                Pick(pad, service, Deck);
+                Assert.Equal((between, left), (between, Shown(pad)));
+            }
+        }
+
+        /// <summary>A row the user bound keeps a numbered preset's rows at
+        /// their numbers on the 2015 preset. Where that leaves the one place of
+        /// both right clicks empty, the fill gives it the clicks he did not
+        /// clear, and the way back clears none of them.</summary>
+        [Theory]
+        [InlineData(Both)]
+        [InlineData("RawBtn13=Button 17", "Button 9")]
+        [InlineData("RawBtn13=Button 9", "Button 17")]
+        [InlineData("", "Button 9", "Button 17")]
+        public void TheFillGivesThePlaceOfBothRightClicksTheOneTheUserLeft(string place, params string[] cleared)
+        {
+            var pad = SlotOn(VirtualControllerType.Extended, "logitech-g29", "Steam Deck", out var service);
+            FillRow(pad, service, "RawBtn0", "Button 20");
+            foreach (string input in cleared.Append("Button 13")) ClearRow(pad, service, input.Replace("Button ", "RawBtn"));
+
+            Pick(pad, service, SC2015);
+            Assert.Equal(place, RightClick(Shown(pad)));
+            Pick(pad, service, "logitech-g29");
+
+            string rows = Shown(pad);
+            Assert.Contains("RawBtn0=Button 20", rows);
+            Assert.Equal(cleared, new[] { "Button 9", "Button 17" }.Where(input => !rows.Contains("=" + input, StringComparison.Ordinal)));
+        }
+
         /// <summary>The Custom preset has the same rows with the 2015 preset
         /// between and without it. On a gamepad with two touchpads the right
         /// click holds the stick's click where the automap puts the pad's, and
@@ -1672,8 +1831,9 @@ namespace PadForge.Tests
             SettingsManager.SlotCreated[Pad] = true;
             Arrange(preset, withDevice: true, Array.Empty<(string, string)>());
             var ud = SettingsManager.FindDeviceByInstanceGuid(Dev);
-            if (control.StartsWith("Touchpad", StringComparison.Ordinal) || control.StartsWith("Motion", StringComparison.Ordinal))
+            if (control.StartsWith("Touchpad", StringComparison.Ordinal) || control.StartsWith("Motion", StringComparison.Ordinal) || control == "Steam Deck")
                 (ud.HasTouchpad, ud.CapTouchpadCount, ud.HasGyro, ud.HasAccel) = (true, 2, true, true);
+            if (control == "Steam Deck") (ud.VendorId, ud.ProdId) = (0x28DE, 0x1205);
             if (control == "LeftGripTouch") ud.CapSenseChannelMask = 15;
             if (control.StartsWith("Pressure", StringComparison.Ordinal))
             {

@@ -5,6 +5,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Reflection;
 using System.Security.Cryptography;
+using System.Text.RegularExpressions;
 using System.Windows.Media.Media3D;
 using PadForge.Models3D;
 using Xunit;
@@ -240,6 +241,48 @@ namespace PadForge.Tests
             int onDisk = Directory.GetFiles(root, "*.obj", SearchOption.AllDirectories).Length;
             Assert.True(embedded.Count == onDisk,
                 $"{embedded.Count} meshes are embedded but {onDisk} are in the art tree");
+        }
+
+        /// <summary>Every mesh a model class names is in the folder of that
+        /// model. A part that has no file loads as nothing and the pad shows
+        /// without it, so nobody hears of a name that no file has.
+        ///
+        /// <para>The names are read from the classes. The base class names
+        /// parts for every model, the DualSense draws the Edge too, and a
+        /// name that begins with a dash is the end of one that the class puts
+        /// together.</para></summary>
+        [Fact]
+        public void EveryMeshAModelNamesIsInItsFolder()
+        {
+            string root = ArtTree();
+            Assert.True(root != null, "the 3DModels tree was not found beside the tests");
+
+            int asked = 0;
+            var missing = new List<string>();
+            foreach (var file in Directory.EnumerateFiles(Path.Combine(root, "..", "Models3D"), "ControllerModel*.cs"))
+            {
+                string model = Path.GetFileNameWithoutExtension(file).Substring("ControllerModel".Length);
+                string[] folders = model switch
+                {
+                    "Base" => Directory.GetDirectories(root),
+                    "DualSense" => new[] { Path.Combine(root, model), Path.Combine(root, "DualSenseEdge") },
+                    _ => new[] { Path.Combine(root, model) },
+                };
+                var there = folders.SelectMany(f => Directory.EnumerateFiles(f, "*.obj", SearchOption.AllDirectories))
+                    .Select(Path.GetFileName).ToHashSet(StringComparer.OrdinalIgnoreCase);
+                foreach (Match name in Regex.Matches(File.ReadAllText(file), "\"([^\"{}]+\\.obj)\""))
+                {
+                    asked++;
+                    string mesh = name.Groups[1].Value;
+                    bool found = mesh[0] == '-'
+                        ? there.Any(f => f.EndsWith(mesh, StringComparison.OrdinalIgnoreCase))
+                        : there.Contains(mesh);
+                    if (!found) missing.Add(model + ": " + mesh);
+                }
+            }
+
+            Assert.True(asked > 150, $"only {asked} mesh names were read from the model classes");
+            Assert.True(missing.Count == 0, $"{missing.Count} meshes are asked for and have no file:\n" + string.Join("\n", missing));
         }
 
         private static string ArtTree()

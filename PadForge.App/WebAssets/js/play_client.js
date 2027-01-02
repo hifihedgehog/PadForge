@@ -334,6 +334,11 @@
                 offered = Array.isArray(news.pads) ? news.pads : [];
                 showView();
                 break;
+            case "displays":
+                // One of them changed. The rest of the menu stays as it is, a slider under a finger too.
+                displays = Array.isArray(news.displays) ? news.displays : [];
+                showDisplays();
+                break;
             case "ended":
                 finish(news.why, news.seconds);
                 break;
@@ -712,7 +717,7 @@
             });
         });
         $("quality").classList.toggle("three", older);
-        showCustom();
+        showDisplays();
         ["sound", "playOnOpen"].forEach(function (id) { $(id).setAttribute("aria-checked", String(view[id])); });
         $("pointer").value = view.pointer;
         $("pointerValue").textContent = view.pointer.toFixed(1) + "×";
@@ -722,10 +727,6 @@
         $("pad").style.opacity = view.padOpacity;
         $("touchNote").textContent = aboutTouch();
 
-        $("displayRow").hidden = displays.length < 2;
-        choices("display", [["", "Primary Display"]].concat(displays.map(function (d) {
-            return [d.id, "Display " + d.id.replace(/^\D+/, "") + " (" + d.width + " x " + d.height + ")"];
-        })), view.display);
         var shown = wantedPad();
         choices("padPick", [["standard", "Standard"]].concat((offered || (kept.built ? [kept.built] : [])).map(function (p) {
             return ["custom:" + p.id, p.name];
@@ -734,6 +735,16 @@
         fit();
         followPad();
         hint();
+    }
+
+    // The Display row, and the lists of Custom, which end at the display that
+    // plays here.
+    function showDisplays() {
+        $("displayRow").hidden = displays.length < 2;
+        choices("display", [["", "Primary Display"]].concat(displays.map(function (d) {
+            return [d.id, "Display " + d.id.replace(/^\D+/, "") + " (" + d.width + " x " + d.height + ")"];
+        })), view.display);
+        showCustom();
     }
 
     // Fills a list of the menu with pairs of a value and its name. A picked
@@ -1027,9 +1038,12 @@
     function out(message) { return message.type === "touchpad" ? message.down : message.kind === "axis" && message.value !== 0 && message.value !== 32767; }
 
     // One that leaves its rest or gets back to it goes at once, or a short tap
-    // on a trigger could get lost.
+    // on a trigger could get lost. A thumb on the D-pad gives the same direction
+    // with each of its small moves. What a button or the D-pad holds already is
+    // not said again, so nothing else has to wait behind it.
     function put(message) {
         var control = message.type === "touchpad" ? "finger" + message.finger : message.kind + message.code, before = held[control];
+        if (before && (message.kind === "button" || message.kind === "pov") && message.value === before.value) return;
         held[control] = message;
         overPad(message, before && out(before) && out(message) ? control : "");
     }

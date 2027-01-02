@@ -7,13 +7,13 @@ into FOLDER (a folder of the system's temporary files without a word)."""
 import glob, multiprocessing as mp, os, sys, tempfile, time, traceback
 os.environ.setdefault("NUMBA_NUM_THREADS", "4")
 
-KNOWN = {"padforgeShell", "family", "name", "author", "credits", "colors", "front", "back", "layout", "gloss", "signs"}
+KNOWN = {"padforgeShell", "family", "name", "author", "credits", "about", "edition", "colors", "front", "back", "layout", "gloss", "signs"}
 SIDE = 420
 
 
 def faults(folder, r):
     """What a look at the recipe alone shows"""
-    from families import box, FAMILIES
+    from families import box
     from PIL import Image
     fam, out = os.path.basename(os.path.dirname(folder)), []
     if r.get("padforgeShell") != 1: out.append("padforgeShell is not 1")

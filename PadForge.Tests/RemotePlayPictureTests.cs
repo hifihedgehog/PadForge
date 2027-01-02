@@ -567,6 +567,27 @@ namespace PadForge.Tests
             Assert.InRange(screen.Often(now + 4 * Second), 0, 0.1);
         }
 
+        /// <summary>Windows hands over one picture for several that were drawn, and
+        /// what each of them drew is added up. Three that drew a quarter of the
+        /// display each are a quarter of it, three times. Where Windows does not say
+        /// what was drawn, it counts as all of it, however many there were.</summary>
+        [Theory]
+        [InlineData(1, 0.25, 0.25)]
+        [InlineData(3, 0.25, 0.25)]
+        [InlineData(3, 1, 1)]
+        [InlineData(3, -1, 1)]
+        public void SeveralPicturesInOne_CountEachForItself(int times, double drew, double part)
+        {
+            const uint Width = 1920, Height = 1080;
+            using var pictures = new DisplayPictures("");
+            foreach (var (name, pixels) in new[] { ("_width", Width), ("_height", Height) })
+                typeof(DisplayPictures).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(pictures, pixels);
+            long drawn = drew < 0 ? -1 : (long)(times * drew * Width * Height);
+            // So often that what the display counted as before is next to nothing.
+            for (int i = 0; i < 10_000; i++) DisplayGraphicsCapture.Tell(pictures, drawn, times);
+            Assert.InRange(pictures.Motion.Part, part - 0.001, part + 0.02);
+        }
+
         /// <summary>A page of text in which a line grows has all its lines on a thin
         /// line, and keeps them while the encoder sends as much as it may to make it
         /// sharp. In a game the same rate is enough for 240.</summary>
@@ -644,6 +665,35 @@ namespace PadForge.Tests
             for (long end = now + 20 * Second; now < end;) lines.Look(1080, EachH264, Rate, Rate, 1, 60, now += 100 * Millisecond);
             Assert.Equal(360, lines.Most);
             Assert.InRange(UntilMore(0.01), 2.5, 2.8);
+        }
+
+        /// <summary>A game's pictures in H.264 take nearly twice as much as
+        /// <see cref="PictureLines.Least"/> says. So 720 lines are lost again and
+        /// again, and each time it takes longer until they are back. That says nothing
+        /// of another codec. When the viewer picks HEVC, which the line carries, they
+        /// are there as soon as ever.</summary>
+        [Fact]
+        public void WhatOneCodecTook_HoldsNoOtherOneBack()
+        {
+            const double Rate = 3_000_000;
+            static double EachHevc(int lines) => PictureLines.Least((lines * 16 / 9, lines), 1, PictureCodec.Hevc);
+            var lines = new PictureLines();
+            long now = Second;
+            double Until(int most, Func<int, double> each, double times)
+            {
+                long since = now;
+                while (lines.Most != most && now < since + 60 * Second)
+                    lines.Look(1080, each, Rate, Rate, 2, 60, now += 100 * Millisecond, 1, null, times * each(Math.Min(lines.Most, 1080)));
+                return (now - since) / (double)Second;
+            }
+            double waited = 0;
+            for (int i = 0; i < 4; i++)
+            {
+                if (i > 0) waited = Until(720, EachH264, 1.8);
+                Assert.InRange(Until(540, EachH264, 1.8), 0.5, 3);
+            }
+            Assert.InRange(waited, 10, 16);
+            Assert.InRange(Until(720, EachHevc, 0.9), 2, 4);
         }
 
         /// <summary>A game draws its menu again and again although it stands still.
@@ -1109,6 +1159,31 @@ namespace PadForge.Tests
             Fits(1280, 800, 0, 120, hevc, h264);
             Fits(1024, 640, 60, 60, hevc, h264);
             Fits(1024, 640, 0, 60, h264);
+            stream.End();
+        }
+
+        /// <summary>A PadForge up to 7.1.1 asks for as many pictures as its display
+        /// shows, since no PC sent more than 120 then. When it does not keep up it has
+        /// one step down, to 60. So 120 is the most it gets. It is known by the sound:
+        /// it does not say how much of it fits into one packet. A browser does not
+        /// either, and gets what it asks for.</summary>
+        [Theory]
+        [InlineData(true, 1, 240, 120)]
+        [InlineData(true, 1, 75, 75)]
+        [InlineData(true, 4, 240, 240)]
+        [InlineData(false, 1, 240, 240)]
+        public void AnOlderLinkedPc_GetsAsManyPicturesAsItWasMadeFor(bool linked, int soundFrames, double rate, int fps)
+        {
+            StreamViewer viewer = null;
+            var host = new RemotePlayHost(new RemotePlaySessions(new RemotePlayStore()), () => new[] { new RemotePlayDisplay(@"\\.\DISPLAY1", 2560, 1600, true) }, (_, shown) => viewer = shown);
+            var plan = new MediaPlan { Video = 96, VideoExtensions = new RtpExtensions(1, 0, 0, null) };
+            var room = new LinkStreamWish(0, 1920, 1080, rate) { SoundFrames = soundFrames };
+            var stream = new RemotePlayStream(host, new NoPath(), () => { }, plan, "640c", room, linked);
+            stream.See(new RemotePlayView());
+            Assert.Equal(fps, viewer.Wish.Fps);
+            // Another size names no rate, and the one before stays.
+            stream.Fit(room with { Width = 1280, Height = 720, Rate = 0 });
+            Assert.Equal((1280, fps), (viewer.Wish.Long, viewer.Wish.Fps));
             stream.End();
         }
 

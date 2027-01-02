@@ -10,9 +10,11 @@ using System.Threading;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
+using System.Windows.Threading;
 using System.Xml.Serialization;
 using PadForge.Common;
 using PadForge.Common.Shells;
+using PadForge.Common.Themes;
 using PadForge.Models3D;
 using PadForge.Services;
 using PadForge.ViewModels;
@@ -83,6 +85,10 @@ namespace PadForge.Tests
         }
 
         private static byte[] Json(string text) => Encoding.UTF8.GetBytes(text);
+
+        /// <summary>Writes a shell's file, whole or not at all, as the builder
+        /// does.</summary>
+        private static void Write(ShellDefinition shell, string path) => ThemeFile.WriteBytes(path, ShellFile.Serialize(shell));
 
         private static readonly string[] AtlasFamilies = { "XboxSeries", "DualSense", "DualSenseEdge", "DS4", "DS3", "SwitchPro", "Switch2Pro" };
 
@@ -194,7 +200,7 @@ namespace PadForge.Tests
                 var gone = ShellFile.Read(path);
                 Assert.Equal((ShellFault.Missing, "Mine"), (gone.Fault, gone.Name));
                 Assert.Equal(ShellFault.Missing, ShellFile.Read("no\0path").Fault);
-                ShellFile.Write(Shell("DS3", ("shell", "#112233")), path);
+                Write(Shell("DS3", ("shell", "#112233")), path);
                 Assert.Equal(new[] { path }, Directory.GetFiles(folder));
                 Assert.Equal(Rgb("#112233"), ShellFile.Read(path).Colors["shell"]);
                 // A file another program holds stays as it is.
@@ -202,7 +208,7 @@ namespace PadForge.Tests
                 using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None))
                 {
                     Assert.Equal(ShellFault.Unreadable, ShellFile.Read(path).Fault);
-                    Assert.ThrowsAny<Exception>(() => ShellFile.Write(Shell("DS4"), path));
+                    Assert.ThrowsAny<Exception>(() => Write(Shell("DS4"), path));
                 }
                 Assert.Equal(before, File.ReadAllBytes(path));
                 Assert.Equal(new[] { path }, Directory.GetFiles(folder));
@@ -367,7 +373,7 @@ namespace PadForge.Tests
             var map = ShellAtlasMap.For("DualSense", ShellAtlas.Signs);
             var shell = Shell("DualSense", ("signs", "#FF0000"));
             shell.SignsBytes = Png(map.Width, map.Height, (x, y) => (uint)(x + y) % 251 << 24 | 0x00102030);
-            var texels = Texels(ShellComposer.ComposeSigns(shell));
+            var texels = Texels(ShellComposer.Compose(shell, ShellAtlas.Signs));
             for (int i = 0; i < texels.Length; i += 41)
             {
                 uint alpha = (uint)(i % map.Width + i / map.Width) % 251;
@@ -377,7 +383,7 @@ namespace PadForge.Tests
             }
             // A picture that is none makes the shell unusable, and nothing throws.
             shell.SignsBytes = new byte[] { 1, 2, 3 };
-            Assert.Null(ShellComposer.ComposeSigns(shell));
+            Assert.Null(ShellComposer.Compose(shell, ShellAtlas.Signs));
         }
 
         /// <summary>The DualShock 3 has some signs in the body atlas. They
@@ -388,7 +394,7 @@ namespace PadForge.Tests
             var body = ShellAtlasMap.For("DS3", ShellAtlas.Body);
             var signs = ShellAtlasMap.For("DS3", ShellAtlas.Signs);
             Assert.Equal((body.Width, body.Height), (signs.Width, signs.Height));
-            Assert.Null(ShellComposer.ComposeSigns(Shell("DS3")));
+            Assert.Null(ShellComposer.Compose(Shell("DS3"), ShellAtlas.Signs));
             var plain = Texels(ShellComposer.Compose(Shell("DS3", ("shell", "#C00000"), ("back", "#C00000"))));
             var green = Texels(ShellComposer.Compose(Shell("DS3", ("shell", "#C00000"), ("back", "#C00000"), ("signs", "#00FF00"))));
             int solid = 0, colored = 0;
@@ -1008,6 +1014,9 @@ namespace PadForge.Tests
                 WithUserShell(Shell("DS4", ("shell", "#335577")), () =>
                 {
                     StagePictures.ForgetStills();
+                    // What failed before the still was made does not count.
+                    Fail();
+                    Fail();
                     Shown();
                     Collect();
                     Assert.True(StagePictures.TryGetStill("DS4", "file:test", out var still, out var gray));
@@ -1017,13 +1026,15 @@ namespace PadForge.Tests
                     Assert.Null(StagePictures.LiveModelFor("DS4", "file:test"));
                     Assert.False(ShellLook.IsReady("DS4", "file:test"));
 
-                    // One that cannot be drawn again leaves the still.
-                    var draw = StagePictures.DrawStill;
-                    StagePictures.DrawStill = (_, _) => throw new InvalidOperationException("no room");
-                    try { Assert.Null(StagePictures.MakeStill("DS4", "file:test")); }
-                    finally { StagePictures.DrawStill = draw; }
-                    Assert.True(StagePictures.TryGetStill("DS4", "file:test", out var kept, out _));
-                    Assert.Same(still, kept);
+                    // One that cannot be drawn again, in three tries, leaves
+                    // the still.
+                    for (int tries = 1; tries <= 3; tries++)
+                    {
+                        Assert.True(StagePictures.IsModelLetGo("DS4", "file:test"), "try " + tries + " is not asked for");
+                        Fail();
+                        Assert.True(StagePictures.TryGetStill("DS4", "file:test", out var kept, out _));
+                        Assert.Same(still, kept);
+                    }
                     Assert.False(StagePictures.IsModelLetGo("DS4", "file:test"));
                     return 0;
                 });
@@ -1037,6 +1048,14 @@ namespace PadForge.Tests
 
             [MethodImpl(MethodImplOptions.NoInlining)]
             static void Shown() => Assert.NotNull(StagePictures.MakeStill("DS4", "file:test"));
+
+            static void Fail()
+            {
+                var draw = StagePictures.DrawStill;
+                StagePictures.DrawStill = (_, _) => throw new InvalidOperationException("no room");
+                try { Assert.Null(StagePictures.MakeStill("DS4", "file:test")); }
+                finally { StagePictures.DrawStill = draw; }
+            }
         });
 
         /// <summary>Lets go of all that nothing holds. A picture is let go by
@@ -1165,7 +1184,7 @@ namespace PadForge.Tests
                 Assert.Equal(ShellFault.Missing, fault);
                 Assert.Equal((0, 0), (changes, edits));
 
-                ShellFile.Write(Shell("DS4", ("shell", "#010203")), path);
+                Write(Shell("DS4", ("shell", "#010203")), path);
                 var shell = UserShells.Register(path, out fault);
                 Assert.Equal((ShellFault.None, "file:" + path, 1, 1), (fault, shell.Id, changes, edits));
                 Assert.Same(shell, ShellCatalog.Usable("DS4", shell.Id));
@@ -1183,7 +1202,7 @@ namespace PadForge.Tests
                 Assert.Equal("XboxSeries=Robot", PadViewModel.WithoutUserShells(pad.Model3DAppearances));
 
                 // An edit on disk shows by itself.
-                ShellFile.Write(Shell("DS4", ("shell", "#0A0B0C")), path);
+                Write(Shell("DS4", ("shell", "#0A0B0C")), path);
                 Until(() => ShellCatalog.Usable("DS4", shell.Id)?.Colors["shell"] == Rgb("#0A0B0C"), "the edit did not show");
                 Assert.True(Volatile.Read(ref changes) >= 2);
                 Assert.Equal(1, edits);
@@ -1234,7 +1253,7 @@ namespace PadForge.Tests
                 Until(() => ShellCatalog.Usable("DS4", id) == null, "the shell did not go");
                 Back("#040506");
                 // And an edit still shows.
-                ShellFile.Write(Shell("DS4", ("shell", "#070809")), path);
+                Write(Shell("DS4", ("shell", "#070809")), path);
                 Until(() => ShellCatalog.Usable("DS4", id)?.Colors["shell"] == Rgb("#070809"), "the edit did not show");
             }
             finally
@@ -1253,7 +1272,7 @@ namespace PadForge.Tests
                 Directory.CreateDirectory(folder);
                 Thread.Sleep(500);
                 Assert.Null(ShellCatalog.Usable("DS4", id));
-                ShellFile.Write(Shell("DS4", ("shell", color)), path);
+                Write(Shell("DS4", ("shell", color)), path);
                 Until(() => ShellCatalog.Usable("DS4", id)?.Colors["shell"] == Rgb(color), "the shell did not come back");
             }
         }
@@ -1269,14 +1288,14 @@ namespace PadForge.Tests
             var listed = new[] { new UserShells.Entry("Test", "DualSense", path) };
             int edits = 0;
             void Edited(object s, EventArgs e) => Interlocked.Increment(ref edits);
-            ShellFile.Write(Shell("DualSense"), path);
+            Write(Shell("DualSense"), path);
             UserShells.LoadRegistry(listed);
             UserShells.ListEdited += Edited;
             try
             {
                 // While PadForge runs.
                 Assert.Single(UserShells.For("DualSense"));
-                ShellFile.Write(Shell("DS4"), path);
+                Write(Shell("DS4"), path);
                 Until(() => UserShells.For("DS4").Count == 1, "the file did not move");
                 Assert.Empty(UserShells.For("DualSense"));
                 Until(() => Volatile.Read(ref edits) == 1, "the settings were not told");
@@ -1298,11 +1317,76 @@ namespace PadForge.Tests
         public void AFileThatWasHeldShowsOnceItIsLetGo() => InAFolder(folder =>
         {
             string path = Path.Combine(folder, "held.pfshell"), id = "file:" + path;
-            ShellFile.Write(Shell("DS4"), path);
+            Write(Shell("DS4"), path);
             UserShells.LoadRegistry(new[] { new UserShells.Entry("Held", "DS4", path) });
             using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None))
                 Assert.Equal((ShellFault.Unreadable, "Held"), (UserShells.Find(id).Fault, UserShells.Find(id).Name));
             Until(() => ShellCatalog.Usable("DS4", id) != null, "the shell did not show");
+        });
+
+        /// <summary>A package with a picture that is none, or with one too
+        /// long to be painted, could not be worn. It is not listed, and the
+        /// fault says that it is no shell. One that went bad after it was
+        /// listed keeps its line, which says the same.</summary>
+        [Fact]
+        public void AFileWithAPictureThatCannotBePaintedIsNoShell() => InAFolder(folder =>
+        {
+            string path = Path.Combine(folder, "pictures.pfshell"), id = "file:" + path;
+            string[] pictures = { "front.png", "back.png", "layout.png", "signs.png" };
+            byte[] settings = Json("""{"padforgeShell":1,"family":"DS4","name":"Test","front":"front.png","back":"back.png","layout":"layout.png","signs":"signs.png"}""");
+            byte[] whole = Png(4, 4, (_, _) => 0xFF336699), none = { 1, 2, 3 }, tooLong = Png(16385, 1, (_, _) => 0xFF336699);
+            void Put(string bad, byte[] picture) => ThemeFile.WriteBytes(path,
+                Zip(pictures.Select(name => (name, name == bad ? picture : whole)).Prepend(("shell.json", settings)).ToArray()));
+
+            UserShells.LoadRegistry(null);
+            foreach (string bad in pictures)
+                foreach (byte[] picture in new[] { none, tooLong })
+                {
+                    Put(bad, picture);
+                    var listed = UserShells.Register(path, out var fault);
+                    Assert.Equal((bad, picture.Length, (string)null, ShellFault.NotAShell), (bad, picture.Length, listed?.Name, fault));
+                }
+            Assert.Empty(UserShells.Files);
+
+            Put(null, null);
+            Assert.NotNull(UserShells.Register(path, out _));
+            Assert.NotNull(ShellCatalog.Usable("DS4", id));
+            Put("layout.png", none);
+            Until(() => UserShells.Find(id).Fault == ShellFault.NotAShell, "the broken picture was not noticed");
+            var broken = UserShells.Find(id);
+            Assert.Equal(("Test", "DS4"), (broken.Name, broken.Family));
+            Assert.False(broken.HasPictures);
+        });
+
+        /// <summary>A file that changed is read on a thread of the pool,
+        /// which lives on. A picture opened there would leave it a dispatcher
+        /// with a hidden window.</summary>
+        [Fact]
+        public void AThreadOfThePoolKeepsNoWindowFromAFilesPicture() => InAFolder(folder =>
+        {
+            string path = Path.Combine(folder, "pool.pfshell");
+            File.WriteAllBytes(path, Zip(("shell.json", Json("""{"padforgeShell":1,"family":"DS4","name":"Test","front":"front.png"}""")),
+                ("front.png", Png(4, 4, (_, _) => 0xFF336699))));
+            var read = new ManualResetEventSlim();
+            ShellDefinition shell = null;
+            bool kept = true;
+            void Look(object _)
+            {
+                // A thread that has one from something else tells nothing. It
+                // waits aside, so that the pool takes another.
+                if (Dispatcher.FromThread(Thread.CurrentThread) != null)
+                {
+                    ThreadPool.QueueUserWorkItem(Look);
+                    read.Wait();
+                    return;
+                }
+                shell = ShellFile.Read(path);
+                kept = Dispatcher.FromThread(Thread.CurrentThread) != null;
+                read.Set();
+            }
+            ThreadPool.QueueUserWorkItem(Look);
+            Assert.True(read.Wait(TimeSpan.FromMinutes(1)), "the file was not read");
+            Assert.Equal((ShellFault.None, false), (shell.Fault, kept));
         });
 
         /// <summary>A share whose computer is off takes half a minute to say
@@ -1313,7 +1397,7 @@ namespace PadForge.Tests
         public void NobodyWaitsForAShare() => InAFolder(folder =>
         {
             string path = Path.Combine(folder, "shared.pfshell");
-            ShellFile.Write(Shell("DS4"), path);
+            Write(Shell("DS4"), path);
             // This PC's drive as a share, which an administrator can open.
             string share = @"\\localhost\" + path.Replace(':', '$'), id = "file:" + share;
             UserShells.LoadRegistry(new[] { new UserShells.Entry("Shared", "DS4", share) });
@@ -1374,6 +1458,16 @@ namespace PadForge.Tests
                     Assert.False(StagePictures.TryGetStill("DS4", "file:test", out _, out _));
                     StagePictures.MakeStill("DS4", "file:test");
                     Assert.True(StagePictures.TryGetStill("DS4", "file:test", out _, out _));
+
+                    // One that failed twice has three tries again once its
+                    // file changed.
+                    StagePictures.DrawStill = (_, _) => throw new InvalidOperationException("no room");
+                    for (int tries = 1; tries <= 5; tries++)
+                    {
+                        if (tries is 1 or 3) StagePictures.ForgetUserShells();
+                        StagePictures.MakeStill("DS4", "file:test");
+                        Assert.Equal((tries, tries == 5), (tries, StagePictures.TryGetStill("DS4", "file:test", out _, out _)));
+                    }
                     return 0;
                 });
             }

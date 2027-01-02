@@ -57,7 +57,8 @@ public sealed class MediaSender : IDisposable
     private long _nextReport, _lastKeyFrame = long.MinValue / 2, _lastAsked = long.MinValue / 2, _roundTrip, _fullSince;
     private uint _audioTimestamp;
     private int _told;
-    private ushort _running, _firstPacket, _pictureFrom, _newest;
+    private long _toldAt = -1, _heardAt;                               // when the first picture had left, 0 once nothing waits for what it tells
+    private ushort _running, _firstPacket, _toldTo, _pictureFrom, _newest;
     private int _numbered, _unnumbered;                                // since the last report, and since the last number
     private long _sinceKey;                                            // packets of the picture that left since the last key picture was asked for
     private bool _audioRuns, _started, _hears, _thinForNow, _pictureGoesOn;
@@ -124,7 +125,7 @@ public sealed class MediaSender : IDisposable
     {
         Report(now);
         SendCopies(now);
-        long next = Math.Min(_line.Send(now), _nextReport);
+        long next = Math.Min(Math.Min(_line.Send(now), TellAgain(now)), _nextReport);
         lock (_gate)
         {
             if (_copies.TryPeek(out var copy)) next = Math.Min(next, copy.Due);
@@ -308,7 +309,7 @@ public sealed class MediaSender : IDisposable
                 if (first) _pictureFrom = _newest;
                 _history.Keep(packet.AsSpan(0, length), now, _roundTrip, _pictureFrom);
                 if (Rate.Copies && !once && RepairOf(packet) >= 0) _copies.Enqueue((now + CopyAfter, _newest));
-                if (_told < Telling) Tell(_newest, length, last);
+                if (_toldAt < 0) Tell(_newest, length, last);
             }
             else if (stream == _repair) _history.Went(RtpStream.Repaired(packet), now);
             else if (SoundGoesTwice) _soundCopies.Enqueue((now + SoundCopyAfter, packet.AsSpan(0, length).ToArray()));
@@ -334,14 +335,38 @@ public sealed class MediaSender : IDisposable
     {
         if (_told == 0) _firstPacket = sequence;
         _told += length + RateControl.Wrapping;
-        if (!last) return;
-        for (ushort s = _firstPacket; _told < Telling && Rate.Guesses; s = s == sequence ? _firstPacket : (ushort)(s + 1))
+        if (last) Fill(sequence);
+    }
+
+    /// <summary>Sends packets of the first picture again, all at once, until enough left together to show how fast a far way is.</summary>
+    /// <param name="to">The last one of that picture.</param>
+    private void Fill(ushort to)
+    {
+        for (ushort s = _firstPacket; _told < Telling && Rate.Guesses; s = s == to ? _firstPacket : (ushort)(s + 1))
         {
             if (!_history.TryFind(s, out var packet) || RepairOf(packet) < 0) break;
             Repeat(s, packet, 1, false);
             _told += packet.Length + RateControl.Wrapping;
         }
-        _told = Telling;
+        (_toldTo, _toldAt) = (to, Rate.Guesses ? Clock() : 0);
+    }
+
+    /// <summary>The second picture waits until the first one has told how fast a far way is. That tells nothing when too many of its packets got
+    /// lost, or the list that names them. They go once more then, as soon as a list names one that left later, or when no list comes any more.
+    /// Returns when to look again.</summary>
+    private long TellAgain(long now)
+    {
+        lock (_gate)
+        {
+            if (_toldAt <= 0) return long.MaxValue;
+            if (!Rate.Guesses || _newest != _toldTo) { _toldAt = 0; return long.MaxValue; }
+            // A browser sends a list every 50 to 250 ms (libwebrtc modules/remote_bitrate_estimator/transport_sequence_number_feedback_generator.cc).
+            long due = Math.Max(_toldAt + Rate.LeastTrip, _heardAt) + Rate.LeastTrip / 4 + 300 * MediaClock.Millisecond;
+            if (now < due && Rate.HeardTo < _toldAt + 5 * MediaClock.Millisecond) return due;
+            _told = 0;
+            Fill(_toldTo);
+            return now;
+        }
     }
 
     /// <summary>Takes one plain compound RTCP packet from the viewer.</summary>
@@ -352,7 +377,7 @@ public sealed class MediaSender : IDisposable
         foreach (long trip in said.RoundTrips) if (trip >= 0) _roundTrip = trip;
         if (said.Arrivals.Count > 0)
         {
-            lock (_gate) _numbered = 0;
+            lock (_gate) (_numbered, _heardAt) = (0, now);
             Rate.OnArrivals(said.Arrivals, now);
             _wait.Wake();                                              // the line may go faster now
         }

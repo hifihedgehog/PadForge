@@ -330,6 +330,30 @@ namespace PadForge.Tests
             Assert.Equal(OneTouchpad + RightFinger.TrimEnd(' ', ';'), room.Trackpads(us));
         });
 
+        /// <summary>A new assignment has both there as well: a phone's, a real
+        /// Steam Deck's and a 2026 Steam Controller's. The right trackpad of a
+        /// 2015 Steam Controller is its right stick and clicks once.</summary>
+        [Theory]
+        [InlineData("steam-controller")]
+        [InlineData("steam-controller-composite")]
+        public void ANewAssignment_HasTheClickOfTheRightStickAndTrackpad(string preset) => Run(room =>
+        {
+            string click = NintendoPreviewMap.ToRaw("RightTouchpadClick", preset);
+            foreach (var (device, clicks) in new[]
+            {
+                (room.Deck().InstanceGuid, "Button 9 + Button 17"),
+                (room.Valve(0x1205, buttons: 18), "Button 9 + Button 17"),
+                (room.Valve(0x1304, buttons: 18), "Button 9 + Button 17"),
+                (room.Valve(0x1102, buttons: 16), "Touchpad 1 Click"),
+            })
+            {
+                var us = room.Assign(device, VirtualControllerType.Extended, preset);
+                Assert.Equal(clicks, room.Inputs(us, click));
+                room.SaveGrids();
+                Assert.Equal(clicks, room.Inputs(us, click));
+            }
+        });
+
         /// <summary>A row the user bound or cleared stays as it is, and one
         /// cleared later stays clear when the page opens again.</summary>
         [Fact]
@@ -585,14 +609,17 @@ namespace PadForge.Tests
             }
 
             /// <summary>A controller of Valve's with its two trackpads, one
-            /// finger each.</summary>
-            public Guid Valve(ushort product)
+            /// finger each, and so many buttons where the test reads
+            /// them.</summary>
+            public Guid Valve(ushort product, int buttons = 0)
             {
                 var pad = new UserDevice
                 {
                     InstanceGuid = Guid.NewGuid(), ProductGuid = Guid.NewGuid(), InstanceName = "Steam", VendorId = 0x28DE, ProdId = product,
                     CapType = InputDeviceType.Gamepad, HasTouchpad = true, CapTouchpadCount = 2, CapTouchpadFingerCounts = new[] { 1, 1 },
                 };
+                if (buttons > 0)
+                    pad.DeviceObjects = Enumerable.Range(0, buttons).Select(i => new DeviceObjectItem { InputIndex = i, ObjectType = DeviceObjectTypeFlags.PushButton }).ToArray();
                 lock (SettingsManager.UserDevices.SyncRoot) SettingsManager.UserDevices.Items.Add(pad);
                 Call(Service, "OnDevicesUpdated", Engine, EventArgs.Empty);
                 Pump();

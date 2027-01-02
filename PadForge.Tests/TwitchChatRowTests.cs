@@ -1244,6 +1244,34 @@ namespace PadForge.Tests
         public void EachControllerIsDrawnWithItsOwnLayout(string folder, string layout)
             => Assert.Equal(layout, InputService.WebLayoutFor(folder));
 
+        /// <summary>The picture page is told a slot's colorway by the id its
+        /// 2D art has. The art of the Xbox One controller has the blue and the
+        /// red of the 3D view under other ids than the slot stores.</summary>
+        [Theory]
+        [InlineData("xbox-one-s", "Blue", "xboxone", "ShockBlue")]
+        [InlineData("xbox-one-s", "Red", "xboxone", "PulseRed")]
+        [InlineData("xbox-one-s", "Carbon", "xboxone", "Carbon")]
+        [InlineData("xbox-one-s", null, "xboxone", "")]
+        [InlineData("xbox-series-xs", "Blue", "xboxseries", "Blue")]
+        public void ThePicturePageIsToldTheColorwayItsArtHas(string preset, string chosen, string layout, string finish)
+            => WithSlots(() =>
+            {
+                var main = new MainViewModel();
+                var pad = main.Pads[0];
+                (pad.OutputType, pad.ProfileId) = (VirtualControllerType.Xbox, preset);
+                if (chosen != null) pad.SetModelAppearance("XboxSeries", chosen);
+                using var service = new InputService(main);
+                using var manager = new InputManager();
+                var engine = typeof(InputService).GetField("_inputManager", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                engine.SetValue(service, manager);
+                try
+                {
+                    var frame = service.DisplayFrameFor(0);
+                    Assert.Equal((layout, finish), (frame?.Layout, frame?.Finish));
+                }
+                finally { engine.SetValue(service, null); }
+            }, new[] { 0 }, Array.Empty<int>());
+
         // ── The web controller ──
 
         [Theory]

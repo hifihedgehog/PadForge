@@ -171,7 +171,9 @@ public sealed class WidthBehaviorTests(ITestOutputHelper output)
     static void Sta(Action action)
     {
         Exception failure=null;var thread=new Thread(()=>{try{action();}catch(Exception e){failure=e;}}){IsBackground=true};
-        thread.SetApartmentState(ApartmentState.STA);thread.Start();Assert.True(thread.Join(10000));
+        thread.SetApartmentState(ApartmentState.STA);thread.Start();
+        // Two full collections in a test host of six gigabytes take longer than ten seconds on a busy PC.
+        Assert.True(thread.Join(60000));
         if(failure!=null)System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
     }
 }

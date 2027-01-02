@@ -46,7 +46,8 @@ namespace PadForge.Services.RemotePlay.Watch
             if (_open.TryGetValue(fingerprint, out var window)) window.Session.Rename(name);
         }
 
-        /// <summary>PadForge closes, and with it every picture.</summary>
+        /// <summary>PadForge closes or goes back to its defaults, and with it every
+        /// picture ends.</summary>
         internal void CloseAll()
         {
             foreach (var window in _open.Values.ToArray()) window.Close();

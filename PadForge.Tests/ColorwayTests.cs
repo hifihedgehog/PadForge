@@ -362,7 +362,7 @@ namespace PadForge.Tests
         {
             var draft = ShellDraft.New("XBOX360", "My Colorway");
             Assert.Equal("Xbox360", draft.Family);
-            Assert.True(draft.IsNew);
+            Assert.Null(draft.Path);
             Assert.False(draft.IsChanged);
             Assert.True(draft.CanSave);
 
@@ -406,7 +406,7 @@ namespace PadForge.Tests
             // Opened again, the picture is cut already and is written as it is.
             read.Path = @"C:\Shells\dusk.pfshell";
             var again = ShellDraft.Open(read);
-            Assert.False(again.IsNew);
+            Assert.Equal(read.Path, again.Path);
             Assert.False(again.IsChanged);
             Assert.True(again.Front.SavesAsItIs);
             Assert.Same(read.Front.Bytes, again.Build(_ => throw new InvalidOperationException("cut again")).Front.Bytes);
@@ -495,7 +495,7 @@ namespace PadForge.Tests
             Assert.Equal(Red, draft.ColorOf("shell"));
             // What is written about the other one is about the other one.
             Assert.Equal(("New", null, null), (draft.Name, draft.Author, draft.About));
-            Assert.True(draft.IsNew);
+            Assert.Null(draft.Path);
             Assert.False(draft.IsChanged);
             draft.SetColor("shell", Blue);
             Assert.Equal(Red, from.Colors["shell"]);
@@ -764,6 +764,39 @@ namespace PadForge.Tests
             Assert.Equal(drawn[0].Id, ColorwayChoices.Picked(bare, null).Id);
             var added = Assert.Single(ColorwayChoices.For2D("XboxSeries", "XBOXSERIES", "Starfield"), c => c.Id == "Starfield");
             Assert.Equal((Strings.Instance.Colorway_In3DOnly, ColorwayGroup.Editions), (added.Note, added.Kind));
+        }
+
+        /// <summary>The 2D art of the Xbox One controller has its blue of 2016
+        /// and its red of 2017 under other ids than the 3D view. Either is one
+        /// line, under the id the slot stores, and the 2D view shows it. The
+        /// art of the Series controller has no such blue or red.</summary>
+        [Theory]
+        [InlineData("Blue", "ShockBlue")]
+        [InlineData("Red", "PulseRed")]
+        public void TheXboxOnesBlueAndRedAreOneLineInThe2DList(string chosen, string drawn)
+        {
+            var bare = ColorwayChoices.For2D("XboxSeries", "XBOXONE", null);
+            var list = ColorwayChoices.For2D("XboxSeries", "XBOXONE", chosen);
+            Assert.Equal(bare.Select(c => (c.Name, c.Tip, c.Note)), list.Select(c => (c.Name, c.Tip, c.Note)));
+            Assert.Equal((chosen, chosen), (ColorwayChoices.Picked(list, chosen).Id, ColorwayChoices.Picked(list, chosen).Name));
+            Assert.Equal(chosen, bare.Single(c => c.Id == drawn).Name);
+            Assert.Equal(Strings.Instance.Colorway_In3DOnly, ColorwayChoices.For2D("XboxSeries", "XBOXSERIES", chosen).Single(c => c.Id == chosen).Note);
+        }
+
+        /// <summary>Whichever of PadForge's colorways a slot wears, no name
+        /// stands twice in the 2D list.</summary>
+        [Fact]
+        public void NoNameStandsTwiceInThe2DList()
+        {
+            foreach (string folder in Folders)
+            {
+                string family = Controller2DColorways.For(folder).FamilyKey;
+                foreach (var worn in ColorwayChoices.For(family).Where(c => !c.IsFile))
+                {
+                    var names = ColorwayChoices.For2D(family, folder, worn.Id).Select(c => c.Name).ToList();
+                    Assert.True(names.Distinct().Count() == names.Count, folder + " in " + worn.Id + " lists " + string.Join(", ", names));
+                }
+            }
         }
 
         /// <summary>The 3D view names a controller's own look by another id

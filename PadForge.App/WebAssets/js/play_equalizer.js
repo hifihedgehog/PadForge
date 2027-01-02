@@ -30,12 +30,21 @@ var PlayEqualizer = function (sound) {
 
     function keepBands() { change({ bands: SoundShape.encode(bands) }); }
 
-    // A band is as its fields and its point on the curve say, within what a filter takes.
+    // What a filter takes.
+    function within(band) {
+        band.hz = clamp(band.hz, SoundShape.HZ);
+        band.gain = clamp(band.gain, SoundShape.GAIN);
+        band.q = clamp(band.q, SoundShape.Q);
+        return band;
+    }
+
+    // A band is as its fields and its point on the curve say.
     function setBand(band, what) {
         Object.assign(band, what);
-        band.hz = clamp(round(band.hz, band.hz < 100 ? 1 : 0), SoundShape.HZ);
-        band.gain = clamp(round(band.gain, 1), SoundShape.GAIN);
-        band.q = clamp(round(band.q, band.q < 1 ? 3 : 2), SoundShape.Q);
+        band.hz = round(band.hz, band.hz < 100 ? 1 : 0);
+        band.gain = round(band.gain, 1);
+        band.q = round(band.q, band.q < 1 ? 3 : 2);
+        within(band);
         keepBands();
     }
 
@@ -49,12 +58,12 @@ var PlayEqualizer = function (sound) {
 
     // Reads a profile of AutoEq's. Without one line of a filter in it, everything stays as it is.
     function take(text, name) {
-        var got = SoundShape.read(text);
+        var got = SoundShape.read(text), preamp = round(clamp(got.preamp, SoundShape.PREAMP), 1);
         if (got.bands.length) {
-            change({ eq: true, bands: SoundShape.encode(got.bands), preamp: round(clamp(got.preamp, SoundShape.PREAMP), 1) }, true);
+            change({ eq: true, bands: SoundShape.encode(got.bands.map(within)), preamp: preamp }, true);
             $("importText").value = "";
         }
-        $("importNote").textContent = got.bands.length ? "Imported " + got.bands.length + (got.bands.length === 1 ? " band" : " bands") + " with a " + signed(got.preamp) + " dB preamp" + (name ? " from " + name : "") + "."
+        $("importNote").textContent = got.bands.length ? "Imported " + got.bands.length + (got.bands.length === 1 ? " band" : " bands") + " with a " + signed(preamp) + " dB preamp" + (name ? " from " + name : "") + "."
             : /\S/.test(text) ? "No filter lines in that profile. The current EQ is unchanged."
             : "Nothing to import. The current EQ is unchanged.";
     }
@@ -218,11 +227,11 @@ var PlayEqualizer = function (sound) {
 
     function toggled(id, on) { $(id).setAttribute("aria-checked", String(on)); }
 
-    // In the menu's row: what is on.
+    // In the menu's row: what is on. With nothing on, the name of an effect would read as the one that is.
     function showRow() {
-        var s = sound.shape, on = [s.eq && "EQ", s.crossfeed && "Crossfeed", s.limiter && s.ceiling < 98 && "Limiter"].filter(Boolean);
-        $("shapeOpen").textContent = on.join(" + ") || "Equalizer";
-        $("shapeOpen").setAttribute("aria-label", "Equalizer, crossfeed and limiter" + (on.length ? ", on: " + on.join(", ") : ""));
+        var s = sound.shape, on = [s.eq && "EQ", s.crossfeed && "Crossfeed", s.limiter && s.ceiling < 98 && "Limiter"].filter(Boolean).join(" + ");
+        $("shapeOpen").textContent = on || "Settings";
+        $("shapeOpen").setAttribute("aria-label", "Sound settings" + (on && ", on: " + on));
     }
 
     function show() {
@@ -321,7 +330,8 @@ var PlayEqualizer = function (sound) {
     // Escape goes back one step, and the menu hears nothing of it. The page has no menu of the browser's elsewhere, and a text is pasted from it.
     $("shape").addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); close(true); } });
     $("shape").addEventListener("contextmenu", function (e) { e.stopPropagation(); });
-    window.addEventListener("resize", function () { if (!$("shape").hidden) { drawGrid(); drawCurve(); } });
+    // The curve is as wide as the menu leaves it: less with the menu's scroll bar, which comes and goes with what stands under the curve.
+    if (window.ResizeObserver) new ResizeObserver(function () { if (!$("shape").hidden) { drawGrid(); drawCurve(); } }).observe($("curve"));
     showRow();
 
     return { close: close };

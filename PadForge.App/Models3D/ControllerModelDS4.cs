@@ -59,11 +59,6 @@ namespace PadForge.Models3D
             ShoulderTriggerRotationPointCenterRightMillimeter = new Vector3D(38.061f, -0.34f, 18.59f);
             TriggerMaxAngleDeg = 16.0f;
 
-            UpwardVisibilityRotationAxisLeft = new Vector3D(1, 0, 0);
-            UpwardVisibilityRotationAxisRight = new Vector3D(1, 0, 0);
-            UpwardVisibilityRotationPointLeft = new Vector3D(-48.868f, -13f, 29.62f);
-            UpwardVisibilityRotationPointRight = new Vector3D(48.868f, -13f, 29.62f);
-
             // ── DS4-specific meshes ─────────────────────
             LeftShoulderMiddle = LoadModel("Shoulder-Left-Middle.obj");
             RightShoulderMiddle = LoadModel("Shoulder-Right-Middle.obj");
@@ -74,12 +69,14 @@ namespace PadForge.Models3D
             AuxPort = LoadModel("Aux-Port.obj");
             Triangle = LoadModel("Triangle.obj");
 
-            // Face-button symbols and d-pad arrows are DECAL art (their
-            // UVs address the decal atlas, not the body atlas: giving
-            // them MaterialBody skinned the buttons with whatever the
-            // body atlas holds at those coordinates). They ride their
-            // buttons so they press and highlight as one piece. Attached
-            // after DrawAccentHighlights, below, with MaterialDecal.
+            // Face-button symbols are DECAL art (their UVs address the
+            // decal atlas, not the body atlas: giving them MaterialBody
+            // skinned the buttons with whatever the body atlas holds at
+            // those coordinates). They ride their buttons so they press
+            // and highlight as one piece. Attached after
+            // DrawAccentHighlights, below, with MaterialDecal. The arrows
+            // around the d-pad are printed on the shell and stand still,
+            // so they are part of Decal.obj.
 
             model3DGroup.Children.Add(LeftShoulderMiddle);
             model3DGroup.Children.Add(RightShoulderMiddle);
@@ -111,8 +108,6 @@ namespace PadForge.Models3D
             {
                 ("B1-Symbol.obj", "ButtonA"), ("B2-Symbol.obj", "ButtonB"),
                 ("B3-Symbol.obj", "ButtonX"), ("B4-Symbol.obj", "ButtonY"),
-                ("DPadUpArrow.obj", "DPadUp"), ("DPadDownArrow.obj", "DPadDown"),
-                ("DPadLeftArrow.obj", "DPadLeft"), ("DPadRightArrow.obj", "DPadRight"),
             })
             {
                 if (ButtonMap.TryGetValue(padSetting, out var symList) && symList.Count > 0)
@@ -121,8 +116,6 @@ namespace PadForge.Models3D
 
             AttachRiderDecal(LeftShoulderTrigger, "Decal-Shoulder-Left-Trigger.obj", MaterialDecal);
             AttachRiderDecal(RightShoulderTrigger, "Decal-Shoulder-Right-Trigger.obj", MaterialDecal);
-            AttachRiderDecal(LeftThumbRing, "Decal-Joystick-Left-Ring.obj", MaterialDecal);
-            AttachRiderDecal(RightThumbRing, "Decal-Joystick-Right-Ring.obj", MaterialDecal);
             // As on the DualSense: the L1/R1 lettering sat in the static
             // Decal overlay, so it could not glow with a bumper press.
             if (ButtonMap.TryGetValue("LeftShoulder", out var lbList) && lbList.Count > 0)

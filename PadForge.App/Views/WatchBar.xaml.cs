@@ -21,11 +21,29 @@ namespace PadForge.Views
         private FrameworkElement _closedUnder;
         private long _closedAt;
 
+        /// <summary>The least width at which the slider can be used. In less
+        /// it does not show.</summary>
+        private const double LeastSlider = 32;
+
+        /// <summary>The three buttons with a symbol and the room around them
+        /// and beside the words that leave the full screen.</summary>
+        private const double Symbols = 3 * 36 + 16 + 12 + 4;
+
         public WatchBar()
         {
             InitializeComponent();
             // A flyout is a window of its own, and goes with its bar.
+            Volume.SizeChanged += (_, e) => Volume.Visibility = e.NewSize.Width < LeastSlider ? Visibility.Hidden : Visibility.Visible;
+            StopButton.SizeChanged += (_, _) => InvalidateMeasure();
             IsVisibleChanged += (_, _) => { if (!IsVisible && Flyout != null) Flyout.IsOpen = false; };
+        }
+
+        /// <summary>The words that leave the full screen have what the
+        /// buttons leave them, so Stop is always whole.</summary>
+        protected override Size MeasureOverride(Size room)
+        {
+            LeaveButton.MaxWidth = Math.Max(0, room.Width - Symbols - StopButton.DesiredSize.Width);
+            return base.MeasureOverride(room);
         }
 
         /// <summary>The bar that comes in full screen, with the way out of

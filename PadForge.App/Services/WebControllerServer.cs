@@ -2443,16 +2443,15 @@ namespace PadForge.Services
             foreach (var def in LayoutDefs)
             {
                 LoadAll(def.Folder, def.BasePath, def.Overlays);
-                // Colorway variants: the finish-suffixed base art, plus any
-                // finish-suffixed overlay art (Xbox Series ships per-colorway
-                // stick and trigger PNGs). Missing files just don't cache,
-                // and the API only redirects to variants that did.
+                // Colorway variants: the base art and the overlay art of each
+                // finish. Missing files just don't cache, and the API only
+                // redirects to variants that did.
                 foreach (var finish in def.Finishes)
                 {
-                    Load(WithFinish(def.BasePath, finish));
+                    Load(InFinish(def, def.BasePath, finish));
                     foreach (var ov in def.Overlays)
                         if (!string.IsNullOrEmpty(ov.ImageFile))
-                            Load(WithFinish($"2DModels/{def.Folder}/{ov.ImageFile}", finish));
+                            Load(InFinish(def, $"2DModels/{def.Folder}/{ov.ImageFile}", finish));
                 }
             }
 
@@ -2498,7 +2497,7 @@ namespace PadForge.Services
             new() { TypeKey = "xbox360", Folder = "XBOX360", NameStem = "Xbox 360",
                     BaseWidth = Xbox360Layout.BaseWidth, BaseHeight = Xbox360Layout.BaseHeight,
                     BasePath = Xbox360Layout.BasePath, StickMaxTravel = Xbox360Layout.StickMaxTravel,
-                    Overlays = Xbox360Layout.Overlays, Finishes = new[] { "WLG" } },
+                    Overlays = Xbox360Layout.Overlays, Finishes = new[] { "Black", "WLG" } },
             new() { TypeKey = "ds4", Folder = "DS4", NameStem = "DualShock 4",
                     BaseWidth = DS4Layout.BaseWidth, BaseHeight = DS4Layout.BaseHeight,
                     BasePath = DS4Layout.BasePath, StickMaxTravel = DS4Layout.StickMaxTravel,
@@ -2516,7 +2515,8 @@ namespace PadForge.Services
             new() { TypeKey = "xboxone", Folder = "XBOXONE", NameStem = "Xbox One",
                     BaseWidth = XboxOneSLayout.BaseWidth, BaseHeight = XboxOneSLayout.BaseHeight,
                     BasePath = XboxOneSLayout.BasePath, StickMaxTravel = XboxOneSLayout.StickMaxTravel,
-                    Overlays = XboxOneSLayout.Overlays, Finishes = Array.Empty<string>() },
+                    Overlays = XboxOneSLayout.Overlays,
+                    Finishes = new[] { "Carbon", "PulseRed", "ShockBlue" } },
             new() { TypeKey = "xboxseries", Folder = "XBOXSERIES", NameStem = "Xbox Series",
                     BaseWidth = XboxSeriesXLayout.BaseWidth, BaseHeight = XboxSeriesXLayout.BaseHeight,
                     BasePath = XboxSeriesXLayout.BasePath, StickMaxTravel = XboxSeriesXLayout.StickMaxTravel,
@@ -2533,7 +2533,8 @@ namespace PadForge.Services
             new() { TypeKey = "dualsenseedge", Folder = "DUALSENSEEDGE", NameStem = "DualSense Edge",
                     BaseWidth = DualSenseEdgeLayout.BaseWidth, BaseHeight = DualSenseEdgeLayout.BaseHeight,
                     BasePath = DualSenseEdgeLayout.BasePath, StickMaxTravel = DualSenseEdgeLayout.StickMaxTravel,
-                    Overlays = DualSenseEdgeLayout.Overlays, Finishes = Array.Empty<string>() },
+                    Overlays = DualSenseEdgeLayout.Overlays,
+                    Finishes = new[] { "CosmicRed", "GalacticPurple", "Midnight", "NovaPink", "StarlightBlue" } },
             new() { TypeKey = "steamdeck", BaseDrawsTriggers = true, Folder = "STEAMDECK", NameStem = "Steam Deck",
                     BaseWidth = SteamDeckLayout.BaseWidth, BaseHeight = SteamDeckLayout.BaseHeight,
                     BasePath = SteamDeckLayout.BasePath, StickMaxTravel = SteamDeckLayout.StickMaxTravel,
@@ -2850,6 +2851,18 @@ namespace PadForge.Services
             return dot < 0 ? path : path.Substring(0, dot) + "_" + finish + path.Substring(dot);
         }
 
+        /// <summary>The file one of a layout's pictures has in a finish: the
+        /// one the 2D view draws, by its own table, so that the pages and the
+        /// app show the same controller. A finish the table does not have
+        /// (WLG) goes by the file's name.</summary>
+        private static string InFinish(LayoutDef def, string path, string finish)
+        {
+            var colorway = Controller2DColorways.For(def.Folder).Set?.FirstOrDefault(c => c.Id == finish);
+            if (colorway == null) return WithFinish(path, finish);
+            string file = path == def.BasePath ? colorway.BaseFile : Path.GetFileName(path);
+            return $"2DModels/{def.Folder}/{colorway.Overrides.GetValueOrDefault(file, file)}";
+        }
+
         private void ServeLayoutApi(HttpListenerContext ctx)
         {
             try
@@ -2864,15 +2877,15 @@ namespace PadForge.Services
                 double stickMaxTravel = def.StickMaxTravel;
                 OverlayElement[] overlays = def.Overlays;
 
-                // Colorway: swap in the finish-suffixed base art when it
-                // shipped. Overlay art swaps per-element below the same way.
+                // Colorway: swap in the finish's base art when it shipped.
+                // Overlay art swaps per-element below the same way.
                 var finish = ctx.Request.QueryString["finish"];
                 bool hasFinish = !string.IsNullOrEmpty(finish)
                     && Array.FindIndex(def.Finishes, f => f.Equals(finish, StringComparison.OrdinalIgnoreCase)) >= 0;
                 if (hasFinish)
                 {
                     finish = def.Finishes[Array.FindIndex(def.Finishes, f => f.Equals(finish, StringComparison.OrdinalIgnoreCase))];
-                    var variant = WithFinish(def.BasePath, finish);
+                    var variant = InFinish(def, def.BasePath, finish);
                     if (_imageCache != null && _imageCache.ContainsKey(variant)) basePath = variant;
                 }
 
@@ -2911,7 +2924,7 @@ namespace PadForge.Services
                     string ovPath = $"2DModels/{folder}/{ov.ImageFile}";
                     if (hasFinish)
                     {
-                        var ovVariant = WithFinish(ovPath, finish);
+                        var ovVariant = InFinish(def, ovPath, finish);
                         if (_imageCache != null && _imageCache.ContainsKey(ovVariant)) ovPath = ovVariant;
                     }
                     sb.Append("{\"image\":\"").Append(ovPath).Append('"')

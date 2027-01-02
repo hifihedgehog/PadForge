@@ -75,7 +75,6 @@ BEND = (21.4, 19.6)                         # from here to here the touchpad tur
 # The plates: the part they lie on, the directions to the right and to the
 # top of their picture, the middle and the size of the plate in these two
 # directions, and the box in Decal.png they show (left, top, right, bottom).
-SLOPE = np.array([0.0, 0.447, 0.894])       # out of the edge that carries SONY
 FRONT = ((1, 0, 0), (0, 0, 1))
 PLATES = {
     "SHARE": ("MainBody.obj", FRONT, (-34.83, 22.34), (8.80, 2.10), (1689, 271, 1976, 372)),

@@ -1246,7 +1246,7 @@ namespace PadForge.Services
             var built = MappingSetMigrator.BuildFromLegacy(slot, devicesForSlot);
             foreach (var us in snapshot)
                 if (us?.MapTo == slot && Array.Exists(devSnapshot, d => d?.InstanceGuid == us.InstanceGuid && d.HasRightTrackpad))
-                    DeviceService.GiveRightTrackpad(built, us.InstanceGuid);
+                    DeviceService.GiveRightTrackpad(built, us, SettingsManager.GetWireStamp(slot));
             return built;
         }
 
@@ -6864,6 +6864,10 @@ namespace PadForge.Services
         /// Reset to Defaults. Set by the window, which holds the door.</summary>
         internal Action TurnWebDoorsOff { get; set; }
 
+        /// <summary>Closes the windows that show other PCs, for Reset to
+        /// Defaults. Set by the window, which holds them.</summary>
+        internal Action CloseWatchWindows { get; set; }
+
         /// <summary>
         /// Resets all settings to defaults. Clears all mappings and device records.
         /// </summary>
@@ -7033,6 +7037,9 @@ namespace PadForge.Services
             // off by now, has ended every picture.
             RemotePlay.RemotePlaySessions.Shared.Store.Load(null);
             RemotePlay.RemotePlaySessions.Shared.Resume();
+            // The PCs that were watched from here go too. A window that shows one
+            // writes it down as it closes, so the windows close first.
+            CloseWatchWindows?.Invoke();
             RemotePlay.Watch.WatchStore.Shared.Load(null);
             RemotePlay.Watch.WatchOutputs.Shared.Load(null);
 

@@ -26,7 +26,10 @@ namespace PadForge.Common.Input
     /// game arrived. The G25 and the G29 worked on the same PC, since nothing
     /// was registered for them.</para>
     ///
-    /// <para>The key that counts is the user's. DirectInput fills it from the
+    /// <para>The key that counts is that of the user at the desktop, as whom
+    /// the games run. PadForge can run as someone else: on a standard account
+    /// it starts with an administrator's password, and HKEY_CURRENT_USER is
+    /// the administrator's then. DirectInput fills the key from the
     /// machine's at every open and leaves what is there already
     /// (CopyRegKeyToCurrentUser in dinput8.dll and dinput.dll). A complete key
     /// of the user's gives the virtual controller Windows' driver, and taking
@@ -87,9 +90,13 @@ namespace PadForge.Common.Input
         };
 
         /// <summary>The one the app uses. It writes nothing until a virtual controller holds it.</summary>
-        internal static readonly ForceDriverKeys Current = new(Registry.CurrentUser, Registry.LocalMachine, RealOneNeedsIt);
+        internal static readonly ForceDriverKeys Current = new(Peripherals.WindowsLightingState.ShellUserSid, Registry.Users,
+            Registry.CurrentUser, Registry.LocalMachine, RealOneNeedsIt);
 
-        private readonly RegistryKey _user, _machine;
+        private readonly Func<string> _shellUserSid;
+        private readonly RegistryKey _users, _machine;
+        private RegistryKey _user;
+        private bool _isTheDesktops;
         private readonly Func<ushort, ushort, bool?> _realOneNeedsIt;
         private readonly object _gate = new();
         private readonly Dictionary<object, uint> _holders = new(ReferenceEqualityComparer.Instance);
@@ -97,14 +104,21 @@ namespace PadForge.Common.Input
         private int _held, _looking;
         private long _nextLookMs;
 
-        /// <param name="user">The hive of the user, HKEY_CURRENT_USER.</param>
+        /// <param name="shellUserSid">The SID of the user at the desktop, null
+        /// while Windows shows none.</param>
+        /// <param name="users">The hives of all users, HKEY_USERS.</param>
+        /// <param name="own">The hive of the account PadForge runs as,
+        /// HKEY_CURRENT_USER.</param>
         /// <param name="machine">The hive of the machine, only read.</param>
         /// <param name="realOneNeedsIt">Whether a real controller with these
         /// ids needs its maker's driver. Null where that cannot be told now,
         /// and then the key stays as it is.</param>
-        internal ForceDriverKeys(RegistryKey user, RegistryKey machine, Func<ushort, ushort, bool?> realOneNeedsIt)
+        internal ForceDriverKeys(Func<string> shellUserSid, RegistryKey users, RegistryKey own, RegistryKey machine,
+            Func<ushort, ushort, bool?> realOneNeedsIt)
         {
-            _user = user;
+            _shellUserSid = shellUserSid;
+            _users = users;
+            _user = own;
             _machine = machine;
             _realOneNeedsIt = realOneNeedsIt;
         }
@@ -189,6 +203,7 @@ namespace PadForge.Common.Input
             int taken = 0;
             lock (_gate)
             {
+                FindUser();
                 using RegistryKey oem = _user.OpenSubKey(OemPath);
                 if (oem == null) return 0;
                 foreach (string name in oem.GetSubKeyNames())
@@ -210,6 +225,19 @@ namespace PadForge.Common.Input
                 }
             }
             return taken;
+        }
+
+        /// <summary>Takes the hive of the user at the desktop. Without a
+        /// desktop, or with its user's hive not loaded, it stays at PadForge's
+        /// own and is asked again the next time. Windows starts PadForge in
+        /// the session of the user who turned that on, where both are one. A
+        /// key goes from the hive it was written to, so nothing changes while
+        /// one stands.</summary>
+        private void FindUser()
+        {
+            if (_isTheDesktops || _written.Count > 0) return;
+            if (_shellUserSid() is not { } sid || _users.OpenSubKey(sid, writable: true) is not { } hive) return;
+            (_user, _isTheDesktops) = (hive, true);
         }
 
         private void Settle(uint ids, bool needed)
@@ -248,6 +276,7 @@ namespace PadForge.Common.Input
         /// where DirectInput takes Windows' driver anyway.</summary>
         private bool Write(string name, out string makers)
         {
+            FindUser();
             string path = OemPath + "\\" + name;
             string user = ClassOf(_user, path), machine = ClassOf(_machine, path);
             makers = IsAnothers(user) ? user : machine;

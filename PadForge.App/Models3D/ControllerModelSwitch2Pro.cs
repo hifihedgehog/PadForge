@@ -81,11 +81,6 @@ namespace PadForge.Models3D
             // pull; the DualSense's 16 deg drove them through the rail.
             TriggerMaxAngleDeg = 8.0f;
 
-            UpwardVisibilityRotationAxisLeft  = new Vector3D(1, 0, 0);
-            UpwardVisibilityRotationAxisRight = new Vector3D(1, 0, 0);
-            UpwardVisibilityRotationPointLeft  = new Vector3D(-45.0f, -15.0f, 48.0f);
-            UpwardVisibilityRotationPointRight = new Vector3D( 45.0f, -15.0f, 48.0f);
-
             // ── Load Switch-2-specific meshes ───────────
             // Capture is a real input on the raw surface (wire button 13,
             // preview name "ButtonShare", the same grammar slot Xbox

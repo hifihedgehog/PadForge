@@ -268,6 +268,8 @@ namespace PadForge.Tests
             var content = (FrameworkElement)window.FullScreenBar.Child;
             window.FullScreenBar.Child = null;
             content.DataContext = window.Session;
+            // The watching window has no display here whose width the bar could take.
+            content.Width = 940;
             var host = new Window { Content = content, Width = 960, Height = 100, Left = -32000, Top = -32000, ShowActivated = false, ShowInTaskbar = false };
             KeyboardPopup.FromKeyboardForTest = () => true;
             try

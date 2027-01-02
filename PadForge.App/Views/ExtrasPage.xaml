@@ -56,6 +56,7 @@
             <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
         <Style TargetType="ui:NumberBox" BasedOn="{StaticResource DefaultUiNumberBoxStyle}">
+            <Setter Property="common:TextDirection.HoldsNumber" Value="True"/>
         </Style>
         <Style TargetType="ui:TextBox" BasedOn="{StaticResource DefaultUiTextBoxStyle}">
             <!-- Selection setters mirror the App.xaml implicit ui:TextBox
@@ -154,6 +155,7 @@
              digits at the right, no spin buttons and no clear button. It stays
              a NumberBox, so it keeps its Minimum and Maximum. -->
         <Style x:Key="ExtraNumberBox" TargetType="ui:NumberBox" BasedOn="{StaticResource DefaultUiNumberBoxStyle}">
+            <Setter Property="common:TextDirection.HoldsNumber" Value="True"/>
             <Setter Property="SpinButtonPlacementMode" Value="Hidden"/>
             <Setter Property="ClearButtonEnabled" Value="False"/>
             <Setter Property="MinHeight" Value="34"/>
@@ -190,6 +192,7 @@
         <!-- A paired PC's name, typed over in place: the look of a macro's
              name on the controller page (HeadNameEdit), at the line's size. -->
         <Style x:Key="PeerNameEdit" TargetType="TextBox" BasedOn="{StaticResource DzValueEdit}">
+            <Setter Property="common:TextDirection.HoldsNumber" Value="False"/>
             <Setter Property="FontFamily" Value="{DynamicResource BodyFontFamily}"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="FontWeight" Value="SemiBold"/>

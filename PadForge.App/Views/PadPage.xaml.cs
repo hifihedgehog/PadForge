@@ -149,6 +149,9 @@ namespace PadForge.Views
             // The controller stands clear of the touch sensors under it.
             TouchSensors.PickBoundsChanged += (_, _) => SyncPictureFoot();
             TouchSensors.SizeChanged += (_, _) => SyncPictureFoot();
+            ControllerModel3D.LegendHeightChanged += (_, _) => SyncButtonsLayout();
+            ControllerModel2D.LegendHeightChanged += (_, _) => SyncButtonsLayout();
+            EqCurve.SizeChanged += (_, e) => AreEqBandsNarrow = e.NewSize.Width < EqBandWidth;
             // A click on the picture that lands on no control lets go of the
             // picked one, and so does Escape. The release is heard however a
             // picture handled it: the 3D model marks its own as handled.
@@ -1770,8 +1773,22 @@ namespace PadForge.Views
         //  Buttons: the picture and the list (#574)
         // ─────────────────────────────────────────────
 
+        /// <summary>What the fields of an equalizer's band take in one
+        /// line.</summary>
+        private const double EqBandWidth = 576;
+
+        public static readonly DependencyProperty AreEqBandsNarrowProperty =
+            DependencyProperty.Register(nameof(AreEqBandsNarrow), typeof(bool), typeof(PadPage));
+
+        /// <summary>The fields of an equalizer's band need two lines.</summary>
+        public bool AreEqBandsNarrow
+        {
+            get => (bool)GetValue(AreEqBandsNarrowProperty);
+            private set => SetValue(AreEqBandsNarrowProperty, value);
+        }
+
         /// <summary>The least height the picture has, in a window too short
-        /// to give it more.</summary>
+        /// to give it more, with no labels that need more.</summary>
         private const double PictureMinHeight = 200;
 
         /// <summary>The picture's height in a viewport: what the viewport has
@@ -1794,13 +1811,26 @@ namespace PadForge.Views
         /// nothing to scroll. A height that lands on half a pixel, as 575
         /// does at 150%, would be rounded by the page's grid with the rows
         /// around it. The thousandth keeps a sum a hair under a whole pixel
-        /// from losing that pixel.</para></summary>
-        internal static double PictureHeightFor(double viewport, double line, double bar, double foldedCards, double pixelsPerUnit)
+        /// from losing that pixel.</para>
+        ///
+        /// <para>In a window too short for the labels the page scrolls and the
+        /// labels stay whole: <paramref name="legend"/> is the height they
+        /// need (<see cref="LegendColumn.HeightFor"/>), taken up to the next
+        /// whole pixel, 0 for none. In the program's own first window the
+        /// picture had its least height, and up to eight labels lay over its
+        /// edge or behind its buttons. While a bar shows, the labels' height
+        /// counts only as far as the bar stays in view, since the bar is
+        /// where the picked control's source is chosen. The labels then make
+        /// do with the height that is left
+        /// (<see cref="LegendColumn.Fit"/>).</para></summary>
+        internal static double PictureHeightFor(double viewport, double line, double bar, double foldedCards, double pixelsPerUnit, double legend = 0)
         {
             if (!(pixelsPerUnit > 0)) pixelsPerUnit = 1;
             double room = viewport - line - bar - foldedCards;
             double pixels = Math.Floor(room * pixelsPerUnit + 0.001) - 2;
-            return Math.Max(PictureMinHeight, pixels / pixelsPerUnit);
+            double least = Math.Ceiling(legend * pixelsPerUnit - 0.001) / pixelsPerUnit;
+            if (bar > 0) least = Math.Min(least, (Math.Floor((viewport - line - bar) * pixelsPerUnit + 0.001) - 2) / pixelsPerUnit);
+            return Math.Max(Math.Max(PictureMinHeight, least), pixels / pixelsPerUnit);
         }
 
         /// <summary>The output cards' height with every card folded: the
@@ -2048,18 +2078,25 @@ namespace PadForge.Views
             MappingDataGrid.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
             double viewport = ButtonsScroll.ActualHeight;
             if (viewport <= 0) return;
-            // What is always in view with the picture: the room the page
+            // What the picture leaves room for: the room the page
             // keeps under its last card, and the foot a Keyboard + Mouse
             // slot has at the card's foot. The top row sits above the page
             // and is not part of its viewport. The line a recording shows
             // is a row under the picture that the page grows by, as the
             // Buttons board draws it, so the picture keeps its size while it
             // shows. Then the bar under the picture, with one plain source,
-            // and the folded cards.
+            // and the folded cards. In a window too short for all of it the
+            // cards leave the view first, then labels, and the bar's foot
+            // only once the picture has its least height.
             double around = ButtonsPage.Margin.Bottom + ButtonsFootHeight();
             double bar = SteadyFoldedHeight(vm.ShowPictureBar, PlainBarHeight(), ref _barMeasured);
             double folded = SteadyFoldedHeight(vm.OutputTabVisible || vm.ShowMidiCard, FoldedOutputHeight(), ref _foldedOutputMeasured);
-            double picture = PictureHeightFor(viewport, around, bar, folded, VisualTreeHelper.GetDpi(ButtonsScroll).DpiScaleY);
+            // The view that does not show has no labels.
+            double legend = Math.Max(ControllerModel2D.LegendHeight, ControllerModel3D.LegendHeight);
+            double scale = VisualTreeHelper.GetDpi(ButtonsScroll).DpiScaleY;
+            // The line under the picture takes its whole pixels of the row.
+            if (legend > 0) legend += Math.Ceiling(PictureGround.BorderThickness.Bottom * scale) / scale;
+            double picture = PictureHeightFor(viewport, around, bar, folded, scale, legend);
             ButtonsPictureRow.Height = new GridLength(picture);
         }
 

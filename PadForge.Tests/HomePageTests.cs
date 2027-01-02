@@ -308,7 +308,7 @@ namespace PadForge.Tests
             int pill = At(head, "IsOn=\"{Binding IsEnabled}\" Click=\"PowerToggle_Click\" Tag=\"{Binding PadIndex}\">");
             int delete = At(head, "Click=\"DeleteSlot_Click\" Tag=\"{Binding PadIndex}\">");
             Assert.True(chip < name && name < number && number < preset && preset < pill && pill < delete, "the card's head is out of order");
-            Assert.Equal(4, Count(head.Substring(0, head.IndexOf("</Grid.ColumnDefinitions>", StringComparison.Ordinal)), "<ColumnDefinition "));
+            Assert.Equal(3, Count(head.Substring(0, head.IndexOf("</Grid.ColumnDefinitions>", StringComparison.Ordinal)), "<ColumnDefinition "));
             At(head, "<Grid Margin=\"18,16,12,0\">");
             // The tile is 34 with the type's symbol at 20, the name 18 in
             // the display face.
@@ -347,7 +347,7 @@ namespace PadForge.Tests
 
             // The state pill is the switch: a toggle named Enabled whose
             // words are the state, said again when the state changes.
-            At(head, "<controls:StateToggleButton Grid.Column=\"2\" Style=\"{StaticResource StatePill}\"");
+            At(head, "<controls:StateToggleButton Style=\"{StaticResource StatePill}\"");
             At(head, "AutomationProperties.Name=\"{Binding Common_Enabled, Source={x:Static strings:Strings.Instance}}\"");
             At(head, "AutomationProperties.HelpText=\"{Binding StateWord, Mode=OneWay, TargetNullValue='', FallbackValue=''}\"");
             At(head, "ToolTip=\"{Binding Home_Card_Power, Source={x:Static strings:Strings.Instance}}\"");
@@ -365,7 +365,7 @@ namespace PadForge.Tests
             At(flame, "<Condition Binding=\"{Binding IsInitializing}\" Value=\"True\"/>");
             At(flame, "<Condition Binding=\"{Binding Source={x:Static SystemParameters.ClientAreaAnimation}}\" Value=\"True\"/>");
             // Delete is always there, in the head's last column, and one click.
-            At(head, "<ui:Button Grid.Column=\"3\" Style=\"{StaticResource CardCloseButton}\" Margin=\"4,0,0,0\"");
+            At(head, "<ui:Button Grid.Column=\"2\" Style=\"{StaticResource CardCloseButton}\" Margin=\"4,0,0,0\"");
             At(head, "AutomationProperties.Name=\"{Binding Main_DeleteVC, Source={x:Static strings:Strings.Instance}}\"");
             Assert.Equal(2, Count(page, "DeleteSlot_Click"));
             Assert.DoesNotContain("Property=\"Opacity\" Value=\"0\"", head);

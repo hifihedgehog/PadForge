@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Windows;
@@ -12,6 +14,7 @@ using System.Windows.Threading;
 using PadForge.Common;
 using PadForge.Common.Themes;
 using PadForge.Controls;
+using PadForge.Engine.Sound;
 using PadForge.ViewModels;
 using Xunit;
 
@@ -90,6 +93,69 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>A session's bands live longer than a flyout that draws them,
+        /// and they do not hold its curve. One that nobody shows any more goes,
+        /// with the whole flyout around it.</summary>
+        [Fact]
+        public void ACurveThatNobodyShows_IsLetGo()
+        {
+            Sta(() =>
+            {
+                var bands = new ObservableCollection<EqBandVm> { new(new EqBand { GainDb = 3 }) };
+                var curve = Drawn(bands);
+                for (int i = 0; i < 20 && curve.IsAlive; i++)
+                {
+                    GC.Collect();
+                    GC.WaitForPendingFinalizers();
+                }
+                Assert.False(curve.IsAlive, "the bands still hold the curve");
+                Assert.Equal(2, bands.Count);
+            });
+
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            static WeakReference Drawn(ObservableCollection<EqBandVm> bands)
+            {
+                var curve = new EqCurveControl { Bands = bands };
+                bands.Add(new EqBandVm(new EqBand()));
+                return new WeakReference(curve);
+            }
+        }
+
+        /// <summary>A curve is drawn again at each change of its bands, of one
+        /// that came later too, and at none of a band that has left.</summary>
+        [Fact]
+        public void AChangeOfItsBands_DrawsTheCurveAgain()
+        {
+            Sta(() =>
+            {
+                EqBandVm first = new(new EqBand { GainDb = 3 }), second = new(new EqBand());
+                var bands = new ObservableCollection<EqBandVm> { first };
+                var curve = new CountingCurve { Bands = bands };
+                var host = new Grid { Width = 400, Height = 200, Children = { curve } };
+                host.Measure(new Size(400, 200));
+                host.Arrange(new Rect(0, 0, 400, 200));
+                host.UpdateLayout();
+                bool Draws(Action change)
+                {
+                    // A curve that is shown hears of its bands however often memory is cleaned up.
+                    GC.Collect();
+                    int before = curve.Renders;
+                    change();
+                    host.UpdateLayout();
+                    return curve.Renders > before;
+                }
+                Assert.True(Draws(() => first.GainDb = 6));
+                Assert.True(Draws(() => bands.Add(second)));
+                Assert.True(Draws(() => second.FrequencyHz = 500));
+                Assert.True(Draws(() => bands.Remove(first)));
+                Assert.False(Draws(() => first.GainDb = 1));
+                Assert.True(Draws(() => curve.Bands = new ObservableCollection<EqBandVm> { first }));
+                Assert.False(Draws(() => second.GainDb = 1));
+                Assert.False(Draws(bands.Clear));
+                Assert.True(Draws(() => first.Q = 2));
+            });
+        }
+
         /// <summary>The labels of the frequencies never touch. In the sound
         /// settings of a small window the last two stood in each other, and the
         /// last one is left out there.</summary>
@@ -132,7 +198,7 @@ namespace PadForge.Tests
                 // The card the curve stands on, one band that is off at 1 kHz and +12 dB.
                 var curve = new EqCurveControl
                 {
-                    Bands = new() { new EqBandVm(new PadForge.Engine.Sound.EqBand { Enabled = false, FrequencyHz = 1000, GainDb = 12, Q = 1 }) },
+                    Bands = new() { new EqBandVm(new EqBand { Enabled = false, FrequencyHz = 1000, GainDb = 12, Q = 1 }) },
                 };
                 var card = new Border { Width = 600, Height = 240, Child = curve };
                 card.SetResourceReference(Border.BackgroundProperty, "SteelPaneBrush");

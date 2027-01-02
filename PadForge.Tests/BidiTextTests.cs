@@ -185,6 +185,8 @@ namespace PadForge.Tests
         [InlineData("ar", "WH-1000XM5.txt", false)]
         [InlineData("he", "DualShock 4", false)]
         [InlineData("ar", "8BitDo Pad 2.txt", false)]
+        [InlineData("ar", "360 Controller", true)]
+        [InlineData("he", "360-Pad 2", true)]
         public void AFilesNameStaysInOnePiece(string language, string name, bool wrapped)
         {
             RunSta(() =>
@@ -209,16 +211,24 @@ namespace PadForge.Tests
             });
         }
 
-        /// <summary>What goes into a Run without a bracket: a file's name with
-        /// its spaces, or one word. Numbers keep the line's order with their
-        /// units, and so does a number in a sentence before the one that names
-        /// a file.</summary>
+        /// <summary>What goes into a Run without a bracket: a name that begins
+        /// with a number, to the end of its part of the sentence. Numbers keep
+        /// the line's order with their units, and so do a year and a number in a
+        /// sentence before the one that names a file.</summary>
         [Theory]
         [InlineData("7.1 Surround.txt.", "7.1 Surround.txt")]
         [InlineData("1. Bass.txt", "1. Bass.txt")]
         [InlineData("64-bit", "64-bit")]
+        [InlineData("64-bit Windows 11, DirectX 12", "64-bit Windows 11")]
+        [InlineData("360 Controller", "360 Controller")]
+        [InlineData("2.4 Receiver 3.", "2.4 Receiver 3")]
+        [InlineData("360-Pad 2", "360-Pad 2")]
         [InlineData("3\u00B0/s.", "3\u00B0/s")]
         [InlineData("2021 Jan Schmidt\u06D4 SDL3.dll", null)]
+        [InlineData("100 Mbit/s", null)]
+        [InlineData("100 MHz", null)]
+        [InlineData("12 V", null)]
+        [InlineData("1 HID, 2 USB", null)]
         [InlineData("-6.5 dB", null)]
         [InlineData("1920 x 1080, 60 fps", null)]
         [InlineData("50-100Hz", null)]

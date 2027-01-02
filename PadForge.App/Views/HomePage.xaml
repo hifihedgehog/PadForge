@@ -971,7 +971,6 @@
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
 
                                     <Button Click="TypeChip_Click" Tag="{Binding PadIndex}"
@@ -994,43 +993,66 @@
                                          presents itself as. The preset trims
                                          at rest and scrolls while the pointer
                                          is on the card. -->
-                                    <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
-                                        <StackPanel Orientation="Horizontal">
+                                    <controls:TitleAndPill Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                        <Grid HorizontalAlignment="Left">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
                                             <TextBlock Style="{StaticResource SlotTypeName}" FontSize="18"
                                                        LineHeight="24" LineStackingStrategy="BlockLineHeight"
                                                        AutomationProperties.AutomationId="Dash_SlotTitle"/>
                                             <TextBlock Text="{Binding TypeInstanceLabel, StringFormat={}#{0}}"
-                                                       Typography.NumeralAlignment="Tabular" FontSize="13"
+                                                       Grid.Column="1" Typography.NumeralAlignment="Tabular" FontSize="13"
                                                        Margin="6,0,0,3" VerticalAlignment="Bottom"
                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                        </StackPanel>
+                                        </Grid>
                                         <controls:MarqueeLabel Text="{Binding PresetName}"
                                                                TextElement.FontSize="13"
                                                                TextElement.Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                                                Active="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Border}}"/>
-                                    </StackPanel>
 
                                     <!-- The controller's state, which is its
                                          switch: the flame and the state's own
                                          word in a pill. A click turns the
-                                         controller on or off. -->
-                                    <controls:StateToggleButton Grid.Column="2" Style="{StaticResource StatePill}"
+                                         controller on or off. Cut, it has
+                                         its word as its hover text. -->
+                                    <controls:StateToggleButton Style="{StaticResource StatePill}"
                                             AutomationProperties.Name="{Binding Common_Enabled, Source={x:Static strings:Strings.Instance}}"
                                             AutomationProperties.HelpText="{Binding StateWord, Mode=OneWay, TargetNullValue='', FallbackValue=''}"
                                             AutomationProperties.AutomationId="Dash_SlotPower"
                                             ToolTip="{Binding Home_Card_Power, Source={x:Static strings:Strings.Instance}}"
                                             IsOn="{Binding IsEnabled}" Click="PowerToggle_Click" Tag="{Binding PadIndex}">
-                                        <StackPanel Orientation="Horizontal">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
                                             <Path FlowDirection="LeftToRight" Style="{StaticResource SlotFlame}" Width="11.5" Height="11.5" VerticalAlignment="Center"/>
                                             <TextBlock common:LiveText.Polite="True" Text="{Binding StateWord}" Margin="7,0,0,0"
-                                                       VerticalAlignment="Center"/>
-                                        </StackPanel>
+                                                       Grid.Column="1" VerticalAlignment="Center"
+                                                       ToolTip="{Binding StateWord}" ToolTipService.IsEnabled="{Binding IsPillCut, RelativeSource={RelativeSource AncestorType={x:Type controls:TitleAndPill}}}">
+                                                <TextBlock.Style>
+                                                    <!-- An ellipsis only where the pill is cut. The layout
+                                                         rounds its parts to whole pixels, and a word a
+                                                         fraction short of its room would lose its end. -->
+                                                    <Style TargetType="TextBlock">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsPillCut, RelativeSource={RelativeSource AncestorType={x:Type controls:TitleAndPill}}}" Value="True">
+                                                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
                                     </controls:StateToggleButton>
+                                    </controls:TitleAndPill>
 
                                     <!-- Delete: always there, quiet until the
                                          pointer is on it. A click removes the
                                          controller at once. -->
-                                    <ui:Button Grid.Column="3" Style="{StaticResource CardCloseButton}" Margin="4,0,0,0"
+                                    <ui:Button Grid.Column="2" Style="{StaticResource CardCloseButton}" Margin="4,0,0,0"
                                                ToolTip="{Binding Main_DeleteVC, Source={x:Static strings:Strings.Instance}}"
                                                AutomationProperties.Name="{Binding Main_DeleteVC, Source={x:Static strings:Strings.Instance}}"
                                                AutomationProperties.AutomationId="Dash_DeleteSlot"
@@ -1326,15 +1348,19 @@
                                             </Grid>
                                         </Button>
                                         <StackPanel Grid.Column="1" Margin="10,0,10,0" VerticalAlignment="Center">
-                                            <StackPanel Orientation="Horizontal">
+                                            <Grid HorizontalAlignment="Left">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
                                                 <TextBlock Style="{StaticResource SlotTypeName}" FontSize="16"
                                                            LineHeight="22" LineStackingStrategy="BlockLineHeight"
                                                            AutomationProperties.AutomationId="Dash_SlotTitle"/>
                                                 <TextBlock Text="{Binding TypeInstanceLabel, StringFormat={}#{0}}"
-                                                           Typography.NumeralAlignment="Tabular" FontSize="12"
+                                                           Grid.Column="1" Typography.NumeralAlignment="Tabular" FontSize="12"
                                                            Margin="5,0,0,3" VerticalAlignment="Bottom"
                                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                            </StackPanel>
+                                            </Grid>
                                             <controls:MarqueeLabel Text="{Binding PresetName}"
                                                                    TextElement.FontSize="13"
                                                                    TextElement.Foreground="{DynamicResource TextFillColorTertiaryBrush}"

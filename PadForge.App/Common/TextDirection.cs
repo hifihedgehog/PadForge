@@ -10,7 +10,7 @@ namespace PadForge.Common
 {
     /// <summary>
     /// Gives every TextBlock in a right-to-left window the direction its own
-    /// text needs (#505).
+    /// text needs (#505), and every box that holds a number.
     ///
     /// <para>WPF lays out each TextBlock in its window's direction and has no
     /// bracket-pair rule, so Latin text in a right-to-left window is drawn
@@ -24,11 +24,17 @@ namespace PadForge.Common
     /// would draw differently takes the direction of its first strong
     /// letter, left to right, as HTML's dir="auto" and Android's first-strong
     /// text direction do. A block that trims its text is drawn differently
-    /// too, since the ellipsis goes at the line's end, and so is a number
-    /// label such as "#1", which has no letter but reads left to right.
-    /// Its alignment and padding are mirrored with it, so
+    /// too, since the ellipsis goes at the line's end, and so is a number with
+    /// a sign, such as "#1" and "-6.5", which has no letter but reads left to
+    /// right. Its alignment and padding are mirrored with it, so
     /// it stays where the layout put it. This sets FlowDirection, TextAlignment
     /// and Padding only, never the text.</para>
+    ///
+    /// <para>A box takes its text from the user, so its style says whether it
+    /// holds a number (<see cref="HoldsNumberProperty"/>). WPF draws a box's
+    /// text in the direction of the box, so the box is turned, its alignment
+    /// and padding mirrored, and its template turned back around the part that
+    /// shows the text.</para>
     ///
     /// <para>Text that mixes right-to-left letters with Latin bracketed
     /// stretches, or with a name that begins with a number, keeps the window's
@@ -51,7 +57,7 @@ namespace PadForge.Common
     /// their window's tree and are set as they open. Work runs once the change
     /// under way has finished, ahead of the next frame.</para>
     /// </summary>
-    internal static class TextDirection
+    public static class TextDirection
     {
         /// <summary>True on a right-to-left window and everything in it.</summary>
         internal static readonly DependencyProperty WatchProperty = DependencyProperty.RegisterAttached(
@@ -60,6 +66,18 @@ namespace PadForge.Common
 
         internal static void SetWatch(DependencyObject d, bool value) => d.SetValue(WatchProperty, value);
         internal static bool GetWatch(DependencyObject d) => (bool)d.GetValue(WatchProperty);
+
+        /// <summary>True on a TextBox that holds a number, with its sign or as a
+        /// color such as "#3366CC". In a right-to-left window it reads left to
+        /// right, where WPF draws the sign after the number ("6.5-"). All of the
+        /// box keeps its place, its text at the same edge. A style sets it for
+        /// its boxes, and one that is based on it for a name takes it
+        /// back.</summary>
+        public static readonly DependencyProperty HoldsNumberProperty = DependencyProperty.RegisterAttached(
+            "HoldsNumber", typeof(bool), typeof(TextDirection), new PropertyMetadata(false, OnHoldsNumberChanged));
+
+        public static void SetHoldsNumber(DependencyObject d, bool value) => d.SetValue(HoldsNumberProperty, value);
+        public static bool GetHoldsNumber(DependencyObject d) => (bool)d.GetValue(HoldsNumberProperty);
 
         /// <summary>A watched TextBlock's Text, bound back to the block, so any
         /// change to what it shows reaches this class.</summary>
@@ -78,6 +96,7 @@ namespace PadForge.Common
             public bool Bound;
             public string Built;
             public Inline First;
+            // On a tooltip or a menu: this class gave it its direction.
             public bool Flipped;
             public object TextAlignment;
             public object Padding;
@@ -102,12 +121,28 @@ namespace PadForge.Common
         {
             if (sender is not FrameworkElement popup) return;
             UIElement owner = (popup as ToolTip)?.PlacementTarget ?? (popup as ContextMenu)?.PlacementTarget;
+            // It has the direction of what it opens over, and that of text or a
+            // box this class turned is not its window's. Boxes share one menu,
+            // so the next one can open it over text that has the window's.
+            bool overTurned = IsFlipped(owner);
+            if (overTurned != IsFlipped(popup) && (!overTurned || popup.ReadLocalValue(FrameworkElement.FlowDirectionProperty) == DependencyProperty.UnsetValue))
+            {
+                Ensure(popup).Flipped = overTurned;
+                if (overTurned) popup.FlowDirection = FlowDirection.RightToLeft;
+                else popup.ClearValue(FrameworkElement.FlowDirectionProperty);
+            }
             SetWatch(popup, owner != null ? GetWatch(owner) : popup.FlowDirection == FlowDirection.RightToLeft);
         }
 
         private static void OnWatchChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            if (d is not TextBlock block) return;
+            if (d is not TextBlock block)
+            {
+                // The part of a box that shows its text joins with the box's
+                // template, which can come after the box and come anew.
+                if ((d as TextBox ?? (d as ScrollViewer)?.TemplatedParent as TextBox) is { } box) ScheduleBox(box);
+                return;
+            }
             if ((bool)e.NewValue && BindingOperations.GetBindingExpressionBase(block, ShownTextProperty) == null)
             {
                 BindingOperations.SetBinding(block, ShownTextProperty, new Binding
@@ -120,6 +155,22 @@ namespace PadForge.Common
             if (Interesting(block, block.Text)) Schedule(block);
         }
 
+        private static void OnHoldsNumberChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            if (d is TextBox box) ScheduleBox(box);
+        }
+
+        /// <summary>Has a box looked at that holds a number in a watched window,
+        /// or that this class turned. Any other costs no dispatcher
+        /// work.</summary>
+        private static void ScheduleBox(TextBox box)
+        {
+            if (IsFlipped(box) || GetHoldsNumber(box) && GetWatch(box)) Schedule(box);
+        }
+
+        /// <summary>True for what this class turned.</summary>
+        private static bool IsFlipped(DependencyObject d) => ((State)d?.GetValue(StateProperty))?.Flipped == true;
+
         private static void OnTextChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             if (d is TextBlock block && Interesting(block, (string)e.NewValue)) Schedule(block);
@@ -130,10 +181,10 @@ namespace PadForge.Common
         /// no dispatcher work: text in a block no longer watched, as after a
         /// switch from a right-to-left language, and text Apply would leave
         /// as it is. Apply flips text with no right-to-left letter that has a
-        /// letter or a number sign and that the window's direction draws
+        /// letter or a number with a sign and that the window's direction draws
         /// differently, and takes over right-to-left text with a bracket or
         /// with a name that begins with a number.
-        /// So no letter and no number sign, letters with no bracket that the
+        /// So no letter and no sign, letters with no bracket that the
         /// window's direction draws as they are, in a block that does not
         /// trim, and right-to-left letters with neither cost nothing. A
         /// block this class changed is always looked at again.</summary>
@@ -149,21 +200,46 @@ namespace PadForge.Common
                 else if (char.IsLetter(c)) leftToRight = true;
             }
             if (rightToLeft) return text.IndexOfAny(Brackets) >= 0 || BidiText.HoldsNumberedName(text);
-            return (leftToRight || HasNumberSign(text)) && NeedsLeftToRight(block, text);
+            return (leftToRight || HasSignedNumber(text)) && NeedsLeftToRight(block, text);
         }
 
         /// <summary>Applies once the change under way has finished, ahead of
         /// the next frame. Several changes before then apply once.</summary>
-        private static void Schedule(TextBlock block)
+        private static void Schedule(FrameworkElement element)
         {
-            var state = Ensure(block);
+            var state = Ensure(element);
             if (state.Pending) return;
             state.Pending = true;
-            block.Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() =>
+            element.Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() =>
             {
                 state.Pending = false;
-                Apply(block);
+                if (element is TextBlock block) Apply(block);
+                else Apply((TextBox)element);
             }));
+        }
+
+        /// <summary>Turns a box that holds a number in a right-to-left window,
+        /// and puts back one that no longer does.</summary>
+        private static void Apply(TextBox box)
+        {
+            var state = Ensure(box);
+            bool was = state.Flipped;
+            if (GetHoldsNumber(box) && GetWatch(box) && ContextDirection(box, state) == FlowDirection.RightToLeft) Flip(box, state);
+            else Unflip(box, state);
+            if ((was || state.Flipped) && VisualTreeHelper.GetChildrenCount(box) > 0 && VisualTreeHelper.GetChild(box, 0) is FrameworkElement root
+                && box.Template?.FindName("PART_ContentHost", box) is FrameworkElement host && host != root)
+            {
+                // All around the text, such as an icon and buttons, stays where
+                // it was.
+                Turn(root, FlowDirection.RightToLeft);
+                Turn(host, FlowDirection.LeftToRight);
+            }
+
+            void Turn(FrameworkElement part, FlowDirection direction)
+            {
+                if (state.Flipped) part.FlowDirection = direction;
+                else part.ClearValue(FrameworkElement.FlowDirectionProperty);
+            }
         }
 
         /// <summary>Gives the block the direction its text needs, keeps a
@@ -189,7 +265,7 @@ namespace PadForge.Common
                 else if (char.IsLetter(c)) leftToRight = true;
             }
 
-            if (!rightToLeft && (leftToRight || HasNumberSign(text)) && NeedsLeftToRight(block, text))
+            if (!rightToLeft && (leftToRight || HasSignedNumber(text)) && NeedsLeftToRight(block, text))
             {
                 Flip(block, state);
                 return;
@@ -225,16 +301,18 @@ namespace PadForge.Common
             => NeedsLeftToRight(text)
             || (block.TextTrimming != TextTrimming.None && (text ?? string.Empty).Trim().Length > 0);
 
-        /// <summary>True for text with a number sign before a digit, such as a
-        /// slot's "#1". Unicode makes the sign part of its number, and WPF
-        /// draws it after the number in a right-to-left line ("1#"). A number
-        /// label reads left to right, as the number does.</summary>
-        internal static bool HasNumberSign(string text)
+        /// <summary>True for text with a sign before a number: a slot's "#1", or
+        /// a value's minus or plus, as in "-6.5". WPF draws the sign after the
+        /// number in a right-to-left line ("1#", "6.5-"). With its sign a number
+        /// reads left to right, as the number does. What stands between two
+        /// numbers, as in "10-20", is no sign.</summary>
+        internal static bool HasSignedNumber(string text)
         {
             if (string.IsNullOrEmpty(text)) return false;
             for (int i = 0; i + 1 < text.Length; i++)
             {
-                if (text[i] == '#' && char.IsDigit(text[i + 1])) return true;
+                if (!char.IsDigit(text[i + 1])) continue;
+                if (text[i] == '#' || text[i] is '-' or '+' or '\u2212' && (i == 0 || !char.IsLetterOrDigit(text[i - 1]))) return true;
             }
             return false;
         }
@@ -254,43 +332,49 @@ namespace PadForge.Common
 
         private static readonly char[] Brackets = { '(', ')', '[', ']', '{', '}' };
 
-        /// <summary>The direction the block would have without this class:
-        /// its parent's once the block is flipped, its own before.</summary>
-        private static FlowDirection ContextDirection(TextBlock block, State state)
+        /// <summary>The direction the element would have without this class:
+        /// its parent's once it is flipped, its own before.</summary>
+        private static FlowDirection ContextDirection(FrameworkElement element, State state)
         {
-            if (!state.Flipped) return block.FlowDirection;
-            DependencyObject parent = VisualTreeHelper.GetParent(block) ?? LogicalTreeHelper.GetParent(block);
+            if (!state.Flipped) return element.FlowDirection;
+            DependencyObject parent = VisualTreeHelper.GetParent(element) ?? LogicalTreeHelper.GetParent(element);
             return parent != null ? (FlowDirection)parent.GetValue(FrameworkElement.FlowDirectionProperty) : FlowDirection.RightToLeft;
         }
 
-        private static void Flip(TextBlock block, State state)
+        /// <summary>The padding of a TextBlock, or of a box. Their alignment is
+        /// one property.</summary>
+        private static DependencyProperty PaddingOf(FrameworkElement element)
+            => element is TextBlock ? TextBlock.PaddingProperty : Control.PaddingProperty;
+
+        private static void Flip(FrameworkElement element, State state)
         {
             if (state.Flipped) return;
-            // The app pinned this block's direction itself, or the block is drawn
-            // turned, and a mirrored turn would point the other way.
-            if (block.ReadLocalValue(FrameworkElement.FlowDirectionProperty) != DependencyProperty.UnsetValue) return;
-            if (!IsIdentity(block.RenderTransform) || !IsIdentity(block.LayoutTransform)) return;
+            // The app pinned this element's direction itself, or the element is
+            // drawn turned, and a mirrored turn would point the other way.
+            if (element.ReadLocalValue(FrameworkElement.FlowDirectionProperty) != DependencyProperty.UnsetValue) return;
+            if (!IsIdentity(element.RenderTransform) || !IsIdentity(element.LayoutTransform)) return;
 
-            state.TextAlignment = block.ReadLocalValue(TextBlock.TextAlignmentProperty);
-            state.Padding = block.ReadLocalValue(TextBlock.PaddingProperty);
-            TextAlignment alignment = block.TextAlignment;
-            Thickness padding = block.Padding;
+            DependencyProperty paddingProperty = PaddingOf(element);
+            state.TextAlignment = element.ReadLocalValue(TextBlock.TextAlignmentProperty);
+            state.Padding = element.ReadLocalValue(paddingProperty);
+            var alignment = (TextAlignment)element.GetValue(TextBlock.TextAlignmentProperty);
+            var padding = (Thickness)element.GetValue(paddingProperty);
 
             state.Flipped = true;
-            block.FlowDirection = FlowDirection.LeftToRight;
-            if (alignment == TextAlignment.Left) block.TextAlignment = TextAlignment.Right;
-            else if (alignment == TextAlignment.Right) block.TextAlignment = TextAlignment.Left;
+            element.FlowDirection = FlowDirection.LeftToRight;
+            if (alignment == TextAlignment.Left) element.SetValue(TextBlock.TextAlignmentProperty, TextAlignment.Right);
+            else if (alignment == TextAlignment.Right) element.SetValue(TextBlock.TextAlignmentProperty, TextAlignment.Left);
             if (padding.Left != padding.Right)
-                block.Padding = new Thickness(padding.Right, padding.Top, padding.Left, padding.Bottom);
+                element.SetValue(paddingProperty, new Thickness(padding.Right, padding.Top, padding.Left, padding.Bottom));
         }
 
-        private static void Unflip(TextBlock block, State state)
+        private static void Unflip(FrameworkElement element, State state)
         {
             if (!state.Flipped) return;
             state.Flipped = false;
-            block.ClearValue(FrameworkElement.FlowDirectionProperty);
-            Restore(block, TextBlock.TextAlignmentProperty, state.TextAlignment);
-            Restore(block, TextBlock.PaddingProperty, state.Padding);
+            element.ClearValue(FrameworkElement.FlowDirectionProperty);
+            Restore(element, TextBlock.TextAlignmentProperty, state.TextAlignment);
+            Restore(element, PaddingOf(element), state.Padding);
         }
 
         private static void Restore(DependencyObject d, DependencyProperty dp, object saved)
@@ -379,13 +463,13 @@ namespace PadForge.Common
             Inline.TextDecorationsProperty, Inline.BaselineAlignmentProperty,
         };
 
-        private static State Ensure(TextBlock block)
+        private static State Ensure(DependencyObject d)
         {
-            var state = (State)block.GetValue(StateProperty);
+            var state = (State)d.GetValue(StateProperty);
             if (state == null)
             {
                 state = new State();
-                block.SetValue(StateProperty, state);
+                d.SetValue(StateProperty, state);
             }
             return state;
         }

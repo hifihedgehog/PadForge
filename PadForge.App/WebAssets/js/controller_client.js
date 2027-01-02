@@ -4,14 +4,18 @@
 
 // iOS Safari: WebSocket upgrades fail after page navigation but work
 // after reload.  Auto-reload once on first navigation to work around this.
+// A browser that keeps nothing for the page throws here, and the page goes on
+// without the reload: nothing could say that it was done.
 (function() {
     var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-    if (nav && nav.type === 'navigate' && !sessionStorage.getItem('_ctrl_reloaded')) {
-        sessionStorage.setItem('_ctrl_reloaded', '1');
-        location.reload();
-        return;
-    }
-    sessionStorage.removeItem('_ctrl_reloaded');
+    try {
+        if (nav && nav.type === 'navigate' && !sessionStorage.getItem('_ctrl_reloaded')) {
+            sessionStorage.setItem('_ctrl_reloaded', '1');
+            location.reload();
+            return;
+        }
+        sessionStorage.removeItem('_ctrl_reloaded');
+    } catch (e) { }
 })();
 
 (function () {
@@ -24,10 +28,11 @@
 
     // ── Client identity (per-tab AND per-layout-type so switching pages doesn't collide) ──
     var clientIdKey = "padforge_client_id_" + layoutType;
-    var clientId = sessionStorage.getItem(clientIdKey);
+    var clientId = null;
+    try { clientId = sessionStorage.getItem(clientIdKey); } catch (e) { }
     if (!clientId) {
         clientId = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2);
-        sessionStorage.setItem(clientIdKey, clientId);
+        try { sessionStorage.setItem(clientIdKey, clientId); } catch (e) { }
     }
 
     // ── Haptic ──
@@ -1285,6 +1290,7 @@
         // always goes out even when the stick sits at center.
         resyncFns.push(function () { lastX = -1; lastY = -1; });
         releaseFns.push(function () {
+            takeAway();
             if (lastX !== 32767 || lastY !== 32767) {
                 send({ type: "input", kind: "axis", code: axisX, value: 32767 });
                 send({ type: "input", kind: "axis", code: axisY, value: 32767 });
@@ -1306,6 +1312,29 @@
             zone.addEventListener(down, measure, { capture: true, passive: true });
         });
 
+        // The library lets go of a stick when its finger is lifted. It does not
+        // listen for a touch that the phone takes away, for a gesture of its
+        // own or a call, and would keep the stick pushed and read no other
+        // finger. So it is sent the end that it waits for. It reads pointer
+        // events, or touch events in a browser that has none.
+        var pointers = !!window.PointerEvent;
+        var came = null, holder = null;      // the finger that came down last, and the one that has the stick
+        zone.addEventListener(pointers ? "pointerdown" : "touchstart", function (e) {
+            came = pointers ? e.pointerId : e.changedTouches[0].identifier;
+        }, { capture: true, passive: true });
+        document.addEventListener(pointers ? "pointercancel" : "touchcancel", function (e) {
+            var gone = pointers ? [e.pointerId] : [].map.call(e.changedTouches, function (t) { return t.identifier; });
+            if (gone.indexOf(holder) >= 0) takeAway();
+        });
+        function takeAway() {
+            if (holder === null) return;
+            var end = new Event(pointers ? "pointerup" : "touchend");
+            end.pointerId = holder;
+            end.changedTouches = [{ identifier: holder }];
+            touchStartTime = 0;      // too long ago for a tap, which clicks the stick
+            document.dispatchEvent(end);
+        }
+
         var joystick = nipplejs.create({
             zone: zone,
             mode: "static",
@@ -1315,6 +1344,7 @@
         });
 
         joystick.on("start", function () {
+            holder = came;
             touchStartTime = Date.now();
             touchStartDist = 0;
         });
@@ -1344,6 +1374,7 @@
         });
 
         joystick.on("end", function () {
+            holder = null;
             // Reset axes.
             if (lastX !== 32767 || lastY !== 32767) {
                 send({ type: "input", kind: "axis", code: axisX, value: 32767 });

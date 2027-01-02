@@ -1339,6 +1339,27 @@ namespace PadForge.Tests
             Assert.Contains(part + " > * { flex: none; }", Html);
         }
 
+        /// <summary>The head of the Sound page stays in sight and lies over what
+        /// scrolls under it. What the Tab key reaches stands below the head, with
+        /// its ring of 4 pixels. The head's own buttons are no part of that. To a
+        /// browser they would lie outside a menu with so much padding, and the page
+        /// would move by half its height when Undo hands the focus to Reset.</summary>
+        [Fact]
+        public void TheHeadOfTheSoundPage_CoversNothingTheTabKeyReaches()
+        {
+            int Pixels(string rule)
+            {
+                var found = Regex.Match(Html, rule);
+                Assert.True(found.Success, rule);
+                return found.Groups.Values.Skip(1).Sum(g => int.Parse(g.Value));
+            }
+            int covered = Pixels(@"\.mhead \{[^}]* padding: (\d+)px 0 (\d+)px;") + Pixels(@"\.go, \.no \{[^}]* min-height: (\d+)px;")
+                + Pixels(@"#shape \.mhead \{ position: sticky;[^}]* top: (-\d+)px;");
+            int edge = Pixels(@"#menu \{[^}]* scroll-padding: (\d+)px 0;"), clear = Pixels(@"#shape > :not\(\.mhead\), #shape > :not\(\.mhead\) \* \{ scroll-margin-top: (\d+)px;");
+            Assert.InRange(edge + clear, covered + 4, covered + 20);
+            Assert.Single(Regex.Matches(Html, "scroll-padding"));
+        }
+
         /// <summary>A screen reader hears what each part of the page is. The field
         /// behind the phone's keyboard holds forty lines of filler, so it hears of
         /// that only while the keyboard is open. What a slider says itself is not
@@ -1410,6 +1431,38 @@ namespace PadForge.Tests
             var unplugged = new RemotePlayView { Custom = true, Display = @"\\.\DISPLAY1" };
             Assert.Equal("1080 at 60", page.Hear(Has(unplugged, small, large)).Text(Ends));
             Assert.Equal("2880 at 120", page.Hear(Has(unplugged, large)).Text(Ends));
+        }
+
+        /// <summary>A display of the PC changes while the page plays: a game ends
+        /// that had it at 720p, or another one is plugged in. The PC says so, and the
+        /// lists are those of the displays there are now. The menu stays open, and
+        /// what is picked stays picked, also where the display cannot show it, and so
+        /// does a slider that a finger holds.</summary>
+        [Fact]
+        public void ADisplayThatChanges_ChangesTheLists()
+        {
+            const string Lists = "[nodes.lines, nodes.frames].map(function (l) { return l.value + ' of ' + l.children[l.children.length - 1].value; }).join(', ')";
+            const string Shown = "nodes.display.children.map(function (o) { return o.textContent; }).join(', ')";
+            string Now(params object[] displays) => JsonSerializer.Serialize(new { type = "displays", displays });
+            object game = Display(1, 1280, 720, 60, true), desk = Display(1, 3840, 2160, 120, true), other = Display(2, 1920, 1080, 75);
+            var page = new Page().Load().Run("emit(0, 'open')").Hear(Has(new RemotePlayView { Custom = true }, game)).Click("menuButton");
+            Assert.Equal(("0 of 720, 0 of 60", true), (page.Text(Lists), page.Is("nodes.displayRow.hidden")));
+
+            page.Hear(Now(desk, other));
+            Assert.Equal(("0 of 2160, 0 of 120", false, false), (page.Text(Lists), page.Is("nodes.displayRow.hidden"), page.Is("nodes.menu.hidden")));
+            Assert.Equal("Primary Display, Display 1 (3840 x 2160), Display 2 (1920 x 1080)", page.Text(Shown));
+
+            page.Choose("lines", "1440").Choose("frames", "90").Run("sockets[0].sent = []; nodes.pointer.value = '3.1'; fire(nodes.pointer, 'input')").Hear(Now(game));
+            Assert.Equal(("1440 of 1440, 90 of 90", true, "3.1"), (page.Text(Lists), page.Is("nodes.displayRow.hidden"), page.Text("String(nodes.pointer.value)")));
+            Assert.Equal(("[]", false), (page.Json("sockets[0].sent"), page.Is("nodes.menu.hidden")));
+
+            // The display that is picked goes and comes back.
+            page.Hear(Now(desk, other)).Choose("display", @"\\.\DISPLAY2");
+            Assert.Equal("1440 of 1440, 90 of 90", page.Text(Lists));
+            page.Choose("lines", "0").Choose("frames", "0");
+            Assert.Equal("0 of 1080, 0 of 75", page.Text(Lists));
+            Assert.Equal(("0 of 2160, 0 of 120", ""), (page.Hear(Now(desk)).Text(Lists), page.Text("nodes.display.value")));
+            Assert.Equal(("0 of 1080, 0 of 75", @"\\.\DISPLAY2"), (page.Hear(Now(desk, other)).Text(Lists), page.Text("nodes.display.value")));
         }
 
         /// <summary>A browser rounds the time of each picture, Chromium to a tenth
@@ -2345,7 +2398,7 @@ namespace PadForge.Tests
         // ─────────────────────────────────────────────
 
         // The standard pad's controls, in the order the page draws them.
-        private const int LT = 0, LB = 1, Back = 5, Guide = 6, Start = 7, RB = 8, RT = 9, Y = 10, A = 13, RightStick = 14;
+        private const int LT = 0, LB = 1, DPad = 2, Back = 5, Guide = 6, Start = 7, RB = 8, RT = 9, Y = 10, A = 13, RightStick = 14;
 
         /// <summary>The standard pad on phones and tablets held both ways. It
         /// is whole and no control meets another, each hand's controls are at
@@ -2520,6 +2573,43 @@ namespace PadForge.Tests
             // The picture is over and the pad plays on. Nothing measures the way then, and the phone may be at home.
             page.Click("playButton").Touch(RightStick, "touchstart", 0.6, 0.4).Touch(RightStick, "touchmove", 0.7, 0.4).Touch(RightStick, "touchmove", 0.8, 0.4);
             Assert.Equal(("idle", "3:60 4:40 3:70 4:40 3:80 4:40"), (page.Card.State, page.Text(Sent)));
+        }
+
+        /// <summary>A thumb on the D-pad moves all the time and says its direction
+        /// once, and so does a button that gets a second finger. Nothing of it stands
+        /// before the stick's next place on a far way, or pushes that out early. After
+        /// a lapse, and on a new line, the PC hears all that is held.</summary>
+        [Fact]
+        public void WhatIsHeld_IsSaidOnce()
+        {
+            const string Sent = "sockets[sockets.length - 1].sent.splice(0).filter(function (m) { return m.type === 'input'; })"
+                + ".map(function (m) { return m.kind + m.code + ':' + (m.kind === 'axis' ? Math.round(m.value / 655.35) : m.value); }).join(' ')";
+            var page = Playing(pad: "d1").Run("trip = 600; emit(1, 'message', { type: 'ping', n: 1, l: 0, r: 0 })").Second(60, 60).Run("sockets[1].sent = []");
+            page.Run("function other(control, kind, x, y) { var c = nodes.pad.children[control], r = box(c); touch(c, kind, [[2, r.left + r.width * x, r.top + r.height * y]]); }");
+            page.Touch(DPad, "touchstart", 0.5, 0.1);
+            Assert.Equal("pov0:0", page.Text(Sent));
+            page.Run($"other({RightStick}, 'touchstart', 0.6, 0.4); advance(40)");
+            Assert.Equal("axis3:60 axis4:40", page.Text(Sent));
+            page.Run($"other({RightStick}, 'touchmove', 0.7, 0.4); advance(40)");
+            Assert.Equal("axis3:70 axis4:40", page.Text(Sent));
+
+            page.Run($"other({RightStick}, 'touchmove', 0.8, 0.4)").Touch(DPad, "touchmove", 0.52, 0.1).Touch(DPad, "touchmove", 0.5, 0.12).Touch(DPad, "touchmove", 0.48, 0.1);
+            Assert.Equal("", page.Text(Sent));
+            page.Run("advance(40)");
+            Assert.Equal("axis3:80 axis4:40", page.Text(Sent));
+            page.Touch(DPad, "touchmove", 0.9, 0.5).Touch(DPad, "touchmove", 0.9, 0.52);
+            Assert.Equal("pov0:9000", page.Text(Sent));
+            page.Run("emit(1, 'message', { type: 'resync' })");
+            Assert.Equal("pov0:9000 axis3:80 axis4:40", page.Text(Sent));
+            page.Run("emit(1, 'close'); advance(500); emit(2, 'open')");
+            Assert.Equal("pov0:9000 axis3:80 axis4:40", page.Text(Sent));
+            page.Touch(DPad, "touchend").Run($"other({RightStick}, 'touchend', 0.8, 0.4)");
+            Assert.Equal("pov0:-1 axis3:50 axis4:50", page.Text(Sent));
+
+            page.Touch(A, "touchstart").Run($"other({A}, 'touchstart', 0.4, 0.4)");
+            Assert.Equal("button0:1", page.Text(Sent));
+            page.Touch(A, "touchend").Touch(A, "touchstart").Touch(A, "touchend");
+            Assert.Equal("button0:0 button0:1 button0:0", page.Text(Sent));
         }
 
         /// <summary>The standard pad's small buttons carry signs, and the

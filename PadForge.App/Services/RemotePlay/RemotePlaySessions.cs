@@ -117,7 +117,8 @@ namespace PadForge.Services.RemotePlay
 
     /// <summary>One thing a device is told: it waits, it may watch, how its
     /// connection is made, that the picture stands still, where the pointer is,
-    /// that this PC let go of what it held, or that it ended and why.</summary>
+    /// that this PC let go of what it held or has other displays now, or that it
+    /// ended and why.</summary>
     /// <param name="Left">How long a card still waits, how long to wait
     /// before asking again, or how long a pause lasts.</param>
     /// <param name="Resume">The token that brings its session, or its card,
@@ -136,9 +137,11 @@ namespace PadForge.Services.RemotePlay
     /// list.</param>
     /// <param name="Released">This PC heard nothing of the device for a second
     /// and let go of all that it held.</param>
+    /// <param name="Displays">This PC's displays, which are not those that the
+    /// device knows. Null says nothing about them.</param>
     internal sealed record RemotePlayNews(RemotePlayState? State, RemotePlayEnd? End, TimeSpan Left,
         string Resume = null, string Pad = null, RemotePlayView View = null, RemotePlayAnswer Answer = null, bool? Held = null, bool? Input = null,
-        RemotePlayPointer? Pointer = null, bool Kept = false, bool Released = false);
+        RemotePlayPointer? Pointer = null, bool Kept = false, bool Released = false, IReadOnlyList<RemotePlayDisplay> Displays = null);
 
     /// <summary>One connection of a device. The news comes in the order it
     /// happened, and the last of it says how it ended.</summary>
@@ -150,6 +153,11 @@ namespace PadForge.Services.RemotePlay
         /// <summary>The last news of the pointer, while nobody has read it. It
         /// waits where the first unread one stands.</summary>
         private RemotePlayNews _pointer;
+        /// <summary>The displays that the device was told. Two displays' threads can
+        /// see a change at once, and under this lock the newest list is told last.
+        /// No other lock is taken while it is held.</summary>
+        private IReadOnlyList<RemotePlayDisplay> _displays = [];
+        private readonly object _displaysGate = new();
 
         internal RemotePlayLine() => News = new Reader(this);
 
@@ -200,6 +208,26 @@ namespace PadForge.Services.RemotePlay
         /// <summary>Says that this PC let go of what the device held, because it
         /// fell silent.</summary>
         internal void TellReleased() => _news.Writer.TryWrite(new RemotePlayNews(null, null, default, Released: true));
+
+        /// <summary>This PC's displays now, for the word that the device may
+        /// watch.</summary>
+        internal IReadOnlyList<RemotePlayDisplay> FirstDisplays(Func<IReadOnlyList<RemotePlayDisplay>> displays)
+        {
+            lock (_displaysGate) return _displays = displays();
+        }
+
+        /// <summary>Says what displays this PC has, when they are not those that the
+        /// device knows.</summary>
+        internal void TellDisplays(Func<IReadOnlyList<RemotePlayDisplay>> displays)
+        {
+            lock (_displaysGate)
+            {
+                var now = displays();
+                if (now.SequenceEqual(_displays)) return;
+                _displays = now;
+                _news.Writer.TryWrite(new RemotePlayNews(null, null, default, Displays: now));
+            }
+        }
 
         internal void Tell(RemotePlayEnd end, TimeSpan left = default)
         {

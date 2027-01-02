@@ -595,7 +595,8 @@ namespace PadForge.Tests
         //  Reports
         // ─────────────────────────────────────────────
 
-        /// <summary>The rate control lives on these lists: each packet once, came or not, and when.</summary>
+        /// <summary>The rate control lives on these lists: each packet, came or not, and when. One that was overtaken can stand in two of them, and
+        /// so can what came behind it, always with the same time.</summary>
         [Fact]
         public void TheLists_NameEveryPacket()
         {
@@ -605,10 +606,10 @@ namespace PadForge.Tests
                 // A list may get lost itself. Within each one the numbers go up by one.
                 foreach (var list in lists)
                     for (int i = 1; i < list.Count; i++) Assert.Equal((ushort)(list[i - 1].Sequence + 1), list[i].Sequence);
-                var all = lists.SelectMany(l => l).ToList();
+                var all = lists.SelectMany(l => l).GroupBy(a => a.Sequence).ToList();
                 Assert.InRange(all.Count, 0.9 * net.Numbered, net.Numbered);
-                Assert.Equal(all.Count, all.Select(a => a.Sequence).Distinct().Count());
-                Assert.InRange(all.Count(a => !a.Received) / (double)all.Count, 0.01, 0.04);
+                Assert.All(all, packet => Assert.InRange(packet.Where(a => a.Received).Select(a => a.Time).Distinct().Count(), 0, 1));
+                Assert.InRange(all.Count(packet => !packet.Last().Received) / (double)all.Count, 0.01, 0.04);
                 Assert.All(lists, l => Assert.InRange(l.Count, 1, 400));
                 Assert.InRange(net.SaidAt.Max(s => s.Compound.Length), 100, LinkCarrier.MaxPacket);
                 // The times are the receiver's own, in steps of 250 microseconds.
@@ -666,6 +667,64 @@ namespace PadForge.Tests
             var shares = reports.Select(r => r.Lost / 256.0).ToList();
             Assert.InRange(shares.Average(), 0.07, 0.13);
             Assert.All(shares, s => Assert.InRange(s, 0, 0.6));
+        }
+
+        /// <summary>The header extension with the number that all streams share.</summary>
+        private static byte[] Numbered(int shared) => [0xBE, 0xDE, 0, 1, 0x11, (byte)(shared >> 8), (byte)shared, 0];
+
+        private static PacketArrival Came(int shared, long at) => new((ushort)shared, true, (uint)(at / 2500));
+
+        private static PacketArrival Missing(int shared) => new((ushort)shared, false, 0);
+
+        /// <summary>The lists that go out at that time.</summary>
+        private static List<List<PacketArrival>> Lists(StreamReceiver receiver, List<byte[]> said, long at)
+        {
+            said.Clear();
+            receiver.Tick(at);
+            return said.Select(s => RtcpReader.Read(s, 0).Arrivals.Select(a => a.Received ? a : Missing(a.Sequence)).ToList()).Where(a => a.Count > 0).ToList();
+        }
+
+        /// <summary>A packet of sound can go twice, 20 ms apart and with the same number. The list says when the first one came.</summary>
+        [Fact]
+        public void TheSecondCopyOfAPacket_IsNotWhenItCame()
+        {
+            var (receiver, _, said) = Alone();
+            byte[] packet = Rtp(s_terms.Audio, 7, 480, false, [TenMs, 1, 2], extension: Numbered(10), type: 98);
+            receiver.OnPacket(packet, Second);
+            receiver.OnPacket(packet, Second + 20 * Ms);
+            Assert.Equal([Came(10, Second)], Assert.Single(Lists(receiver, said, Second + 50 * Ms)));
+        }
+
+        /// <summary>A packet comes just after the list that named it missing. The next list says when it came, and once more what came behind it, as a
+        /// browser's does (libwebrtc modules/remote_bitrate_estimator/transport_sequence_number_feedback_generator.cc). No list goes back for one that
+        /// comes still later, since its sender has made up for it by then.</summary>
+        [Fact]
+        public void APacketThatWasOvertaken_IsInTheNextList()
+        {
+            var (receiver, _, said) = Alone();
+            void Comes(int number, long at) => receiver.OnPacket(Rtp(s_terms.Video, (ushort)number, 1, true, s_slice, extension: Numbered(number)), at);
+            foreach (int number in new[] { 1, 3, 4, 7 }) Comes(number, Second + number * Ms);
+            Assert.Equal(new[] { true, false, true, true, false, false, true }, Assert.Single(Lists(receiver, said, Second + 10 * Ms)).Select(a => a.Received));
+            Comes(5, Second + 11 * Ms);
+            Comes(8, Second + 12 * Ms);
+            Assert.Equal([Came(5, Second + 11 * Ms), Missing(6), Came(7, Second + 7 * Ms), Came(8, Second + 12 * Ms)], Assert.Single(Lists(receiver, said, Second + 300 * Ms)));
+            foreach (int number in new[] { 2, 6, 9 }) Comes(number, Second + 301 * Ms);
+            Assert.Equal([Came(9, Second + 301 * Ms)], Assert.Single(Lists(receiver, said, Second + 600 * Ms)));
+        }
+
+        /// <summary>A list that goes back has as many packets as any other at most, and the next one goes on behind it.</summary>
+        [Fact]
+        public void AListThatGoesBack_StaysShort()
+        {
+            var (receiver, _, said) = Alone();
+            void Comes(int number, long at) => receiver.OnPacket(Rtp(s_terms.Video, (ushort)number, 1, true, s_slice, extension: Numbered(number)), at);
+            for (int number = 1; number <= 1000; number++) if (number != 2) Comes(number, Second + number * Ms / 10);
+            Assert.Equal(new[] { 400, 400, 200 }, Lists(receiver, said, Second + 100 * Ms).Select(l => l.Count));
+            Comes(2, Second + 101 * Ms);
+            var lists = Lists(receiver, said, Second + 400 * Ms);
+            Assert.Equal(new[] { 400, 400, 199 }, lists.Select(l => l.Count));
+            Assert.Equal(Enumerable.Range(2, 999).Select(n => Came(n, Second + (n == 2 ? 1010 : n) * Ms / 10)), lists.SelectMany(l => l));
+            Assert.InRange(said.Max(s => s.Length), 100, LinkCarrier.MaxPacket);
         }
 
         /// <summary>Before the first packet somebody has to say that this side is there.</summary>
@@ -1348,7 +1407,6 @@ namespace PadForge.Tests
         public void AJumpOfTheSharedNumber_IsToldInPart()
         {
             var (receiver, _, said) = Alone();
-            byte[] Numbered(ushort shared) => [0xBE, 0xDE, 0, 1, 0x11, (byte)(shared >> 8), (byte)shared, 0];
             receiver.OnPacket(Rtp(s_terms.Video, 1, 1, true, s_slice, extension: Numbered(10)), Second);
             receiver.OnPacket(Rtp(s_terms.Video, 2, 1, true, s_slice, extension: Numbered(30_010)), Second);
             receiver.Tick(2 * Second);

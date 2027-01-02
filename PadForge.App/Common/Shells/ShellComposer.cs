@@ -62,8 +62,9 @@ namespace PadForge.Common.Shells
         internal const int PictureSide = 2048;
 
         /// <summary>A picture with a longer side is not read at all: every
-        /// pixel would be decoded before it is scaled down.</summary>
-        private const int LongestSide = 16384;
+        /// pixel would be decoded before it is scaled down. A file that
+        /// brings one is no shell (<see cref="ShellFile.Read"/>).</summary>
+        internal const int LongestSide = 16384;
 
         /// <summary>The body atlas of a shell, frozen. Null for a family
         /// that has no atlas of its own, and for a shell that cannot be
@@ -71,15 +72,11 @@ namespace PadForge.Common.Shells
         /// none.</summary>
         internal static BitmapSource Compose(ShellDefinition shell) => Compose(shell, ShellAtlas.Body);
 
-        /// <summary>The atlas of the signs, frozen, or null when the family
-        /// has none. It is put together like the body's with colors alone,
-        /// over the family's own signs or the shell's picture of them, whose
-        /// alpha it keeps. A family whose signs are printed into the body
-        /// atlas has them there.</summary>
-        internal static BitmapSource ComposeSigns(ShellDefinition shell) => Compose(shell, ShellAtlas.Signs);
-
-        /// <summary>One atlas of a shell. Pictures lie on the body's
-        /// alone.</summary>
+        /// <summary>One atlas of a shell, frozen, or null when the family has
+        /// none. Pictures lie on the body's alone. The one of the signs is
+        /// put together with colors alone, over the family's own signs or the
+        /// shell's picture of them, whose alpha it keeps. A family whose signs
+        /// are printed into the body atlas has them there.</summary>
         internal static BitmapSource Compose(ShellDefinition shell, ShellAtlas atlas)
         {
             if (shell == null || shell.Fault != ShellFault.None) return null;

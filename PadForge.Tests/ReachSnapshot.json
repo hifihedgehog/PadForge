@@ -2787,7 +2787,7 @@
   "Views/PadPage.xaml \u003CSlider\u003E Value:DeviceConfig.AudioEqPreampDb = Free",
   "Views/PadPage.xaml \u003CTextBox\u003E Text:DeviceConfig.AudioEqPreampDb = Free",
   "Views/PadPage.xaml \u003CButton\u003E tooltip:Pad_Audio_Reset_EqPreamp = Free",
-  "Views/PadPage.xaml \u003CEqCurveControl\u003E tooltip:Pad_Audio_EqCurve_Tooltip = Free",
+  "Views/PadPage.xaml \u003CEqCurveControl\u003E name:EqCurve = Free",
   "Views/PadPage.xaml \u003CItemsControl\u003E ItemsSource:EqBands = Free",
   "Views/PadPage.xaml \u003CCheckBox\u003E automationproperties.name:Common_Enabled = Free",
   "Views/PadPage.xaml \u003CSettingResetButton\u003E id:Reset_EqBandVm_Enabled_11933 = Free",

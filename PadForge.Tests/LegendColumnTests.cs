@@ -47,7 +47,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheNumbersAreTheLegendsOwn()
         {
-            Assert.Equal((20.0, 6.0, 2.0, 8.0), (LegendColumn.ChipHeight, LegendColumn.Gap, LegendColumn.LeastGap, LegendColumn.EdgeMargin));
+            Assert.Equal((20.0, 18.0, 6.0, 2.0, 8.0), (LegendColumn.ChipHeight, LegendColumn.LeastChipHeight, LegendColumn.Gap, LegendColumn.LeastGap, LegendColumn.EdgeMargin));
             Assert.Empty(LegendColumn.Tops(Array.Empty<double>(), 400, 44));
             Assert.Empty(LegendColumn.Tops(null, 400, 44));
         }
@@ -122,29 +122,43 @@ namespace PadForge.Tests
         }
 
         /// <summary>A picture too short for the column under the buttons,
-        /// even at the least gap: the column takes the corner's room too,
-        /// with the widest gap that fits.</summary>
+        /// even at the least gap: the chips get lower, down to the height
+        /// their text needs, and then the column shows as many as fit, the
+        /// picked control's own first. No chip covers another one or stands
+        /// behind a button.</summary>
         [Fact]
-        public void InAPictureTooShortEvenForThat_TheColumnTakesTheCornersRoom()
+        public void InAPictureTooShortEvenForThat_TheChipsGetLower_AndThenFewer()
         {
             var anchors = Enumerable.Range(0, 11).Select(i => 120.0 + i * 8).ToArray();
-            var tops = LegendColumn.Tops(anchors, 290, 44);
-            Assert.Equal(8, tops[0], 6);
-            Assert.Equal(262, tops[10], 6);
-            for (int i = 1; i < tops.Length; i++) Assert.Equal(25.4, tops[i] - tops[i - 1], 6);
+            (double Chip, int[] Shown) Fit(double height, params int[] picked)
+            {
+                var (chip, shown) = LegendColumn.Fit(Enumerable.Range(0, 11).Select(i => picked.Contains(i)).ToArray(), height, 44);
+                var at = Enumerable.Range(0, 11).Where(i => shown[i]).ToArray();
+                var tops = LegendColumn.Tops(at.Select(i => anchors[i]).ToArray(), height, 44, chip);
+                Assert.True(tops[0] >= 50 - 0.01 && tops[^1] + chip <= height - Edge + 0.01, $"{tops[0]} to {tops[^1] + chip} in {height}");
+                for (int i = 1; i < tops.Length; i++) Assert.True(tops[i] - tops[i - 1] - chip >= LegendColumn.LeastGap - 0.01);
+                return (chip, at);
+            }
+            int[] all = Enumerable.Range(0, 11).ToArray();
 
-            // Room for the usual gap from the edge: 11 chips need 280.
-            var roomy = LegendColumn.Tops(anchors, 297, 44);
-            Assert.Equal(26, roomy[1] - roomy[0], 6);
-            Assert.True(roomy[0] >= 8);
-            Assert.Equal(269, roomy[10], 6);
+            // The height the page gives the picture is the one the usual chips need.
+            Assert.Equal(298, LegendColumn.HeightFor(11, 44));
+            Assert.Equal((20.0, 11), (Fit(298).Chip, Fit(298).Shown.Length));
+            Assert.Equal(19, Fit(287).Chip, 3);
+            Assert.Equal(all, Fit(287).Shown);
+            Assert.Equal(18, Fit(276).Chip, 3);
+            Assert.Equal(all, Fit(276).Shown);
 
-            // The least picture, 200 tall, has no room for eleven chips at
-            // any gap. The first chip keeps to the edge's margin and the
-            // last to the foot, as before.
-            var least = LegendColumn.Tops(anchors, 200, 44);
-            Assert.Equal(8, least[0], 6);
-            Assert.Equal(172, least[10], 6);
+            // One has no room left. The column fills from the top, and the
+            // picked control's own chips come before the others.
+            Assert.Equal(all[..10], Fit(275).Shown);
+            Assert.Equal(new[] { 0, 1, 2, 3, 4, 5, 6 }, Fit(200).Shown);
+            Assert.Equal(new[] { 0, 1, 2, 3, 4, 5, 10 }, Fit(200, 10).Shown);
+            Assert.Equal(new[] { 0, 1, 2, 7, 8, 9, 10 }, Fit(200, 7, 8, 9, 10).Shown);
+            Assert.Equal(all[..7], Fit(200, all).Shown);
+
+            Assert.Empty(LegendColumn.Fit(null, 200, 44).Shown);
+            Assert.Equal(new[] { false }, LegendColumn.Fit(new[] { true }, 60, 44).Shown);
         }
 
         /// <summary>A column ends over the row of controls in the middle of
@@ -198,7 +212,7 @@ namespace PadForge.Tests
 
             // Both pictures place their chips in that order.
             foreach (string view in new[] { "ControllerModelView.Annotations.cs", "ControllerModel2DView.Annotations.cs" })
-                Assert.Contains("int[] order = LegendColumn.Order(anchors, ends, y);", ExtrasPageTests.RepoText("PadForge.App", "Views", view));
+                Assert.Contains("int[] order = LegendColumn.Order(anchors, ends, y, chipHeight);", ExtrasPageTests.RepoText("PadForge.App", "Views", view));
         }
     }
 }

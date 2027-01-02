@@ -123,13 +123,22 @@ namespace PadForge.Common
         /// UpdateWindowSettings in its source). Neither may come: PadForge can
         /// sit in the tray for hours, and a thread can end. So this makes one
         /// more window and draws it, which sends both and waits until WPF's
-        /// drawing thread has done them.</summary>
+        /// drawing thread has done them. Where Windows can make no more windows
+        /// the device goes later: an exception here would end the program, as in
+        /// <see cref="Open"/>.</summary>
         public void Dispose()
         {
             t_open = null;
             _window.Dispose();
-            using var last = HiddenWindow(1, 1);
-            DrawNow(last, 2, 1);
+            try
+            {
+                using var last = HiddenWindow(1, 1);
+                DrawNow(last, 2, 1);
+            }
+            catch (Exception error)
+            {
+                System.Diagnostics.Debug.WriteLine("[SceneDevice] " + error.Message);
+            }
         }
 
         private static HwndSource HiddenWindow(int width, int height)

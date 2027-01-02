@@ -171,14 +171,18 @@
     <script>
     // iOS Safari: WebSocket upgrades fail after page navigation but work
     // after reload. Reload once on first navigation, as every page does.
+    // A browser that keeps nothing for the page throws here, and the page goes
+    // on without the reload: nothing could say that it was done.
     (function () {
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-        if (nav && nav.type === 'navigate' && !sessionStorage.getItem('_menus_reloaded')) {
-            sessionStorage.setItem('_menus_reloaded', '1');
-            location.reload();
-            return;
-        }
-        sessionStorage.removeItem('_menus_reloaded');
+        try {
+            if (nav && nav.type === 'navigate' && !sessionStorage.getItem('_menus_reloaded')) {
+                sessionStorage.setItem('_menus_reloaded', '1');
+                location.reload();
+                return;
+            }
+            sessionStorage.removeItem('_menus_reloaded');
+        } catch (e) { }
     })();
     (function () {
         var ws = null, connectTimer = null, reconnectTimer = null;
@@ -201,10 +205,11 @@
         var BUFFER_LIMIT_BYTES = 64 * 1024;   // gamepad_client.js's limit
 
         // Per-tab identity, as every layout keeps it.
-        var clientId = sessionStorage.getItem('padforge_client_id_menus');
+        var clientId = null;
+        try { clientId = sessionStorage.getItem('padforge_client_id_menus'); } catch (e) { }
         if (!clientId) {
             clientId = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2);
-            sessionStorage.setItem('padforge_client_id_menus', clientId);
+            try { sessionStorage.setItem('padforge_client_id_menus', clientId); } catch (e) { }
         }
 
         function connect() {

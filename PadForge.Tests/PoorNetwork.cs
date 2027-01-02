@@ -61,6 +61,9 @@ namespace PadForge.Tests
         /// <summary>The fewest bits a pixel that an encoder makes of a picture in which all is new, and of a key picture, however little it is asked
         /// for.</summary>
         public (double Each, double Key) Dear { get; set; }
+        /// <summary>The most pictures a second that the PC gets done, by the seconds since the start. The game it runs may leave it time for fewer
+        /// than the display draws.</summary>
+        public Func<double, double> Manages = _ => double.PositiveInfinity;
         /// <summary>The browser reports so often what came.</summary>
         public int ListMs = 50;
 
@@ -157,7 +160,7 @@ namespace PadForge.Tests
         private readonly ScreenMotion _screen = new();
         private PictureRate _asked = new();
         private EncoderPlan _encoder, _opens;
-        private long _opensAt, _lastGiven, _change, _nextChange;
+        private long _opensAt, _lastGiven, _change, _nextChange, _busyUntil;
         private int _most;
         private bool _whole;
         /// <summary>How much of the screen is new since the last picture, and the bits that are missing until it is sharp.</summary>
@@ -194,7 +197,7 @@ namespace PadForge.Tests
                 _screen.Drew(Told ?? (all ? 1 : fresh), 1, _now);
                 (_change, _new, _nextChange) = (_change + 1, Math.Min(_new + (fresh < 1 && Redraws ? 0.002 * ChangesASecond : 1) * fresh, 1), _now + (long)(Second / ChangesASecond));
             }
-            if (_encoder == null || _now < _pace.Need(_change, _whole)) return;
+            if (_encoder == null || _now < _busyUntil || _now < _pace.Need(_change, _whole)) return;
             int fps = _encoder.Fps;
             double often = _lines.Often(fps);
             long waits = (long)(Sender.Waiting * Second) - Second / fps;
@@ -207,6 +210,7 @@ namespace PadForge.Tests
             }
 
             _lines.Went(_now);
+            _busyUntil = _now + (long)(Second / Manages(Seconds));
             Sender.Rate.PictureTime = 1000 / often;
             bool key = _whole, isNew = _pace.IsNew(_change);
             _whole = false;

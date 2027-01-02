@@ -283,11 +283,6 @@ namespace PadForge.Models3D
             ShoulderTriggerRotationPointCenterRightMillimeter = new Vector3D(47.10f, -6.60f, 31.10f);
             TriggerMaxAngleDeg = 16.0f;
 
-            UpwardVisibilityRotationAxisLeft = new Vector3D(1, 0, 0);
-            UpwardVisibilityRotationAxisRight = new Vector3D(1, 0, 0);
-            UpwardVisibilityRotationPointLeft = new Vector3D(-40.0f, -14.0f, 40.0f);
-            UpwardVisibilityRotationPointRight = new Vector3D(40.0f, -14.0f, 40.0f);
-
             // ── Mappable controls the standard table does not cover ──
             LeftPad = LoadModel("LeftPadTouch.obj");
             RegisterButton("LeftTouchpadClick", LeftPad);

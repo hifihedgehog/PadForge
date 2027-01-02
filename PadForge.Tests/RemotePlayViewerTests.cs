@@ -1935,6 +1935,67 @@ namespace PadForge.Tests
             Assert.Single(awake.Made);
         }
 
+        /// <summary>Two windows show the main display, and one of them picked it by
+        /// its name. The other one is minimized, and meanwhile another display becomes
+        /// the main one. The display's thread goes on for the first one and tells nobody
+        /// who rests. The other one goes to the new main display when it is back. It
+        /// does not wake up before, so nothing more of the former one is sent, and the
+        /// displays are told once it is there. It is the same while its connection is
+        /// not up yet, and a window that has ended goes nowhere.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void AWindowThatComesBack_GoesToTheDisplayThatIsTheMainOneNow(bool connected)
+        {
+            const string One = @"\\.\DISPLAY1", Two = @"\\.\DISPLAY2";
+            using var rig = new Rig();
+            var maker = new Maker();
+            RemotePlayDisplay[] displays = [new(One, 2560, 1600, true), new(Two, 1920, 1080, false)];
+            void MainIs(string id) => displays = displays.Select(d => d with { Main = d.Id == id }).ToArray();
+            var shown = new List<(string Display, StreamViewer Viewer)>();
+            var host = new RemotePlayHost(new RemotePlaySessions(new RemotePlayStore()), () => displays, (display, viewer) =>
+            {
+                shown.Add((display, viewer));
+                Set(viewer, "_open", (EncoderMaker)maker.Open);
+                if (display == One) rig.Viewers.Add(viewer);
+            });
+            RemotePlayStream Watch(string pick)
+            {
+                var plan = new MediaPlan { Video = 96, VideoExtensions = new RtpExtensions(1, 0, 0, null) };
+                var stream = new RemotePlayStream(host, new RemotePlayPictureTests.NoPath(), () => { }, plan, "640c", new LinkStreamWish(0, 1920, 1080, 60));
+                stream.See(new RemotePlayView { Display = pick });
+                if (connected) stream.Start();
+                return stream;
+            }
+            RemotePlayStream main = Watch(""), named = Watch(One);
+            StreamViewer former = shown[0].Viewer, other = shown[1].Viewer;
+            string told = null;
+            main.DisplaysChanged = () => told = shown[^1].Display;
+            main.Rest(true);
+            main.Rest(false);
+            Assert.Equal((2, false, false), (shown.Count, former.Ended, former.Resting));
+
+            main.Rest(true);
+            MainIs(Two);
+            rig.Pictures.Opened = true;                               // Windows ended the capture for it, and the next one has begun
+            rig.Turn();
+            Assert.False(rig.Pictures.Opened);
+            main.Rest(false);
+            Assert.Equal((3, Two, Two), (shown.Count, shown[^1].Display, told));
+            var now = shown[^1].Viewer;
+            Assert.Equal((true, true, false), (former.Ended, former.Resting, other.Ended));
+            Assert.Equal((false, false, !connected), (now.Ended, now.Resting, now.Starting));
+            main.Start();
+            Assert.False(now.Starting);
+
+            main.Rest(true);
+            main.End();
+            MainIs(One);
+            main.Rest(false);
+            Assert.Equal((3, true), (shown.Count, now.Ended));
+            named.End();
+        }
+
         // ─────────────────────────────────────────────
         //  A display in trouble
         // ─────────────────────────────────────────────

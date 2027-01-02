@@ -25,6 +25,8 @@ var SoundShape = (function () {
     function clamp(value, least, most) { return Math.min(Math.max(value, least), most); }
     function number(value, otherwise) { return typeof value === "number" && isFinite(value) ? value : otherwise; }
     function gains(type) { return type === "PK" || type === "LSC" || type === "HSC"; }
+    // A band at half the rate and above lies over everything there is to hear. Only a low shelf and a high pass change what is below them.
+    function above(band, rate) { return band.hz >= rate / 2 && band.type !== "LSC" && band.type !== "HP"; }
 
     // ── The bands as text ────────────────────────────────
 
@@ -94,8 +96,9 @@ var SoundShape = (function () {
         return points.sort(function (x, y) { return x[0] - y[0]; });
     }
 
-    /// The bands and the preamp of such a file. Lines of another kind are passed over. Several preamps add up, and where the two
-    /// ears have other filters the left one's count. rounds: how long the bands of a graphic equalizer are moved at most.
+    /// The bands and the preamp of such a file. Lines of another kind are passed over, and so is a band over everything there is
+    /// to hear. Several preamps add up, and where the two ears have other filters the left one's count. rounds: how long the
+    /// bands of a graphic equalizer are moved at most.
     function read(text, rounds) {
         var found = { bands: [], preamp: 0 }, left = true;
         String(text || "").split("\n").forEach(function (words) {
@@ -116,6 +119,7 @@ var SoundShape = (function () {
                 found.preamp += fitted.preamp;
             }
         });
+        found.bands = found.bands.filter(function (b) { return !above(b, RATE); });
         return found;
     }
 
@@ -277,14 +281,14 @@ var SoundShape = (function () {
 
     // ── What can be heard of a shape ─────────────────────
 
-    // A band of 0 dB changes nothing. At the rate of a telephone most of a headphone's bands lie above everything that is
-    // there, and only a low shelf and a high pass change what is below them. Crossfeed is for the two sides of a headphone.
+    // A band of 0 dB changes nothing, and at the rate of a telephone most of a headphone's bands lie above everything that is
+    // there. Crossfeed is for the two sides of a headphone.
     function heard(shape, channels, rate) {
         var eq = !!shape && !!shape.eq, level = shape && channels === 2 ? shape.crossfeed : 0;
         return {
             preamp: eq ? clamp(number(shape.preamp, 0), PREAMP[0], PREAMP[1]) : 0,
             bands: !eq ? [] : decode(shape.bands).filter(function (b) {
-                return b.on && !(gains(b.type) && Math.abs(b.gain) < 0.01) && (b.hz < rate / 2 || b.type === "LSC" || b.type === "HP");
+                return b.on && !(gains(b.type) && Math.abs(b.gain) < 0.01) && !above(b, rate);
             }),
             cross: level === OWN ? [clamp(number(shape.cut, 700), CUT[0], CUT[1]), clamp(number(shape.feed, 4.5), FEED[0], FEED[1])] : LEVELS[level] || null,
             ceiling: shape && shape.limiter ? clamp(number(shape.ceiling, 98), CEILING[0], CEILING[1]) / 100 : 0

@@ -1405,6 +1405,7 @@
                  text itself, and a template that bound the same Padding again
                  cut a third digit off a boxed value. -->
             <Style x:Key="DzValueEdit" TargetType="TextBox">
+                <Setter Property="common:TextDirection.HoldsNumber" Value="True"/>
                 <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
                 <Setter Property="FontSize" Value="13"/>
                 <Setter Property="TextAlignment" Value="Right"/>

@@ -16,6 +16,7 @@ using System.Windows.Media.Media3D;
 using PadForge.Common;
 using PadForge.Common.Shells;
 using PadForge.Controls;
+using PadForge.Engine;
 using PadForge.Services;
 using PadForge.ViewModels;
 using static PadForge.Tests.AnswerFromAnotherDeviceTests;
@@ -178,6 +179,47 @@ namespace PadForge.Tests
             return 0;
         });
 
+        /// <summary>Windows can have no room for one more window when the
+        /// pictures are done. They are drawn on threads of PadForge's own, where
+        /// an exception would end the program, so letting go of the device
+        /// raises none. A window of the test's own raises one there.</summary>
+        [Fact]
+        public void TheDeviceIsLetGoWhereNoWindowCanBeMade() => OnAnotherThread(() =>
+        {
+            var device = new SceneDevice();
+            HookProc refuse = (code, _, _) => code == HCBT_CREATEWND ? 1 : 0;
+            nint hook = SetWindowsHookEx(WH_CBT, refuse, 0, GetCurrentThreadId());
+            Assert.NotEqual(0, hook);
+            try
+            {
+                Assert.ThrowsAny<Exception>(() => new HwndSource(new HwndSourceParameters("PadForge test") { ParentWindow = -3, WindowStyle = 0x40000000 }));
+                device.Dispose();
+            }
+            finally
+            {
+                UnhookWindowsHookEx(hook);
+                GC.KeepAlive(refuse);
+            }
+            Assert.False(SceneDevice.IsOpenHere);
+            return 0;
+        });
+
+        private const int WH_CBT = 5, HCBT_CREATEWND = 3;
+
+        private delegate nint HookProc(int code, nint what, nint about);
+
+        /// <summary>A hook on one thread of this program: Windows asks it
+        /// before it makes a window there.</summary>
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern nint SetWindowsHookEx(int kind, HookProc hook, nint module, uint thread);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool UnhookWindowsHookEx(nint hook);
+
+        [DllImport("kernel32.dll")]
+        private static extern uint GetCurrentThreadId();
+
         private static double CyclesOf(Action work)
         {
             QueryThreadCycleTime(GetCurrentThread(), out ulong from);
@@ -243,6 +285,48 @@ namespace PadForge.Tests
                 Call(service, "WantStill", "Three", "A");
                 PumpUntil(dispatcher, () => drawn.Count == 3 && !Get<bool>(service, "_stillPosted"));
                 Assert.Equal(("Three", true), drawn[2]);
+            }
+            finally
+            {
+                StagePictures.DrawStill = draw;
+                StagePictures.ForgetStills();
+            }
+        });
+
+        /// <summary>A model that could not be drawn, as while the displays are
+        /// set up after sign-in, is drawn again at once, and the card gets its
+        /// still. One that fails three times leaves the card the 2D
+        /// art.</summary>
+        [Theory]
+        [InlineData(1)]
+        [InlineData(2)]
+        [InlineData(3)]
+        public void AStillThatFailedIsDrawnAgain(int failures) => RunSta(dispatcher =>
+        {
+            var draw = StagePictures.DrawStill;
+            try
+            {
+                StagePictures.ForgetStills();
+                var main = new MainViewModel();
+                var pad = main.Pads[0];
+                (pad.OutputType, pad.ProfileId) = (VirtualControllerType.Xbox, "xbox-series-xs");
+                var card = new SlotSummary(0);
+                main.Dashboard.SlotSummaries.Add(card);
+                using var service = new InputService(main);
+                int drawn = 0;
+                StagePictures.DrawStill = (_, _) => Interlocked.Increment(ref drawn) <= failures
+                    ? throw new InvalidOperationException("the display changes")
+                    : SceneDevice.Draw(Scene(Brushes.Red), 16, 16);
+
+                service.RefreshPictures();
+                Assert.True(Get<bool>(service, "_stillPosted"));
+                PumpUntil(dispatcher, () => !Get<bool>(service, "_stillPosted"));
+                var (family, finish) = StagePictures.StillFor(pad.ProfileId, pad.OutputType, pad.GetModelAppearance);
+                Assert.True(StagePictures.TryGetStill(family, finish, out var still, out _));
+                var art = StagePictures.Color(StagePictures.PathFor(pad.ProfileId, pad.OutputType, pad.GetModelAppearance));
+                Assert.NotNull(art);
+                Assert.Equal((Math.Min(failures + 1, 3), failures < 3), (drawn, still != null));
+                Assert.Same(still ?? art, card.Picture);
             }
             finally
             {

@@ -47,11 +47,6 @@ namespace PadForge.Models3D
             ShoulderTriggerRotationPointCenterRightMillimeter = new Vector3D(45.991, 7.838, 37.676);
             TriggerMaxAngleDeg = 16.0f;
 
-            UpwardVisibilityRotationAxisLeft = new Vector3D(1, 0, 0);
-            UpwardVisibilityRotationAxisRight = new Vector3D(1, 0, 0);
-            UpwardVisibilityRotationPointLeft = new Vector3D(-45.99, -8.74, 45.83);
-            UpwardVisibilityRotationPointRight = new Vector3D(45.99, -8.74, 45.83);
-
             // ── Materials ───────────────────────────────
             // Every part keeps its UVs into the one atlas, the stick caps
             // included. The signs added below have colors of their own.

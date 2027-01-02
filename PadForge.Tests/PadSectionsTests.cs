@@ -1759,7 +1759,8 @@ namespace PadForge.Tests
 
             // The rows. A color's three and the table's cell stand apart.
             bool Color(XElement r) => r.Elements().Any(e => (string)e.Attribute("Style") == "{StaticResource DzLabelTight}");
-            bool Cell(XElement r) => r.Attribute("Grid.Column") != null;
+            // A band of the equalizer is a WrapPanel of fields, each under its name.
+            bool Cell(XElement r) => r.Parent.Parent.Name.LocalName == "WrapPanel" && r.Parent.Parent.Parent.Name.LocalName == "DataTemplate";
             var all = scroll.Descendants().Where(e => e.Name.LocalName == "SettingRow").ToList();
             var rows = SectionRows(scroll, own, r => Color(r) || Cell(r));
             Assert.Equal(21, all.Count(Color));

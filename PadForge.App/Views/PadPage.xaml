@@ -19,6 +19,25 @@
              xmlns:reset="clr-namespace:PadForge.Controls">
 
     <UserControl.Resources>
+        <!-- The names of the equalizer's fields: over the columns, and over
+             each field where a band takes two lines. They wrap in a language
+             whose word is wider than its field. -->
+        <Style x:Key="EqColumnName" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="0,0,6,0"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalAlignment" Value="Bottom"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}"/>
+        </Style>
+        <Style x:Key="EqFieldName" TargetType="TextBlock" BasedOn="{StaticResource EqColumnName}">
+            <Setter Property="Margin" Value="0,4,0,0"/>
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding AreEqBandsNarrow, RelativeSource={RelativeSource AncestorType={x:Type views:PadPage}}}" Value="True">
+                    <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
         <!-- EQ band types for the parametric EQ grid (#347). An enum the
              combo column binds by value, so a band keeps its type across a
              locale change rather than an index into a translated list. -->
@@ -60,6 +79,7 @@
             <Setter Property="Minimum" Value="-100"/>
         </Style>
         <Style x:Key="DzDigitEdit" TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
+            <Setter Property="common:TextDirection.HoldsNumber" Value="True"/>
             <Setter Property="Width" Value="56"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -122,6 +142,7 @@
              the pointer and with the caret in it, as a value box does. Its
              text stands at the card's inset. -->
         <Style x:Key="HeadNameEdit" TargetType="TextBox" BasedOn="{StaticResource DzValueEdit}">
+            <Setter Property="common:TextDirection.HoldsNumber" Value="False"/>
             <Setter Property="FontFamily" Value="{DynamicResource BodyFontFamily}"/>
             <Setter Property="FontSize" Value="20"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -240,6 +261,7 @@
         <!-- A number a card's row holds, as the boards draw one: 64 wide and 34
              tall on the field fill, with its digits at the right. -->
         <Style x:Key="CardNumberBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="common:TextDirection.HoldsNumber" Value="True"/>
             <Setter Property="Width" Value="64"/>
             <Setter Property="MinHeight" Value="34"/>
             <Setter Property="Padding" Value="8,0"/>
@@ -315,6 +337,7 @@
             <Setter Property="TickFrequency" Value="1"/>
         </Style>
         <Style x:Key="DzValueEditTight" TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
+            <Setter Property="common:TextDirection.HoldsNumber" Value="True"/>
             <Setter Property="Width" Value="48"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -469,6 +492,7 @@
              stands 6 after it. The four stacked sections take them for
              their DzValueEdit and DzPercent. -->
         <Style x:Key="FieldValueEdit" TargetType="TextBox">
+            <Setter Property="common:TextDirection.HoldsNumber" Value="True"/>
             <Setter Property="MinWidth" Value="46"/>
             <Setter Property="Height" Value="30"/>
             <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
@@ -6025,7 +6049,7 @@
                                                 <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center">
                                                     <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Command="{Binding ResetSettingCommand}" CommandParameter="SteeringLockLightbarColor" SettingLabel="{Binding Pad_Lighting_Hex, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_SteeringLockLightbarColor_6775"/>
                                                     <TextBox TabIndex="0" Width="100"
-                                                             Typography.NumeralAlignment="Tabular" Padding="6,4"
+                                                             Typography.NumeralAlignment="Tabular" Padding="6,4" common:TextDirection.HoldsNumber="True"
                                                              Text="{Binding SteeringLockLightbarColor, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                              ToolTip="{Binding Pad_Lighting_HexTooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                 </DockPanel>
@@ -6098,7 +6122,7 @@
                                                                 <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Grid.Column="1" Text="{Binding Pad_Lighting_Hex, Source={x:Static strings:Strings.Instance}}"
                                                                            VerticalAlignment="Center" Margin="8,0,0,0"/>
                                                                 <TextBox Grid.Column="2" Width="100" HorizontalAlignment="Left" VerticalAlignment="Center"
-                                                                         Typography.NumeralAlignment="Tabular" Padding="6,4"
+                                                                         Typography.NumeralAlignment="Tabular" Padding="6,4" common:TextDirection.HoldsNumber="True"
                                                                          Text="{Binding Hex, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                                          ToolTip="{Binding Pad_Lighting_HexTooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                             </Grid>
@@ -11117,7 +11141,7 @@
                                                                         </Border.Background>
                                                                     </Border>
                                                                     <TextBox Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center"
-                                                                             Typography.NumeralAlignment="Tabular" Padding="6,2"
+                                                                             Typography.NumeralAlignment="Tabular" Padding="6,2" common:TextDirection.HoldsNumber="True"
                                                                              Text="{Binding Hex, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                                              ToolTip="{Binding Pad_Lighting_HexTooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                                 </Grid>
@@ -11389,7 +11413,7 @@
                                                                VerticalAlignment="Center" Margin="8,0,0,0"/>
                                                     <TextBox x:Name="LightbarHexBox" Grid.Column="2" Width="100"
                                                              HorizontalAlignment="Left" VerticalAlignment="Center"
-                                                             Typography.NumeralAlignment="Tabular" Padding="6,4"
+                                                             Typography.NumeralAlignment="Tabular" Padding="6,4" common:TextDirection.HoldsNumber="True"
                                                              KeyDown="LightbarHexBox_KeyDown"
                                                              LostFocus="LightbarHexBox_LostFocus"
                                                              ToolTip="{Binding Pad_Lighting_HexTooltip, Source={x:Static strings:Strings.Instance}}"/>
@@ -11622,7 +11646,7 @@
                                                             <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Visibility="{Binding Visibility, ElementName=AudioLowHexBox}" Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center">
                                                                 <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Click="ResetAudioColor_Click" Tag="Low" Visibility="{Binding Visibility, ElementName=AudioLowHexBox}" SettingLabel="{Binding ResetLabel_LowColor, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_AudioLowHexBox_8930"/>
                                                                 <TextBox x:Name="AudioLowHexBox" TabIndex="0" Tag="Low"
-                                                                         Typography.NumeralAlignment="Tabular" Padding="6,2"
+                                                                         Typography.NumeralAlignment="Tabular" Padding="6,2" common:TextDirection.HoldsNumber="True"
                                                                          KeyDown="AudioHexBox_KeyDown"
                                                                          LostFocus="AudioHexBox_LostFocus"
                                                                          ToolTip="{Binding Pad_Lighting_HexTooltip, Source={x:Static strings:Strings.Instance}}"/>
@@ -11681,7 +11705,7 @@
                                                             <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Visibility="{Binding Visibility, ElementName=AudioMidHexBox}" Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center">
                                                                 <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Click="ResetAudioColor_Click" Tag="Mid" Visibility="{Binding Visibility, ElementName=AudioMidHexBox}" SettingLabel="{Binding ResetLabel_MidColor, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_AudioMidHexBox_8984"/>
                                                                 <TextBox x:Name="AudioMidHexBox" TabIndex="0" Tag="Mid"
-                                                                         Typography.NumeralAlignment="Tabular" Padding="6,2"
+                                                                         Typography.NumeralAlignment="Tabular" Padding="6,2" common:TextDirection.HoldsNumber="True"
                                                                          KeyDown="AudioHexBox_KeyDown"
                                                                          LostFocus="AudioHexBox_LostFocus"
                                                                          ToolTip="{Binding Pad_Lighting_HexTooltip, Source={x:Static strings:Strings.Instance}}"/>
@@ -11740,7 +11764,7 @@
                                                             <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Visibility="{Binding Visibility, ElementName=AudioHighHexBox}" Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center">
                                                                 <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Click="ResetAudioColor_Click" Tag="High" Visibility="{Binding Visibility, ElementName=AudioHighHexBox}" SettingLabel="{Binding ResetLabel_HighColor, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_AudioHighHexBox_9038"/>
                                                                 <TextBox x:Name="AudioHighHexBox" TabIndex="0" Tag="High"
-                                                                         Typography.NumeralAlignment="Tabular" Padding="6,2"
+                                                                         Typography.NumeralAlignment="Tabular" Padding="6,2" common:TextDirection.HoldsNumber="True"
                                                                          KeyDown="AudioHexBox_KeyDown"
                                                                          LostFocus="AudioHexBox_LostFocus"
                                                                          ToolTip="{Binding Pad_Lighting_HexTooltip, Source={x:Static strings:Strings.Instance}}"/>
@@ -11876,7 +11900,7 @@
                                                                         </Border.Background>
                                                                     </Border>
                                                                     <TextBox Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center"
-                                                                             Typography.NumeralAlignment="Tabular" Padding="6,2"
+                                                                             Typography.NumeralAlignment="Tabular" Padding="6,2" common:TextDirection.HoldsNumber="True"
                                                                              Text="{Binding Hex, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                                              ToolTip="{Binding Pad_Lighting_HexTooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                                 </Grid>
@@ -12626,7 +12650,7 @@
                                             <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Grid.Column="1" Text="{Binding Pad_Lighting_Hex, Source={x:Static strings:Strings.Instance}}"
                                                        VerticalAlignment="Center" Margin="8,0,0,0"/>
                                             <TextBox Grid.Column="2" Width="100" HorizontalAlignment="Left" VerticalAlignment="Center"
-                                                     Typography.NumeralAlignment="Tabular" Padding="6,4"
+                                                     Typography.NumeralAlignment="Tabular" Padding="6,4" common:TextDirection.HoldsNumber="True"
                                                      Text="{Binding KeyColors.BackgroundHex, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                      KeyDown="KeyColorsHexBox_KeyDown"
                                                      ToolTip="{Binding Pad_Lighting_HexTooltip, Source={x:Static strings:Strings.Instance}}"/>
@@ -12749,7 +12773,7 @@
                                             <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Grid.Column="1" Text="{Binding Pad_Lighting_Hex, Source={x:Static strings:Strings.Instance}}"
                                                        VerticalAlignment="Center" Margin="8,0,0,0"/>
                                             <TextBox Grid.Column="2" Width="100" HorizontalAlignment="Left" VerticalAlignment="Center"
-                                                     Typography.NumeralAlignment="Tabular" Padding="6,4"
+                                                     Typography.NumeralAlignment="Tabular" Padding="6,4" common:TextDirection.HoldsNumber="True"
                                                      Text="{Binding KeyColors.PaintHex, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                      KeyDown="KeyColorsHexBox_KeyDown"
                                                      ToolTip="{Binding Pad_Lighting_HexTooltip, Source={x:Static strings:Strings.Instance}}"/>
@@ -13360,66 +13384,64 @@
                                             </controls:SettingRow>
                                             <!-- The curve. Drag a handle to move a band's
                                                  frequency and gain, wheel over it for Q. -->
-                                            <controls:EqCurveControl Bands="{Binding EqBands}" Height="190" Margin="0,0,0,8"
+                                            <controls:EqCurveControl x:Name="EqCurve" Bands="{Binding EqBands}" Height="190" Margin="0,0,0,8"
                                                                      ToolTip="{Binding Pad_Audio_EqCurve_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                             <!-- Numeric rows under the curve. Always-live
                                                  controls rather than a DataGrid: a grid needs a
                                                  double click to enter edit mode, which reads as
                                                  "it will not let me edit anything". -->
-                                            <Grid Margin="0,0,0,2">
-                                                <!-- MEASURED with tools/rowmeasure.
-                                                     Every column carries a 28 by 28
-                                                     reset plus its 4 margin, which the
-                                                     original numbers predate: the
-                                                     checkbox column needed 74 against
-                                                     42, and the three editors 103, 96
-                                                     and 98 against 96, 88 and 78. A
-                                                     grid does not clip, so the resets
-                                                     drew over their neighbors. The type
-                                                     picker measures 89 against its 150
-                                                     and is left alone. Header and rows
-                                                     below must stay identical. -->
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="78"/>
-                                                    <ColumnDefinition Width="150"/>
-                                                    <ColumnDefinition Width="108"/>
-                                                    <ColumnDefinition Width="100"/>
-                                                    <ColumnDefinition Width="102"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="0" Text="{Binding Pad_Audio_EqCol_On, Source={x:Static strings:Strings.Instance}}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" FontSize="12"/>
-                                                <TextBlock Grid.Column="1" Text="{Binding Pad_Audio_EqCol_Type, Source={x:Static strings:Strings.Instance}}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" FontSize="12"/>
-                                                <TextBlock Grid.Column="2" Text="{Binding Pad_Audio_EqCol_Freq, Source={x:Static strings:Strings.Instance}}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" FontSize="12"/>
-                                                <TextBlock Grid.Column="3" Text="{Binding Pad_Audio_EqCol_Gain, Source={x:Static strings:Strings.Instance}}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" FontSize="12"/>
-                                                <TextBlock Grid.Column="4" Text="{Binding Pad_Audio_EqCol_Q, Source={x:Static strings:Strings.Instance}}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" FontSize="12"/>
-                                            </Grid>
+                                            <!-- The names over the columns of the bands.
+                                                 In a window too narrow for a band in one
+                                                 line it takes two, and each field has its
+                                                 name over itself instead. Every width holds
+                                                 its field and the field's reset of 28 with
+                                                 its room of 4. The names and the fields have
+                                                 the same widths. -->
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                                <StackPanel.Style>
+                                                    <Style TargetType="StackPanel">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding AreEqBandsNarrow, RelativeSource={RelativeSource AncestorType={x:Type views:PadPage}}}" Value="True">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </StackPanel.Style>
+                                                <TextBlock Width="78" Style="{StaticResource EqColumnName}" Text="{Binding Pad_Audio_EqCol_On, Source={x:Static strings:Strings.Instance}}"/>
+                                                <TextBlock Width="150" Style="{StaticResource EqColumnName}" Text="{Binding Pad_Audio_EqCol_Type, Source={x:Static strings:Strings.Instance}}"/>
+                                                <TextBlock Width="108" Style="{StaticResource EqColumnName}" Text="{Binding Pad_Audio_EqCol_Freq, Source={x:Static strings:Strings.Instance}}"/>
+                                                <TextBlock Width="100" Style="{StaticResource EqColumnName}" Text="{Binding Pad_Audio_EqCol_Gain, Source={x:Static strings:Strings.Instance}}"/>
+                                                <TextBlock Width="102" Style="{StaticResource EqColumnName}" Text="{Binding Pad_Audio_EqCol_Q, Source={x:Static strings:Strings.Instance}}"/>
+                                            </StackPanel>
                                             <ItemsControl ItemsSource="{Binding EqBands}" Margin="0,0,0,6">
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate>
-                                                        <Grid Margin="0,1,0,1">
-                                                            <!-- Identical to the header
-                                                                 grid above. They are two
-                                                                 grids, not one, so a
-                                                                 width changed in one and
-                                                                 not the other silently
-                                                                 misaligns every heading. -->
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="78"/>
-                                                                <ColumnDefinition Width="150"/>
-                                                                <ColumnDefinition Width="108"/>
-                                                                <ColumnDefinition Width="100"/>
-                                                                <ColumnDefinition Width="102"/>
-                                                                <ColumnDefinition Width="*"/>
-                                                            </Grid.ColumnDefinitions>
-                                                            <controls:SettingRow MinHeight="44" Grid.Column="0" VerticalAlignment="Center">
-                                                                <CheckBox AutomationProperties.Name="{Binding Common_Enabled, Source={x:Static strings:Strings.Instance}}" VerticalAlignment="Center" IsChecked="{Binding Enabled, Mode=TwoWay}"/>
-                                                                <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="Enabled" SettingLabel="{Binding Common_Enabled, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_EqBandVm_Enabled_11933"/>
-                                                            </controls:SettingRow>
+                                                        <WrapPanel>
+                                                            <WrapPanel.Style>
+                                                                <!-- In two lines a band has room under it, so its
+                                                                     second line is read with the first. -->
+                                                                <Style TargetType="WrapPanel">
+                                                                    <Setter Property="Margin" Value="0,1,0,1"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding AreEqBandsNarrow, RelativeSource={RelativeSource AncestorType={x:Type views:PadPage}}}" Value="True">
+                                                                            <Setter Property="Margin" Value="0,1,0,13"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </WrapPanel.Style>
+                                                            <DockPanel Width="78">
+                                                                <TextBlock DockPanel.Dock="Top" Style="{StaticResource EqFieldName}" Text="{Binding Pad_Audio_EqCol_On, Source={x:Static strings:Strings.Instance}}"/>
+                                                                <controls:SettingRow MinHeight="44" VerticalAlignment="Center">
+                                                                    <CheckBox AutomationProperties.Name="{Binding Common_Enabled, Source={x:Static strings:Strings.Instance}}" VerticalAlignment="Center" IsChecked="{Binding Enabled, Mode=TwoWay}"/>
+                                                                    <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="Enabled" SettingLabel="{Binding Common_Enabled, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_EqBandVm_Enabled_11933"/>
+                                                                </controls:SettingRow>
+                                                            </DockPanel>
                                                             <!-- The picker binds the enum values, so it needs an
                                                                  ItemTemplate to show anything but ToString(): without
                                                                  one it rendered "LowShelf" and "HighPass" verbatim, in
                                                                  every locale. -->
-                                                            <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Grid.Column="1" Margin="0,0,6,0">
+                                                            <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Width="144" Margin="0,0,6,0">
+                                                                <TextBlock DockPanel.Dock="Top" Style="{StaticResource EqFieldName}" Text="{Binding Pad_Audio_EqCol_Type, Source={x:Static strings:Strings.Instance}}"/>
                                                                 <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Command="{Binding ResetSettingCommand}" CommandParameter="Type" SettingLabel="{Binding Pad_Audio_EqCol_Type, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_EqBandVm_Type_11940"/>
                                                                 <ComboBox TabIndex="0"
                                                                           ItemsSource="{Binding Source={StaticResource EqBandTypeValues}}"
@@ -13431,60 +13453,67 @@
                                                                     </ComboBox.ItemTemplate>
                                                                 </ComboBox>
                                                             </DockPanel>
-                                                            <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Grid.Column="2" Margin="0,0,6,0">
+                                                            <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Width="102" Margin="0,0,6,0">
+                                                                <TextBlock DockPanel.Dock="Top" Style="{StaticResource EqFieldName}" Text="{Binding Pad_Audio_EqCol_Freq, Source={x:Static strings:Strings.Instance}}"/>
                                                                 <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Command="{Binding ResetSettingCommand}" CommandParameter="FrequencyHz" SettingLabel="{Binding Pad_AT_Frequency, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_EqBandVm_FrequencyHz_11948"/>
                                                                 <TextBox TabIndex="0" VerticalAlignment="Center" VerticalContentAlignment="Center"
                                                                          Text="{Binding FrequencyHz, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat=0.##}"/>
                                                             </DockPanel>
-                                                            <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Grid.Column="3" Margin="0,0,6,0">
+                                                            <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Width="94" Margin="0,0,6,0">
+                                                                <TextBlock DockPanel.Dock="Top" Style="{StaticResource EqFieldName}" Text="{Binding Pad_Audio_EqCol_Gain, Source={x:Static strings:Strings.Instance}}"/>
                                                                 <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Command="{Binding ResetSettingCommand}" CommandParameter="GainDb" SettingLabel="{Binding Pad_Audio_EqCol_Gain, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_EqBandVm_GainDb_11950"/>
-                                                                <TextBox TabIndex="0" VerticalAlignment="Center" VerticalContentAlignment="Center"
+                                                                <TextBox TabIndex="0" VerticalAlignment="Center" VerticalContentAlignment="Center" common:TextDirection.HoldsNumber="True"
                                                                          Text="{Binding GainDb, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat=0.##}"/>
                                                             </DockPanel>
-                                                            <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Grid.Column="4" Margin="0,0,6,0">
+                                                            <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Width="96" Margin="0,0,6,0">
+                                                                <TextBlock DockPanel.Dock="Top" Style="{StaticResource EqFieldName}" Text="{Binding Pad_Audio_EqCol_Q, Source={x:Static strings:Strings.Instance}}"/>
                                                                 <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Command="{Binding ResetSettingCommand}" CommandParameter="Q" SettingLabel="{Binding Pad_Audio_EqCol_Q, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_EqBandVm_Q_11952"/>
                                                                 <TextBox TabIndex="0" VerticalAlignment="Center" VerticalContentAlignment="Center"
                                                                          Text="{Binding Q, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat=0.###}"/>
                                                             </DockPanel>
-                                                            <ui:Button AutomationProperties.Name="{Binding Pad_Audio_EqRemove, Source={x:Static strings:Strings.Instance}}" Grid.Column="5" HorizontalAlignment="Left" Padding="6,2"
-                                                                       Command="{Binding DataContext.RemoveEqBandCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                                       CommandParameter="{Binding}"
-                                                                       ToolTip="{Binding Pad_Audio_EqRemove, Source={x:Static strings:Strings.Instance}}">
-                                                                <controls:DecorativeSymbolIcon Symbol="Delete24"/>
-                                                            </ui:Button>
-                                                        </Grid>
+                                                            <DockPanel>
+                                                                <!-- As high as the names beside it. -->
+                                                                <TextBlock DockPanel.Dock="Top" Style="{StaticResource EqFieldName}" Text=" "/>
+                                                                <ui:Button AutomationProperties.Name="{Binding Pad_Audio_EqRemove, Source={x:Static strings:Strings.Instance}}" VerticalAlignment="Center" Padding="6,2"
+                                                                           Command="{Binding DataContext.RemoveEqBandCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                                           CommandParameter="{Binding}"
+                                                                           ToolTip="{Binding Pad_Audio_EqRemove, Source={x:Static strings:Strings.Instance}}">
+                                                                    <controls:DecorativeSymbolIcon Symbol="Delete24"/>
+                                                                </ui:Button>
+                                                            </DockPanel>
+                                                        </WrapPanel>
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
-                                            <StackPanel Orientation="Horizontal">
+                                            <WrapPanel>
                                                 <Button Content="{Binding Pad_Audio_EqAdd, Source={x:Static strings:Strings.Instance}}"
-                                                        Command="{Binding AddEqBandCommand}" Padding="10,4" VerticalAlignment="Center"/>
+                                                        Command="{Binding AddEqBandCommand}" Padding="10,4" Margin="0,0,6,6" VerticalAlignment="Center"/>
                                                 <!-- File first, because it is the gesture autoeq.app
                                                      actually produces: its parametric export is a
                                                      download, not copyable text. The clipboard button
                                                      stays for profiles that do arrive as text. -->
                                                 <Button Content="{Binding Pad_Audio_EqImportFile, Source={x:Static strings:Strings.Instance}}"
-                                                        Command="{Binding ImportAutoEqFileCommand}" Padding="10,4" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                        Command="{Binding ImportAutoEqFileCommand}" Padding="10,4" Margin="0,0,6,6" VerticalAlignment="Center"
                                                         ToolTip="{Binding Pad_Audio_EqImportFile_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                 <Button Content="{Binding Pad_Audio_EqImport, Source={x:Static strings:Strings.Instance}}"
-                                                        Command="{Binding ImportAutoEqCommand}" Padding="10,4" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                        Command="{Binding ImportAutoEqCommand}" Padding="10,4" Margin="0,0,6,6" VerticalAlignment="Center"
                                                         ToolTip="{Binding Pad_Audio_EqImport_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                 <Button Content="{Binding Pad_Audio_EqClear, Source={x:Static strings:Strings.Instance}}"
-                                                        Command="{Binding ClearEqBandsCommand}" Padding="10,4" Margin="6,0,0,0" VerticalAlignment="Center"/>
-                                            </StackPanel>
+                                                        Command="{Binding ClearEqBandsCommand}" Padding="10,4" Margin="0,0,6,6" VerticalAlignment="Center"/>
+                                            </WrapPanel>
                                             <!-- What the last import did. An import that finds nothing
                                                  declines to touch a tuned EQ, which is right, and has
                                                  to say so, which it did not: AutoEq publishes three
                                                  formats and only two carry filter lines, so a silent
                                                  no-op reads as a broken button. -->
-                                            <TextBlock Text="{Binding EqImportStatus}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                            <TextBlock Text="{Binding EqImportStatus}" TextWrapping="Wrap" Margin="0,0,0,6"
                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="12"
                                                        Visibility="{Binding HasEqImportStatus, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                             <!-- The steps, in the page, because the source of these
                                                  profiles is a web app whose export is not named the
                                                  way this feature is. -->
                                             <TextBlock Text="{Binding Pad_Audio_EqHowTo, Source={x:Static strings:Strings.Instance}}"
-                                                       TextWrapping="Wrap" Margin="0,6,0,0" MaxWidth="620" HorizontalAlignment="Left"
+                                                       TextWrapping="Wrap" MaxWidth="620" HorizontalAlignment="Left"
                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}" FontSize="12"/>
                                         </StackPanel>
                                     </StackPanel>

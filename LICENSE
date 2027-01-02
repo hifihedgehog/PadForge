@@ -116,20 +116,23 @@ BthPS3 + BthPS3PSM
   Licensed under the BSD 3-Clause License (full text at the end of this file)
 
 Colorways
-  The colors and special editions in the list of colorways (tools/shells)
-  are drawn for PadForge after photos of the real controllers. The designs,
+  The colors and special editions in the list of colorways (tools/shells,
+  and the Sonic and Razer designs in PadForge.App/3DModels/XboxSeries) are
+  drawn for PadForge after photos of the real controllers. The designs,
   names and logos belong to Microsoft, Sony Interactive Entertainment and
   the makers of the games, films and brands they were made for: 343
-  Industries, Activision, Arrowhead Game Studios, Bandai Namco, Bethesda,
-  Bungie, Capcom, CD PROJEKT RED, Danjaq, Disney, Electronic Arts, Epic
-  Games, Firewalk Studios, id Software, Insomniac Games, IO Interactive,
-  Kojima Productions, Konami, LeBron James, LISA, Lucasfilm, Marvel, Mojang
-  Studios, Naughty Dog, Nickelodeon, Obsidian Entertainment, OPI, Paramount,
-  Pawprint Studio, Playground Games, Polyphony Digital, Porsche, Rare, Rebel
-  Wolves, Rockstar Games, Santa Monica Studio, Square Enix, Sucker Punch
+  Industries, Activision, Armor Project, Arrowhead Game Studios, Bandai
+  Namco, Bethesda, Bird Studio, Bungie, Capcom, CD PROJEKT RED, Danjaq, DC
+  Comics, Disney, Electronic Arts, Epic Games, Firewalk Studios, id
+  Software, Insomniac Games, IO Interactive, Kojima Productions, Konami,
+  LeBron James, LISA, Lucasfilm, Marvel, Mojang Studios, Naughty Dog,
+  Nickelodeon, Obsidian Entertainment, OPI, Paramount, Pawprint Studio,
+  Playground Games, Polyphony Digital, Porsche, Rare, Razer, Rebel Wolves,
+  Rockstar Games, Santa Monica Studio, SEGA, Square Enix, Sucker Punch
   Productions, Team Asobi, The Coalition, Viacom and Warner Bros. They keep
   their own terms and are not under PadForge's license. The credits line of
-  each shell.json says whose its design is.
+  each shell.json says whose its design is, and Sonic/README.md and
+  RAZER-SKINS.md in the second folder say it of theirs.
 
 CommunityToolkit.Mvvm
   https://github.com/CommunityToolkit/dotnet

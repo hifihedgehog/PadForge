@@ -22,6 +22,10 @@ namespace PadForge.Services.RemotePlay
     /// or somebody does again. <c>{type:"held", on}</c> tells the device that
     /// Windows keeps the desktop to itself, or no longer.</para>
     ///
+    /// <para><c>displays:[{id, width, height, main, rate}]</c> in <c>allowed</c>
+    /// are the displays that the device can pick from, and
+    /// <c>{type:"displays", displays}</c> says that they are others now.</para>
+    ///
     /// <para><c>view</c> is what the device picked (<see cref="RemotePlayView"/>),
     /// and this PC says all of it in <c>waiting</c> and <c>allowed</c>. With
     /// <c>custom: true</c> the picture is made by <c>lines</c>, <c>frames</c>,
@@ -58,9 +62,13 @@ namespace PadForge.Services.RemotePlay
     ///
     /// <para>A linked PC's <c>ask</c> can also name one of its places in
     /// <c>viewer</c>, and say <c>controllers: false</c> when its controllers do
-    /// not play here. A place that stops while it has no talk begins one with
-    /// <c>{type:"leave", resume}</c>, the token of the session it means. Nothing
-    /// is said to that.</para>
+    /// not play here. In its <c>stream</c> it can also say <c>soundFrames</c>, the
+    /// most frames of 10 ms that it takes in one packet of sound, and gets one in
+    /// each when it does not. The <c>allowed</c> that it hears has a <c>stream</c>
+    /// too, with the numbers of its packets, and in <c>rate</c> the most pictures a
+    /// second that this PC gives. That is 120 when it is not there. A place that
+    /// stops while it has no talk begins one with <c>{type:"leave", resume}</c>, the
+    /// token of the session it means. Nothing is said to that.</para>
     /// </summary>
     internal sealed class RemotePlayTalk(RemotePlaySessions sessions, RemotePlayHost host)
     {
@@ -112,11 +120,14 @@ namespace PadForge.Services.RemotePlay
 
         /// <summary>One news as the device reads it. It calls this PC by its
         /// name, and offers its displays.</summary>
-        internal JsonObject Words(RemotePlayNews news)
+        /// <param name="line">The device's connection, which knows what displays it
+        /// was told. Null when all there is to say is that it ended.</param>
+        internal JsonObject Words(RemotePlayNews news, RemotePlayLine line)
         {
             if (news.Answer is { } answer) return new() { ["type"] = "answer", ["turn"] = answer.Turn, ["sdp"] = answer.Sdp };
             if (news.Held is { } held) return new() { ["type"] = "held", ["on"] = held };
             if (news.Released) return new() { ["type"] = "released" };
+            if (news.Displays is { } displays) return new() { ["type"] = "displays", ["displays"] = Listed(displays) };
             if (news.Pointer is { } pointer)
             {
                 var words = new JsonObject { ["type"] = "pointer", ["shown"] = pointer.Shown };
@@ -136,8 +147,11 @@ namespace PadForge.Services.RemotePlay
                 ["type"] = allowed ? "allowed" : "waiting", ["input"] = allowed && news.Input == true, ["kept"] = news.Kept,
                 ["pc"] = Environment.MachineName, ["seconds"] = seconds, ["resume"] = news.Resume, ["pad"] = news.Pad,
                 ["view"] = JsonSerializer.SerializeToNode(news.View.ForPage()),
-                ["displays"] = allowed ? JsonSerializer.SerializeToNode(host.Displays().Select(d => new { id = d.Id, width = d.Width, height = d.Height, main = d.Main, rate = d.Rate })) : null,
+                ["displays"] = allowed ? Listed(line.FirstDisplays(host.Displays)) : null,
             };
         }
+
+        private static JsonNode Listed(IReadOnlyList<RemotePlayDisplay> displays)
+            => JsonSerializer.SerializeToNode(displays.Select(d => new { id = d.Id, width = d.Width, height = d.Height, main = d.Main, rate = d.Rate }));
     }
 }

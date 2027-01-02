@@ -542,8 +542,9 @@ namespace PadForge.Tests
         /// address and port. A viewer for the phone's screen waits at the picked
         /// display, starts once the browser is connected, and follows what the
         /// page says. A page that comes back with another offer gets another
-        /// viewer, which has HEVC when that offer has it too. Stop on the PC hangs
-        /// up at once, and the port is free again.</summary>
+        /// viewer, which has HEVC when that offer has it too. When the PC's displays
+        /// are others, the page hears of them once. Stop on the PC hangs up at once,
+        /// and the port is free again.</summary>
         [Fact]
         public async Task APicture_FromTheOfferToTheEnd()
         {
@@ -596,6 +597,13 @@ namespace PadForge.Tests
             await Until(() => next.Wish == new StreamWish(RemotePlayQuality.Best, 864, 540, 30, 2));
             await Say(page, $$$"""{"type":"view","stream":{"width":864,"height":540,"codecs":{{{Codecs}}}}}""");
             await Until(() => next.Wish == new StreamWish(RemotePlayQuality.Best, 864, 540, 30, 2) { Hevc = hevc, H264 = h264 });
+            next.DisplaysChanged();                                   // they are the ones that the page knows
+            run.Displays = [new(@"\\.\DISPLAY2", 1280, 720, true, 60)];
+            next.DisplaysChanged();
+            next.DisplaysChanged();
+            var displays = await Hear(page);
+            Assert.Equal("displays", Text(displays, "type"));
+            Assert.Equal("""[{"id":"\\\\.\\DISPLAY2","width":1280,"height":720,"main":true,"rate":60}]""", displays.GetProperty("displays").GetRawText());
             next.Held(true);
             var held = await Hear(page);
             Assert.Equal(("held", true), (Text(held, "type"), held.GetProperty("on").GetBoolean()));
@@ -955,7 +963,7 @@ namespace PadForge.Tests
         /// anything.</summary>
         private sealed class Run : IDisposable
         {
-            private static readonly RemotePlayDisplay[] s_displays = { new(@"\\.\DISPLAY1", 2560, 1600, true, 240), new(@"\\.\DISPLAY2", 1920, 1080, false) };
+            public volatile RemotePlayDisplay[] Displays = [new(@"\\.\DISPLAY1", 2560, 1600, true, 240), new(@"\\.\DISPLAY2", 1920, 1080, false)];
             public readonly ConcurrentQueue<(string Display, StreamViewer Viewer)> Watched = new();
             public readonly RemotePlaySessions Sessions = new(new RemotePlayStore()) { On = true };
             public readonly ConcurrentQueue<WebControllerDevice> Connected = new(), Disconnected = new();
@@ -969,7 +977,7 @@ namespace PadForge.Tests
             public Run(ServedPages pages, bool plain = false, PadForge.Common.Input.TouchOutput touches = null, RemotePlayDesktop desktop = null, TimeSpan? farewell = null)
             {
                 var rng = new Random();
-                var play = new RemotePlayWeb(Sessions, new RemotePlayHost(Sessions, () => s_displays, (display, viewer) => Watched.Enqueue((display, viewer)),
+                var play = new RemotePlayWeb(Sessions, new RemotePlayHost(Sessions, () => Displays, (display, viewer) => Watched.Enqueue((display, viewer)),
                     touches: touches, desktop: desktop));
                 for (int attempt = 0; attempt < 10; attempt++)
                 {

@@ -46,11 +46,6 @@ namespace PadForge.Models3D
             ShoulderTriggerRotationPointCenterRightMillimeter = new Vector3D(44.668f, 3.087f, 39.705);
             TriggerMaxAngleDeg = 16.0f;
 
-            UpwardVisibilityRotationAxisLeft = new Vector3D(1, 0, 0);
-            UpwardVisibilityRotationAxisRight = new Vector3D(1, 0, 0);
-            UpwardVisibilityRotationPointLeft = new Vector3D(-36.226f, -14.26f, 47.332f);
-            UpwardVisibilityRotationPointRight = new Vector3D(36.226f, -14.26f, 47.332f);
-
             // ── Load Xbox 360–specific meshes ───────────
             MainBodyCharger = LoadModel("MainBody-Charger.obj");
             SpecialRing = LoadModel("SpecialRing.obj");

@@ -241,7 +241,7 @@ namespace PadForge.Tests
             watch.Resize(size.Width, size.Height, Former);
             Until(() => pc.Wish.Rate == Former, "the other PC did not hear of the first refresh rate");
             pc.Display.Left = true;
-            Until(() => pc.Wish.Rate == TouchControllerOverlay.RefreshAt(0, 0, 800, 600), "the other PC did not hear of the other refresh rate");
+            Until(() => pc.Wish.Rate == RemotePlayDisplay.Whole(TouchControllerOverlay.RefreshAt(0, 0, 800, 600)), "the other PC did not hear of the other refresh rate");
             Assert.Equal(size, (pc.Wish.Width, pc.Wish.Height));
         });
 

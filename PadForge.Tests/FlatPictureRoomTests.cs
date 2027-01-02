@@ -103,10 +103,11 @@ namespace PadForge.Tests
             }, TimeSpan.FromMinutes(2), "the VR picture layout test timed out");
         }
 
-        /// <summary>A Valve slot's page with its picture at a width, laid out
-        /// in a window no one sees.</summary>
-        private static void WithValvePicture(string profile, bool flat, double width, string language, Action<PadPage, Grid, FrameworkElement> check,
-            double height = 720, bool labels = false)
+        /// <summary>A slot's page with its picture at a width, laid out
+        /// in a window no one sees. It rounds to whole pixels, as the
+        /// program's own window does.</summary>
+        internal static void WithPicture(string profile, bool flat, double width, string language, Action<PadPage, Grid, FrameworkElement> check,
+            double height = 720, bool labels = false, VirtualControllerType type = VirtualControllerType.Extended)
         {
             var before = CultureInfo.CurrentUICulture;
             PageRenderDumpPages.WithApp((app, dispatcher) =>
@@ -115,7 +116,7 @@ namespace PadForge.Tests
                 try
                 {
                     Strings.ChangeCulture(CultureInfo.GetCultureInfo(language));
-                    var slot = new PadViewModel(0) { OutputType = VirtualControllerType.Extended };
+                    var slot = new PadViewModel(0) { OutputType = type };
                     typeof(PadViewModel).GetField("_profileId", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(slot, profile);
                     if (labels)
                     {
@@ -130,6 +131,7 @@ namespace PadForge.Tests
                     {
                         Width = 1500, Height = height, ShowActivated = false, ShowInTaskbar = false,
                         Left = -10000, Top = -10000, Content = page, DataContext = main,
+                        UseLayoutRounding = true,
                     };
                     app.MainWindow = window;
                     window.Show();
@@ -178,7 +180,7 @@ namespace PadForge.Tests
         [InlineData("steam-deck", false, 562, "ru")]
         public void TheRowOfTouchSensorsMeetsNothingElse(string profile, bool flat, double width, string language)
         {
-            WithValvePicture(profile, flat, width, language, (page, picture, view) =>
+            WithPicture(profile, flat, width, language, (page, picture, view) =>
             {
                 Rect At(FrameworkElement part) => part.TransformToAncestor(picture).TransformBounds(new Rect(part.RenderSize));
                 var sensors = (TouchSensorStrip)page.FindName("TouchSensors");
@@ -237,7 +239,7 @@ namespace PadForge.Tests
         [InlineData(false)]
         public void TheLabelsKeepClearOfTheRowOfTouchSensors(bool flat)
         {
-            WithValvePicture("steam-controller-2", flat, 562, "en", (page, picture, view) =>
+            WithPicture("steam-controller-2", flat, 562, "en", (page, picture, view) =>
             {
                 Rect At(FrameworkElement part) => part.TransformToAncestor(picture).TransformBounds(new Rect(part.RenderSize));
                 var labels = ((Canvas)view.FindName("AnnotationCanvas")).Children.OfType<Border>().Where(b => b.IsVisible && b.Tag is string).ToList();
@@ -262,7 +264,7 @@ namespace PadForge.Tests
         [InlineData(false)]
         public void WithoutTouchSensorsThePictureHasItsWholeFoot(bool flat)
         {
-            WithValvePicture("steam-controller-2", flat, 762, "ru", (page, picture, view) =>
+            WithPicture("steam-controller-2", flat, 762, "ru", (page, picture, view) =>
             {
                 var sensors = (TouchSensorStrip)page.FindName("TouchSensors");
                 var foot = view.GetType().GetProperty("FootRow", BindingFlags.Instance | BindingFlags.NonPublic)!;

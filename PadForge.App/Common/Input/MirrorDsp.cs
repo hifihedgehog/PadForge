@@ -1,64 +1,64 @@
 ﻿using System;
-using System.Collections.Generic;
 using PadForge.Engine.Sound;
 
 namespace PadForge.Common.Input
 {
-    /// <summary>The per-sink chain: crossfeed, then EQ, then the limiter.
+    /// <summary>The per-sink chain: the preamp, crossfeed, then EQ, then the
+    /// limiter.
     ///
     /// <para>The order is fixed and it matters. Crossfeed is a stereo-field
     /// operation and belongs on the signal before it is tone-shaped. The
     /// limiter goes last because it exists to catch what the EQ added, and it
     /// is the last thing between this chain and the Opus encoder.</para>
     ///
+    /// <para>The work is done by the <see cref="SoundShaper"/> that shapes
+    /// Remote Play's sound too, so new settings come in over 20 ms.</para>
+    ///
     /// <para>Owned by the Sink, configured off the audio thread from the
     /// per-device config, and called from SinkSource.Read after the macro,
     /// loopback and persona sources have been summed.</para></summary>
     internal sealed class MirrorChain
     {
-        private readonly CrossfeedStage _cf = new();
-        private readonly ParametricEqStage _eq = new();
-        private readonly LimiterStage _lim = new();
-        private volatile float _preamp = 1f;
-        private volatile bool _any;
+        private readonly SoundShaper _shaper;
 
-        public bool Active => _any;
+        /// <summary>Filled anew for each call of <see cref="Configure"/>. An
+        /// equalizer that is off has no bands and a preamp of 0 there.</summary>
+        private readonly SoundShape _shape = new() { EqEnabled = true };
 
-        /// <summary>Brings every stage to these settings. Off the audio
-        /// thread, at the config refresh cadence, never per read. That is every
-        /// five seconds and mostly with the same settings as before, so a stage
-        /// that has them already keeps what it heard.</summary>
+        /// <param name="rate">Samples a second. The filters are made for it, so
+        /// a sound of another rate needs another chain.</param>
+        public MirrorChain(int rate) => _shaper = new SoundShaper(rate, 2, controller: true);
+
+        /// <summary>While this is false there is nothing to do, and the audio
+        /// thread passes the chain over.</summary>
+        public bool Active => _shaper.Active;
+
+        /// <summary>Brings the chain to these settings. Only the audio worker
+        /// calls it, at the config refresh cadence, never per read. That is every
+        /// five seconds and mostly with the same settings as before, which make
+        /// nothing new.</summary>
+        /// <param name="bands">As EqBandCodec writes them.</param>
+        /// <param name="ceiling">In percent of full scale.</param>
         public void Configure(int crossfeedLevel, bool speakerPath,
-                              IReadOnlyList<EqBand> bands, float preampDb,
-                              bool limiterOn, float ceiling, int sampleRate,
-                              float customCutHz = 700f, float customFeedDb = 4.5f)
+                              string bands, float preampDb,
+                              bool limiterOn, int ceiling,
+                              int customCutHz = SoundShape.DefaultCrossfeedCutHz,
+                              double customFeedDb = SoundShape.DefaultCrossfeedFeedDb)
         {
             // Crossfeed is skipped outright on the speaker paths. It would be
             // harmless there (a mono downmix stays mono through it) but it
             // would still cost four filters a sample to accomplish nothing.
-            _cf.SetParams(speakerPath ? CrossfeedStage.Off : crossfeedLevel, sampleRate, customCutHz, customFeedDb);
-            _eq.SetBands(bands, sampleRate);
-            _lim.SetParams(limiterOn, ceiling, sampleRate);
-            _preamp = preampDb == 0f ? 1f : (float)Math.Pow(10.0, Math.Clamp(preampDb, -30f, 12f) / 20.0);
-            _any = _cf.Active || _eq.Active || _lim.Active || _preamp != 1f;
+            _shape.CrossfeedLevel = speakerPath ? CrossfeedStage.Off : crossfeedLevel;
+            (_shape.CrossfeedCutHz, _shape.CrossfeedFeedDb) = (customCutHz, customFeedDb);
+            (_shape.EqBands, _shape.EqPreampDb) = (bands, preampDb);
+            (_shape.LimiterEnabled, _shape.LimiterCeiling) = (limiterOn, ceiling);
+            _shaper.Set(_shape);
         }
 
-        public void Reset()
-        {
-            _cf.Reset(); _eq.Reset(); _lim.Reset();
-        }
+        /// <summary>Forgets the sound that was there before, from any
+        /// thread.</summary>
+        public void Reset() => _shaper.Reset();
 
-        public void Process(Span<float> buf, int frames)
-        {
-            if (!_any || frames <= 0) return;
-            float pre = _preamp;
-            if (pre != 1f)
-            {
-                for (int i = 0, n = frames * 2; i < n; i++) buf[i] *= pre;
-            }
-            _cf.Process(buf, frames);
-            _eq.Process(buf, frames);
-            _lim.Process(buf, frames);
-        }
+        public void Process(Span<float> buf, int frames) => _shaper.Process(buf[..(frames * 2)]);
     }
 }

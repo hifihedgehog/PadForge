@@ -28,11 +28,6 @@ PROJ_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS_DIR = os.path.join(PROJ_ROOT, "PadForge.App", "2DModels")
 ASSET_PACK = os.path.join(os.path.dirname(PROJ_ROOT), "Gamepad-Asset-Pack", "Controller Asset Pack")
 
-NS = {
-    'svg': 'http://www.w3.org/2000/svg',
-    'inkscape': 'http://www.inkscape.org/namespaces/inkscape',
-}
-
 
 def parse_transform(transform_str):
     """Parse SVG transform string into a 3x3 matrix."""
@@ -318,109 +313,13 @@ def refine_via_base_template(base_path, results, ov_dir, targets, search_radius=
     return refined
 
 
-def refine_via_alpha_diff(base_path, composite_path, results, ov_dir):
-    """Visual analysis: the asset pack's "Controller Overlay" PNG is the
-    base body + every press highlight composited together. Subtract the
-    base alpha channel from the overlay alpha and the residual is exactly
-    the union of press highlights. Connected-component labeling of that
-    residual gives one bbox per highlight, which we match to each layout
-    target by proximity to the SVG-derived centroid.
-
-    This replaces guesswork (per-element scale percentages) and per-target
-    template matching with one direct measurement of where and how big
-    each highlight ACTUALLY appears in the asset pack's composite. As a
-    side effect the press overlay PNGs on disk are resized to match their
-    measured bbox, so subsequent rendering uses the right pixel sizes."""
-    base = cv2.imread(base_path, cv2.IMREAD_UNCHANGED)
-    comp = cv2.imread(composite_path, cv2.IMREAD_UNCHANGED)
-    if base is None or comp is None:
-        print("  WARNING: base or composite missing; skipping alpha-diff refinement")
-        return results
-    if base.shape != comp.shape:
-        print(f"  WARNING: base {base.shape} != composite {comp.shape}; skipping alpha-diff refinement")
-        return results
-
-    base_alpha = base[:, :, 3].astype(int)
-    comp_alpha = comp[:, :, 3].astype(int)
-    # Pixels where the composite is more opaque than the base ARE the
-    # press-highlight regions. Threshold above anti-alias noise.
-    diff = (comp_alpha - base_alpha).astype(np.int32)
-    mask = (diff > 16).astype(np.uint8)
-
-    # Connected components — one blob per visible highlight.
-    num_labels, labels, stats, centroids = cv2.connectedComponentsWithStats(mask, connectivity=8)
-    blobs = []  # list of (cx, cy, x, y, w, h, area)
-    for li in range(1, num_labels):
-        x, y, w, h, area = stats[li]
-        if area < 80:  # discard tiny anti-alias specks
-            continue
-        blobs.append((float(centroids[li][0]), float(centroids[li][1]), int(x), int(y), int(w), int(h), int(area)))
-    print(f"  alpha-diff blobs: {len(blobs)}")
-
-    used = set()
-    refined = []
-    for filename, target, etype, x, y, w, h in results:
-        if not filename:
-            # Manual zone (e.g., DualSense touchpad) — pass through unchanged.
-            refined.append((filename, target, etype, x, y, w, h))
-            continue
-
-        ref_cx = x + w / 2.0
-        ref_cy = y + h / 2.0
-
-        # Score blobs: distance + a small size-penalty for blobs that are
-        # *much* bigger than the target's hint size, so a single huge blob
-        # (e.g., a full Xbox guide LED ring) doesn't capture small targets
-        # that happen to sit nearby.
-        best = None  # (score, blob_idx)
-        for bi, (bcx, bcy, bx, by, bw, bh, area) in enumerate(blobs):
-            if bi in used: continue
-            dist = ((bcx - ref_cx) ** 2 + (bcy - ref_cy) ** 2) ** 0.5
-            # Cap distance to a reasonable physical neighborhood — we
-            # allow ~150 px movement which covers any plausible scale
-            # change but rejects far-side matches.
-            if dist > 200: continue
-            if best is None or dist < best[0]:
-                best = (dist, bi)
-
-        if best is None:
-            print(f"  KEEP   {target:20s}: no blob within range, keeping SVG position {ov_w0_str(filename, ov_dir)}")
-            refined.append((filename, target, etype, x, y, w, h))
-            continue
-
-        used.add(best[1])
-        bcx, bcy, bx, by, bw, bh, area = blobs[best[1]]
-
-        # Resize the source PNG to the measured blob size so that when the
-        # 2D view paints the overlay at this rect, it fills the correct
-        # area without aspect distortion. Preserve the PNG's aspect: pick
-        # the dimension closest to the blob's aspect.
-        ov_path = os.path.join(ov_dir, filename)
-        ov = cv2.imread(ov_path, cv2.IMREAD_UNCHANGED)
-        if ov is not None and ov.shape[2] >= 4 and (ov.shape[1] != bw or ov.shape[0] != bh):
-            scaled = cv2.resize(ov, (bw, bh), interpolation=cv2.INTER_LANCZOS4)
-            cv2.imwrite(ov_path, scaled)
-            print(f"  BLOB   {target:20s}: bbox=({bx},{by}) {bw}x{bh}  PNG {ov.shape[1]}x{ov.shape[0]} -> {bw}x{bh}  dist={best[0]:.0f}")
-        else:
-            print(f"  BLOB   {target:20s}: bbox=({bx},{by}) {bw}x{bh}  dist={best[0]:.0f}")
-
-        refined.append((filename, target, etype, bx, by, bw, bh))
-
-    return refined
-
-
-def ov_w0_str(filename, ov_dir):
-    p = os.path.join(ov_dir, filename)
-    if not os.path.exists(p): return "(missing)"
-    im = cv2.imread(p, cv2.IMREAD_UNCHANGED)
-    return f"({im.shape[1]}x{im.shape[0]})" if im is not None else "(unreadable)"
-
-
-def refine_with_composite(composite_path, results, search_radius=40, multiscale=False,
+def refine_with_composite(composite_path, results, ov_dir, search_radius=40, multiscale=False,
                           scale_min=0.5, scale_max=2.0, scale_step=0.05,
                           confidence_threshold=0.3):
     """Refine overlay positions (and optionally sizes) by alpha-channel
-    template matching against the composite overlay PNG.
+    template matching against the composite overlay PNG. The composite is
+    the asset pack's picture of the whole controller, the overlays are the
+    program's own PNGs in ov_dir.
 
     Default mode (multiscale=False): single-scale matching at the overlay's
     native pixel size, restricted to a neighborhood of the SVG-derived
@@ -449,7 +348,7 @@ def refine_with_composite(composite_path, results, search_radius=40, multiscale=
             refined.append((filename, target, etype, x, y, w, h))
             continue
 
-        overlay_path = os.path.join(os.path.dirname(composite_path), filename)
+        overlay_path = os.path.join(ov_dir, filename)
         ov = cv2.imread(overlay_path, cv2.IMREAD_UNCHANGED)
         if ov is None or ov.shape[2] < 4:
             refined.append((filename, target, etype, x, y, w, h))
@@ -657,9 +556,11 @@ def process_xbox360():
         print(f"  {'DPadRight':20s} ({'D-PAD computed':20s}) -> ({results[-1][3]:4d}, {results[-1][4]:4d}) {results[-1][5]:4d}x{results[-1][6]:3d}")
 
     # Refine positions using full composite overlay
-    composite_path = os.path.join(ov_dir, "Xbox 360 Controller Overlay.png")
+    composite_path = os.path.join(ASSET_PACK,
+        "Xbox 360 Controller Images", "Default Theme", "Templates",
+        "White", "Xbox 360 Controller Overlay.png")
     print("\nRefining Xbox 360 positions via alpha-channel template matching...")
-    results = refine_with_composite(composite_path, results)
+    results = refine_with_composite(composite_path, results, ov_dir)
 
     # Tighten Start/Back/Guide positions against the base PNG — the SVG
     # labels for these tiny buttons sit on label-text centroids that are
@@ -761,32 +662,6 @@ def _xbox360_apply_canonical_overrides(results):
             out.append((filename, target, etype, nx, ny, nw, nh))
         else:
             out.append((filename, target, etype, x, y, w, h))
-    return out
-
-
-def _clip_triggers_above_bumpers(results):
-    """Mutate LeftTrigger / RightTrigger entries so their bottom edge sits
-    one pixel above the matching shoulder's top edge."""
-    bumper_top = {"LeftShoulder": None, "RightShoulder": None}
-    for filename, target, etype, x, y, w, h in results:
-        if target in bumper_top:
-            bumper_top[target] = y
-    pair = {"LeftTrigger": "LeftShoulder", "RightTrigger": "RightShoulder"}
-    out = []
-    for filename, target, etype, x, y, w, h in results:
-        if target in pair and bumper_top[pair[target]] is not None:
-            # End the trigger exactly at the bumper's top edge (flush) — no
-            # 1 px gap. The asset pack's trigger PNG has internal padding,
-            # so a flush layout means the visible trigger highlight just
-            # meets the bumper edge without a visible seam.
-            limit = bumper_top[pair[target]]
-            if y + h > limit:
-                new_h = max(1, limit - y)
-                if new_h != h:
-                    print(f"  CLIP-TRIG  {target:20s}: ({x},{y}) {w}x{h} -> {w}x{new_h}  (flush to {pair[target]} top {limit})")
-                out.append((filename, target, etype, x, y, w, new_h))
-                continue
-        out.append((filename, target, etype, x, y, w, h))
     return out
 
 
@@ -906,9 +781,11 @@ def process_ds4():
         print(f"  {'RightThumbButton':20s} ({'Right Stick':20s}) -> ({pos[0]:4d}, {pos[1]:4d}) {pos[2]:4d}x{pos[3]:3d}")
 
     # Refine positions using full composite overlay
-    composite_path = os.path.join(ov_dir, "DualShock 4 Controller V2 Model Overlay.png")
+    composite_path = os.path.join(ASSET_PACK,
+        "DualShock 4 Controller Images", "Default Theme", "DualShock 4 Templates",
+        "DS4 V2", "Jet Black", "DualShock 4 Controller V2 Model Overlay.png")
     print("\nRefining DS4 positions via alpha-channel template matching...")
-    results = refine_with_composite(composite_path, results)
+    results = refine_with_composite(composite_path, results, ov_dir)
 
     base_w, base_h = base.shape[1], base.shape[0]
 
@@ -1190,7 +1067,7 @@ def _process_dualsense_family(folder, margin, edge):
 
 
 def _process_xbox_modern(profile_name, svg_path, base_relpath, ov_subdir,
-                        composite_filename, prefix,
+                        prefix,
                         face_btn_filenames, dpad_filenames,
                         bumper_filenames, trigger_filenames,
                         stick_filenames, stick_click_filenames,
@@ -1348,7 +1225,6 @@ def process_xbox_one_s():
         svg_path=svg_path,
         base_relpath="2DModels/XBOXONE/XB1_S_base.png",
         ov_subdir="XBOXONE",
-        composite_filename="Xbox One S Controller Overlay.png",
         prefix="XB1",
         face_btn_filenames={"A": "XB1_A_Button.png", "B": "XB1_B_Button.png",
                             "X": "XB1_X_Button.png", "Y": "XB1_Y_Button.png"},
@@ -1441,7 +1317,6 @@ def process_xbox_series():
         svg_path=svg_path,
         base_relpath="2DModels/XBOXSERIES/XBSeries_base.png",
         ov_subdir="XBOXSERIES",
-        composite_filename="Xbox Series X Controller Overlay.png",
         prefix="XBSeries",
         face_btn_filenames={"A": "XBSeries_A_Button.png", "B": "XBSeries_B_Button.png",
                             "X": "XBSeries_X_Button.png", "Y": "XBSeries_Y_Button.png"},

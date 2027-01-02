@@ -50,14 +50,18 @@ namespace PadForge.Engine.Sound
         {
             if (!_on) return;
             float ceil = _ceiling, env = _env, atk = _atk, rel = _rel;
+            int channels = _channels;
             for (int i = 0; i < frames; i++)
             {
-                var frame = buf.Slice(i * _channels, _channels);
+                var frame = buf.Slice(i * channels, channels);
                 float peak = 0f;
                 foreach (float v in frame) peak = Math.Max(peak, Math.Abs(v));
                 // Attack fast toward a rising peak, release slowly.
                 env += (peak > env ? atk : rel) * (peak - env);
-                float gain = env > ceil ? ceil / env : 1f;
+                float gain = 1f;
+                if (env > ceil) gain = ceil / env;
+                // Most frames have nothing to hold back and stay as they are.
+                else if (peak <= ceil) continue;
                 // The ceiling is a guarantee, not an aspiration.
                 foreach (ref float v in frame) v = Math.Clamp(v * gain, -ceil, ceil);
             }

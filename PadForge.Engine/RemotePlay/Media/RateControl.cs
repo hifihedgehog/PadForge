@@ -188,7 +188,7 @@ public sealed class RateControl
 
     /// <summary>Bytes that one picture may have. A browser never puts one together that has more packets than it has places. Three quarters of them
     /// leave room for others, and while the way loses packets it is what the others leave. An encoder has to open anew for another number, so this
-    /// one changes only by a good part.</summary>
+    /// one changes only by a good part, and once the way is clean.</summary>
     internal int MostPicture(long now)
     {
         lock (_sent)
@@ -196,7 +196,7 @@ public sealed class RateControl
             if (Keeps == 0) return int.MaxValue;
             double places = Keeps * 1200, most = 0.75 * places;
             if (!IsClean(now)) most = Math.Min(most, places - Math.Min(Holds(now) * (Wait(now) + Picture), Line * Wait(now)) / 8000 / (_copies ? 2 : 1));
-            if (most < 0.85 * _mostPicture || most > 1.5 * _mostPicture) _mostPicture = most;
+            if (most < 0.85 * _mostPicture || most > 1.5 * _mostPicture || most > _mostPicture && IsClean(now)) _mostPicture = most;
             return (int)_mostPicture;
         }
     }
@@ -249,6 +249,9 @@ public sealed class RateControl
 
     /// <summary>Whether the way is far and nobody has heard yet what it carries.</summary>
     public bool Guesses => IsFar && !KnowsTheWay;
+
+    /// <summary>When the newest packet left of those that the receiver has reported.</summary>
+    internal long HeardTo { get { lock (_sent) return _lastLeft; } }
 
     /// <summary>Bits per second the encoder may use now. Packets that go a second time take their share first, so a lost picture is whole again
     /// sooner. Once all of them go twice, half is theirs from the first one on.</summary>
@@ -405,9 +408,10 @@ public sealed class RateControl
                 if ((int)(s.Count - _countReported) > 0) _countReported = s.Count;
                 _delays.Add((a.Time, delay));
                 // Packets that left sooner than the line carries them count as together too, and so do those behind a queue: they left before the one
-                // in front of them had come, and that one was later than this way is uneven. One that came behind the next one tells nothing of the line.
-                // It was held up, or it is the second copy of a packet of sound (libwebrtc leaves such a one out as well,
-                // modules/congestion_controller/goog_cc/inter_arrival_delta.cc).
+                // in front of them had come, and that one was later than this way is uneven. When one came behind the next one, its time tells nothing
+                // of the line. It was held up, or it is the second copy of a packet of sound (libwebrtc leaves such a one out as well,
+                // modules/congestion_controller/goog_cc/inter_arrival_delta.cc). But its bytes went over the line with the others. They count as long
+                // as nothing is known of the way, because the first picture has few of them.
                 int next = arrivals.FindIndex(i + 1, b => b.Received);
                 bool late = next >= 0 && (int)(arrivals[next].Time - a.Time) < 0;
                 int apart = (int)(a.Time - _came), all = s.Bytes + s.Packets * Wrapping;
@@ -420,6 +424,7 @@ public sealed class RateControl
                     (run.Bytes, run.Apart, run.Gaps) = (run.Bytes + all, run.Apart + apart, run.Gaps + (behind ? 0 : (int)(gap / 2500)));
                     (step.BytesTogether, step.Apart) = (step.BytesTogether + s.Bytes, step.Apart + apart / 4.0);
                 }
+                else if (late && close && _speed == 0) _close.Bytes += all;
                 if (!late) (_before, _came) = (s.Time, a.Time);
                 Base(delay, now);
                 s.Bytes = 0;
@@ -444,11 +449,12 @@ public sealed class RateControl
             int least = int.MaxValue, window = (int)(4 * Math.Clamp(1.1 * _pictureTime, 35, 150));
             _delays.RemoveAll(d => (int)(last - d.Time) > window);
             foreach (var (_, delay) in _delays) least = Math.Min(least, delay - _base);
-            double queue = least / 4.0;
+            double queue = least / 4.0, stood = Math.Max(queue, _lastQueue);
             _noise += (Math.Min(Math.Abs(queue - _lastQueue), NoiseMost) - _noise) * NoiseShare;
             _lastQueue = queue;
             _limit = Math.Max(_limit, Unavoidable);
-            if (lost > 0 && queue <= _limit) IsGone(now);                    // else a full buffer threw them away, which a lower rate ends
+            // Where a queue stands, or stood when they were missing in the last list, a full buffer threw them away. A lower rate ends that.
+            if (lost > 0 && stood <= _limit) IsGone(now);
 
             bool sudden = queue > 3 * _limit;                                // needs the newest numbers, a slow change the calmer ones
             var (_, sent, loss, share) = Sum(4);

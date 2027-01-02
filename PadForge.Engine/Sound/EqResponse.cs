@@ -36,10 +36,6 @@ namespace PadForge.Engine.Sound
             }
         }
 
-        /// <summary>Linear magnitude of one band at one frequency.</summary>
-        public static double Magnitude(EqBand b, double freqHz, int sampleRate)
-            => Math.Pow(10, Biquad.Of(b, sampleRate).Decibels(Place(freqHz, sampleRate)) / 20);
-
         private static double Place(double freqHz, int sampleRate) => Biquad.Place(Math.Clamp(freqHz, 1.0, sampleRate * 0.5 - 1), sampleRate);
     }
 }

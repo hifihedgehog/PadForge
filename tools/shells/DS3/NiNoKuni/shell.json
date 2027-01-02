@@ -1,0 +1,29 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Ni no Kuni",
+  "author": "PadForge",
+  "credits": "Made by Sony and Level-5 for the game Ni no Kuni: Wrath of the White Witch. Ni no Kuni belongs to LEVEL-5 Inc. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.3,
+  "colors": {
+    "shell": "#D8D2B3",
+    "back": "#D8D2B3",
+    "signs": "#A8A289",
+    "backsigns": "#1467AE",
+    "guide": "#C3C7C8",
+    "mark": "#85898C"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

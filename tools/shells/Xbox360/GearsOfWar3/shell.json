@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Gears of War 3",
+  "author": "PadForge",
+  "credits": "Limited edition for Gears of War 3, 2011. Gears of War and the Xbox marks belong to Microsoft.",
+  "gloss": 0.6,
+  "colors": {
+    "shell": "#981A1E",
+    "back": "#8A181B",
+    "middle": "#161618",
+    "bumpers": "#141416",
+    "triggers": "#141416",
+    "dpad": "#D6D8DA",
+    "sticks": "#232325",
+    "small": "#141416",
+    "signs": "#561317"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

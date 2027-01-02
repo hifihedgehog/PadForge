@@ -1,0 +1,23 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "MLB 11 The Show",
+  "author": "PadForge",
+  "credits": "Made by Sony for the game MLB 11 The Show. MLB belongs to Major League Baseball. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.15,
+  "colors": {
+    "shell": "#E5E5E3",
+    "back": "#E5E5E3",
+    "signs": "#BAB9B9",
+    "backsigns": "#1467AE",
+    "guide": "#C9CCD0",
+    "mark": "#8E9198"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "edition": true
+}

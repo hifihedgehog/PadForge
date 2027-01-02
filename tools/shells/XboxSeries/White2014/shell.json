@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "White (2014)",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. White controller of the Xbox One Sunset Overdrive bundle, October 2014.",
+  "colors": {
+    "shell": "#DEE0E0",
+    "grips": "#DEE0E0",
+    "back": "#1D1D1E",
+    "middle": "#121213",
+    "bumpers": "#121213",
+    "triggers": "#151516",
+    "sticks": "#1F1F20",
+    "dpad": "#DADCDC",
+    "buttons": "#101011",
+    "letterA": "#84C23D",
+    "letterB": "#D04A42",
+    "letterX": "#1FA2D4",
+    "letterY": "#D8D03F",
+    "small": "#131314",
+    "signs": "#C4C4C5",
+    "backsigns": "#0D0D0E",
+    "guide": "#1A1A1B"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  }
+}

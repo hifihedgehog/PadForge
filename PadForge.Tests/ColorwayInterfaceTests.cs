@@ -686,8 +686,11 @@ namespace PadForge.Tests
                 }
                 var menu = (ColorwayMenu)view.FindName("Colorways");
                 Assert.Equal(family, menu.Family);
-                var own = Assert.Single(menu.Choices);
+                var own = menu.Choices[0];
                 Assert.Equal((true, S.Colorway_Standard), (own.IsOwn, own.Name));
+                // The flat picture has its own look alone, and the model has every design.
+                Assert.Equal(flat ? Array.Empty<string>() : ShellCatalog.For(family).Select(s => s.Id).OrderBy(id => id, StringComparer.Ordinal).ToArray(),
+                    menu.Choices.Skip(1).Select(c => c.Id).OrderBy(id => id, StringComparer.Ordinal).ToArray());
                 string story = Strings.Get("ColorwayStory_" + family + "_Standard");
                 Assert.DoesNotContain("ColorwayStory_", story);
                 Assert.Equal(story, own.Tip);

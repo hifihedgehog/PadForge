@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "The Witcher 3",
+  "author": "PadForge",
+  "credits": "Design by Microsoft with CD PROJEKT RED, 2025. The Witcher and its marks belong to CD PROJEKT S.A.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#3A3A3A",
+    "back": "#6E6E6E",
+    "grips": "#202021",
+    "middle": "#262626",
+    "bumpers": "#2A2A2B",
+    "sticks": "#1E1E1F",
+    "dpad": "#A2A2A3",
+    "buttons": "#121213",
+    "letters": "#727273",
+    "small": "#262627",
+    "guide": "#1B1B1C",
+    "mark": "#F4F4F4",
+    "backsigns": "#5A5A5B"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

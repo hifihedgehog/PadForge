@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Deadpool",
+  "author": "PadForge",
+  "credits": "Xbox Wireless Controller made for the film Deadpool & Wolverine (2024). Design: Microsoft, CRAFT Worldwide and TAKEOFF. Marks: Marvel, 20th Century Studios, Microsoft and Xbox.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#C7161D",
+    "back": "#C7161D",
+    "grips": "#C7161D",
+    "middle": "#232427",
+    "bumpers": "#232427",
+    "triggers": "#232427",
+    "sticks": "#CC1B1E",
+    "rings": "#D22226",
+    "dpad": "#232427",
+    "buttons": "#131315",
+    "letters": "#C01E22",
+    "small": "#1E1F22",
+    "guide": "#1B1C1E",
+    "signs": "#B9BCC2"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "signs": "signs.png",
+  "edition": true
+}

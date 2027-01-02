@@ -1,0 +1,20 @@
+{
+  "padforgeShell": 1,
+  "family": "SwitchPro",
+  "name": "Super Smash Bros. Ultimate",
+  "author": "PadForge",
+  "credits": "Design by Nintendo (November 2018) with the sign of Super Smash Bros. Nintendo Switch and Super Smash Bros. are trademarks of Nintendo.",
+  "colors": {
+    "grips": "#E6E6E8",
+    "letters": "#A8ABB1",
+    "arrows": "#8E9298"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

@@ -1,0 +1,11 @@
+Uncharted 3: Drake's Deception, DualShock 3, Japan, November 2, 2011 (bundle pack with the game)
+
+Front: Sony's press picture, 1143 x 800, https://www.siliconera.com/wp-content/uploads/2011/09/unch31.jpg (page https://www.siliconera.com/?p=155231)
+Rear, top edge and left side: Sony's press picture at an angle, 1143 x 800, https://www.siliconera.com/wp-content/uploads/2011/09/unchar32.jpg
+Fine lines: photo of a real one in its box, 1600 x 1600, https://cdn.consolevariations.com/1209/ps3-uncharted-3-special-controller.webp, and its enlarged detail
+What it is: Sony Computer Entertainment Japan, September 6, 2011, https://www.sie.com/corporate/release/2011/110906a.html
+
+How the art was made: all three photos were laid on the frame of the model and lined up block by block. The ink of the map was drawn from them as seven nested flat shapes with smooth outlines, the specks as round points, the compass from its measured circles, rays and squares, the ring as nested shapes with smooth runs of color. What stands on the side walls was drawn the same way in the place of the rear picture and carried onto the walls through its camera (layout.png). No pixel of a photo is in the files.
+Place of the compass: Sony's press picture. On the boxed one it sits about two millimeters off.
+
+Not shown by any photo: the outer side of the right handle. It has the plain ground color.

@@ -1,0 +1,31 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Project Scorpio",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Controller of the Xbox One X Project Scorpio Edition, sold from November 2017.",
+  "colors": {
+    "shell": "#2D2E31",
+    "grips": "#2D2E31",
+    "back": "#2B2C2F",
+    "middle": "#2D2E31",
+    "bumpers": "#121214",
+    "triggers": "#121214",
+    "sticks": "#1F2022",
+    "dpad": "#121214",
+    "buttons": "#121214",
+    "small": "#121214",
+    "letters": "#6F7175",
+    "signs": "#8D8F94",
+    "backsigns": "#151517",
+    "guide": "#2B2C2F"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "edition": true
+}

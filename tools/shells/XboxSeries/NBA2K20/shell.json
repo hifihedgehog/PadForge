@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "NBA 2K20",
+  "author": "PadForge",
+  "credits": "NBA 2K20 Special Edition controller, came with the Xbox One X (2019). Design and marks: Microsoft and Xbox, 2K.",
+  "colors": {
+    "shell": "#DEE0E0",
+    "grips": "#DEE0E0",
+    "back": "#35373B",
+    "middle": "#DCDEDE",
+    "bumpers": "#DEE0E1",
+    "triggers": "#DADCDD",
+    "sticks": "#2C2D2F",
+    "dpad": "#DADCDC",
+    "buttons": "#D2D4D6",
+    "letters": "#7A2C80",
+    "small": "#D9DBDC",
+    "guide": "#DCDDDE",
+    "mark": "#4A4B4E",
+    "signs": "#55565A",
+    "backsigns": "#BFC2C4"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

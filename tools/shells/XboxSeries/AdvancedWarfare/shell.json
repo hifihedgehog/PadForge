@@ -1,0 +1,32 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Call of Duty: Advanced Warfare",
+  "author": "PadForge",
+  "credits": "Call of Duty: Advanced Warfare Limited Edition controller for Xbox One (2014). Design and marks: Activision, Sledgehammer Games, Microsoft and Xbox.",
+  "colors": {
+    "shell": "#73777A",
+    "grips": "#73777A",
+    "back": "#19191A",
+    "middle": "#121213",
+    "bumpers": "#121213",
+    "triggers": "#19191A",
+    "sticks": "#676A6A",
+    "dpad": "#73777A",
+    "buttons": "#101011",
+    "letters": "#8E9193",
+    "small": "#101011",
+    "guide": "#19191A",
+    "signs": "#8E9193",
+    "backsigns": "#0C0C0D"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

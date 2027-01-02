@@ -1,0 +1,24 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Blue (2014)",
+  "author": "PadForge",
+  "credits": "Microsoft design for the Xbox 360, 2014, sold in the United States with the blue console. Name and marks belong to Microsoft.",
+  "colors": {
+    "shell": "#1B4070",
+    "back": "#80E2CC",
+    "middle": "#80E2CC",
+    "sticks": "#1D4372",
+    "dpad": "#1E4576",
+    "bumpers": "#80E2CC",
+    "triggers": "#1B4070",
+    "small": "#1E4575",
+    "signs": "#10294E"
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  }
+}

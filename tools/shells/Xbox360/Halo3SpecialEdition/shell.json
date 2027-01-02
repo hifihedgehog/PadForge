@@ -1,0 +1,31 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Halo 3",
+  "author": "PadForge",
+  "credits": "Microsoft design for the Halo 3 Special Edition console of the Xbox 360, 2007. Halo and the Xbox marks belong to Microsoft.",
+  "colors": {
+    "shell": "#56583A",
+    "back": "#131416",
+    "middle": "#1B1D1F",
+    "sticks": "#1D1E20",
+    "dpad": "#101112",
+    "bumpers": "#131416",
+    "triggers": "#131416",
+    "small": "#111213",
+    "signs": "#3B3C26"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "signs"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

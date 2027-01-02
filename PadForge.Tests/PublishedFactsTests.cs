@@ -1795,7 +1795,7 @@ namespace PadForge.Tests
             Assert.True(part.Success, "LICENSE has no list of the colorways' makers");
             string[] makers = Regex.Split(part.Groups["makers"].Value, ", | and ");
             Assert.Equal(makers.OrderBy(m => m.ToLowerInvariant(), StringComparer.Ordinal), makers);
-            string[] named = makers.Prepend("Sony Interactive Entertainment").Prepend("Microsoft").ToArray();
+            string[] named = makers.Prepend("Sony Interactive Entertainment").Prepend("Nintendo").Prepend("Microsoft").ToArray();
 
             // One or several owners: "marks of Square Enix, Armor Project and
             // Bird Studio". A name that another "mark of" follows in the same

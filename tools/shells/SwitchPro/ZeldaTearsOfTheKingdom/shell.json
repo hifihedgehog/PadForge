@@ -1,0 +1,27 @@
+{
+  "padforgeShell": 1,
+  "family": "SwitchPro",
+  "name": "The Legend of Zelda: Tears of the Kingdom",
+  "author": "PadForge",
+  "credits": "Design by Nintendo, 2023. The Legend of Zelda, Tears of the Kingdom and Nintendo Switch are marks of Nintendo.",
+  "colors": {
+    "grips": "#393A3C",
+    "mark": "none",
+    "backsigns": "none"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "rings"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

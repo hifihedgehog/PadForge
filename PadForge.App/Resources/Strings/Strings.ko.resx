@@ -839,6 +839,7 @@
   <data name="ColorwayStory_DS4_Uncharted4" xml:space="preserve"><value>Uncharted 4: A Thief’s End가 나오기 두 달 전인 2016년 3월부터 북미에서 판매됐다. 짝을 맞춰 만든 콘솔에는 네이선 드레이크의 반지에 새겨진 ’작은 시작에서 위대함이’라는 뜻의 라틴어가 적혀 있다.</value></data>
   <data name="ColorwayStory_DS4_UrbanCamouflage" xml:space="preserve"><value>Sony는 2014년 6월 E3 전시회에서 이를 공개했다. 일본에서는 Call of Duty: Advanced Warfare와 같은 날인 11월 13일에 한정 수량이 판매됐다.</value></data>
   <data name="ColorwayStory_DS4_WaveBlue" xml:space="preserve"><value>Sony에 따르면 파란색은 PlayStation 플레이어들 사이에서 가장 인기 있는 색 중 하나였다. 이 컨트롤러는 2013년 11월 29일 PlayStation 4와 함께 유럽에서, 2014년 북미에서 판매를 시작했다.</value></data>
+  <data name="ColorwayStory_DS4_Anniversary20" xml:space="preserve"><value>2014년 12월 3일, 일본에서 첫 PlayStation이 발매된 지 정확히 20년이 되는 날에 Sony가 공개한 회색 PlayStation 4에 함께 들어 있었다. 이 본체는 12,300대 한정이었다.</value></data>
   <data name="ColorwayStory_DualSense_AlpineGreen" xml:space="preserve"><value>2025년 7월 10일 사우디아라비아 리야드의 e스포츠 월드컵에서 판매를 시작했다. Sony는 현지에서만 파는 컨트롤러라고 발표했지만, 쿠웨이트와 오만의 매장에서도 취급했다.</value></data>
   <data name="ColorwayStory_DualSense_Anniversary30th" xml:space="preserve"><value>PlayStation의 서른 번째 생일을 기념해 제작돼 2024년 11월 21일부터 판매됐다. 회색과 색색의 표식은 1994년 12월 3일에 나온 첫 PlayStation 콘솔에서 가져왔다.</value></data>
   <data name="ColorwayStory_DualSense_AstroBot" xml:space="preserve"><value>게임 Astro Bot과 같은 날인 2024년 9월 6일에 출시됐다. 게임에서는 DualSense가 살아나 아스트로의 임무를 돕는다.</value></data>
@@ -875,6 +876,7 @@
   <data name="ColorwayStory_DualSense_TheLastOfUs" xml:space="preserve"><value>The Last of Us Part I과 Part II의 트로피 아이콘이 2025년 4월에 나온 이 컨트롤러를 뒤덮고 있다. 반딧불이는 Part I에서 왔고, 나방과 늑대는 Part II의 엘리와 애비를 상징한다.</value></data>
   <data name="ColorwayStory_DualSense_WolverineAdamantium" xml:space="preserve"><value>금속 질감의 마감은 울버린의 골격과 발톱에 입힌 금속인 아다만티움을 상징한다. 컨트롤러는 PlayStation 5용 Marvel’s Wolverine과 같은 날인 2026년 9월 15일에 출시됐다.</value></data>
   <data name="ColorwayStory_DualSense_WolverineYellow" xml:space="preserve"><value>베인 자국은 울버린의 발톱을 상징한다. 지금도 모든 것을 손으로 그리는 스코틀랜드의 그래픽 아티스트 조크가 이 디자인에 참여했으며, 2026년 9월 15일 게임과 함께 출시됐다.</value></data>
+  <data name="ColorwayStory_DualSense_GenshinImpact" xml:space="preserve"><value>Sony가 2025년 12월 1일에 공개했고 일본에서는 2026년 1월 21일에 발매됐다. 프린트에는 게임 속 쌍둥이 아이테르와 루미네, 그리고 이들의 안내자 페이몬의 상징 문양이 담겨 있다.</value></data>
   <data name="ColorwayStory_DualSenseEdge_Anniversary30th" xml:space="preserve"><value>2024년 11월 21일부터 단품과 기념판 PlayStation 5 Pro 동봉으로 판매됐다. 이 콘솔은 12,300대 한정이었는데, 첫 PlayStation이 출시된 12월 3일을 뜻하는 숫자다.</value></data>
   <data name="ColorwayStory_DualSenseEdge_Midnight" xml:space="preserve"><value>2025년 2월 20일 나온 Midnight Black Collection의 하나로, 이 컬렉션에서는 같은 색상의 PlayStation Portal과 헤드셋, 이어버드도 나왔다. 검은색은 Sony의 은하 색상 시리즈에서 가져왔다.</value></data>
   <data name="ColorwayStory_Xbox360_Black" xml:space="preserve"><value>Xbox 360 컨트롤러의 첫 새 색상이다. HDMI와 120GB 하드 드라이브를 갖춘 검은색 콘솔 Xbox 360 Elite와 함께 2007년 4월에 출시됐다.</value></data>
@@ -976,9 +978,39 @@
   <data name="ColorwayStory_XboxSeries_VolcanoShadow" xml:space="preserve"><value>Shadow 시리즈의 두 번째 해인 2017년 8월 3일에 출시됐다. 그해 이후 시리즈는 Microsoft가 금색 컨트롤러로 부활시킨 2023년 10월까지 중단됐다.</value></data>
   <data name="ColorwayStory_XboxSeries_WinterForces" xml:space="preserve"><value>2017년 2월 7일 이 컨트롤러와 함께 북극 위장 무늬가 Forces 시리즈에 합류했다. 이 밀리터리 무늬 시리즈는 2014년에 시작됐고, 그전에 세 가지 디자인이 나왔다.</value></data>
   <data name="ColorwayStory_XboxSeries_X25" xml:space="preserve"><value>Xbox 25주년을 기념하며 2026년 10월 20일에 출시됐다. 검은색과 흰색 범퍼는 ’듀크’라고 불린 초대 Xbox 컨트롤러의 두 버튼을 떠올리게 한다.</value></data>
+  <data name="ColorwayStory_XboxSeries_AdvancedWarfare" xml:space="preserve"><value>2014년 11월 Call of Duty: Advanced Warfare에 맞춰 출시됐다. 앞면의 방패는 게임에 나오는 센티넬 태스크 포스의 표식이며, 닳은 듯한 프린트는 미래의 전장에서 발견한 물건처럼 보이도록 한 것이다.</value></data>
+  <data name="ColorwayStory_XboxSeries_ChinaDayOne" xml:space="preserve"><value>2014년 9월 29일 판매를 시작한 중국에서 Xbox One 한정판에 함께 들어 있었다. 이 본체는 중국에서 14년 만에 처음 출시된 비디오 게임기였다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Deadpool" xml:space="preserve"><value>2024년 7월 영화 Deadpool &amp; Wolverine을 위해 제작됐으며, 전 세계를 대상으로 한 추첨에서 단 1명이 차지할 수 있었다. 실물의 뒷면은 주인공의 엉덩이 모양이며, 자석으로 붙어 있어 떼어 낼 수 있는 부품이다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Gears4CrimsonOmen" xml:space="preserve"><value>2016년 9월 13일부터 판매됐으며, 처음으로 맞춤 디자인을 적용한 Xbox One S 번들의 구성품이었다. 긁힌 자국과 피 묻은 엄지 지문은 Gears of War 4의 새로운 적 스웜과 벌인 싸움을 말해 준다.</value></data>
+  <data name="ColorwayStory_XboxSeries_PUBG" xml:space="preserve"><value>2018년 10월 30일에 출하됐다. 왼쪽 스틱을 두른 파란 고리는 게임 속 파란 원을 뜻하며, 트리거에 질감 처리를 한 최초의 Xbox One 컨트롤러였다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Titanfall" xml:space="preserve"><value>2014년 3월 게임 Titanfall과 함께 발매됐다. 오른쪽 그립의 C101은 이 외관에 영감을 준 카빈총의 이름으로, 게임 속 정예 타이탄 파일럿들이 쓰는 무기다.</value></data>
+  <data name="ColorwayStory_XboxSeries_White2014" xml:space="preserve"><value>2014년 10월 Sunset Overdrive 번들의 흰색 Xbox One과 함께 나왔다. 그전까지 매장에서는 검은색 본체만 팔았고, 흰색 컨트롤러는 처음에는 따로 판매되지 않았다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Witcher3" xml:space="preserve"><value>2025년 5월 게임의 10번째 생일을 기념해 나왔다. 늑대 머리를 둘러싼 기호는 알려진 슬라브 문자 가운데 가장 오래된 글라골 문자이며, 두 트리거는 위쳐의 검 2자루처럼 색상이 서로 다르다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Porsche917Hippie" xml:space="preserve"><value>꼬리가 긴 3번 Porsche 917은 1970년 르망에서 2위를 차지했다. 이 차를 칠하는 데 스프레이 캔이 1,000개 넘게 들어갔고, 녹색은 경주 전날에 더해졌다.</value></data>
+  <data name="ColorwayStory_XboxSeries_NBA2K20" xml:space="preserve"><value>2019년 9월 6일부터 NBA 2K20 번들의 Xbox One X와 함께 매장에서 판매됐다. 디자인의 이름은 하이퍼스페이스로, 시안과 마젠타로 그린 밤하늘이다.</value></data>
+  <data name="ColorwayStory_XboxSeries_ProjectScorpio" xml:space="preserve"><value>2017년 11월 출시 전에 예약 주문으로만 살 수 있었던 Xbox One X Project Scorpio Edition에 함께 들어 있었다. Project Scorpio는 이 본체의 코드명이었다.</value></data>
   <data name="ColorwayStory_DS3_Standard" xml:space="preserve"><value>일본에서는 2007년 11월 11일, 북미에서는 2008년 4월에 판매를 시작했다. SIXAXIS 컨트롤러를 대체한 제품으로, 그 모션 센서에 진동 기능을 더했다.</value></data>
+  <data name="ColorwayStory_DS3_GunMetalGray" xml:space="preserve"><value>2008년 6월 게임 Metal Gear Solid 4와 함께 나온 PlayStation 3용으로 제작됐다. 일본에서는 이 색상을 일본 도검에 쓰는 강철의 이름을 따 하가네라고 부른다.</value></data>
+  <data name="ColorwayStory_DS3_MLB11TheShow" xml:space="preserve"><value>2011년 3월 8일, 야구 게임 MLB 11 The Show와 같은 날에 나왔다. 빨간 바늘땀은 야구공의 실밥이며, Sony는 이 컨트롤러를 미국에서 기간 한정으로 판매했다.</value></data>
+  <data name="ColorwayStory_DS3_NiNoKuni" xml:space="preserve"><value>Sony는 은은한 진주빛이 도는 흰색인 이 색상을 Magical Gold라고 불렀다. 2011년 11월 17일부터 일본에서 판매된, 게임 Ni no Kuni용 PlayStation 3의 상자에 들어 있었다.</value></data>
+  <data name="ColorwayStory_DS3_Uncharted3" xml:space="preserve"><value>2011년 11월 2일부터 일본에서 게임 Uncharted 3: Drake’s Deception이 든 상자로 판매됐다. 그림은 이야기에 등장하는 옛 지도를 본뜬 것이며, 오른쪽 그립의 반지는 네이선 드레이크의 것이다.</value></data>
   <data name="ColorwayStory_Xbox360_Standard" xml:space="preserve"><value>2005년 11월 22일 Xbox 360과 함께 출시됐다. 가운데의 가이드 버튼을 누르면 게임, 친구, 음악으로 바로 이동했다.</value></data>
+  <data name="ColorwayStory_Xbox360_ArcticCamouflage" xml:space="preserve"><value>Xbox 360이 나온 지 거의 10년이 된 2014년 6월 26일, 눈 덮인 풍경에서 영감을 받은 무늬를 입고 나왔다. 이 본체용으로 단품 판매된 마지막 컨트롤러였다.</value></data>
+  <data name="ColorwayStory_Xbox360_DarkBlue" xml:space="preserve"><value>미국의 플레이어는 2007년 10월 2일에, 호주의 플레이어는 10월 18일에 이 제품을 만났다. 당시 Microsoft의 페이지는 명절 분위기의 새 색상들을 이야기했다.</value></data>
+  <data name="ColorwayStory_Xbox360_GearsOfWar3" xml:space="preserve"><value>2011년 9월 20일, Gears of War 3와 같은 날에 출시됐다. 컨트롤러마다 기본 무기 5종에 쓰는 Infected Omen 스킨 다운로드가 딸려 있었고, Gears of War 3 본체 상자에는 2개가 들어 있었다.</value></data>
+  <data name="ColorwayStory_Xbox360_Green" xml:space="preserve"><value>2008년 가을 Pro Evolution Soccer 2009와 나란히 출시됐으며, 개선된 방향키를 갖췄다. Microsoft는 유럽, 아시아, 라틴 아메리카에서 재고가 남아 있는 동안 이 제품을 판매했다.</value></data>
+  <data name="ColorwayStory_Xbox360_Halo3SpecialEdition" xml:space="preserve"><value>2007년 9월 16일 Halo 3 Special Edition 본체에 같은 디자인의 유선 헤드셋과 함께 들어 있었다. Microsoft는 이 컨트롤러를 따로 판매한 적이 없다.</value></data>
+  <data name="ColorwayStory_Xbox360_Halo4Forerunner" xml:space="preserve"><value>2012년 11월 Halo 4 한정판 본체의 상자에 2개가 들어 있었다. 프린트는 그 본체의 선을 이어받았으며, 본체의 주제는 Halo 게임에 나오는 선조다.</value></data>
+  <data name="ColorwayStory_Xbox360_LightBlue" xml:space="preserve"><value>2007년 10월 26일 유럽에서, 11월 1일 일본에서 발매됐다. 미국의 매장에서는 이 색상을 팔지 않았다.</value></data>
+  <data name="ColorwayStory_Xbox360_ModernWarfare3" xml:space="preserve"><value>Microsoft가 2011년 9월 2일 로스앤젤레스에서 열린 Call of Duty XP 행사에서 발표했다. 아트워크는 Infinity Ward, Sledgehammer Games와 함께 디자인했으며, 11월에 나온 Modern Warfare 3 본체에는 2개가 들어 있었다.</value></data>
+  <data name="ColorwayStory_Xbox360_SpecialEditionBlue" xml:space="preserve"><value>Walmart가 2014년 10월 7일부터 같은 디자인의 본체, Call of Duty 게임 2종과 묶어서만 판매했다. Xbox 360용으로 나온 마지막 컨트롤러 변형 모델이었다.</value></data>
+  <data name="ColorwayStory_Xbox360_TombRaider" xml:space="preserve"><value>2013년 3월 5일 Tomb Raider와 함께 발매됐다. Crystal Dynamics의 아티스트들이 디자인에 참여했으며, 레이저로 새긴 무늬는 라라 크로프트의 등반용 도끼와 첫 모험에서 감았던 붕대를 떠올리게 한다.</value></data>
   <data name="ColorwayStory_SwitchPro_Standard" xml:space="preserve"><value>2017년 3월 3일 Nintendo Switch와 함께 출시됐다. Nintendo는 오른쪽 스틱 아래에 팬들을 향한 감사 인사를 숨겨 두었다: THX2ALLGAMEFANS!</value></data>
+  <data name="ColorwayStory_SwitchPro_MonsterHunterRise" xml:space="preserve"><value>마가이마가도는 Monster Hunter Rise의 간판 몬스터로, 다른 몬스터를 잡아먹으면 헬파이어라는 가스를 내뿜는다. 컨트롤러와 게임은 2021년 3월 26일 같은 날에 발매됐다.</value></data>
+  <data name="ColorwayStory_SwitchPro_SmashBrosUltimate" xml:space="preserve"><value>앞면의 교차하는 선은 여러 게임의 캐릭터들이 한데 만나는 것을, 4개로 나뉜 부분은 4명의 플레이어를 뜻한다. 일본에서 이 컨트롤러는 게임보다 3주 앞선 2018년 11월 16일에 나왔다.</value></data>
+  <data name="ColorwayStory_SwitchPro_Splatoon2" xml:space="preserve"><value>2017년 7월 21일, 게임과 같은 날에 나왔다. 2019년에는 Splatoon 2 북미 오픈에서 우승한 선수 5명에게 녹색과 분홍색 대신 금색 그립을 단 맞춤 제작품이 1개씩 주어졌다.</value></data>
+  <data name="ColorwayStory_SwitchPro_XenobladeChronicles2" xml:space="preserve"><value>게임과 같은 날인 2017년 12월 1일에 나왔다. 디자인은 천의 성배라 불리는 살아 있는 무기이자 이야기의 히로인인 호무라를 본떴다.</value></data>
+  <data name="ColorwayStory_SwitchPro_ZeldaTearsOfTheKingdom" xml:space="preserve"><value>2023년 5월 12일, 게임과 같은 날에 나왔다. 앞면에는 하일리아 문장과 게임 로고 속 고리가 있는데, 이 고리는 자기 꼬리를 무는 뱀처럼 보인다.</value></data>
   <data name="ColorwayStory_Switch2Pro_Standard" xml:space="preserve"><value>2025년 6월 5일 Nintendo Switch 2와 함께 출시됐다. GameChat용 C 버튼, 후면 버튼 두 개, 헤드폰 단자가 새로 추가됐다.</value></data>
   <data name="ColorwayStory_SteamController_Standard" xml:space="preserve"><value>Valve는 거실에서 PC 게임을 즐길 수 있도록 트랙패드 두 개를 단 이 제품을 2015년 11월 10일에 내놓았다. 첫 6개월 동안 50만 개 넘게 팔렸다.</value></data>
   <data name="ColorwayStory_SteamController2_Standard" xml:space="preserve"><value>2026년 5월 4일에 판매를 시작해 30분 만에 매진됐다. 상자에 든 작은 퍽은 컨트롤러를 무선으로 연결해 주고 충전도 해 준다.</value></data>
@@ -5912,7 +5944,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   </data>
   <data name="About_ColoreDesc" xml:space="preserve"><value>Razer 조명을 위한 Razer Chroma REST API 프레이밍 검증. Adam Hellberg와 Brandon Scott 제작. 문서로만 참고했으며 코드는 포함하지 않습니다.</value></data>
   <data name="About_Colorways" xml:space="preserve"><value>색상 배리에이션</value></data>
-  <data name="About_ColorwaysDesc" xml:space="preserve"><value>Microsoft, Sony Interactive Entertainment, 343 Industries, Activision, Armor Project, Arrowhead Game Studios, Bandai Namco, Bethesda, Bird Studio, Bungie, Capcom, CD PROJEKT RED, Danjaq, DC Comics, Disney, Electronic Arts, Epic Games, Firewalk Studios, id Software, Insomniac Games, IO Interactive, Kojima Productions, Konami, LeBron James, LISA, Lucasfilm, Marvel, Mojang Studios, Naughty Dog, Nickelodeon, Obsidian Entertainment, OPI, Paramount, Pawprint Studio, Playground Games, Polyphony Digital, Porsche, Rare, Razer, Rebel Wolves, Rockstar Games, Santa Monica Studio, SEGA, Square Enix, Sucker Punch Productions, Team Asobi, The Coalition, Viacom, Warner Bros.</value></data>
+  <data name="About_ColorwaysDesc" xml:space="preserve"><value>Microsoft, Nintendo, Sony Interactive Entertainment, 20th Century Studios, 2K, 343 Industries, Activision, Armor Project, Arrowhead Game Studios, Bandai Namco, Bethesda, Bird Studio, Bungie, Capcom, CD PROJEKT RED, Crystal Dynamics, Danjaq, DC Comics, Disney, Electronic Arts, Epic Games, Firewalk Studios, HoYoverse, id Software, Insomniac Games, IO Interactive, Kojima Productions, Konami, LeBron James, LEVEL-5, LISA, Lucasfilm, Major League Baseball, Marvel, Mojang Studios, Monolith Soft, Naughty Dog, Nickelodeon, Obsidian Entertainment, OPI, Paramount, Pawprint Studio, Playground Games, Polyphony Digital, Porsche, PUBG Corporation, Rare, Razer, Rebel Wolves, Respawn Entertainment, Rockstar Games, Santa Monica Studio, SEGA, Sledgehammer Games, Square Enix, Sucker Punch Productions, Team Asobi, The Coalition, Viacom, Warner Bros.</value></data>
   <data name="About_LogitechLedRefs" xml:space="preserve">
     <value>Logitech LED SDK references</value>
   </data>

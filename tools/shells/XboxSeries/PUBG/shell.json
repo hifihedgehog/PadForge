@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "PUBG",
+  "author": "PadForge",
+  "credits": "PLAYERUNKNOWN'S BATTLEGROUNDS Limited Edition controller for Xbox One (2018). Design and marks: PUBG Corporation, Microsoft and Xbox.",
+  "colors": {
+    "shell": "#1B1B1C",
+    "grips": "#1B1B1C",
+    "back": "#1C1C1D",
+    "middle": "#131314",
+    "bumpers": "#131314",
+    "triggers": "#151516",
+    "sticks": "#161617",
+    "dpad": "#171718",
+    "buttons": "#0D0D0E",
+    "letters": "#66666A",
+    "small": "#131314",
+    "guide": "#1C1C1D",
+    "signs": "#66666A",
+    "backsigns": "#0B0B0C"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back",
+      "triggers"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

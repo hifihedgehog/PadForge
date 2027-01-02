@@ -1,0 +1,41 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Genshin Impact",
+  "author": "PadForge",
+  "credits": "Design, names and marks: Sony Interactive Entertainment and HoYoverse, 2026",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#E3DCD6",
+    "back": "#E3DCD6",
+    "middle": "#12485F",
+    "touchpad": "#E3DCD6",
+    "bumpers": "#154C67",
+    "triggers": "#124B64",
+    "small": "#E4DDD7",
+    "buttons": "#E8E1DB",
+    "dpad": "#E9E2DC",
+    "sticks": "#10445C",
+    "guide": "#08374B",
+    "letters": "#AA8B51",
+    "signs": "#AA8B51",
+    "arrows": "#AA8B51",
+    "backsigns": "#A39C95",
+    "mark": "#6EB7BE",
+    "mute": "#35383B"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

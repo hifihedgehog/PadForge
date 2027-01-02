@@ -1,0 +1,9 @@
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6295/6295908_sd.jpg;maxHeight=3000;maxWidth=3000 Nintendo's product picture of the front at Best Buy, 1769 x 1230, the reference for the art and the colors
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6295/6295908ld.jpg;maxHeight=3000;maxWidth=3000 Nintendo's product picture at an angle
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6295/6295908cv11d.jpg;maxHeight=3000;maxWidth=3000 the box
+https://cdn.consolevariations.com/2595/super-smash-brothers-ultimate-switch-pro-controller-back-1553657110-53.webp a collector's photo of the back: the plain smoke rear plate and white handles
+https://cdn.consolevariations.com/2589/super-smash-brothers-ultimate-switch-pro-controller-front-1553638462-89.webp a collector's photo of the front in daylight
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/5748/5748618_sd.jpg;maxHeight=3000;maxWidth=3000 Nintendo's product picture of the plain controller, to compare the parts
+https://www.nintendo.com/jp/hardware/switch/accessories/procon_smashbros.html Nintendo's own page on this controller, with the day it went on sale
+
+How the art was made: the front picture was laid on the model's frame by the round holes, the seams and the outline of the body (77 places). The sign is one circle with an upright and a level gap. The circle, every straight edge, the edge along the crease of the shell, the open rings around plus and minus and the circle around the right stick were each fitted to their edge in the picture and drawn as clean lines, filled with one silver tone. The fine grain of the silver ink is calculated, as strong and as wide as the one measured in the picture. Letters and arrows have the gray of the picture. No pixel of a picture is in front.png. layout.png holds the handles in their white with their dots as small dents, calculated to the strength measured in the picture.

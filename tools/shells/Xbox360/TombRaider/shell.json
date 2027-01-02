@@ -1,0 +1,27 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Tomb Raider",
+  "author": "PadForge",
+  "credits": "Limited edition for Tomb Raider, 2013, designed with artists at Crystal Dynamics. Tomb Raider belongs to its owners, the Xbox marks to Microsoft.",
+  "gloss": 0.45,
+  "colors": {
+    "shell": "#AE2B32",
+    "back": "#1C1C1E",
+    "middle": "#1A1A1C",
+    "bumpers": "#141416",
+    "triggers": "#141416",
+    "dpad": "#D6D8DA",
+    "sticks": "#232325",
+    "small": "#141416",
+    "signs": "#7E1D24"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "edition": true
+}

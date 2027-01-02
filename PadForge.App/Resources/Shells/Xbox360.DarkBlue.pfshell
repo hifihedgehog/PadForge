@@ -1,0 +1,17 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Dark Blue",
+  "author": "PadForge",
+  "colors": {
+    "shell": "#0B74B3",
+    "back": "#0B74B3",
+    "middle": "#6E7371",
+    "dpad": "#707572",
+    "sticks": "#5C6260",
+    "bumpers": "#0B74B3",
+    "triggers": "#0B74B3",
+    "small": "#0A70AD",
+    "signs": "#07588B"
+  }
+}

@@ -368,7 +368,7 @@ namespace PadForge.Tests
                 {
                     string chosen = PadViewModel.ModelAppearanceIn(saved, Family);
                     string finish = ControllerStill.FinishFor(Family, chosen);
-                    Assert.Null(finish);
+                    Assert.Equal("Standard", finish);
                     Assert.Null(ShellLook.For(Family, chosen));
                     Assert.Equal((Family, finish), StagePictures.StillFor(Preset, VirtualControllerType.Nintendo, family => PadViewModel.ModelAppearanceIn(saved, family)));
                     using var plain = Load();

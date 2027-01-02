@@ -1,0 +1,6 @@
+https://www.gamersky.com/news/201409/471551_5.shtml  the limited edition unboxed on September 29, 2014: front (gs17s.jpg) and a close view of the words and the chrome cross, straight from above (gs18s.jpg)
+https://blog.51cto.com/hanwa/1563004  front at 3552 pixels (cto1.jpg)
+https://www.ebay.com/itm/177661608211  photos of a used one, model 1537: front (e1.jpg), back (e2.jpg), label in Chinese (e3.jpg)
+https://www.ebay.com/itm/297157314416  photos of another used one, front (e4.jpg) and back (e5.jpg)
+https://www.purexbox.com/guides/every-official-xbox-one-controller-colour-option-to-date  Microsoft's product picture (purex.jpg)
+How the art was made: drawn by script. The three lines of print are set in Segoe UI Semibold, each letter in the place measured on the close view. The black plate around the guide button and the chrome cross are drawn from their measures with a smooth gradient. No pixel of a photo is in it.

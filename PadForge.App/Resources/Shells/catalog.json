@@ -1,6 +1,11 @@
 {
   "XboxSeries": [
     {
+      "id": "AdvancedWarfare",
+      "name": "Call of Duty: Advanced Warfare",
+      "edition": true
+    },
+    {
       "id": "Aniimo",
       "name": "Aniimo",
       "edition": true
@@ -45,6 +50,11 @@
       "edition": true
     },
     {
+      "id": "ChinaDayOne",
+      "name": "China Day One",
+      "edition": true
+    },
+    {
       "id": "CombatTech",
       "name": "Combat Tech"
     },
@@ -72,6 +82,11 @@
     {
       "id": "DayOne2013",
       "name": "Day One 2013",
+      "edition": true
+    },
+    {
+      "id": "Deadpool",
+      "name": "Deadpool",
       "edition": true
     },
     {
@@ -124,6 +139,11 @@
     {
       "id": "ForzaHorizon6",
       "name": "Forza Horizon 6",
+      "edition": true
+    },
+    {
+      "id": "Gears4CrimsonOmen",
+      "name": "Gears of War 4 Crimson Omen",
       "edition": true
     },
     {
@@ -221,6 +241,11 @@
       "name": "Mineral Camo"
     },
     {
+      "id": "NBA2K20",
+      "name": "NBA 2K20",
+      "edition": true
+    },
+    {
       "id": "NightOpsCamo",
       "name": "Night Ops Camo"
     },
@@ -242,6 +267,11 @@
       "edition": true
     },
     {
+      "id": "PUBG",
+      "name": "PUBG",
+      "edition": true
+    },
+    {
       "id": "PatrolTech",
       "name": "Patrol Tech"
     },
@@ -258,6 +288,11 @@
       "name": "Phantom White"
     },
     {
+      "id": "Porsche917Hippie",
+      "name": "Porsche Hippie",
+      "edition": true
+    },
+    {
       "id": "PorschePinkPig",
       "name": "Porsche Pink Pig",
       "edition": true
@@ -270,6 +305,11 @@
     {
       "id": "PorscheSalzburg",
       "name": "Porsche Salzburg",
+      "edition": true
+    },
+    {
+      "id": "ProjectScorpio",
+      "name": "Project Scorpio",
       "edition": true
     },
     {
@@ -346,6 +386,11 @@
       "edition": true
     },
     {
+      "id": "Titanfall",
+      "name": "Titanfall",
+      "edition": true
+    },
+    {
       "id": "TuneSquad",
       "name": "Space Jam: Tune Squad",
       "edition": true
@@ -355,8 +400,17 @@
       "name": "Volcano Shadow"
     },
     {
+      "id": "White2014",
+      "name": "White (2014)"
+    },
+    {
       "id": "WinterForces",
       "name": "Winter Forces"
+    },
+    {
+      "id": "Witcher3",
+      "name": "The Witcher 3",
+      "edition": true
     },
     {
       "id": "X25",
@@ -365,6 +419,10 @@
     }
   ],
   "Xbox360": [
+    {
+      "id": "ArcticCamouflage",
+      "name": "Arctic Camouflage"
+    },
     {
       "id": "Black",
       "name": "Black"
@@ -407,6 +465,19 @@
       "name": "Chrome Silver"
     },
     {
+      "id": "DarkBlue",
+      "name": "Dark Blue"
+    },
+    {
+      "id": "GearsOfWar3",
+      "name": "Gears of War 3",
+      "edition": true
+    },
+    {
+      "id": "Green",
+      "name": "Green"
+    },
+    {
       "id": "Halo3Covenant",
       "name": "Halo 3 Covenant Brute",
       "edition": true
@@ -417,8 +488,27 @@
       "edition": true
     },
     {
+      "id": "Halo3SpecialEdition",
+      "name": "Halo 3",
+      "edition": true
+    },
+    {
+      "id": "Halo4Forerunner",
+      "name": "Halo 4 Forerunner",
+      "edition": true
+    },
+    {
       "id": "HaloReach",
       "name": "Halo: Reach",
+      "edition": true
+    },
+    {
+      "id": "LightBlue",
+      "name": "Light Blue"
+    },
+    {
+      "id": "ModernWarfare3",
+      "name": "Call of Duty: Modern Warfare 3",
       "edition": true
     },
     {
@@ -432,6 +522,15 @@
     {
       "id": "SilverSpecialEdition",
       "name": "Silver"
+    },
+    {
+      "id": "SpecialEditionBlue",
+      "name": "Blue (2014)"
+    },
+    {
+      "id": "TombRaider",
+      "name": "Tomb Raider",
+      "edition": true
     }
   ],
   "DS3": [
@@ -469,8 +568,17 @@
       "edition": true
     },
     {
+      "id": "GunMetalGray",
+      "name": "Gun Metal Gray"
+    },
+    {
       "id": "JungleGreen",
       "name": "Jungle Green"
+    },
+    {
+      "id": "MLB11TheShow",
+      "name": "MLB 11 The Show",
+      "edition": true
     },
     {
       "id": "MetallicBlue",
@@ -485,12 +593,22 @@
       "name": "Metallic Gray"
     },
     {
+      "id": "NiNoKuni",
+      "name": "Ni no Kuni",
+      "edition": true
+    },
+    {
       "id": "SatinSilver",
       "name": "Satin Silver"
     },
     {
       "id": "SlateGray",
       "name": "Slate Gray"
+    },
+    {
+      "id": "Uncharted3",
+      "name": "Uncharted 3",
+      "edition": true
     },
     {
       "id": "UrbanCamouflage",
@@ -501,6 +619,11 @@
     {
       "id": "AlpineGreen",
       "name": "Alpine Green"
+    },
+    {
+      "id": "Anniversary20",
+      "name": "20th Anniversary",
+      "edition": true
     },
     {
       "id": "BatmanArkhamKnight",
@@ -764,6 +887,11 @@
       "name": "Galactic Purple"
     },
     {
+      "id": "GenshinImpact",
+      "name": "Genshin Impact",
+      "edition": true
+    },
+    {
       "id": "GhostOfYoteiBlack",
       "name": "Ghost of Yōtei Black",
       "edition": true
@@ -867,6 +995,33 @@
     {
       "id": "Midnight",
       "name": "Midnight Black"
+    }
+  ],
+  "SwitchPro": [
+    {
+      "id": "MonsterHunterRise",
+      "name": "Monster Hunter Rise",
+      "edition": true
+    },
+    {
+      "id": "SmashBrosUltimate",
+      "name": "Super Smash Bros. Ultimate",
+      "edition": true
+    },
+    {
+      "id": "Splatoon2",
+      "name": "Splatoon 2",
+      "edition": true
+    },
+    {
+      "id": "XenobladeChronicles2",
+      "name": "Xenoblade Chronicles 2",
+      "edition": true
+    },
+    {
+      "id": "ZeldaTearsOfTheKingdom",
+      "name": "The Legend of Zelda: Tears of the Kingdom",
+      "edition": true
     }
   ]
 }

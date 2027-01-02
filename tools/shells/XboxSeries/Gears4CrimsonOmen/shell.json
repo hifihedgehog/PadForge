@@ -1,0 +1,40 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Gears of War 4 Crimson Omen",
+  "author": "PadForge",
+  "credits": "Gears of War 4 Crimson Omen Limited Edition controller for Xbox One (2016). Design and marks: The Coalition, Microsoft and Xbox.",
+  "colors": {
+    "shell": "#8D1B22",
+    "grips": "#8D1B22",
+    "back": "#523032",
+    "middle": "#121316",
+    "bumpers": "#111215",
+    "triggers": "#121316",
+    "sticks": "#1E1F21",
+    "dpad": "#8D1B22",
+    "buttons": "#101116",
+    "letters": "#6E675E",
+    "small": "#930F17",
+    "guide": "#A51E28",
+    "signs": "#1C0709",
+    "backsigns": "#311A1B"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad",
+      "buttons",
+      "letterA",
+      "letterB",
+      "letterX",
+      "letterY"
+    ]
+  },
+  "back": {
+    "picture": "back.png"
+  },
+  "layout": "layout.png",
+  "edition": true
+}

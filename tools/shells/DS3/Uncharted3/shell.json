@@ -1,0 +1,22 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Uncharted 3",
+  "author": "PadForge",
+  "credits": "Made by Sony for the game Uncharted 3: Drake's Deception. Uncharted belongs to Sony Interactive Entertainment. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.1,
+  "colors": {
+    "shell": "#D1C092",
+    "back": "#4F4334",
+    "signs": "#636A73",
+    "backsigns": "#2F7FC4"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

@@ -1,0 +1,18 @@
+{
+  "padforgeShell": 1,
+  "family": "SwitchPro",
+  "name": "Monster Hunter Rise",
+  "author": "PadForge",
+  "credits": "Design by Nintendo and Capcom, March 2021, with Magnamalo from Monster Hunter Rise. Monster Hunter is a trademark of Capcom, Nintendo Switch of Nintendo.",
+  "colors": {
+    "letters": "#A5A8AD",
+    "arrows": "#8B8F95"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "edition": true
+}

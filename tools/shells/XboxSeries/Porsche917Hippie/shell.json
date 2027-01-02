@@ -1,0 +1,35 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Porsche Hippie",
+  "author": "PadForge",
+  "credits": "Design by Porsche and Microsoft, 2023, for 75 years of Porsche sports cars. Porsche is a mark of Porsche AG.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#18E008",
+    "back": "#063C9A",
+    "grips": "#063C9A",
+    "middle": "#1C1E20",
+    "bumpers": "#232527",
+    "triggers": "#232527",
+    "sticks": "#26282A",
+    "dpad": "#1A1C1E",
+    "buttons": "#161718",
+    "letterA": "#6CC24A",
+    "letterB": "#E8432E",
+    "letterX": "#3FA9DC",
+    "letterY": "#F2D21F",
+    "small": "#26282B",
+    "guide": "#121314",
+    "mark": "#DDDEE0",
+    "signs": "#B9BBBE",
+    "backsigns": "#C9CBCD"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "edition": true
+}

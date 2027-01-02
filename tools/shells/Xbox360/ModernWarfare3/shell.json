@@ -1,0 +1,27 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Call of Duty: Modern Warfare 3",
+  "author": "PadForge",
+  "credits": "Limited edition for Call of Duty: Modern Warfare 3, 2011. Call of Duty and Modern Warfare belong to Activision, the Xbox marks to Microsoft.",
+  "gloss": 0.35,
+  "colors": {
+    "shell": "#989BA0",
+    "back": "#1C1C1E",
+    "middle": "#1A1A1C",
+    "bumpers": "#141416",
+    "triggers": "#141416",
+    "dpad": "#D6D8DA",
+    "sticks": "#252527",
+    "small": "#141416",
+    "signs": "#4A494A"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "edition": true
+}

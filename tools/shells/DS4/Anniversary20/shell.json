@@ -1,0 +1,37 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "20th Anniversary",
+  "author": "PadForge",
+  "credits": "Design by Sony Computer Entertainment, December 2014, after the first PlayStation of 1994. PlayStation, the PlayStation family mark and DUALSHOCK are trademarks of Sony Interactive Entertainment Inc.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#A4A6A5",
+    "middle": "#9FA19F",
+    "back": "#969897",
+    "buttons": "#2A2B30",
+    "dpad": "#2D2E33",
+    "sticks": "#303136",
+    "bumpers": "#1E1F23",
+    "triggers": "#1E1F23",
+    "small": "#28292E",
+    "touchpad": "#27272A",
+    "lightstrip": "#27272A",
+    "guide": "#121317",
+    "signs": "#747675",
+    "arrows": "#828483",
+    "backsigns": "#6F7170",
+    "letterA": "#A4C6F1",
+    "letterB": "#F3868D",
+    "letterX": "#E2B5E1",
+    "letterY": "#36D2DB"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "touchpad"
+    ]
+  },
+  "signs": "signs.png",
+  "edition": true
+}

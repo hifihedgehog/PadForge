@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Gun Metal Gray",
+  "author": "PadForge",
+  "credits": "Made by Sony for the PlayStation 3 of Metal Gear Solid 4, 2008. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.3,
+  "colors": {
+    "shell": "#55554F",
+    "back": "#55554F",
+    "signs": "#C7CAC6",
+    "backsigns": "#1467AE"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

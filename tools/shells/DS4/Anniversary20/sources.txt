@@ -1,0 +1,10 @@
+https://farm8.staticflickr.com/7528/15933786591_91673a0cca_b.jpg  Sony's press photo of December 2014, the right half of the controller from the front with the signs on the touchpad, the reference for the pad and the PlayStation sign
+https://farm8.staticflickr.com/7546/15316110553_721eb91602_b.jpg  Sony's press photo of December 2014, the whole controller beside the one of 1994
+https://farm8.staticflickr.com/7573/15749705939_06c7d070e5_b.jpg  Sony's press photo of December 2014, controller, console and camera
+https://blog.playstation.com/2014/12/03/playstation-turns-20-ps4-20th-anniversary-edition-revealed-2/  Sony's announcement with these photos
+https://images.pushsquare.com/d60d608d9d893/ps4-20th-anniversary.original.jpg  Sony's straight front view, 1500 x 975, the reference for the colors. It shows the one sold alone from September 2015, which has plain dots on the touchpad
+https://www.pushsquare.com/news/2020/08/guide_all_ps4_controller_colours  page with that view
+https://www.engadget.com/2015/06/15/20th-anniversary-ps4-controller-headset-bring-back-the-og-color/  press photo from the side, the rear shell is gray too
+https://www.tomsguide.com/uk/us/ps4-gray-20th-anniversary-edition,news-19976.html  the signs are etched into the touchpad, 12,300 pieces
+
+How the art was made: front.png is drawn. Circle, cross, square, triangle and the figure 2 are strokes in one ink on a grid of 30 by 13 places, each row begins one sign further on, as counted on the photo. signs.png is the base's own sign sheet, its PlayStation sign cut along the color borders of the photo and filled with four flat inks. No pixel of a photo is in the pictures.

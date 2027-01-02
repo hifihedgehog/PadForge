@@ -1,0 +1,18 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Green",
+  "author": "PadForge",
+  "credits": "Microsoft design for the Xbox 360, 2008, sold in Europe, Asia and Latin America. Name and marks belong to Microsoft.",
+  "colors": {
+    "shell": "#AACD73",
+    "back": "#AACD73",
+    "middle": "#6E7371",
+    "sticks": "#5C6260",
+    "dpad": "#707572",
+    "bumpers": "#AACD73",
+    "triggers": "#AACD73",
+    "small": "#A6C96F",
+    "signs": "#86A957"
+  }
+}

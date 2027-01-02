@@ -1,0 +1,22 @@
+{
+  "padforgeShell": 1,
+  "family": "SwitchPro",
+  "name": "Xenoblade Chronicles 2",
+  "author": "PadForge",
+  "credits": "Design by Nintendo (December 2017), after Pyra and her sword in Xenoblade Chronicles 2 by Monolith Soft. Nintendo Switch and Xenoblade Chronicles are trademarks of Nintendo.",
+  "colors": {
+    "grips": "#C23B57",
+    "back": "#C93F5A",
+    "backsigns": "#B82B4C",
+    "letters": "#70B6A4",
+    "arrows": "#64B09B"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

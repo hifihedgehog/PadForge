@@ -89,7 +89,10 @@ BthPS3
 BY
 BY-NC-SA
 BY-SA
+C101
 CAD
+Call of Duty
+Call of Duty XP
 CasperH2O
 CaYaLight
 CC
@@ -111,6 +114,7 @@ ConToJREts
 Controllers Wiki
 CRC
 Cricetus-Imperator
+Crystal Dynamics
 CSDK_ChromaModSample
 Cxbx-Reloaded
 daisywheeljs
@@ -118,6 +122,7 @@ DatMoshu
 daydream2hid
 dB
 DCL
+Deadpool & Wolverine
 dekuNukem
 DenkiSuki
 DeviceBuddy
@@ -202,6 +207,8 @@ GamepadMotionHelpers
 GameSense
 GameTrak-Liberation
 GCC
+Gears of War
+Gears of War 3
 gearVRC
 GestureSign
 GFDL-1.3-or-later
@@ -228,6 +235,7 @@ GunconUSB
 H.264
 HallEffectAnalogMapper
 HallJoy
+Halo 3 Special Edition
 HaloDaemon-plugins
 HAR.dll
 hcn1z1
@@ -243,6 +251,7 @@ HIDAPI
 HidHide
 HIDMaestro
 hmkconf
+HoYoverse
 hp-omen-35l-rgb
 HTTP
 HTTPS
@@ -251,6 +260,8 @@ I-Force
 iCade
 iCade-iOS
 iFeel
+Infected Omen
+Infinity Ward
 InputPlumber
 InSim.NET
 Interhaptics.RazerProvider.dll
@@ -319,8 +330,10 @@ Logitech-LED
 LogitechGkeyLib.h
 Ludwig Füchsl
 LuxaforOnAir
+Magical Gold
 MAME
 mDjiController
+Metal Gear Solid 4
 MFIGamepadFeeder
 MIDI
 mihaits
@@ -330,8 +343,11 @@ miniDjiController
 MIT
 MIT/GPL-2.0-or-later
 MIT/X11
+MLB 11 The Show
+Modern Warfare 3
 MOGA
 MogaSerial
+Monster Hunter Rise
 MouseWare
 MPL-2.0
 mpv
@@ -344,12 +360,14 @@ N64
 NAT
 NAudio
 NAudio.Midi
+NBA 2K20
 NE
 Nefarius.Utilities.DeviceManagement
 new-lg4ff
 Nexus-Manager
 NFC
 NFSU2-SplitScreen
+Ni no Kuni
 NIA
 nia4linux
 Nielk1
@@ -414,7 +432,10 @@ PortMidi
 POV
 PowerShell
 Prismatik
+Pro Evolution Soccer 2009
 Project CARS 2
+Project Scorpio
+Project Scorpio Edition
 project-cars-2-udp
 PS
 PS3
@@ -483,9 +504,11 @@ SimHub
 SIMULATOR
 SIPSorcery
 SIXAXIS
+Sledgehammer Games
 SOCD
 SpaceMouse
 spacenavd
+Splatoon 2
 SteamControllerSinger
 SteamHapticsSinger
 SteamKit2
@@ -501,6 +524,7 @@ STEP
 StepMania
 STUN
 SundayMoments
+Sunset Overdrive
 Sunshine
 SVG
 SwiftControl
@@ -511,8 +535,10 @@ t19xx_usb
 TaikoZucchini
 TechAntohere
 TinyUSB
+Titanfall
 tm-bt-led
 tmi.js
+Tomb Raider
 TrackIR
 TransposonY
 TriggerEffectGenerator
@@ -525,6 +551,7 @@ UDP
 uDraw
 uDrawTablet
 UID
+Uncharted 3: Drake’s Deception
 USB
 USB-IF
 usbip-win2

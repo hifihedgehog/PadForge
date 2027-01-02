@@ -1,0 +1,27 @@
+{
+  "padforgeShell": 1,
+  "family": "SwitchPro",
+  "name": "Splatoon 2",
+  "author": "PadForge",
+  "credits": "Design by Nintendo for Splatoon 2, sold from July 21, 2017. Nintendo Switch and Splatoon are trademarks of Nintendo.",
+  "colors": {
+    "letters": "#A9AEB2",
+    "arrows": "#929397",
+    "grips": "#45B750"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

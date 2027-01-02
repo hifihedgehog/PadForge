@@ -12,13 +12,13 @@
     "bumpers": "#2C2636",
     "triggers": "#332B3D",
     "sticks": "#443850",
-    "dpad": "#4E425A",
+    "dpad": "#68616F",
     "buttons": "#4A3D55",
     "letters": "#45C592",
     "small": "#3A3046",
     "guide": "#2A2333",
     "signs": "#1F1A26",
-    "backsigns": "#3A3644"
+    "backsigns": "#14111B"
   },
   "front": {
     "picture": "front.jpg",
@@ -34,5 +34,6 @@
       "grips"
     ]
   },
+  "layout": "layout.png",
   "edition": true
 }

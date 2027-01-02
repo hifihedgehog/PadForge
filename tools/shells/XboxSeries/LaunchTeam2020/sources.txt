@@ -1,0 +1,26 @@
+Launch Team 2020, Xbox Wireless Controller given by Microsoft to the team behind Xbox Series X and Xbox Series S (Project Scarlett), autumn 2020
+
+Front, main reference, a real one straight from the front, 1314 x 800:
+https://shopgoodwillimages.azureedge.net/production/48/Items/2026-04-26/78a6b18f-db11-4812-bfd4-d043798a2d7dller_04261.jpg
+on the page https://shopgoodwill.com/item/264162200
+Left side: https://i.ebayimg.com/images/g/SHIAAeSw6whpxy5L/s-l1600.jpg of the item https://www.ebay.com/itm/198232321262
+Right grip and the field left of the directional pad:
+https://i.ebayimg.com/images/g/SfYAAOSwRUlluo7l/s-l1600.jpg
+https://i.ebayimg.com/images/g/1lgAAOSwPBBluo7l/s-l1600.jpg
+Rear, straight from behind, 1600 x 1179: https://i.ebayimg.com/images/g/hUsAAOSwsJtluo7k/s-l1600.jpg
+the three of the item https://www.ebay.com/itm/116264107681
+Shield on the battery door, close up, 1600 x 1600, and the top of the front:
+https://i.ebayimg.com/images/g/HrUAAOSw8n9hIu4h/s-l1600.jpg
+https://i.ebayimg.com/images/g/TdAAAOSwbzZhIu4c/s-l1600.jpg
+both of the item https://www.ebay.com/itm/267706922828
+More photos for comparison:
+https://x.com/Rare_DevKits/status/1753558228590354725
+https://picclick.co.uk/Project-Scarlett-Microsoft-Xbox-Series-X-Controller-Limited-145486653236.html
+https://www.ebay.com/itm/277371624932
+First photo of the gift, by a member of the team: https://www.purexbox.com/news/2020/11/microsoft_gifts_xbox_team_members_project_scarlett_controllers
+
+How the art was made: the photos were laid on the model through a fitted camera only to measure places, sizes and colors. The lines are one family of stripes with one measured pitch and angle, and the fields change only their width. Lines, fields, numbers, words and the shield with its star, snake, flame, heart and letters were then drawn again as flat shapes. front.png, back.png and layout.png hold no pixel of a photo.
+front.png is the face, layout.png the steep walls of the front shell, drawn on the surface rolled out flat so that the lines keep their width and pitch, back.png the gray shield.
+The words POWER YOUR DREAMS and TEAM XBOX are set in Segoe UI Black and Segoe UI Semibold, the numbers and PROJECT SCARLETT are drawn.
+The paper label on some of them, CARMARTHEN and Not For Sale, is a sticker and is not drawn.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

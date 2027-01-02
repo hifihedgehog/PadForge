@@ -1,0 +1,14 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Meta Quest 3S",
+  "author": "PadForge",
+  "credits": "Design by Microsoft Xbox and Meta, Meta Quest 3S Xbox Edition, 2025. Name and marks: Microsoft and Meta.",
+  "colors": {
+    "buttons": "#08080A",
+    "letters": "#45B852",
+    "dpad": "#434343"
+  },
+  "layout": "layout.png",
+  "edition": true
+}

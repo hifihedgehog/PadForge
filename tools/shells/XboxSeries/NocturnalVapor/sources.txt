@@ -4,3 +4,4 @@ https://assets.xboxservices.com/assets/a6/d4/a6d46265-2293-4674-8740-fad17f58c9c
 https://assets.xboxservices.com/assets/bc/94/bc94eca9-1723-4a84-b01d-068d1cf945a7.jpg?n=284993_Gallery-0_4_1350x759.jpg  the front from the right
 https://web.archive.org/web/20241125212538/https://www.xbox.com/en-US/accessories/controllers/nocturnal-vapor-special-edition  the product page these photos stand on
 How the art was made: the swirl is drawn anew. Contour lines of brightness and hue were traced over the straightened photo, smoothed as curves, and the bands between them filled with even gradients. No part of a photo is in front.jpg or back.jpg.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

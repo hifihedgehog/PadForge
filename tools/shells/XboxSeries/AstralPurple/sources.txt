@@ -2,3 +2,4 @@ https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6554/6554297_sd.j
 https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6554/6554297cv13d.jpg Microsoft's product photo of front and back together, at Best Buy
 https://news.xbox.com/en-us/2023/09/12/xbox-wireless-controller-astral-purple/ Microsoft's announcement with two more photos
 How the art was made: front.png holds the four colored dots between A, B, X and Y, drawn as circles in the measured colors. Everything else is a plain color.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "White with Silver Trim",
+  "author": "PadForge",
+  "credits": "Microsoft design for the Xbox 360, 2005. Name and marks belong to Microsoft.",
+  "colors": {
+    "shell": "#E4E5E2",
+    "back": "#E4E5E2",
+    "middle": "#878B8E",
+    "sticks": "#707477",
+    "dpad": "#707477",
+    "bumpers": "#E4E5E2",
+    "triggers": "#E4E5E2",
+    "small": "#E4E5E2",
+    "signs": "#A1A29F"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "middle"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  }
+}

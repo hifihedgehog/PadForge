@@ -1,0 +1,31 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Black with Transforming D-Pad",
+  "author": "PadForge",
+  "credits": "Microsoft design for the Xbox 360, 2012. Name and marks belong to Microsoft.",
+  "colors": {
+    "shell": "#2A2A2B",
+    "back": "#19191A",
+    "middle": "#161617",
+    "sticks": "#232325",
+    "dpad": "#D6D8DA",
+    "bumpers": "#19191A",
+    "triggers": "#1B1B1D",
+    "small": "#19191A",
+    "signs": "#0E0B0B"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  }
+}

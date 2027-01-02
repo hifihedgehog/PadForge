@@ -1,0 +1,32 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Forza Motorsport 6",
+  "author": "PadForge",
+  "credits": "Design and marks by Turn 10 Studios and Microsoft. Forza Motorsport 6 Limited Edition controller, sold for Xbox One from September 2015.",
+  "colors": {
+    "shell": "#335273",
+    "grips": "#335273",
+    "back": "#1B1B1D",
+    "middle": "#111113",
+    "bumpers": "#111113",
+    "triggers": "#B2B3B4",
+    "sticks": "#2C4A69",
+    "dpad": "#08090E",
+    "buttons": "#101012",
+    "letters": "#3E658C",
+    "small": "#2F4D6D",
+    "signs": "#0E1A27",
+    "backsigns": "#0C0C0D",
+    "guide": "#1A1A1B"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

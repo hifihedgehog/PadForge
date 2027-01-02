@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Juice WRLD",
+  "author": "PadForge",
+  "credits": "Design by Microsoft for the Xbox Design Lab, 2024, inspired by Juice WRLD and the album The Party Never Ends. The swirl is Dream Vapor by Microsoft. The Xbox marks belong to Microsoft.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#A892A3",
+    "back": "#232324",
+    "grips": "#A892A3",
+    "middle": "#232324",
+    "bumpers": "#232324",
+    "triggers": "#29292B",
+    "sticks": "#212122",
+    "dpad": "#BEC0C3",
+    "buttons": "#141415",
+    "letters": "#616163",
+    "small": "#222223",
+    "signs": "#8C8C8F",
+    "guide": "#E4CCD5",
+    "mark": "#F4F4F4",
+    "backsigns": "#151516"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "grips"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

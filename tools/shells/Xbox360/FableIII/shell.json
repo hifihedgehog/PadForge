@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Fable III",
+  "author": "PadForge",
+  "credits": "Limited edition for Fable III, 2010, designed by Lionhead Studios. Fable belongs to Microsoft, as do the Xbox marks.",
+  "gloss": 0.6,
+  "colors": {
+    "shell": "#6B4524",
+    "back": "#1C1C1E",
+    "middle": "#1A1A1C",
+    "bumpers": "#141416",
+    "triggers": "#141416",
+    "dpad": "#17171A",
+    "sticks": "#252527",
+    "small": "#141416",
+    "signs": "none"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "edition": true
+}

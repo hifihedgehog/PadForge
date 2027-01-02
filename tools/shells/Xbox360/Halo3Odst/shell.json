@@ -1,0 +1,32 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Halo 3: ODST",
+  "author": "PadForge",
+  "credits": "Limited edition for Halo 3: ODST, 2009. Halo and the Xbox marks belong to Microsoft.",
+  "gloss": 0.45,
+  "colors": {
+    "shell": "#656845",
+    "back": "#656845",
+    "middle": "#141416",
+    "bumpers": "#151517",
+    "triggers": "#151517",
+    "dpad": "#1A1A1C",
+    "sticks": "#232325",
+    "small": "#141416",
+    "signs": "#343624"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

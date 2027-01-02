@@ -1,0 +1,22 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Yakuza 5",
+  "author": "PadForge",
+  "credits": "From the PlayStation 3 Ryu ga Gotoku 5 EMBLEM EDITION, Japan, 2012. Ryu ga Gotoku belongs to SEGA. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.3,
+  "colors": {
+    "shell": "#BA9E5B",
+    "back": "#141417",
+    "signs": "#525A68",
+    "backsigns": "#1467AE"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

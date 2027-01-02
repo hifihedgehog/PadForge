@@ -1,6 +1,14 @@
 https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6690/6690120_sd.jpg straight front, 1430 pixels
-https://cms-assets.xboxservices.com/assets/fc/98/fc986584-2563-4bfb-bb81-85e090a46b58.png front and back together, Microsoft
+https://cms-assets.xboxservices.com/assets/fc/98/fc986584-2563-4bfb-bb81-85e090a46b58.png front and back together, Microsoft, the rear
 https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/5033269_MS-Store_Content-Tile-0_1_3000x1682 the XBOX 25 sign close up
 https://www.xbox.com/en-US/accessories/controllers/xbox-25th-anniversary product page
 https://news.xbox.com/en-us/2026/06/07/xbox-25th-anniversary-console-controller-x25-xbox-games-showcase-2026/ announcement
-How the art was made: drawn over the straightened photo as areas of 20 inks with smoothed outlines, each filled with a coarse color gradient. The signs are filled outlines. No pixel of a photo is in the pictures.
+https://cms-assets.xboxservices.com/assets/22/a8/22a8dee8-cf17-42b1-9e83-f63d7cf362c4.png?n=5033269_Gallery-0_1-ANL_1350x759.png Microsoft, turned to the left, side wall
+https://cms-assets.xboxservices.com/assets/d8/da/d8da1c1b-ae39-4bdc-a68e-8f4a63cdca24.png?n=5033269_Gallery-0_1-ANR_1350x759.png Microsoft, turned to the right, side wall
+https://cms-assets.xboxservices.com/assets/dd/cf/ddcf8f5b-62d8-48c9-a3c5-f36a64e1e7fc.jpg?n=5033269_3-up-0_Left_468x539.jpg Microsoft, the battery door close up
+https://cms-assets.xboxservices.com/assets/4b/95/4b95946f-8f34-4883-94cf-009fc51ba6f9.jpg?n=5033269_3-up-0_center_468x539.jpg Microsoft, the rear close up
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/d0df3bb9-2091-4103-a8af-4482ab5adfea.jpg front and rear, 2000 pixels
+https://www.yankodesign.com/images/design_news/2026/06/xbox-series-x25-limited-edition-celebrates-brands-25-years-of-nostalgic-gaming/Xbox-Series-X25-Llimited-Edition-Gaming-Console-13.jpg straight rear, from Microsoft's film
+https://www.letemsvetemapplem.eu/wp-content/uploads/2026/10/Xbox-X25-Special-Edition5.jpg rear of a sold controller in a review, the parts inside
+How the art was made: front drawn over the straightened photo as areas of 20 inks with smoothed outlines, each filled with a coarse color gradient. Rear, grips and side walls: the photos were straightened to this body, the run of the green was read at a few hundred places and filled as a smooth gradient, with most of the studio's white light taken out. The clips, screw posts, ribs, the motor's holder and the edges of the inner frame that show through are outlines drawn on it with soft edges. The signs are filled outlines. No pixel of a photo is in the pictures.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

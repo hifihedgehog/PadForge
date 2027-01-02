@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Dragon Quest Metal Slime",
+  "author": "PadForge",
+  "credits": "Design by Sony Computer Entertainment and Square Enix for the PlayStation 4 Dragon Quest Metal Slime Edition, Japan, 2014. Dragon Quest and the slime are marks of Square Enix.",
+  "gloss": 0.4,
+  "colors": {
+    "shell": "#A5A6AB",
+    "back": "#DADBDD",
+    "middle": "#C5C6CA",
+    "buttons": "#252628",
+    "dpad": "#28282A",
+    "sticks": "#333335",
+    "bumpers": "#222224",
+    "triggers": "#222224",
+    "small": "#28282A",
+    "touchpad": "#262628",
+    "lightstrip": "#262628",
+    "guide": "#19191B",
+    "arrows": "#A6A7AC",
+    "backsigns": "#B5B6B9",
+    "letterA": "#A5BEE9",
+    "letterB": "#DA878C",
+    "letterX": "#D6B1E1",
+    "letterY": "#89D5DB"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "middle"
+    ]
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

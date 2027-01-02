@@ -1,0 +1,14 @@
+Ninja Gaiden 4, Xbox Wireless Controller of the Xbox Design Lab, September 24, 2025
+
+Front, straight, the maker's picture: https://xboxwire.thesourcemediaassets.com/sites/2/2025/09/Standard-fbf013d126f0ab970d05.jpg
+Front, the same view from the store page: https://cms-assets.xboxservices.com/assets/74/a8/74a8027e-8c52-42b5-951f-d12f8c4a631c.jpg
+Front at an angle with the red side grip: https://cms-assets.xboxservices.com/assets/64/f2/64f2bdc4-0766-4086-930f-11bca303e24f.jpg
+Rear, straight, with both side grips: https://cms-assets.xboxservices.com/assets/d6/82/d6822574-d455-4963-b367-ef8c1cca4075.jpg
+Print of the front and of the side grips, laid flat, from the Design Lab: https://cdn.spectrumcustomizer.com/webgl/client/xbox/xbox-pro-controller-wirelessv3/textures/webp/ninja.webp
+What it is: https://news.xbox.com/en-us/2025/09/24/ninja-gaiden-4-xbox-design-lab-controllers/
+Store page: https://www.xbox.com/en-US/accessories/controllers/xbox-ninja-gaiden-4-controllers
+
+How the art was made: a camera was fitted to the front, the angle and the rear picture, so that every point of them could be read in the layout of the model. The print was traced as shapes with flat inks: seven from black to white, five blues and four reds. That keeps the weave of the cloth, both handles with their guards and blades, the Oni mask with its tusks and teeth, the wings at the top and the splatter. The shapes were laid on the front shell dot by dot by the front picture and on the red side grip by the rear and the angle picture. The blue side grip was drawn over the rear picture thread by thread, since its stripes differ from those of the flat print. Where a stick, a button or the edge covers the print it runs on beneath.
+
+Not as on the real one: no picture shows the front half of the blue side grip, so its stripes are carried on there from the half that is seen. The gloss of the letter buttons is not shown.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

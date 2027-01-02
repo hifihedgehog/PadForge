@@ -1,0 +1,10 @@
+https://cdn.mos.cms.futurecdn.net/AVSLNQd8ytmZVtnXBxkGgK.jpg : TechRadar, a real one held in a hand, 8160 x 4592, green of the shafts and letters
+https://www.techradar.com/gaming/virtual-reality-gaming/move-over-rog-xbox-ally-the-real-first-portable-xbox-is-here-and-its-a-gorgeous-vr-headset : its page
+https://cdn.mos.cms.futurecdn.net/V3aVgucNRiNWv26nfWxUBj.jpg : Windows Central, a real one from the front
+https://cdn.mos.cms.futurecdn.net/LqZPgticzqFZ4QKmrLRdDj.jpg and https://cdn.mos.cms.futurecdn.net/aUiWGFxJhfJKcL2ucMcH2E.jpg : Windows Central, real ones from the lower side, back half, side caps and lower edge are black
+https://www.windowscentral.com/gaming/xbox/meta-quest-3s-xbox-edition-hands-on-review : their page
+https://news.xbox.com/en-us/2025/06/24/meta-quest-3s-xbox-edition/ : Xbox Wire, Carbon Black chassis and Velocity Green highlights on the face buttons and analog sticks
+https://assets.altarofgaming.com/wp-content/uploads/2026/07/xbox-series-x-meta-quest-3s.png : the maker's picture straight from the front, 1920 x 1080
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/eaad0e4e-d8ab-4106-ba4a-fcbbb046224a.jpg : the whole set, 1728 x 1672
+Art: colors alone. layout.png holds one flat green on the shafts of both sticks.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

@@ -5,30 +5,26 @@
   "author": "PadForge",
   "credits": "Design and marks by Microsoft. Covert Forces Special Edition, sold for Xbox One from June 2015.",
   "colors": {
-    "shell": "#3F3F40",
-    "grips": "#3F3F40",
-    "back": "#1E1E1F",
-    "middle": "#151415",
-    "bumpers": "#151415",
-    "triggers": "#171718",
-    "sticks": "#2A2A2B",
-    "dpad": "#1E1E20",
-    "buttons": "#1A1A1B",
-    "small": "#1D1D1E",
-    "guide": "#3F3F40",
-    "signs": "#9A9A9C",
-    "backsigns": "#0F0F10"
+    "shell": "#262626",
+    "grips": "#48484B",
+    "back": "#1B1B1C",
+    "middle": "#121213",
+    "bumpers": "#121213",
+    "triggers": "#121213",
+    "sticks": "#262627",
+    "dpad": "#292929",
+    "buttons": "#111112",
+    "small": "#111112",
+    "guide": "#232324",
+    "signs": "#A3A7AC",
+    "backsigns": "#0D0D0E"
   },
   "front": {
-    "picture": "front.jpg",
+    "picture": "front.png",
     "on": [
-      "shell"
+      "shell",
+      "dpad"
     ]
   },
-  "back": {
-    "picture": "back.jpg",
-    "on": [
-      "grips"
-    ]
-  }
+  "layout": "layout.png"
 }

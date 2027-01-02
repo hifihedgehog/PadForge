@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Redfall: Layla Ellison",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft and Bethesda. Xbox Design Lab, April 2023.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#272727",
+    "back": "#DB9DB9",
+    "grips": "#2B2A2B",
+    "middle": "#E4E4E4",
+    "bumpers": "#E4E4E4",
+    "triggers": "#E0E0E0",
+    "dpad": "#DADADA",
+    "sticks": "#D8D8D8",
+    "small": "#DCDCDC",
+    "guide": "#7D679A",
+    "mark": "#232323",
+    "signs": "#3B3B3B",
+    "buttons": "#DADADA",
+    "letters": "#242324",
+    "backsigns": "#C5668F"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

@@ -1,0 +1,37 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Halo 4 UNSC",
+  "author": "PadForge",
+  "credits": "Limited edition for Halo 4, 2012. Halo and the Xbox marks belong to Microsoft.",
+  "gloss": 0.8,
+  "colors": {
+    "shell": "#66727F",
+    "back": "#66727F",
+    "middle": "#161618",
+    "bumpers": "#171719",
+    "triggers": "#1A1A1C",
+    "sticks": "#232325",
+    "dpad": "#D2D5D8",
+    "small": "#161618",
+    "guide": "#DADCDE",
+    "rings": "#1C1D1F",
+    "signs": "#34383C",
+    "mark": "#3A77A8",
+    "lightstrip": "#8ED0F4"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

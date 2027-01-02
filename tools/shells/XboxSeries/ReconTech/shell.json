@@ -1,35 +1,36 @@
 {
- "padforgeShell": 1,
- "family": "XboxSeries",
- "name": "Recon Tech",
- "author": "PadForge",
- "credits": "Design and marks by Microsoft. Recon Tech Special Edition Xbox Wireless Controller, sold for Xbox One from April 2017.",
- "colors": {
-  "shell": "#3C3C3C",
-  "grips": "#3A3A3A",
-  "back": "#2B2B2B",
-  "middle": "#343434",
-  "bumpers": "#3F3F3F",
-  "triggers": "#3A3A3A",
-  "sticks": "#464646",
-  "dpad": "#171717",
-  "buttons": "#111112",
-  "letters": "#6A6A6B",
-  "small": "#151515",
-  "signs": "#6F6C5E",
-  "backsigns": "#161616",
-  "guide": "#3E3E3E"
- },
- "front": {
-  "picture": "front.png",
-  "on": [
-   "shell"
-  ]
- },
- "back": {
-  "picture": "back.png",
-  "on": [
-   "back"
-  ]
- }
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Recon Tech",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Recon Tech Special Edition Xbox Wireless Controller, sold for Xbox One from April 2017.",
+  "colors": {
+    "shell": "#3C3C3C",
+    "grips": "#3A3A3A",
+    "back": "#2B2B2B",
+    "middle": "#343434",
+    "bumpers": "#3F3F3F",
+    "triggers": "#3A3A3A",
+    "sticks": "#464646",
+    "dpad": "#2C2C2C",
+    "buttons": "#111112",
+    "letters": "#6A6A6B",
+    "small": "#151515",
+    "signs": "#6F6C5E",
+    "backsigns": "#161616",
+    "guide": "#3E3E3E"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png"
 }

@@ -1,0 +1,16 @@
+https://media.gamestop.com/i/gamestop/10138630.jpg  real photo from the front, 3055 x 2166, the template for the place, the size and the slant of the stripes and the sign
+https://static1.dualshockersimages.com/wordpress/wp-content/uploads/2015/06/xbox-one-secontroller-forza-motorsport6-front-rgb.png  Microsoft's press picture from the front, 1976 x 1548, the template for the outlines of the sign
+https://static1.dualshockersimages.com/wordpress/wp-content/uploads/2015/06/xbox-one-secontroller-forza-motorsport6-back-rgb.png  press picture of the rear, 2416 x 1862
+https://static1.dualshockersimages.com/wordpress/wp-content/uploads/2015/06/xbox-one-secontroller-forza-motorsport6-lhs-rgb.png  press picture at an angle from the left, the black parts under the stick caps
+https://static1.dualshockersimages.com/wordpress/wp-content/uploads/2015/06/xbox-one-secontroller-forza-motorsport6-anr-rgb.png  press picture at an angle from the right
+https://static1.dualshockersimages.com/wordpress/wp-content/uploads/2015/06/xbox-one-secontroller-forza-motorsport6-anl-back-rgb.png  press picture of the rear at an angle
+https://www.powerupgaming.ca/cdn/shop/files/61AxgShE_LL.jpg?v=1702969397&width=1592  real photo from the front
+https://j2games.com/cdn/shop/products/forza2.jpg?v=1662316214&width=1445  real photo of the rear, blue handles, black rear, satin silver triggers
+https://baxtros.co.uk/wp-content/uploads/2018/03/DSC_0081.jpg  real photo from the front, the blue in daylight
+https://baxtros.co.uk/wp-content/uploads/2018/03/DSC_0083-1.jpg  the same at an angle
+https://www.picclickimg.com/w4wAAOSwY29jxeBz/Limited-Special-Edition-Forza-Motorsport-6-Xbox-One.webp  real photo from the front, View, Menu, sticks and pad
+https://news.xbox.com/en-us/2015/06/23/celebrate-10-years-of-racing-with-the-xbox-one-forza-motorsport-6-limited-edition-console/  the announcement
+
+How it was made: straight lines and curves were fitted to the edges of the two stripes and of the sign in the press picture, to a tenth of a pixel, and checked for size and slant on the large real photo. They are drawn as clean shapes in flat inks. The blue is the mean of the press pictures and the real photos, the two darker inks follow from their ratio to the blue in the real photo. The black plate of the 2015 body, the four dots and the black cross in its blue dish are drawn as shapes. layout.png holds the black parts under the stick caps and the diamonds of the grips. No photo pixels are in the pictures. The diamonds of the rubber grips on the rear are drawn from two measured families of grooves: their direction and distance were read from the press picture of the rear at 397 places for one family and 566 for the other and laid on this body, and the border of the field was read from the same picture.
+How the directional pad was drawn: a cross in its dish, with the outline of the real part. Its light and its edges are smooth gradients fitted to the measured colors, and the dish has the color of the front shell in the measured shade. No pixel of a photo is in it.
+How the metal triggers were drawn: a smooth gradient around the finger and along the outer side, fitted to the light on a picture of such a metal trigger by the Xbox Design Lab, in the dark, the middle and the bright tone of this metal. No pixel of a photo is in it.

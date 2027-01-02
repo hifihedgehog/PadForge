@@ -5,3 +5,4 @@ https://assets.xboxservices.com/assets/e7/d3/e7d3edfa-8808-4b6a-9624-121a3bd0ada
 https://web.archive.org/web/20241203052520/https://www.xbox.com/en-US/accessories/controllers/dream-vapor-special-edition  the product page these photos stand on
 https://news.xbox.com/en-us/2024/01/31/vapor-xbox-wireless-controller-collection/  the announcement
 How the art was made: the swirl is drawn anew. Contour lines of brightness and hue were traced over the straightened photo, smoothed as curves, and the bands between them filled with even gradients. No part of a photo is in front.jpg or back.jpg.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

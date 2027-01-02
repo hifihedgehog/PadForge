@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Redfall: Devinder Crousley",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft and Bethesda. Xbox Design Lab, April 2023.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#B5964A",
+    "back": "#4D5673",
+    "grips": "#77776F",
+    "middle": "#EFD655",
+    "bumpers": "#EFD655",
+    "triggers": "#EDD12F",
+    "dpad": "#3A3A3A",
+    "sticks": "#C5504C",
+    "small": "#D5D6D6",
+    "guide": "#F16A65",
+    "mark": "#37383A",
+    "signs": "#403E3C",
+    "buttons": "#3E3E3D",
+    "letters": "#060606",
+    "backsigns": "#303B5C"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

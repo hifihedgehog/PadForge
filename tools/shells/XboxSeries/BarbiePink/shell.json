@@ -1,0 +1,32 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Barbie The Movie: Pink",
+  "author": "PadForge",
+  "credits": "Front plate for the SCUF Instinct Pro controller, made for the film Barbie (2023). Design: Microsoft with SCUF Gaming, Mattel and Warner Bros. Barbie is a mark of Mattel, Xbox a mark of Microsoft.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#E8489D",
+    "back": "#BBBFC1",
+    "grips": "#B2B6B9",
+    "middle": "#F3F4F3",
+    "bumpers": "#F3F4F3",
+    "triggers": "#F3F4F3",
+    "sticks": "#CDD1D2",
+    "rings": "#F3F4F3",
+    "dpad": "#F5F6F5",
+    "buttons": "#ECEFEF",
+    "letters": "#A6A7AB",
+    "small": "#F0F1F0",
+    "guide": "#1B1C1E",
+    "signs": "#A9ABAF"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "signs": "signs.png",
+  "edition": true
+}

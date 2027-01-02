@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Cloud Black",
+  "author": "PadForge",
+  "credits": "Sony made this color for the PlayStation 3 sold with Final Fantasy VII Advent Children Complete, Japan 2009. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.25,
+  "colors": {
+    "shell": "#292826",
+    "back": "#292826",
+    "signs": "#96979A",
+    "backsigns": "#14528C"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

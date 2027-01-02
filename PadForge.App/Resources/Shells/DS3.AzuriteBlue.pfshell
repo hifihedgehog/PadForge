@@ -1,0 +1,13 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Azurite Blue",
+  "author": "PadForge",
+  "gloss": 0.2,
+  "colors": {
+    "shell": "#25376D",
+    "back": "#25376D",
+    "signs": "#C4C5CA",
+    "backsigns": "#1F62C4"
+  }
+}

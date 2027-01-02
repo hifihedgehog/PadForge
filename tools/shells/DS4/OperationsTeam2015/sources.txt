@@ -1,0 +1,12 @@
+DualShock 4 Operations Team 2015, a gift of Sony Computer Entertainment America to its operations staff, 2015
+
+https://www.hardware.com.br/wp-content/uploads/2026/03/thought-id-share-this-piece-of-history-v0-sqx45n2s6n5d1.webp   in its box, straight from the front (1080x1440)
+https://www.hardware.com.br/wp-content/uploads/2026/03/thought-id-share-this-piece-of-history-v0-41y1r22s6n5d1.webp   rear of the box with the thank-you text and a photo of the building
+https://www.hardware.com.br/noticias/dualshock-4-raro-limpeza-garagem-sony-operations-team/amp/   the page of these two photos
+https://www.psu.com/wp/wp-content/uploads/2020/06/rare-sony-employee-ps4-controllers-unboxed-by-youtuber.jpg   a second one in the hand, touchpad close up (1883x1049)
+https://www.psu.com/news/rare-sony-employee-ps4-controllers-unboxed-by-youtuber/   the page of this photo
+https://i.ytimg.com/vi/LDHO2aOykYI/maxresdefault.jpg   still of the video by MetalJesusRocks, in the box
+https://commons.wikimedia.org/wiki/File:PlayStation_logo_and_wordmark.svg   shapes of the PlayStation sign and word
+https://commons.wikimedia.org/wiki/File:DualShock_4.jpg   the black controller of 2013, for the colors of its parts
+
+How the art was made: the close up was laid flat onto the touchpad through the place of the camera. Each of the 139 lines of the building was followed along its middle and drawn anew, both halves averaged, since one is the mirror image of the other. Sign and word are the real shapes, placed and sized by the photo. The finished drawing was laid over the second controller in its box, where the lines meet within a fifth of a pixel. The drawing lies in layout.png, and signs.png is the print of the base without the light strip, which the controllers of 2015 do not have in the touchpad.

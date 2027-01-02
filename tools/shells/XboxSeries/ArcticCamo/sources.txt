@@ -3,3 +3,4 @@ https://assets.xboxservices.com/assets/d0/ac/d0accc79-8d09-4686-87f7-a2eedbaa536
 https://assets.xboxservices.com/assets/cd/7a/cd7a3104-18e6-4cb0-81d1-3d2c03cabb98.jpg front and back
 https://xboxwire.thesourcemediaassets.com/sites/2/2024/03/FrontBack_RGB_Retail-713982a456a69ef13fa5.jpg front and back, larger
 How the art was made: the shapes are those of the Daystrike Camo design that PadForge already has, cut into a clean map of five inks with smoothed outlines. The spot at the right stick is drawn as curves. Each shape is filled with one flat ink, measured on Microsoft's picture. No pixel of a photo is in layout.png.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

@@ -22,7 +22,7 @@
     "signs": "#F0B0B0",
     "arrows": "#F4B4B2",
     "mark": "#33454F",
-    "backsigns": "#F0B0B0",
+    "backsigns": "#D2526C",
     "mute": "#34383B"
   },
   "front": {
@@ -30,6 +30,12 @@
     "on": [
       "shell",
       "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
     ]
   },
   "edition": true

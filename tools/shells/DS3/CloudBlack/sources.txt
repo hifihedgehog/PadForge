@@ -1,0 +1,12 @@
+Cloud Black, DualShock 3, from the PlayStation 3 (CECHQ00) of Final Fantasy VII Advent Children Complete, Japan, April 2009
+
+Front and rear of a real one with its box: 1200 x 1200, https://auctions.yahoo.co.jp/jp/auction/1075966977 (label CECHZC2J, 3.7 V, 300 mA, the kind of 2009)
+Photos of the day it came out, April 16, 2009: 800 x 600, https://gigazine.net/news/20090416_ps3_ff7ac/
+The list on the box names the controller, a DUALSHOCK 3 in CLOUD BLACK: https://i.gzn.jp/img/2009/04/16/ps3_ff7ac/ps3_07.jpg
+Press picture of the set: 600 x 800, http://av.watch.impress.co.jp/docs/20090119/squeni2.jpg (page https://av.watch.impress.co.jp/docs/20090119/squeni.htm)
+Another in its bag: 1200 x 900, https://auctions.yahoo.co.jp/jp/auction/h1199679063
+More sets: 1200 x 900, https://auctions.yahoo.co.jp/jp/auction/u1151893404 and 1200 x 1118, https://auctions.yahoo.co.jp/jp/auction/f1201880915
+Standard black ones to compare with: 3024 x 3024, https://dogghead.co.uk/products/playstation-ps3-dualshock-black-controller and eight other photos
+Left out as a source: https://auctions.yahoo.co.jp/jp/auction/t1201675744, its label CECHZC2JA2 is of a later standard black controller
+
+How the art was made: The paint is a satin, slightly brown black without a print. Against the sticks of the same photo the shell is yellower by 4.6 on the b axis of CIELAB (middle of seven photos), the standard black by 1.3 (middle of ten controllers in nine photos). SONY, SELECT and START are a darker silver gray than on the standard black one: against the PS mark of the same photo they hold about 0.70 of its light, on the standard one about 0.95. front.jpg and back.jpg are drawn: three tones over the curvature of PadForge's model, a soft band of light along the handles and a fine grain from a formula. The words on the top edge are blue as in the photos. No pixel of a photo is in the files.

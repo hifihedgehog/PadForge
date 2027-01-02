@@ -1,0 +1,28 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Operations Team 2015",
+  "author": "PadForge",
+  "credits": "Design by Sony Computer Entertainment America, 2015. PlayStation, the PlayStation family mark and DUALSHOCK are trademarks of Sony Interactive Entertainment Inc.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#212122",
+    "back": "#212122",
+    "buttons": "#1F1F20",
+    "dpad": "#1F1F20",
+    "sticks": "#242425",
+    "bumpers": "#1F1F20",
+    "triggers": "#1F1F20",
+    "small": "#1E1E1F",
+    "touchpad": "#1E1E1F",
+    "arrows": "#2C2C2D",
+    "backsigns": "#77777A",
+    "letterA": "#9AB3E2",
+    "letterB": "#EE8085",
+    "letterX": "#D4A3CF",
+    "letterY": "#50C9BE"
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

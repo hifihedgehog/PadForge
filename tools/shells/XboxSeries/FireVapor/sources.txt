@@ -5,3 +5,4 @@ https://assets.xboxservices.com/assets/cf/a2/cfa203c0-30db-4951-b845-ecbc8cd5208
 https://web.archive.org/web/20241215180034/https://www.xbox.com/en-US/accessories/controllers/fire-vapor-special-edition  the product page these photos stand on
 https://news.xbox.com/en-us/2024/05/07/introducing-xbox-wireless-controller-fire-vapor-special-edition/  the announcement
 How the art was made: the swirl is drawn anew. Contour lines of brightness and hue were traced over the straightened photo, smoothed as curves, and the bands between them filled with even gradients. No part of a photo is in front.jpg or back.jpg.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

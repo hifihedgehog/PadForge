@@ -2,3 +2,4 @@ https://xboxwire.thesourcemediaassets.com/sites/2/Hume_Rotation_HD.jpg  front, b
 https://media.gamestop.com/i/gamestop/10166672.jpg  straight front
 https://news.xbox.com/en-us/2018/08/14/xbox-wireless-controller-phantom-black-grey-blue/  announcement
 Flat colors, the four dots and the stick shafts are drawn.
+How the directional pad was drawn: a cross in its dish, with the outline of the real part. Its light and its edges are smooth gradients fitted to the measured colors, and the dish has the color of the front shell in the measured shade. No pixel of a photo is in it.

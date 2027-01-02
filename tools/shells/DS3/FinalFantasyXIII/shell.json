@@ -1,0 +1,24 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Final Fantasy XIII",
+  "author": "PadForge",
+  "credits": "Made by Sony for the game Final Fantasy XIII. Final Fantasy and the character Lightning belong to Square Enix. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.1,
+  "colors": {
+    "shell": "#DCDDE1",
+    "back": "#DCDDE1",
+    "signs": "#6C7488",
+    "backsigns": "#0B68BC",
+    "guide": "#D0D3D8",
+    "mark": "#9A9DA4"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "signs": "signs.png",
+  "edition": true
+}

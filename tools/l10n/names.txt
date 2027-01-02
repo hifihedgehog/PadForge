@@ -23,6 +23,7 @@
 3D
 3Dconnexion
 3doverstock
+4Gamer
 4X
 6-15
 A2DP
@@ -36,6 +37,7 @@ AGPL-3.0
 AL2009man
 alienfx-tools
 AlkaidLab
+Alliance Rogue
 Alt+F4
 American Truck Simulator
 AMF
@@ -61,6 +63,7 @@ Artemis.Plugins
 Assetto Corsa
 Assetto Corsa Competizione
 assettocorsasharedmemory
+Astro Bot
 atan2
 Audio EQ Cookbook
 AudioEndPointLibrary
@@ -71,8 +74,12 @@ AutoEq
 AutoHotkey
 Automobilista 2
 B
+BackSquids
+Battlefield V
 BeamNG.drive
 BGP100
+Biohazard
+Biohazard Requiem
 blink1-tool
 Blink1Control2
 BlinkyTape_Arduino
@@ -104,6 +111,7 @@ CH
 ChaCha20-Poly1305
 chmfp
 CLAPACK
+Cloudy Wolf
 CMTelemetry
 Codemasters
 COM
@@ -118,13 +126,16 @@ Crystal Dynamics
 CSDK_ChromaModSample
 Cxbx-Reloaded
 daisywheeljs
+Dark Vertex
 DatMoshu
 daydream2hid
+Days of Play
 dB
 DCL
 Deadpool & Wolverine
 dekuNukem
 DenkiSuki
+Design Lab
 DeviceBuddy
 DirectInput
 DiRT Rally 2.0
@@ -137,6 +148,7 @@ DK1
 Dolphin
 DougDoug
 DPI
+DreamHouse
 DrunkDeer
 DS4
 DS4AudioStreamer
@@ -165,10 +177,12 @@ Ed25519
 EDRefCard2
 Eldamo
 elgatosf/cli
+Engadget
 Equalizer APO
 ergodex-dx1-linux
 ets2-telemetry-udp
 Euro Truck Simulator 2
+EVO Japan
 EX
 EXT
 F0
@@ -176,23 +190,30 @@ F1
 f1-24-udp
 F2
 f2c
+Fable III
 FamBoy32-dev
 FFmpeg
 fh6-tel
+Final Fantasy Type-0 HD
+Final Fantasy VII Advent Children Complete
+Final Fantasy XIII
 FlexInput
 FLY
 ForgePlay
 fortius_1942
 FortiusANT
+Fortnite
 Forza
 Forza Horizon
 Forza Motorsport
+Forza Motorsport 6
 forza-data-web
 forza-telemetry
 Forza-Telemetry-Splitter
 foundation-sunshine
 FPS
 FreeTrack
+FTWIN
 G300
 G600
 g810-led
@@ -200,6 +221,7 @@ g810-led-resources
 g915x-heatmap
 ga2mer
 Galactic Basic
+Galaxy Black
 GameControllerDB
 GameInput
 Gamepad-Asset-Pack
@@ -209,6 +231,7 @@ GameTrak-Liberation
 GCC
 Gears of War
 Gears of War 3
+Gears of War 4
 gearVRC
 GestureSign
 GFDL-1.3-or-later
@@ -229,6 +252,7 @@ GPL-2.0-or-later
 GPL-3.0
 GPL-3.0-or-later
 GR
+Gran Turismo 5
 GunCon
 guncon2
 GunconUSB
@@ -236,6 +260,7 @@ H.264
 HallEffectAnalogMapper
 HallJoy
 Halo 3 Special Edition
+Halo 3: ODST
 HaloDaemon-plugins
 HAR.dll
 hcn1z1
@@ -251,6 +276,7 @@ HIDAPI
 HidHide
 HIDMaestro
 hmkconf
+Hot Skatin’ Barbie
 HoYoverse
 hp-omen-35l-rgb
 HTTP
@@ -262,6 +288,7 @@ iCade-iOS
 iFeel
 Infected Omen
 Infinity Ward
+Inkling Open
 InputPlumber
 InSim.NET
 Interhaptics.RazerProvider.dll
@@ -288,11 +315,13 @@ JoypadOS
 JoyShockMapper
 JSON
 JUa9Win11Driver
+Juice WRLD
 JVS
 KettlerBLE
 kettlerUSB2BLE
 KeyAxis
 kHz
+KIKOWANI
 KLAVIATURKIN
 klingon-assistant-data
 Kodi
@@ -302,6 +331,7 @@ L3
 LampArray
 LaunchBox
 LE
+LeBron 18 Low
 Leclowndu93150
 LeiterConsulting
 LenovoLegionToolkit-Team
@@ -319,7 +349,9 @@ libstdc++-6.dll
 libSteelBattalion
 libusb-1.0.dll
 libwinpthread-1.dll
+Lightning Returns
 Linux
+Lionhead Studios
 Live for Speed
 LiveHaptics
 LLC
@@ -328,13 +360,16 @@ LogiLed2Corsair
 Logitech-iFeel-Vibration-POC
 Logitech-LED
 LogitechGkeyLib.h
+Lucid Dreams
 Ludwig Füchsl
 LuxaforOnAir
 Magical Gold
 MAME
 mDjiController
+Meta Quest 3S Xbox Edition
 Metal Gear Solid 4
 MFIGamepadFeeder
+Microsoft Store
 MIDI
 mihaits
 MinGW-w64
@@ -348,6 +383,7 @@ Modern Warfare 3
 MOGA
 MogaSerial
 Monster Hunter Rise
+Monster Hunter Rise: Sunbreak
 MouseWare
 MPL-2.0
 mpv
@@ -363,6 +399,7 @@ NAudio.Midi
 NBA 2K20
 NE
 Nefarius.Utilities.DeviceManagement
+New Mombasa
 new-lg4ff
 Nexus-Manager
 NFC
@@ -370,7 +407,9 @@ NFSU2-SplitScreen
 Ni no Kuni
 NIA
 nia4linux
+Nickelodeon All-Star Brawl 2
 Nielk1
+Nintendo Live
 NintendoExtensionCtrl
 NuGet
 NuPhy
@@ -381,6 +420,7 @@ OculusGo-Air-Mouse-4-macOS
 OCZ
 OEM
 ogx360
+One Piece: Pirate Warriors
 OpenBLAS
 OpenBVE
 OpenFst
@@ -413,15 +453,21 @@ PadForge.exe
 PadForge.xml
 PashOK7
 Paul Strack
+PAX East
 PC/SC
 PCars2UdpNet
 PCM
 PCSX2
+Persona 5 The Royal
+Phoenix Omen
 PhoenixRC
 PID
 Pixel1011
 PlasticBand
+Play and Charge Kit
 PlayStation
+PlayStation 4 Pro
+PlayStation App
 PNG
 PointPatternAnalyzer
 pokeball-plus-4-windows
@@ -434,6 +480,7 @@ PowerShell
 Prismatik
 Pro Evolution Soccer 2009
 Project CARS 2
+Project Scarlett
 Project Scorpio
 Project Scorpio Edition
 project-cars-2-udp
@@ -449,13 +496,17 @@ QR-Code-generator
 R1
 R2
 R3
+Racing Pack
 RazerAmbilight
 rb3
 RB4InstrumentMapper
 RC-N1
 RCN1
 RCNx
+Red Dragon Katana
+Redfall
 REPORT
+Resident Evil
 REST
 RetroArch
 reWASD-Powertools
@@ -476,6 +527,7 @@ RRGGBB
 RtMidi
 rust_ams2_sharedmem
 Ryochan7
+Sam’s Club
 SAxense
 SBC
 sc-controller
@@ -494,8 +546,10 @@ seh-1.dll
 SendInput
 Sera486
 Sergey004
+Series X
 SHA-256
 ShapeRecognizer
+Shin Hokuto Musou
 shunt
 SideWinder
 SilvinoR
@@ -505,7 +559,9 @@ SIMULATOR
 SIPSorcery
 SIXAXIS
 Sledgehammer Games
+SNKRS
 SOCD
+Sony Store
 SpaceMouse
 spacenavd
 Splatoon 2
@@ -515,6 +571,7 @@ SteamKit2
 SteamlessController
 SteamRE
 SteamVR
+Steel Black
 SteelBattalionController
 SteelBattalionDriver
 SteelBattalionMapper
@@ -526,6 +583,7 @@ STUN
 SundayMoments
 Sunset Overdrive
 Sunshine
+Super Smash Bros. Ultimate
 SVG
 SwiftControl
 switch2
@@ -533,7 +591,11 @@ SYNC
 t19xx
 t19xx_usb
 TaikoZucchini
+Tales of Xillia 2
+Team Asobi
 TechAntohere
+The Legend of Zelda
+The Party Never Ends
 TinyUSB
 Titanfall
 tm-bt-led
@@ -559,6 +621,7 @@ USIO
 v1993
 v3
 Vapor
+Vault Boy
 vAzhureRacingHub
 vcruntime140
 vcruntime140.dll
@@ -593,6 +656,7 @@ WujekFoliarz
 WyvrnChroma
 X
 X/Y
+X019
 X1
 X1nput
 X2
@@ -601,6 +665,8 @@ x360ce
 x64
 Xb2XInput
 xb360ChatpadToKM
+Xbox Elite
+Xbox FanFest
 xbox360bb
 xbox360wirelesschatpad
 XboxGIP
@@ -613,6 +679,7 @@ Y
 Yuriy
 yyyy-MM-dd
 Z
+Zan-Datsu
 ZeeClient
 zeemoted
 Zergatul.Obs.InputOverlay

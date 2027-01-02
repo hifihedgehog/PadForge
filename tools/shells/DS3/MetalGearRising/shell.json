@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Metal Gear Rising: Revengeance",
+  "author": "PadForge",
+  "credits": "From the PlayStation 3 of the Metal Gear Rising: Revengeance Zan-Datsu Package, Japan, 2013. Metal Gear belongs to Konami, the DualShock 3 and its marks to Sony Interactive Entertainment.",
+  "gloss": 0.35,
+  "colors": {
+    "shell": "#13203B",
+    "back": "#13203B",
+    "signs": "#8D94A3",
+    "backsigns": "#1467AE",
+    "guide": "#14151A",
+    "mark": "#C9CDD4"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

@@ -28,8 +28,42 @@
       "name": "Armed Forces"
     },
     {
+      "id": "ArmedForces2",
+      "name": "Armed Forces II"
+    },
+    {
       "id": "AstralPurple",
       "name": "Astral Purple"
+    },
+    {
+      "id": "BarbieCowgirl",
+      "name": "Barbie The Movie: Cowgirl",
+      "edition": true
+    },
+    {
+      "id": "BarbieKen",
+      "name": "Barbie The Movie: Ken",
+      "edition": true
+    },
+    {
+      "id": "BarbiePink",
+      "name": "Barbie The Movie: Pink",
+      "edition": true
+    },
+    {
+      "id": "BarbieRollerblade",
+      "name": "Barbie The Movie: Rollerblade",
+      "edition": true
+    },
+    {
+      "id": "BarbieSwimsuit",
+      "name": "Barbie The Movie: Swimsuit",
+      "edition": true
+    },
+    {
+      "id": "BattlefieldVGoldRush",
+      "name": "Battlefield V Gold Rush",
+      "edition": true
     },
     {
       "id": "BlazeCamo",
@@ -43,6 +77,11 @@
     {
       "id": "Blue",
       "name": "Blue"
+    },
+    {
+      "id": "CallOfDutyBlackOps6",
+      "name": "Call of Duty: Black Ops 6",
+      "edition": true
     },
     {
       "id": "CallOfDutyModernWarfare4",
@@ -73,6 +112,11 @@
     {
       "id": "Cyberpunk2077",
       "name": "Cyberpunk 2077",
+      "edition": true
+    },
+    {
+      "id": "DPMX019",
+      "name": "DPM X019",
       "edition": true
     },
     {
@@ -111,12 +155,22 @@
       "name": "Dusk Shadow"
     },
     {
+      "id": "E32017",
+      "name": "E3 2017",
+      "edition": true
+    },
+    {
       "id": "ElectricVapor",
       "name": "Electric Vapor"
     },
     {
       "id": "FalloutPipBoy",
       "name": "Fallout Pip-Boy",
+      "edition": true
+    },
+    {
+      "id": "FalloutSpecial",
+      "name": "Fallout S.P.E.C.I.A.L.",
       "edition": true
     },
     {
@@ -132,6 +186,11 @@
       "name": "Forest Camo"
     },
     {
+      "id": "Fortnite2019",
+      "name": "Fortnite",
+      "edition": true
+    },
+    {
       "id": "ForzaHorizon5",
       "name": "Forza Horizon 5",
       "edition": true
@@ -142,8 +201,27 @@
       "edition": true
     },
     {
+      "id": "ForzaMotorsport6",
+      "name": "Forza Motorsport 6",
+      "edition": true
+    },
+    {
+      "id": "GalaxyBlack",
+      "name": "Galaxy Black"
+    },
+    {
+      "id": "Gamescom2017",
+      "name": "Gamescom 2017",
+      "edition": true
+    },
+    {
       "id": "Gears4CrimsonOmen",
       "name": "Gears of War 4 Crimson Omen",
+      "edition": true
+    },
+    {
+      "id": "Gears4JDFenix",
+      "name": "Gears of War 4 JD Fenix",
       "edition": true
     },
     {
@@ -187,6 +265,11 @@
       "name": "Green and Orange"
     },
     {
+      "id": "Gucci",
+      "name": "Gucci",
+      "edition": true
+    },
+    {
       "id": "Halo5MasterChief",
       "name": "Halo 5 Master Chief",
       "edition": true
@@ -205,8 +288,23 @@
       "name": "Ice Breaker"
     },
     {
+      "id": "JuiceWrld",
+      "name": "Juice WRLD",
+      "edition": true
+    },
+    {
+      "id": "JuiceWrldElite",
+      "name": "Juice WRLD Elite",
+      "edition": true
+    },
+    {
       "id": "LaunchTeam2013",
       "name": "Launch Team 2013",
+      "edition": true
+    },
+    {
+      "id": "LaunchTeam2020",
+      "name": "Launch Team 2020",
       "edition": true
     },
     {
@@ -221,6 +319,19 @@
     {
       "id": "LunarWhite",
       "name": "Lunar White"
+    },
+    {
+      "id": "MetaQuest3S",
+      "name": "Meta Quest 3S",
+      "edition": true
+    },
+    {
+      "id": "MidnightForces",
+      "name": "Midnight Forces"
+    },
+    {
+      "id": "MidnightForces2",
+      "name": "Midnight Forces II"
     },
     {
       "id": "MilitaryGreen",
@@ -248,6 +359,11 @@
     {
       "id": "NightOpsCamo",
       "name": "Night Ops Camo"
+    },
+    {
+      "id": "NinjaGaiden4",
+      "name": "Ninja Gaiden 4",
+      "edition": true
     },
     {
       "id": "NocturnalVapor",
@@ -288,6 +404,11 @@
       "name": "Phantom White"
     },
     {
+      "id": "Porsche911GT1",
+      "name": "Porsche 911 GT1",
+      "edition": true
+    },
+    {
       "id": "Porsche917Hippie",
       "name": "Porsche Hippie",
       "edition": true
@@ -325,6 +446,36 @@
       "name": "Red"
     },
     {
+      "id": "RedfallBiteBack",
+      "name": "Redfall: Bite Back",
+      "edition": true
+    },
+    {
+      "id": "RedfallDevinder",
+      "name": "Redfall: Devinder Crousley",
+      "edition": true
+    },
+    {
+      "id": "RedfallJacob",
+      "name": "Redfall: Jacob Boyer",
+      "edition": true
+    },
+    {
+      "id": "RedfallLayla",
+      "name": "Redfall: Layla Ellison",
+      "edition": true
+    },
+    {
+      "id": "RedfallRemi",
+      "name": "Redfall: Remi De La Rosa",
+      "edition": true
+    },
+    {
+      "id": "RoadRunner",
+      "name": "Road Runner",
+      "edition": true
+    },
+    {
       "id": "SandglowCamo",
       "name": "Sandglow Camo"
     },
@@ -345,6 +496,11 @@
     {
       "id": "SpongeBobMovie",
       "name": "The SpongeBob Movie",
+      "edition": true
+    },
+    {
+      "id": "SpongeBobSquarePants",
+      "name": "SpongeBob SquarePants",
       "edition": true
     },
     {
@@ -432,6 +588,10 @@
       "name": "Black S"
     },
     {
+      "id": "BlackTransforming",
+      "name": "Black with Transforming D-Pad"
+    },
+    {
       "id": "C3PO",
       "name": "Star Wars: C-3PO",
       "edition": true
@@ -469,6 +629,15 @@
       "name": "Dark Blue"
     },
     {
+      "id": "Dragon",
+      "name": "Dragon"
+    },
+    {
+      "id": "FableIII",
+      "name": "Fable III",
+      "edition": true
+    },
+    {
       "id": "GearsOfWar3",
       "name": "Gears of War 3",
       "edition": true
@@ -480,6 +649,11 @@
     {
       "id": "Halo3Covenant",
       "name": "Halo 3 Covenant Brute",
+      "edition": true
+    },
+    {
+      "id": "Halo3Odst",
+      "name": "Halo 3: ODST",
       "edition": true
     },
     {
@@ -495,6 +669,11 @@
     {
       "id": "Halo4Forerunner",
       "name": "Halo 4 Forerunner",
+      "edition": true
+    },
+    {
+      "id": "Halo4Unsc",
+      "name": "Halo 4 UNSC",
       "edition": true
     },
     {
@@ -516,12 +695,20 @@
       "name": "Pink"
     },
     {
+      "id": "Radioactive",
+      "name": "Radioactive"
+    },
+    {
       "id": "Red",
       "name": "Red"
     },
     {
       "id": "SilverSpecialEdition",
       "name": "Silver"
+    },
+    {
+      "id": "SilverTrim",
+      "name": "White with Silver Trim"
     },
     {
       "id": "SpecialEditionBlue",
@@ -531,9 +718,17 @@
       "id": "TombRaider",
       "name": "Tomb Raider",
       "edition": true
+    },
+    {
+      "id": "WhiteS",
+      "name": "White S"
     }
   ],
   "DS3": [
+    {
+      "id": "AzuriteBlue",
+      "name": "Azurite Blue"
+    },
     {
       "id": "CandyBlue",
       "name": "Candy Blue"
@@ -545,6 +740,10 @@
     {
       "id": "CeramicWhite",
       "name": "Ceramic White"
+    },
+    {
+      "id": "CloudBlack",
+      "name": "Cloud Black"
     },
     {
       "id": "CosmicBlue",
@@ -563,6 +762,20 @@
       "name": "Deep Red"
     },
     {
+      "id": "FinalFantasyXIII",
+      "name": "Final Fantasy XIII",
+      "edition": true
+    },
+    {
+      "id": "FistOfTheNorthStar",
+      "name": "Fist of the North Star: Ken’s Rage 2",
+      "edition": true
+    },
+    {
+      "id": "GarnetRed",
+      "name": "Garnet Red"
+    },
+    {
       "id": "GodOfWarAscension",
       "name": "God of War: Ascension",
       "edition": true
@@ -576,8 +789,18 @@
       "name": "Jungle Green"
     },
     {
+      "id": "LightningReturns",
+      "name": "Lightning Returns: Final Fantasy XIII",
+      "edition": true
+    },
+    {
       "id": "MLB11TheShow",
       "name": "MLB 11 The Show",
+      "edition": true
+    },
+    {
+      "id": "MetalGearRising",
+      "name": "Metal Gear Rising: Revengeance",
       "edition": true
     },
     {
@@ -598,12 +821,34 @@
       "edition": true
     },
     {
+      "id": "OnePieceGold",
+      "name": "One Piece: Pirate Warriors Gold",
+      "edition": true
+    },
+    {
       "id": "SatinSilver",
       "name": "Satin Silver"
     },
     {
+      "id": "ScarletRed",
+      "name": "Scarlet Red"
+    },
+    {
       "id": "SlateGray",
       "name": "Slate Gray"
+    },
+    {
+      "id": "SplashBlue",
+      "name": "Splash Blue"
+    },
+    {
+      "id": "TalesOfXillia2",
+      "name": "Tales of Xillia 2",
+      "edition": true
+    },
+    {
+      "id": "TitaniumBlue",
+      "name": "Titanium Blue"
     },
     {
       "id": "Uncharted3",
@@ -613,6 +858,11 @@
     {
       "id": "UrbanCamouflage",
       "name": "Urban Camouflage"
+    },
+    {
+      "id": "Yakuza5",
+      "name": "Yakuza 5",
+      "edition": true
     }
   ],
   "DS4": [
@@ -623,6 +873,11 @@
     {
       "id": "Anniversary20",
       "name": "20th Anniversary",
+      "edition": true
+    },
+    {
+      "id": "Anniversary2015",
+      "name": "20th Anniversary (2015)",
       "edition": true
     },
     {
@@ -676,6 +931,11 @@
       "edition": true
     },
     {
+      "id": "DaysOfPlay2019",
+      "name": "Days of Play 2019",
+      "edition": true
+    },
+    {
       "id": "DeathStranding",
       "name": "Death Stranding",
       "edition": true
@@ -691,8 +951,18 @@
       "edition": true
     },
     {
+      "id": "DragonQuestMetalSlime",
+      "name": "Dragon Quest Metal Slime",
+      "edition": true
+    },
+    {
       "id": "ElectricPurple",
       "name": "Electric Purple"
+    },
+    {
+      "id": "FinalFantasyType0",
+      "name": "Final Fantasy Type-0 HD Suzaku",
+      "edition": true
     },
     {
       "id": "FinalFantasyXV",
@@ -753,6 +1023,21 @@
     {
       "id": "MonsterHunterWorld",
       "name": "Monster Hunter: World",
+      "edition": true
+    },
+    {
+      "id": "OperationsTeam2015",
+      "name": "Operations Team 2015",
+      "edition": true
+    },
+    {
+      "id": "Persona5RoyalBlack",
+      "name": "Persona 5 The Royal Black",
+      "edition": true
+    },
+    {
+      "id": "Persona5RoyalWhite",
+      "name": "Persona 5 The Royal White",
       "edition": true
     },
     {
@@ -955,6 +1240,16 @@
       "edition": true
     },
     {
+      "id": "PS5LaunchTeam",
+      "name": "PS5 Launch Team",
+      "edition": true
+    },
+    {
+      "id": "PlayHasNoLimits2022",
+      "name": "Play Has No Limits 2022",
+      "edition": true
+    },
+    {
       "id": "RemixGreen",
       "name": "Remix Green"
     },
@@ -965,6 +1260,11 @@
     {
       "id": "StarlightBlue",
       "name": "Starlight Blue"
+    },
+    {
+      "id": "TeamAsobi2021",
+      "name": "Team Asobi",
+      "edition": true
     },
     {
       "id": "TechnoRed",
@@ -1004,6 +1304,16 @@
       "edition": true
     },
     {
+      "id": "MonsterHunterRiseSunbreak",
+      "name": "Monster Hunter Rise: Sunbreak",
+      "edition": true
+    },
+    {
+      "id": "SmashBrosGold",
+      "name": "Super Smash Bros. Gold",
+      "edition": true
+    },
+    {
       "id": "SmashBrosUltimate",
       "name": "Super Smash Bros. Ultimate",
       "edition": true
@@ -1014,6 +1324,26 @@
       "edition": true
     },
     {
+      "id": "Splatoon2EuropeanChampionship",
+      "name": "Splatoon 2 European Championship",
+      "edition": true
+    },
+    {
+      "id": "Splatoon2InklingOpen2019",
+      "name": "Splatoon 2 Inkling Open 2019",
+      "edition": true
+    },
+    {
+      "id": "Splatoon3",
+      "name": "Splatoon 3",
+      "edition": true
+    },
+    {
+      "id": "Splatoon3Championship2023",
+      "name": "Splatoon 3 Championship 2023",
+      "edition": true
+    },
+    {
       "id": "XenobladeChronicles2",
       "name": "Xenoblade Chronicles 2",
       "edition": true
@@ -1021,6 +1351,23 @@
     {
       "id": "ZeldaTearsOfTheKingdom",
       "name": "The Legend of Zelda: Tears of the Kingdom",
+      "edition": true
+    }
+  ],
+  "Switch2Pro": [
+    {
+      "id": "BiohazardRequiem",
+      "name": "Biohazard Requiem",
+      "edition": true
+    },
+    {
+      "id": "ResidentEvilRequiem",
+      "name": "Resident Evil Requiem",
+      "edition": true
+    },
+    {
+      "id": "Zelda40thAnniversary",
+      "name": "The Legend of Zelda 40th Anniversary",
       "edition": true
     }
   ]

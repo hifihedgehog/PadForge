@@ -1,0 +1,11 @@
+Titanium Blue, DualShock 3, from the PlayStation 3 Gran Turismo 5 Racing Pack (CEJH-10007), Japan, November 2010
+
+Front and rear of a real one: 1000 x 1000, http://mediaworld.co.jp/cdn/shop/files/cg12021724.jpg (page https://mediaworld.co.jp/products/12021724001)
+Sony's press picture: 800 x 600, https://img1.kakaku.k-img.com/images/productimage/fullscale/K0000139200_0002.jpg
+Front and rear on the console: 900 x 1200, https://auctions.yahoo.co.jp/jp/auction/1133585715
+Rear of another: 1200 x 900, https://auctions.yahoo.co.jp/jp/auction/x1141068077
+Rear of the box with a front view: 1200 x 1200, https://aucview.aucfan.com/yahoo/j1149036276/
+Six more sets with the controller, among them https://auctions.yahoo.co.jp/jp/auction/t1107877118 and https://auctions.yahoo.co.jp/jp/auction/s1047939454
+What it is: https://gigazine.net/news/20100818_gt5_japan and https://www.inside-games.jp/article/2010/11/25/45859.html
+
+How the art was made: The paint holds metal flakes and turns from a violet blue in the shade to a light blue in the light. front.jpg and back.jpg are drawn: three tones lie over the curvature of PadForge's model, light where a face looks at the viewer and dark where it turns away, and a formula sets fine bright flakes into them. The tones were measured at twenty places of the first photo and checked in ten others. The print is a gray silver, the words on the top edge are light blue, both as measured. No pixel of a photo is in the files.

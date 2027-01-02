@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Final Fantasy Type-0 HD Suzaku",
+  "author": "PadForge",
+  "credits": "Design by Yusuke Naora, Sony Computer Entertainment and Square Enix for the PlayStation 4 Final Fantasy Type-0 HD Suzaku Edition, Japan, 2015. Final Fantasy is a mark of Square Enix.",
+  "colors": {
+    "shell": "#6E2C2F",
+    "back": "#232325",
+    "middle": "#723236",
+    "buttons": "#242427",
+    "dpad": "#252528",
+    "sticks": "#323337",
+    "bumpers": "#1D1E20",
+    "triggers": "#1D1E20",
+    "small": "#2A2A2D",
+    "touchpad": "#262628",
+    "lightstrip": "#262628",
+    "guide": "#19191B",
+    "arrows": "#924956",
+    "backsigns": "#B9BABD",
+    "letterA": "#9BB6E3",
+    "letterB": "#E87A83",
+    "letterX": "#CCA6D5",
+    "letterY": "#70CED7"
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

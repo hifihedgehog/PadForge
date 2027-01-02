@@ -1,0 +1,22 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Tales of Xillia 2",
+  "author": "PadForge",
+  "credits": "Made by Sony for the game Tales of Xillia 2. Tales of Xillia belongs to Bandai Namco Entertainment. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.12,
+  "colors": {
+    "shell": "#313133",
+    "back": "#313133",
+    "signs": "#C6C7C8",
+    "backsigns": "#1467AE"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

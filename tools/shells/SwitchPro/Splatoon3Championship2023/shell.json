@@ -1,0 +1,29 @@
+{
+  "padforgeShell": 1,
+  "family": "SwitchPro",
+  "name": "Splatoon 3 Championship 2023",
+  "author": "PadForge",
+  "credits": "Design by Nintendo for the winners of the Splatoon 3 Championship 2023, given out at Nintendo Live 2023 in Seattle. Nintendo Switch and Splatoon are trademarks of Nintendo.",
+  "colors": {
+    "letters": "#A9ACB3",
+    "arrows": "#929397",
+    "mark": "none",
+    "backsigns": "none",
+    "grips": "#888583"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "rings"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

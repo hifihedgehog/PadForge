@@ -1,0 +1,27 @@
+{
+  "padforgeShell": 1,
+  "family": "SwitchPro",
+  "name": "Splatoon 2 European Championship",
+  "author": "PadForge",
+  "credits": "Design by Nintendo for the winners of the Splatoon 2 European Championship 2018-2019. Nintendo Switch and Splatoon are trademarks of Nintendo.",
+  "gloss": 0.5,
+  "colors": {
+    "letters": "#A9AEB2",
+    "arrows": "#929397",
+    "grips": "#BFA062"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

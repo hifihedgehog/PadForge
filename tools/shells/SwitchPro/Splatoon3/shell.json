@@ -1,0 +1,29 @@
+{
+  "padforgeShell": 1,
+  "family": "SwitchPro",
+  "name": "Splatoon 3",
+  "author": "PadForge",
+  "credits": "Design by Nintendo for Splatoon 3, sold from September 2022. Nintendo Switch and Splatoon are trademarks of Nintendo.",
+  "colors": {
+    "letters": "#A9ACB3",
+    "arrows": "#929397",
+    "backsigns": "none",
+    "grips": "#384392"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "rings"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

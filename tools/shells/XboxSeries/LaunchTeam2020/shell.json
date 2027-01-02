@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Launch Team 2020",
+  "author": "PadForge",
+  "credits": "Design by Microsoft for the team behind Xbox Series X and Xbox Series S.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#E9EAEA",
+    "grips": "#E8E9E9",
+    "back": "#E8E9E9",
+    "middle": "#ECEDED",
+    "bumpers": "#ECEDED",
+    "triggers": "#ECEDED",
+    "sticks": "#E9E9E6",
+    "dpad": "#DFDFDF",
+    "small": "#EEEFEF",
+    "buttons": "#151516",
+    "letters": "#84C41E",
+    "guide": "#F2F3F3",
+    "mark": "#151516",
+    "signs": "#A6A8AB",
+    "backsigns": "#CFD1D2"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

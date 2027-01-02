@@ -14,5 +14,17 @@
     "triggers": "#AFD5D6",
     "small": "#ABD1D2",
     "signs": "#8FB7BA"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "middle"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
   }
 }

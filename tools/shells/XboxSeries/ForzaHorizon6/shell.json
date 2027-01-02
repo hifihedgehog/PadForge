@@ -11,7 +11,7 @@
     "middle": "#0B7F8E",
     "bumpers": "#0B7F8E",
     "triggers": "#0A7886",
-    "dpad": "#A9ACAE",
+    "dpad": "#C0C0C0",
     "small": "#E31578",
     "mark": "#E31578",
     "guide": "#D3EE2C",
@@ -28,7 +28,6 @@
       "shell"
     ]
   },
-  "layout": "layout.png",
   "back": {
     "picture": "back.jpg",
     "on": [
@@ -36,6 +35,7 @@
       "grips"
     ]
   },
+  "layout": "layout.png",
   "signs": "signs.png",
   "edition": true
 }

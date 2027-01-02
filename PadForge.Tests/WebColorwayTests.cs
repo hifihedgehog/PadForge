@@ -328,8 +328,12 @@ namespace PadForge.Tests
             UserShells.Register(site.PathOf("broken.pfshell"), out _);
 
             var list = await site.List();
-            Assert.Equal(new[] { ("Colors", "Standard"), ("Your Colorways", "Apple"), ("Your Colorways", "Pad 9"), ("Your Colorways", "Pad 10"), ("Your Colorways", "zebra") },
-                Colorways(list.GetProperty(Type)).Select(c => (c.Heading, c.Name)));
+            // Standard comes first and the user's own ones last. Between them
+            // stands what the program brings for the controller.
+            var shown = Colorways(list.GetProperty(Type)).Select(c => (c.Heading, c.Name)).ToList();
+            var builtIn = shown.Where(c => c.Heading != "Your Colorways").ToList();
+            Assert.Equal(("Colors", "Standard"), builtIn[0]);
+            Assert.Equal(builtIn.Concat(new[] { ("Your Colorways", "Apple"), ("Your Colorways", "Pad 9"), ("Your Colorways", "Pad 10"), ("Your Colorways", "zebra") }), shown);
 
             var types = PhoneHomePageTests.Layouts();
             Assert.Equal(types.Keys.OrderBy(t => t, StringComparer.Ordinal), list.EnumerateObject().Select(layout => layout.Name).OrderBy(t => t, StringComparer.Ordinal));

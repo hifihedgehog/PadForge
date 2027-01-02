@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "SpongeBob SquarePants",
+  "author": "PadForge",
+  "credits": "Design by Microsoft with Nickelodeon for the Xbox Series X Nickelodeon All-Star Brawl 2 Special Edition Bundle of 2024. SpongeBob SquarePants is a mark of Viacom.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#F8EC76",
+    "back": "#F8EC76",
+    "grips": "#F8EC76",
+    "middle": "#222222",
+    "bumpers": "#222222",
+    "triggers": "#222222",
+    "sticks": "#222222",
+    "dpad": "#2D2D2D",
+    "buttons": "#161617",
+    "small": "#222222",
+    "guide": "#222222",
+    "mark": "#FFFFFF",
+    "signs": "#C8C8CA",
+    "backsigns": "#C9BE5E"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

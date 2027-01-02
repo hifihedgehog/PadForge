@@ -2,3 +2,4 @@ https://xboxwire.thesourcemediaassets.com/sites/2/2023/04/OPI-Body-Copy-Image-55
 https://xboxwire.thesourcemediaassets.com/sites/2/2023/05/OPI-Hero-Image-210ecd654911881b0176.jpg : Xbox Wire, held in a hand
 https://news.xbox.com/en-us/2023/05/01/xbox-opi-wireless-controller-special-edition/ : announcement
 Flat colors, no picture.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

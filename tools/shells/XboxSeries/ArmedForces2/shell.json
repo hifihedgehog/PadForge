@@ -1,0 +1,29 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Armed Forces II",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Armed Forces II Special Edition, sold for Xbox One from August 2018.",
+  "colors": {
+    "shell": "#727254",
+    "grips": "#727254",
+    "back": "#1C1C1E",
+    "middle": "#121214",
+    "bumpers": "#121214",
+    "triggers": "#121214",
+    "sticks": "#2A2A2C",
+    "dpad": "#232323",
+    "buttons": "#111113",
+    "small": "#111113",
+    "guide": "#4A4A4C",
+    "signs": "#9C9C9E",
+    "backsigns": "#0D0D0E"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png"
+}

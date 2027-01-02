@@ -1,5 +1,22 @@
-https://media.gamestop.com/i/gamestop/11104915-480862c2?w=2048&fmt=png Microsoft's product photo, straight front
+https://jogorama.com.br/arquivos/noticias/2017/joystick-xbox-one-sea-of-thieves-03.jpg Microsoft's product photo, straight front, large
+https://media.gamestop.com/i/gamestop/11104915-480862c2?w=2048&fmt=png the same front at GameStop
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6178/6178773_bd.jpg Microsoft's product photo, straight rear
 https://xboxwire.thesourcemediaassets.com/sites/2/Xbox_LECntlr_SoT_FrntBckLckup_RGB-1.png Microsoft's press picture, front and back together
 https://news.xbox.com/en-us/?p=175137 Xbox Wire, the announcement
-How the art was made: the photo was straightened to this body and used as a template only. Its light was taken out, the pattern was cut into shapes by ink, the outlines were smoothed, and each shape was filled with one color. Lines, panels and signs were redrawn. No photo pixels are in the pictures.
-The compass is drawn as clean polygons. The rear carries the gold trigger and the daggers over one plain purple.
+https://otakugame.fr/wp-content/uploads/2018/02/Manette-Xbox-One-Sea-of-Thieves-6185.jpg a review's photo of a sold controller, front
+https://otakugame.fr/wp-content/uploads/2018/02/Manette-Xbox-One-Sea-of-Thieves-6193.jpg a review's photo of a sold controller, front
+https://otakugame.fr/wp-content/uploads/2018/02/Manette-Xbox-One-Sea-of-Thieves-6194.jpg a review's photo of a sold controller, front
+https://otakugame.fr/wp-content/uploads/2018/02/Manette-Xbox-One-Sea-of-Thieves-6195.jpg a review's photo of a sold controller, front
+https://otakugame.fr/wp-content/uploads/2018/02/Manette-Xbox-One-Sea-of-Thieves-6196.jpg a review's photo of a sold controller, side
+https://otakugame.fr/wp-content/uploads/2018/02/Manette-Xbox-One-Sea-of-Thieves-6200.jpg a review's photo of a sold controller, rear
+https://otakugame.fr/wp-content/uploads/2018/02/Manette-Xbox-One-Sea-of-Thieves-6201.jpg a review's photo of a sold controller, rear, the emblem
+https://i.ebayimg.com/images/g/ZDgAAeSwF2dpoIqx/s-l1600.jpg a sold controller, front
+https://i.ebayimg.com/images/g/X50AAeSweq9ofYDD/s-l1600.jpg a sold controller, front
+https://i.ebayimg.com/images/g/YzUAAeSwuVNofYDu/s-l1600.jpg the same one, right grip
+https://i.ebayimg.com/images/g/XdwAAeSw8EFqWSLs/s-l1600.jpg a sold controller, front
+https://i.ebayimg.com/images/g/JDAAAeSweZlozE9K/s-l1600.jpg a sold controller, front
+https://i.ebayimg.com/images/g/Kx8AAeSwWyRozE9J/s-l1600.jpg the same one, left side
+https://i.ebayimg.com/images/g/HlAAAeSwzVFozE9J/s-l1600.jpg the same one, right side
+https://img.ricardostatic.ch/images/cc07a1e9-5e27-40a6-86fb-e78afcafc63e/t_1800x1350/xbox-one-sea-of-thieves-limited-edition-controller-neuwertig a sold controller, front
+How the art was made: the photos were straightened to this body and used as templates only. The print is the same on every controller, so each spot was read where a photo shows it sharpest. Every drop of the green spray, every barnacle and every fleck of the grain is a cut shape with a smooth outline and its own ink. The haze under the drops and the run from light violet to dark purple are smooth gradients. The compass, the skull, the panels and the signs are clean polygons. The sides and the clear halves of the grips were drawn the same way from the photos of both sides, with the screw posts, clips and ribs that show through. The rear carries the gold trigger and the emblem with the daggers. No photo pixels are in the pictures.
+How the directional pad was drawn: a cross in its dish, with the outline of the real part. Its light and its edges are smooth gradients fitted to the measured colors, and the dish has the color of the front shell in the measured shade. No pixel of a photo is in it.

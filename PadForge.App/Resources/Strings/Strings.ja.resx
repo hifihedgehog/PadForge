@@ -839,6 +839,13 @@
   <data name="ColorwayStory_DS4_UrbanCamouflage" xml:space="preserve"><value>Sonyは2014年6月のE3で公開しました。日本ではCall of Duty: Advanced Warfareと同じ11月13日に、数量限定で発売されました。</value></data>
   <data name="ColorwayStory_DS4_WaveBlue" xml:space="preserve"><value>Sonyによると、青はPlayStationのプレイヤーの間で特に人気の高い色のひとつでした。このコントローラーは2013年11月29日に欧州でPlayStation 4とともに、北米では2014年に発売されました。</value></data>
   <data name="ColorwayStory_DS4_Anniversary20" xml:space="preserve"><value>2014年12月3日にSonyが発表したグレーのPlayStation 4に付属していたもので、この日は日本で初代PlayStationが発売されてからちょうど20年にあたります。この本体は12,300台の限定品でした。</value></data>
+  <data name="ColorwayStory_DS4_Anniversary2015" xml:space="preserve"><value>Sonyがヨーロッパでの PlayStation 20周年を記念して、2015年9月向けに発表したモデルです。初代本体のグレーをまとい、PlayStationのロゴが赤、黄、緑、青で彩られています。</value></data>
+  <data name="ColorwayStory_DS4_DaysOfPlay2019" xml:space="preserve"><value>Sonyが毎年恒例のセールDays of Playに合わせて、2019年6月7日に発売したPlayStation 4に付属していました。外装はSteel Blackで、4つのボタンの記号はカラーではなく銀色です。</value></data>
+  <data name="ColorwayStory_DS4_DragonQuestMetalSlime" xml:space="preserve"><value>2014年12月11日から日本で販売されたPlayStation 4に、USB端子を覆うはぐれメタルのフィギュアとともに付属していました。Sonyが添えた物語では、鍛冶職人が倒されたメタルスライムの金属からこの品を作ったとされています。</value></data>
+  <data name="ColorwayStory_DS4_FinalFantasyType0" xml:space="preserve"><value>2015年3月19日からFinal Fantasy Type-0 HDとともに日本で販売されたPlayStation 4向けに、アートディレクターの直良有祐がデザインしました。その色は、主人公たちがまとうマントと、彼らの国である朱雀の色です。</value></data>
+  <data name="ColorwayStory_DS4_OperationsTeam2015" xml:space="preserve"><value>2015年、アメリカのPlayStationの運営チームに、箱の裏に感謝の言葉を記したこのコントローラーが贈られました。刻印には、カリフォルニア州サンマテオにある本社が描かれています。</value></data>
+  <data name="ColorwayStory_DS4_Persona5RoyalBlack" xml:space="preserve"><value>日本のSony Storeが、Persona 5 The Royalの発売に合わせて2019年9月12日から12月25日まで注文を受け付けました。刻印はSonyの保証の対象外でした。</value></data>
+  <data name="ColorwayStory_DS4_Persona5RoyalWhite" xml:space="preserve"><value>日本でPersona 5 The Royalが発売された2019年10月31日から届けられました。Sony Storeが販売した最初の刻印入りPlayStation 4 Proの箱にも、同じコントローラーが入っていました。</value></data>
   <data name="ColorwayStory_DualSense_AlpineGreen" xml:space="preserve"><value>2025年7月10日、サウジアラビアのリヤドで開かれたEsports World Cupで発売されました。Sonyは現地限定のコントローラーとして発表しましたが、クウェートやオマーンの店でも扱われています。</value></data>
   <data name="ColorwayStory_DualSense_Anniversary30th" xml:space="preserve"><value>PlayStationの30歳の誕生日を記念して作られ、2024年11月21日から販売されました。灰色と色付きのマークは、1994年12月3日に登場した初代PlayStation本体に由来します。</value></data>
   <data name="ColorwayStory_DualSense_AstroBot" xml:space="preserve"><value>ゲームAstro Botと同じ2024年9月6日に発売されました。ゲーム内では、DualSenseが命を得てアストロの任務を手助けします。</value></data>
@@ -876,6 +883,9 @@
   <data name="ColorwayStory_DualSense_WolverineAdamantium" xml:space="preserve"><value>メタリックな仕上げは、ウルヴァリンの骨格と爪の金属アダマンチウムを表しています。コントローラーは2026年9月15日に、PlayStation 5用のMarvel’s Wolverineと同時に発売されました。</value></data>
   <data name="ColorwayStory_DualSense_WolverineYellow" xml:space="preserve"><value>斬り裂いた跡はウルヴァリンの爪を表しています。今もすべてを手描きするスコットランドのグラフィックアーティスト、ジョックがこのデザインを手がけ、2026年9月15日にゲームとともに発売されました。</value></data>
   <data name="ColorwayStory_DualSense_GenshinImpact" xml:space="preserve"><value>Sonyが2025年12月1日に発表し、日本では2026年1月21日に発売されました。プリントには、ゲームに登場する双子の空と蛍、そして案内役のパイモンの紋章があしらわれています。</value></data>
+  <data name="ColorwayStory_DualSense_PlayHasNoLimits2022" xml:space="preserve"><value>2022年の締めくくりを記念してPlayStationの社員に贈られたもので、一般には販売されませんでした。2022と記された黒いスタンドが付属していました。</value></data>
+  <data name="ColorwayStory_DualSense_PS5LaunchTeam" xml:space="preserve"><value>PlayStationが、2020年11月にPlayStation 5を店頭へ送り出したチームに贈ったコントローラーです。2021年1月、PlayStation Appのデザイナーが写真を投稿したことで、プレイヤーにも知られるようになりました。</value></data>
+  <data name="ColorwayStory_DualSense_TeamAsobi2021" xml:space="preserve"><value>2021年8月、東京のTeam Asobiに加わった新メンバーが、Tシャツ、はがき、水筒と一緒に歓迎セットとしてこのコントローラーを受け取りました。このスタジオはAstro Botシリーズを手がけています。</value></data>
   <data name="ColorwayStory_DualSenseEdge_Anniversary30th" xml:space="preserve"><value>2024年11月21日から、単体と記念モデルのPlayStation 5 Proとの同時展開で販売されました。本体は12,300台限定で、この数字は初代PlayStationが発売された12月3日を表しています。</value></data>
   <data name="ColorwayStory_DualSenseEdge_Midnight" xml:space="preserve"><value>2025年2月20日のMidnight Black Collectionのひとつで、同じ色のPlayStation Portal、ヘッドセット、イヤホンも登場しました。この黒はSonyの銀河カラーのシリーズに由来します。</value></data>
   <data name="ColorwayStory_Xbox360_Black" xml:space="preserve"><value>Xbox 360コントローラー初の新色です。2007年4月に、HDMIと120GBのハードディスクを備えた黒い本体Xbox 360 Eliteとともに登場しました。</value></data>
@@ -988,11 +998,56 @@
   <data name="ColorwayStory_XboxSeries_Porsche917Hippie" xml:space="preserve"><value>ゼッケン3番を付けたロングテールのPorsche 917は、1970年のル・マンで2位に入りました。その塗装には1,000本を超えるスプレー缶が使われ、緑色はレースの前日に加えられました。</value></data>
   <data name="ColorwayStory_XboxSeries_NBA2K20" xml:space="preserve"><value>2019年9月6日から、NBA 2K20同梱版のXbox One Xとともに店頭に並びました。デザイン名はハイパースペースで、シアンとマゼンタで描かれた夜空です。</value></data>
   <data name="ColorwayStory_XboxSeries_ProjectScorpio" xml:space="preserve"><value>2017年11月の発売前に予約でしか買えなかったXbox One X Project Scorpio Editionに付属していました。Project Scorpioは本体の開発コードネームです。</value></data>
+  <data name="ColorwayStory_XboxSeries_BarbieKen" xml:space="preserve"><value>映画バービーでケンが着るウエスタンスーツをもとに、2023年7月に作られました。衣装デザイナーのジャクリーヌ・デュランは、昔のケン人形がよく似た服を着ていたことを後になって知りました。</value></data>
+  <data name="ColorwayStory_XboxSeries_BarbiePink" xml:space="preserve"><value>Xboxが2023年7月の映画バービーに合わせ、バービーのDreamHouseの模型に組み込んだ本体とともにプレゼントしたコントローラーです。映画の衣装をそれぞれモチーフにした交換用フロントプレートが、さらに4枚付いていました。</value></data>
+  <data name="ColorwayStory_XboxSeries_BarbieSwimsuit" xml:space="preserve"><value>このフロントプレートには、1959年に登場したバービーの最初の衣装が描かれており、Xboxが2023年7月にプレゼントしました。映画バービーも同じ水着姿で幕を開けますが、これは2001年宇宙の旅から借りた冒頭場面にぴったりだったからです。</value></data>
+  <data name="ColorwayStory_XboxSeries_BattlefieldVGoldRush" xml:space="preserve"><value>2018年11月9日、Xbox One XのBattlefield V版に付属して登場しました。本体はダークグレーから金色へと移り変わる配色で、コントローラーは本体のダークグレーの側に合わせてあります。</value></data>
+  <data name="ColorwayStory_XboxSeries_Fortnite2019" xml:space="preserve"><value>当初は、Fortnite仕様の紫色のXbox One Sに付属する形でしか手に入りませんでした。2019年9月からは単体でも販売され、ゲーム内のコスチュームDark Vertexが付いてきました。</value></data>
+  <data name="ColorwayStory_XboxSeries_ForzaMotorsport6" xml:space="preserve"><value>Forza Motorsportシリーズの10周年と、2015年9月15日のForza Motorsport 6の発売を記念して作られました。レースをテーマにした初のXbox本体とおそろいのデザインで、Microsoft Storeでは単体でも販売されました。</value></data>
+  <data name="ColorwayStory_XboxSeries_GalaxyBlack" xml:space="preserve"><value>このコントローラーは2024年10月15日にGalaxy Blackの2 TB版Xbox Series Xとともに登場し、その本体との組み合わせでしか手に入りませんでした。星の模様は、何千ものゲームと、それを遊ぶ何百万もの人々を表しています。</value></data>
+  <data name="ColorwayStory_XboxSeries_Gamescom2017" xml:space="preserve"><value>2017年8月22日から26日まで、ケルンの見本市の開催期間中にだけ注文できました。購入者はボタンの色を選ぶことができ、1台ごとに3000台中の固有の番号が付いています。</value></data>
+  <data name="ColorwayStory_XboxSeries_Gears4JDFenix" xml:space="preserve"><value>Gears of War 4のJD・フェニックスの鎧をモデルにしたコントローラーで、2016年9月13日に発売されました。アメリカではMicrosoft StoreとGameStopだけが販売し、COGの紋章であるPhoenix Omenがあしらわれています。</value></data>
+  <data name="ColorwayStory_XboxSeries_Gucci" xml:space="preserve"><value>このファッションブランドが創業100周年、Xboxが20周年を迎えた2021年の11月17日に発売されました。ストライプは馬の鞍を固定する帯に由来し、100個限定のセットには1つずつ番号が振られていました。</value></data>
+  <data name="ColorwayStory_XboxSeries_MetaQuest3S" xml:space="preserve"><value>2025年6月24日、Questのヘッドセットとして初の限定版であるMeta Quest 3S Xbox Editionと同じ箱に入って登場しました。箱を開けた時点で、コントローラーはすでにヘッドセットとペアリングされています。</value></data>
+  <data name="ColorwayStory_XboxSeries_MidnightForces" xml:space="preserve"><value>Armed Forcesのコントローラーは2014年7月に公開され、その2か月後、同じ迷彩が青になって帰ってきました。9月28日の発売時、このバージョンを扱った店はBest Buyだけでした。</value></data>
+  <data name="ColorwayStory_XboxSeries_NinjaGaiden4" xml:space="preserve"><value>赤い柄の刀はリュウ・ハヤブサのRed Dragon Katanaで、青い柄の刀は本作の新たな主人公ヤクモが携えるものです。2本の間には、ヤクモの鬼の面が印刷された漫画のようなタッチで描かれています。</value></data>
+  <data name="ColorwayStory_XboxSeries_Porsche911GT1" xml:space="preserve"><value>ゼッケン26のマシンは、Porscheが50周年を迎えた1998年の6月にル・マンを制し、僚友のマシンも2位に入りました。これはPorscheで初めてカーボンファイバー製のシャシーを採用した車でした。</value></data>
+  <data name="ColorwayStory_XboxSeries_RedfallBiteBack" xml:space="preserve"><value>Xbox Design Labが、吸血鬼を相手にするシューティングゲームRedfallの発売1週間前にあたる2023年4月に公開したデザインです。側面には、吸血鬼に占拠される前と後のRedfallの町が描かれています。</value></data>
+  <data name="ColorwayStory_XboxSeries_RedfallLayla" xml:space="preserve"><value>Redfallの4人の主人公の1人、レイラ・エリソンをモチーフに、2023年4月に登場したDesign Labのコントローラーです。彼女は治験に志願したものの事故に見舞われ、念じるだけで物を動かせるようになりました。</value></data>
+  <data name="ColorwayStory_XboxSeries_E32017" xml:space="preserve"><value>2017年6月にロサンゼルスで開かれた、初めて一般公開されたE3で生まれたモデルです。会場のXbox FanFestには500人分の招待枠があり、コントローラーには1000台中の固有の番号が付いています。</value></data>
+  <data name="ColorwayStory_XboxSeries_ArmedForces2" xml:space="preserve"><value>この柄を望むプレイヤーの声が再び高まり、2018年8月14日から、新バージョンがXbox Oneを扱うすべての国へ出荷されました。アメリカではWalmartとMicrosoftの直営店だけが販売しました。</value></data>
+  <data name="ColorwayStory_XboxSeries_BarbieCowgirl" xml:space="preserve"><value>バービーが現実の世界で身に着けるウエスタンスーツをモチーフに、Xboxが2023年7月にプレゼントしたフロントプレートです。映画の衣装チームはこの服のためにストレッチ生地を購入し、デニム風の柄をプリントしました。</value></data>
+  <data name="ColorwayStory_XboxSeries_BarbieRollerblade" xml:space="preserve"><value>2023年7月のこのフロントプレートは、映画バービーでバービーとケンがスケートをするときの装いを再現しています。映画のチームはこの衣装のために、1994年の人形Hot Skatin’ Barbieの生地を改めてプリントしました。</value></data>
+  <data name="ColorwayStory_XboxSeries_CallOfDutyBlackOps6" xml:space="preserve"><value>2024年10月16日から、Xbox Design Labでボタン、トリガー、グリップの色を選べるようになりました。その9日後に発売されたゲーム本編は、1990年代初頭を舞台にしたスパイスリラーです。</value></data>
+  <data name="ColorwayStory_XboxSeries_DPMX019" xml:space="preserve"><value>2019年11月14日から、ロンドンで開かれたX019の会場とオンラインで、1000台限定で販売されました。迷彩は1950年代の筆づかい風の柄とテムズ川をもとにしており、ロンドンの名所と1頭の竜が隠されています。</value></data>
+  <data name="ColorwayStory_XboxSeries_FalloutSpecial" xml:space="preserve"><value>2024年3月にXbox Design Labに登場しました。描かれているVault BoyはFalloutシリーズの全歴史から集めたPerkのアイコンで、その中にはいくつかのサプライズが隠されています。</value></data>
+  <data name="ColorwayStory_XboxSeries_JuiceWrld" xml:space="preserve"><value>2024年11月、ラッパーのJuice WRLDの最後のアルバムThe Party Never Endsが出る2日前に、Xbox Design Labに登場しました。彼にとって999という数字は、悪いものから良いものを生み出すことを意味していました。</value></data>
+  <data name="ColorwayStory_XboxSeries_JuiceWrldElite" xml:space="preserve"><value>Xbox Eliteコントローラーをベースに、2024年11月27日からXbox Design Labで提供されました。同じ日にXboxは、Lucid DreamsなどJuice WRLDの曲が流れる島がゲームFortniteに登場することも発表しました。</value></data>
+  <data name="ColorwayStory_XboxSeries_LaunchTeam2020" xml:space="preserve"><value>2020年11月にXboxのチームに贈られた非売品です。Project ScarlettはSeries XとSeries Sの開発コードネームで、数字は発売日を示しており、たとえば111501は初代Xboxが発売された2001年11月15日のことです。</value></data>
+  <data name="ColorwayStory_XboxSeries_MidnightForces2" xml:space="preserve"><value>2019年9月10日にアメリカ、カナダ、メキシコで発売されました。2014年にミリタリー柄で始まったForcesシリーズの、以前のデザインを新しくしたバージョンです。</value></data>
+  <data name="ColorwayStory_XboxSeries_RedfallDevinder" xml:space="preserve"><value>デヴィンダー・クロースリーはRedfallで未確認生物を追っている人物で、このデザインはゲーム発売前の週に登場しました。走り書きのメモやステッカーは、その調査の中で彼自身が残したものです。</value></data>
+  <data name="ColorwayStory_XboxSeries_RedfallJacob" xml:space="preserve"><value>Redfallの狙撃の名手ジェイコブ・ボイヤーをモチーフに、2023年4月に作られました。彼は民間警備会社ベルウェザーの一員としてこの町にやって来た人物で、左のグリップにはその会社の紋章があります。</value></data>
+  <data name="ColorwayStory_XboxSeries_RedfallRemi" xml:space="preserve"><value>Xbox Design Labが2023年4月、Redfallの戦闘工兵レミ・デ・ラ・ローザをモチーフに作りました。オレンジは、彼女のドローンであるブリボンの色です。</value></data>
+  <data name="ColorwayStory_XboxSeries_RoadRunner" xml:space="preserve"><value>2021年7月、映画スペース・プレイヤーズに合わせて、NikeのアプリSNKRSでスニーカーのLeBron 18 Lowとセットで販売されました。追いかけっこの後に残る土煙と、ワイリー・コヨーテの失敗した罠が描かれています。</value></data>
+  <data name="ColorwayStory_XboxSeries_SpongeBobSquarePants" xml:space="preserve"><value>ゲームNickelodeon All-Star Brawl 2と、スポンジ・ボブの笑顔とカニカーニの制服をまとったXbox Series Xとのセットに付属していました。2024年3月にアメリカ限定で発売されました。</value></data>
   <data name="ColorwayStory_DS3_Standard" xml:space="preserve"><value>2007年11月11日に日本で、2008年4月に北米で発売されました。後継元のSIXAXISコントローラーのモーションセンサーに、振動機能を加えています。</value></data>
   <data name="ColorwayStory_DS3_GunMetalGray" xml:space="preserve"><value>2008年6月にゲームMetal Gear Solid 4とともに登場したPlayStation 3のために作られました。日本ではこの色は、日本の刃物に使われる鋼にちなんで、はがねと呼ばれています。</value></data>
   <data name="ColorwayStory_DS3_MLB11TheShow" xml:space="preserve"><value>野球ゲームMLB 11 The Showと同じ2011年3月8日に発売されました。赤い縫い目は野球ボールのもので、Sonyはこのコントローラーをアメリカで期間限定で販売しました。</value></data>
   <data name="ColorwayStory_DS3_NiNoKuni" xml:space="preserve"><value>Sonyはこの色をMagical Goldと名付けました。ほのかに真珠のような光沢を帯びた白です。ゲームNi no Kuni向けに作られたPlayStation 3に同梱され、日本では2011年11月17日から販売されました。</value></data>
   <data name="ColorwayStory_DS3_Uncharted3" xml:space="preserve"><value>日本ではゲームUncharted 3: Drake’s Deceptionとの同梱版として2011年11月2日から販売されました。図柄は物語に登場する古地図にならったもので、右グリップのリングはネイサン・ドレイクの指輪です。</value></data>
+  <data name="ColorwayStory_DS3_AzuriteBlue" xml:space="preserve"><value>日本向けの限定版PlayStation 3がこの深い青色で登場し、発売日は2013年2月28日とされました。ゲーム情報サイトの4Gamerは、この色合いを深く落ち着いたものと評しました。</value></data>
+  <data name="ColorwayStory_DS3_CloudBlack" xml:space="preserve"><value>2009年4月16日から日本で販売された、映画Final Fantasy VII Advent Children CompleteのPlayStation 3セットに付属していました。そのセットの本体には、Cloudy Wolfの紋章があしらわれています。</value></data>
+  <data name="ColorwayStory_DS3_FistOfTheNorthStar" xml:space="preserve"><value>7つの光の炸裂は、漫画の主人公ケンシロウの胸にある7つの傷と同じように、北斗七星の形をしています。2012年12月20日から日本で販売された、ゲームShin Hokuto Musou仕様のPlayStation 3の箱に入っていました。</value></data>
+  <data name="ColorwayStory_DS3_GarnetRed" xml:space="preserve"><value>Sonyが2013年1月21日に日本向けに発表した、限定版のPlayStation 3に付属していました。イギリスでは、本体1台にこの色のコントローラーを2台付けて販売されました。</value></data>
+  <data name="ColorwayStory_DS3_LightningReturns" xml:space="preserve"><value>ゲームLightning Returns仕様として作られ、香港、マレーシア、シンガポール、台湾などのアジアだけで販売されました。現地でのゲーム発売日と同じ2013年11月21日に、単体、またはゲームとのセットで登場しました。</value></data>
+  <data name="ColorwayStory_DS3_MetalGearRising" xml:space="preserve"><value>Zan-Datsuとは斬って奪うことを意味し、主人公の雷電が戦いのさなかに回復するためのアクションです。この名を冠したPlayStation 3のセットは、2013年2月21日にゲームと同時に日本で発売されました。</value></data>
+  <data name="ColorwayStory_DS3_OnePieceGold" xml:space="preserve"><value>このセットの金色は、ゲームOne Piece: Pirate Warriorsの世界を表しています。本体には主人公のルフィと海図が描かれ、セットは2012年3月1日に日本で発売されました。</value></data>
+  <data name="ColorwayStory_DS3_ScarletRed" xml:space="preserve"><value>このメタリックレッドは、太陽と炎をイメージして生まれました。2011年11月17日に日本で数量限定で発売されたPlayStation 3に付属していました。</value></data>
+  <data name="ColorwayStory_DS3_SplashBlue" xml:space="preserve"><value>日本では2011年11月17日に赤のモデルと同時に登場し、それぞれ320 GBのPlayStation 3に付属していました。Sonyはこの色で、水しぶきと海を思い起こさせることを狙いました。</value></data>
+  <data name="ColorwayStory_DS3_TitaniumBlue" xml:space="preserve"><value>チタン製のマフラーが熱を帯びて生まれる青色が、この色の手本になりました。2010年11月25日から日本で販売された、Gran Turismo 5のRacing Packに付属していました。</value></data>
+  <data name="ColorwayStory_DS3_Yakuza5" xml:space="preserve"><value>このコントローラーの箱には、主人公の桐生の背中に彫られた昇り龍のステッカーが入っていました。2012年12月6日に、シリーズに登場する組の代紋をあしらったPlayStation 3とともに日本で発売されました。</value></data>
+  <data name="ColorwayStory_DS3_FinalFantasyXIII" xml:space="preserve"><value>2010年4月、ゲームFinal Fantasy XIIIとのセットとして香港と台湾向けに発表されました。このゲームはシリーズ初の中国語版で、台湾では2010年5月27日に発売されました。</value></data>
+  <data name="ColorwayStory_DS3_TalesOfXillia2" xml:space="preserve"><value>2012年11月1日から日本で数量限定で販売された、ゲームTales of Xillia 2との同梱版に入っていました。セット名のXの文字はクロスと読み、コントローラーの単体販売はありませんでした。</value></data>
   <data name="ColorwayStory_Xbox360_Standard" xml:space="preserve"><value>2005年11月22日にXbox 360とともに発売されました。中央のガイドボタンから、ゲーム、フレンド、音楽にすぐアクセスできました。</value></data>
   <data name="ColorwayStory_Xbox360_ArcticCamouflage" xml:space="preserve"><value>Xbox 360の発売から10年近くがたった2014年6月26日に、雪景色に着想を得た模様をまとって登場しました。この本体向けに単体で販売された最後のコントローラーでした。</value></data>
   <data name="ColorwayStory_Xbox360_DarkBlue" xml:space="preserve"><value>アメリカのプレイヤーは2007年10月2日に、オーストラリアのプレイヤーは10月18日に手にしました。当時のMicrosoftのページは、お祭り気分の新色とうたっていました。</value></data>
@@ -1004,13 +1059,30 @@
   <data name="ColorwayStory_Xbox360_ModernWarfare3" xml:space="preserve"><value>Microsoftは2011年9月2日、ロサンゼルスで開かれたイベントCall of Duty XPで発表しました。アートワークはInfinity WardとSledgehammer Gamesとともにデザインされ、11月にはModern Warfare 3の本体に2台が付属しました。</value></data>
   <data name="ColorwayStory_Xbox360_SpecialEditionBlue" xml:space="preserve"><value>Walmartが2014年10月7日から、おそろいの本体とCall of Dutyのゲーム2本とのセットに限って販売しました。Xbox 360向けに発売された最後のコントローラーのバリエーションでした。</value></data>
   <data name="ColorwayStory_Xbox360_TombRaider" xml:space="preserve"><value>2013年3月5日にTomb Raiderとともに発売されました。デザインにはCrystal Dynamicsのアーティストが携わり、レーザー刻印の模様はララ・クロフトの登山用ピッケルと、最初の冒険で巻いていた包帯を思わせます。</value></data>
+  <data name="ColorwayStory_Xbox360_FableIII" xml:space="preserve"><value>Lionhead StudiosのアーティストがAlbionの黄金の王冠をもとにデザインしました。Fable IIIの3週間前にあたる2010年10月5日に店頭に並び、ゲーム内で使えるタトゥーのコードが付いていました。</value></data>
+  <data name="ColorwayStory_Xbox360_Halo4Unsc" xml:space="preserve"><value>2012年11月のHalo 4の発売時から単体で販売されました。鷲はUnited Nations Space Commandの紋章で、単に色を反転させると鳥がお高くとまった表情に見えたため、この明るいプリントに合わせて描き直されました。</value></data>
+  <data name="ColorwayStory_Xbox360_BlackTransforming" xml:space="preserve"><value>日本では2012年6月21日、ヨーロッパでは7月20日、アメリカでは8月15日に、いずれもPlay and Charge Kit付きで発売されました。ひねると、十字キーがプラス型から円盤型に変わります。</value></data>
+  <data name="ColorwayStory_Xbox360_Dragon" xml:space="preserve"><value>WalmartとSam’s Clubが、2008年10月28日からヘッドセットとセットで販売を始めました。Engadgetは当時、ぽつんと描かれた片目と古い電話機が、どうして絵の中に紛れ込んだのかと首をかしげました。</value></data>
+  <data name="ColorwayStory_Xbox360_Halo3Odst" xml:space="preserve"><value>2009年9月にHalo 3: ODSTのCollector’s Packに付属して登場しました。右側にあるKIKOWANIという文字は、ゲームの舞台となる都市New Mombasaの鉄道駅の名前です。</value></data>
+  <data name="ColorwayStory_Xbox360_Radioactive" xml:space="preserve"><value>MicrosoftがGameStopと共同でデザインし、GameStopが2009年10月からPlay and Charge Kit付きで販売しました。あしらわれている警告マークは、1946年にカリフォルニア州バークレーの研究所で描かれたものです。</value></data>
+  <data name="ColorwayStory_Xbox360_SilverTrim" xml:space="preserve"><value>2005年11月22日、Xbox 360はこのバージョンのコントローラーとともに始まりました。2006年の初めに、Microsoftは光沢のある銀色の縁取りを、傷が目立ちにくいマットなグレーに変更しました。</value></data>
+  <data name="ColorwayStory_Xbox360_WhiteS" xml:space="preserve"><value>2012年2月28日にアメリカの店頭に並び、同じ日にMicrosoftは光沢のある白のXbox 360も発売しました。日本ではこの色はPure Whiteと呼ばれ、3月8日に続いて登場しました。</value></data>
   <data name="ColorwayStory_SwitchPro_Standard" xml:space="preserve"><value>2017年3月3日にNintendo Switchとともに発売されました。Nintendoは右スティックの下に、ゲームファンへの感謝のメッセージを忍ばせました：THX2ALLGAMEFANS!</value></data>
   <data name="ColorwayStory_SwitchPro_MonsterHunterRise" xml:space="preserve"><value>マガイマガドはMonster Hunter Riseの看板モンスターで、ほかのモンスターを捕食すると鬼火と呼ばれるガスを放ちます。コントローラーとゲームは、同じ2021年3月26日に発売されました。</value></data>
   <data name="ColorwayStory_SwitchPro_SmashBrosUltimate" xml:space="preserve"><value>前面の交差する線は多くのゲームのキャラクターが出会うことを、4つの部分は4人のプレイヤーを表しています。日本ではこのコントローラーは、ゲームの3週間前にあたる2018年11月16日に発売されました。</value></data>
   <data name="ColorwayStory_SwitchPro_Splatoon2" xml:space="preserve"><value>ゲームと同じ2017年7月21日に発売されました。2019年には、Splatoon 2の北米オープンで優勝した5人全員に、緑とピンクの代わりに金色の持ち手を備えた特注品が贈られました。</value></data>
   <data name="ColorwayStory_SwitchPro_XenobladeChronicles2" xml:space="preserve"><value>ゲームと同じ2017年12月1日に発売されました。デザインのモチーフは物語のヒロインの1人であるホムラで、彼女は天の聖杯と呼ばれる生きた武器です。</value></data>
   <data name="ColorwayStory_SwitchPro_ZeldaTearsOfTheKingdom" xml:space="preserve"><value>ゲームと同じ2023年5月12日に発売されました。前面にはハイラルの紋章と、ゲームのロゴにあるリングが描かれています。このリングは、自分の尾をかむ蛇のように見えます。</value></data>
+  <data name="ColorwayStory_SwitchPro_MonsterHunterRiseSunbreak" xml:space="preserve"><value>銀色の鱗を持つ古龍メル・ゼナは、Monster Hunter Rise: Sunbreakで他の生き物の生命力を吸い取ります。コントローラーは、この拡張版と同じ2022年6月30日に発売されました。</value></data>
+  <data name="ColorwayStory_SwitchPro_SmashBrosGold" xml:space="preserve"><value>2019年3月、ボストンのPAX Eastで開かれたSuper Smash Bros. Ultimateの大会で、3人の優勝者それぞれに贈られました。2020年1月には、EVO Japanの優勝者にも1台が贈られています。</value></data>
+  <data name="ColorwayStory_SwitchPro_Splatoon3" xml:space="preserve"><value>ゲームと同じ2022年9月9日に、アメリカとイギリスで発売されました。そのゲームは日本で3日間に345万本以上を売り上げ、それまでのどのSwitch用ソフトをも上回りました。</value></data>
+  <data name="ColorwayStory_SwitchPro_Splatoon2EuropeanChampionship" xml:space="preserve"><value>2019年3月10日にパリで開かれたヨーロッパ大会で、フランスのチームAlliance Rogueの4人が獲得しました。決勝では、前年の王者であるドイツのBackSquidsを破りました。</value></data>
+  <data name="ColorwayStory_SwitchPro_Splatoon2InklingOpen2019" xml:space="preserve"><value>2019年3月30日にPAX EastのInkling Openで優勝した、チームFTWINの5人に贈られました。この勝利で、同年6月に開かれるSplatoon 2の世界大会への出場権も手にしました。</value></data>
+  <data name="ColorwayStory_SwitchPro_Splatoon3Championship2023" xml:space="preserve"><value>2023年9月にシアトルで開かれたNintendo Liveの大会の優勝賞品で、ジャッジくんとコジャッジくんの金色の像が付いたトロフィーとともに贈られました。ステージに立った4チームは、オンラインで出場権を勝ち取っていました。</value></data>
   <data name="ColorwayStory_Switch2Pro_Standard" xml:space="preserve"><value>2025年6月5日にNintendo Switch 2とともに発売されました。GameChat用のCボタン、背面の2つのボタン、ヘッドホン端子が新たに加わりました。</value></data>
+  <data name="ColorwayStory_Switch2Pro_ResidentEvilRequiem" xml:space="preserve"><value>ゲームと同じ2026年2月27日に登場し、このゲームはSwitch 2で初めて専用のPro Controllerが作られた作品となりました。前面の柄は、ゲーム内の新聞記事で構成されています。</value></data>
+  <data name="ColorwayStory_Switch2Pro_Zelda40thAnniversary" xml:space="preserve"><value>背面の小さなリンクは、初代のゲームと同じように剣からビームを放っています。任天堂は、The Legend of Zeldaが40周年を迎えた2026年10月29日にこのコントローラーを発売しました。</value></data>
+  <data name="ColorwayStory_Switch2Pro_BiohazardRequiem" xml:space="preserve"><value>Biohazard Requiemと同じ2026年2月27日に日本で発売されました。Resident Evilシリーズは、1996年の第1作以来、日本ではBiohazardと呼ばれています。</value></data>
   <data name="ColorwayStory_SteamController_Standard" xml:space="preserve"><value>Valveが2015年11月10日に発売したもので、リビングでPCゲームを遊ぶための2つのトラックパッドを備えています。最初の6か月で50万台以上が売れました。</value></data>
   <data name="ColorwayStory_SteamController2_Standard" xml:space="preserve"><value>2026年5月4日に発売され、30分で売り切れました。同梱の小さなパックは、ケーブルなしでコントローラーを接続し、充電もします。</value></data>
   <data name="ColorwayStory_SteamDeck_Standard" xml:space="preserve"><value>Valveは2022年2月28日に出荷を始めました。同社のトップであるゲイブ・ニューウェルは、最初の数台を自らシアトル近郊の購入者に届けました。</value></data>
@@ -5943,7 +6015,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   </data>
   <data name="About_ColoreDesc" xml:space="preserve"><value>Razer ライティング向けの Razer Chroma REST API フレーミングの裏付け。Adam Hellberg と Brandon Scott による。ドキュメントのみ参照、コードは同梱しません。</value></data>
   <data name="About_Colorways" xml:space="preserve"><value>カラーバリエーション</value></data>
-  <data name="About_ColorwaysDesc" xml:space="preserve"><value>Microsoft, Nintendo, Sony Interactive Entertainment, 20th Century Studios, 2K, 343 Industries, Activision, Armor Project, Arrowhead Game Studios, Bandai Namco, Bethesda, Bird Studio, Bungie, Capcom, CD PROJEKT RED, Crystal Dynamics, Danjaq, DC Comics, Disney, Electronic Arts, Epic Games, Firewalk Studios, HoYoverse, id Software, Insomniac Games, IO Interactive, Kojima Productions, Konami, LeBron James, LEVEL-5, LISA, Lucasfilm, Major League Baseball, Marvel, Mojang Studios, Monolith Soft, Naughty Dog, Nickelodeon, Obsidian Entertainment, OPI, Paramount, Pawprint Studio, Playground Games, Polyphony Digital, Porsche, PUBG Corporation, Rare, Razer, Rebel Wolves, Respawn Entertainment, Rockstar Games, Santa Monica Studio, SEGA, Sledgehammer Games, Square Enix, Sucker Punch Productions, Team Asobi, The Coalition, Viacom, Warner Bros.</value></data>
+  <data name="About_ColorwaysDesc" xml:space="preserve"><value>Microsoft, Nintendo, Sony Interactive Entertainment, 20th Century Studios, 2K, 343 Industries, Activision, Armor Project, Arrowhead Game Studios, Atlus, Bandai Namco, Bethesda, Bird Studio, Bungie, Buronson, Capcom, CD PROJEKT RED, Coamix, Crystal Dynamics, Danjaq, DC Comics, Disney, Eiichiro Oda, Electronic Arts, Epic Games, Firewalk Studios, Fuji Television, gamescom, GameStop, Gucci, HoYoverse, id Software, Insomniac Games, IO Interactive, Juice WRLD, Koei Tecmo, Kojima Productions, Konami, LeBron James, LEVEL-5, Lionhead Studios, LISA, Lucasfilm, Major League Baseball, Marvel, Mattel, Meta, Mojang Studios, Monolith Soft, Naughty Dog, Nickelodeon, Nike, Obsidian Entertainment, OPI, Paramount, Pawprint Studio, Playground Games, Polyphony Digital, Porsche, PUBG Corporation, Rare, Razer, Rebel Wolves, Respawn Entertainment, Rockstar Games, Santa Monica Studio, SCUF Gaming, SEGA, Shueisha, Sledgehammer Games, Square Enix, Sucker Punch Productions, Team Asobi, Team Ninja, Tetsuo Hara, The Coalition, Toei Animation, Treyarch, Turn 10 Studios, Viacom, Warner Bros.</value></data>
   <data name="About_LogitechLedRefs" xml:space="preserve">
     <value>Logitech LED SDK references</value>
   </data>

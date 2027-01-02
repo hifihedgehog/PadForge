@@ -1,0 +1,15 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Team Asobi",
+  "author": "PadForge",
+  "credits": "Sony's studio Team Asobi gave this controller to its new members in 2021. The DualSense and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.2,
+  "colors": {
+    "middle": "#0552C3",
+    "mute": "#CFD2DD"
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

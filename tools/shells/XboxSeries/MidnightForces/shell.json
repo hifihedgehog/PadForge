@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Midnight Forces",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Midnight Forces Special Edition, sold for Xbox One from September 2014.",
+  "colors": {
+    "shell": "#2E4C7D",
+    "grips": "#2E4C7D",
+    "back": "#1C1C1E",
+    "middle": "#121214",
+    "bumpers": "#121214",
+    "triggers": "#121214",
+    "sticks": "#2A2A2C",
+    "dpad": "#4D4D4D",
+    "buttons": "#111113",
+    "small": "#111113",
+    "guide": "#4A4A4C",
+    "signs": "#9C9C9E",
+    "backsigns": "#0D0D0E"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "layout": "layout.png"
+}

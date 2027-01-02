@@ -6,10 +6,12 @@
   "credits": "Sony sold this limited translucent color in Japan from December 19, 2013. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
   "gloss": 0.35,
   "colors": {
-    "shell": "#CFD2D4",
-    "back": "#CFD2D4",
+    "shell": "#ACAFA5",
+    "back": "#B1B2A6",
     "signs": "#F2F4F6",
-    "backsigns": "#1467AE"
+    "backsigns": "#1467AE",
+    "guide": "#14151A",
+    "mark": "#C9CDD4"
   },
   "front": {
     "picture": "front.jpg",
@@ -22,5 +24,6 @@
     "on": [
       "back"
     ]
-  }
+  },
+  "layout": "layout.png"
 }

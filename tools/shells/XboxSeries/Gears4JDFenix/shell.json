@@ -1,0 +1,36 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Gears of War 4 JD Fenix",
+  "author": "PadForge",
+  "credits": "Gears of War 4 JD Fenix Limited Edition controller for Xbox One (2016). Design and marks: The Coalition, Microsoft and Xbox.",
+  "colors": {
+    "shell": "#5D5F63",
+    "grips": "#5D5F63",
+    "back": "#232428",
+    "middle": "#17509F",
+    "bumpers": "#17509F",
+    "triggers": "#121316",
+    "sticks": "#1A1B1D",
+    "dpad": "#413F4A",
+    "buttons": "#101116",
+    "letters": "#1850A6",
+    "small": "#111215",
+    "guide": "#5A5C60",
+    "backsigns": "#15161A"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad",
+      "small"
+    ]
+  },
+  "back": {
+    "picture": "back.png"
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

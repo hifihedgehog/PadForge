@@ -1,0 +1,10 @@
+https://altarofgaming.com/xbox-one-controllers-color-variations-limited-editions/ : Altar of Gaming, list of Xbox One controllers, it could only be ordered at gamescom 2017 and the buyer chose the colors of the buttons
+https://assets.altarofgaming.com/wp-content/uploads/2024/02/gamescon-2017-xbox-one-controller-variations-altar-of-gaming.png : Altar of Gaming, a real one from the front, number 1 of 3000, the reference for every color and for the print
+https://www.youtube.com/watch?v=nlSIDy2PpaA : EDDS-Xbox, August 30, 2017, a second real one with other colors, number 154 of 3000, shows the print in the light and the rear
+https://news.xbox.com/de-de/2017/08/25/design-your-language/ : Xbox Wire in German, August 25, 2017, sold during the days of the fair only
+https://en.wikipedia.org/wiki/Gamescom : the days of the fair in 2017
+How the art was made: a camera was fitted to the guide button, View, Menu, the four letters and the pad, with a miss of less than one pixel of the photo. The typeface of the print was found by laying the letters of twelve typefaces in several weights over the photo: GAMESCOM is set in Segoe UI Bold, 2017 and the number in Segoe UI. Size, place and spacing of each letter come from the photo, the letters themselves are drawn as clean shapes.
+The lines stand where this body has its Share button, so both are moved down together by 5.3 mm. Their size, their place between View and Menu and their distance from each other are the real ones.
+The plain cross of the Xbox One pad is painted on the round pad of this body, with the white of the shell around it.
+Limit: no photo shows the rear of this one. Its edge can be seen between the grips and is black.
+How the directional pad was drawn: a cross in its dish, with the outline of the real part. Its light and its edges are smooth gradients fitted to the measured colors, and the dish has the color of the front shell in the measured shade. No pixel of a photo is in it.

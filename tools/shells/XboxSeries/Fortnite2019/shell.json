@@ -1,0 +1,32 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Fortnite",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft and Epic Games. Fortnite Special Edition, sold for Xbox One from September 2019.",
+  "colors": {
+    "shell": "#272739",
+    "grips": "#272739",
+    "back": "#1C1C1D",
+    "middle": "#252536",
+    "bumpers": "#222234",
+    "triggers": "#252537",
+    "sticks": "#202032",
+    "dpad": "#333649",
+    "buttons": "#1C1C2E",
+    "small": "#222234",
+    "letters": "#552B78",
+    "signs": "#6B3D93",
+    "backsigns": "#0E0E0F",
+    "guide": "#343549"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

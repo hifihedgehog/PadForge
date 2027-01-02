@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Redfall: Jacob Boyer",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft and Bethesda. Xbox Design Lab, April 2023.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#9C9B95",
+    "back": "#9C8F86",
+    "grips": "#8A8B88",
+    "middle": "#A2C8DA",
+    "bumpers": "#A2C8DA",
+    "triggers": "#58595B",
+    "dpad": "#80AEBF",
+    "sticks": "#383838",
+    "small": "#1C1C1C",
+    "guide": "#D9DEE0",
+    "mark": "#393939",
+    "signs": "#D0D0D0",
+    "buttons": "#181818",
+    "letters": "#CACCCD",
+    "backsigns": "#877A71"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

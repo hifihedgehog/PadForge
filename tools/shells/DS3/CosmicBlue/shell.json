@@ -6,18 +6,17 @@
   "credits": "A translucent color of the DualShock 3. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
   "gloss": 0.35,
   "colors": {
-    "shell": "#44678F",
-    "back": "#44678F",
+    "shell": "#1C3B7D",
+    "back": "#203D83",
     "signs": "#F2F4F6",
     "backsigns": "#1467AE",
-    "guide": "#9A9BA0",
-    "mark": "#F4F5F6"
+    "guide": "#14151A",
+    "mark": "#C9CDD4"
   },
   "front": {
     "picture": "front.jpg",
     "on": [
-      "shell",
-      "guide"
+      "shell"
     ]
   },
   "back": {
@@ -25,5 +24,6 @@
     "on": [
       "back"
     ]
-  }
+  },
+  "layout": "layout.png"
 }

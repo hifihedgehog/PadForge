@@ -1,0 +1,19 @@
+{
+  "padforgeShell": 1,
+  "family": "SwitchPro",
+  "name": "Monster Hunter Rise: Sunbreak",
+  "author": "PadForge",
+  "credits": "Design by Nintendo and Capcom, June 2022, with Malzeno from Monster Hunter Rise: Sunbreak. Monster Hunter is a trademark of Capcom, Nintendo Switch of Nintendo.",
+  "colors": {
+    "grips": "#333436",
+    "letters": "#A5A8AD",
+    "arrows": "#8B8F95"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "edition": true
+}

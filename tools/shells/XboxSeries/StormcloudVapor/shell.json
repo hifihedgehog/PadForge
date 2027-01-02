@@ -13,7 +13,7 @@
     "bumpers": "#343C4E",
     "triggers": "#343C4E",
     "sticks": "#567099",
-    "dpad": "#567099",
+    "dpad": "#5A7198",
     "buttons": "#33425A",
     "letters": "#6A86AF",
     "small": "#5F7AA3",
@@ -34,5 +34,6 @@
       "back",
       "grips"
     ]
-  }
+  },
+  "layout": "layout.png"
 }

@@ -6,12 +6,12 @@
   "credits": "Microsoft design for the Xbox 360, 2014. Name and marks belong to Microsoft.",
   "colors": {
     "shell": "#EBE9E6",
-    "back": "#262628",
+    "back": "#1B1B1D",
     "middle": "#141416",
     "sticks": "#1C1C1E",
     "dpad": "#D6D8DA",
     "bumpers": "#1B1B1D",
-    "triggers": "#262628",
+    "triggers": "#1B1B1D",
     "small": "#1B1B1D",
     "signs": "#B7B1AA"
   },
@@ -21,6 +21,12 @@
       "shell",
       "dpad",
       "signs"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
     ]
   }
 }

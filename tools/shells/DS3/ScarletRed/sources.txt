@@ -1,0 +1,11 @@
+Scarlet Red, DualShock 3, Japan from November 17, 2011
+
+Sony's press picture: 1024 x 810, https://www.4gamer.net/games/000/G000000/20110914042/SS/005.jpg
+Front and rear of a real one: 1200 x 900, https://auctions.yahoo.co.jp/jp/auction/c1217738137
+Front, sides, rear and top edge of another from near by: 1080 x 1080, https://jp.mercari.com/item/m38543493625
+Front and rear of a third: 1080 wide, https://jp.mercari.com/item/m81552662380
+Front of two more: https://auctions.yahoo.co.jp/jp/auction/w1092715105 and https://jp.mercari.com/item/m22415955505
+Garnet Red in the light of the first one, to compare with: https://auctions.yahoo.co.jp/jp/auction/k1216192504
+What it is: https://www.4gamer.net/games/000/G000000/20110914042/
+
+How the art was made: The paint holds metal flakes. front.jpg and back.jpg are drawn: three tones of the red lie over the curvature of PadForge's model, light where a face looks at the viewer and dark where it turns away, and a formula sets fine bright flakes into them. The tones and the strength of the flakes were measured in six photos and in the press picture. No pixel of a photo is in the files.

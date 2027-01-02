@@ -1,0 +1,36 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Porsche 911 GT1",
+  "author": "PadForge",
+  "credits": "Design by Porsche and Microsoft, 2023, for 75 years of Porsche sports cars. Porsche is a mark of Porsche AG.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#F0F1EC",
+    "back": "#EEF0EF",
+    "grips": "#F0F2F1",
+    "middle": "#1C1E20",
+    "bumpers": "#232527",
+    "triggers": "#232527",
+    "sticks": "#26282A",
+    "dpad": "#3A3A3A",
+    "buttons": "#161718",
+    "letterA": "#6CC24A",
+    "letterB": "#E8432E",
+    "letterX": "#3FA9DC",
+    "letterY": "#F2D21F",
+    "small": "#26282B",
+    "guide": "#121314",
+    "mark": "#DDDEE0",
+    "signs": "#B9BBBE",
+    "backsigns": "#C9CBCD"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

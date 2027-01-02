@@ -13,7 +13,7 @@
     "triggers": "#CB252B",
     "buttons": "#A80F18",
     "letters": "#7E0D15",
-    "dpad": "#A08B5D",
+    "dpad": "#AC9768",
     "sticks": "#D22E31",
     "small": "#C41B25",
     "guide": "#D3202A",
@@ -36,5 +36,6 @@
       "grips"
     ]
   },
+  "layout": "layout.png",
   "edition": true
 }

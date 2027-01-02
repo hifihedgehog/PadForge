@@ -1348,6 +1348,13 @@
   <data name="ColorwayStory_DS4_UrbanCamouflage" xml:space="preserve"><value>Sony喺2014年6月嘅E3展上展出。喺日本於11月13日限量發售，同Call of Duty: Advanced Warfare同一日。</value></data>
   <data name="ColorwayStory_DS4_WaveBlue" xml:space="preserve"><value>Sony話藍色係PlayStation玩家最喜愛嘅顏色之一。呢個控制器喺2013年11月29日同PlayStation 4一齊於歐洲開售，2014年登陸北美。</value></data>
   <data name="ColorwayStory_DS4_Anniversary20" xml:space="preserve"><value>隨一部灰色 PlayStation 4 附送，Sony 喺 2014 年 12 月 3 日公開呢部主機，啱啱係初代 PlayStation 喺日本發售 20 周年嗰日。呢部主機限量 12,300 部。</value></data>
+  <data name="ColorwayStory_DS4_Anniversary2015" xml:space="preserve"><value>Sony 宣布喺2015年9月推出呢款控制器，紀念 PlayStation 登陸歐洲20週年。佢用咗初代主機嘅灰色，上面嘅 PlayStation 標誌有紅、黃、綠、藍4色。</value></data>
+  <data name="ColorwayStory_DS4_DaysOfPlay2019" xml:space="preserve"><value>呢款控制器隨 PlayStation 4 附送，係 Sony 喺2019年6月7日為一年一度嘅 Days of Play 優惠活動推出。機身係 Steel Black，4個按鈕上嘅符號用銀色取代咗彩色。</value></data>
+  <data name="ColorwayStory_DS4_DragonQuestMetalSlime" xml:space="preserve"><value>佢隨2014年12月11日起喺日本發售嘅 PlayStation 4 附送，仲有一個遮住 USB 插口嘅液態金屬史萊姆模型。按 Sony 為呢個套裝編嘅故事，控制器係鐵匠用打低咗嘅金屬史萊姆身上嘅金屬打造。</value></data>
+  <data name="ColorwayStory_DS4_FinalFantasyType0" xml:space="preserve"><value>美術總監直良有祐為2015年3月19日起喺日本隨 Final Fantasy Type-0 HD 發售嘅 PlayStation 4 設計咗呢款控制器。佢嘅顏色就係主角所披斗篷同佢哋國家朱雀嘅顏色。</value></data>
+  <data name="ColorwayStory_DS4_OperationsTeam2015" xml:space="preserve"><value>2015年，PlayStation 喺美國嘅營運團隊收到呢款控制器，盒背印有感謝字句。雕刻圖案係公司位於加州聖馬刁嘅總部。</value></data>
+  <data name="ColorwayStory_DS4_Persona5RoyalBlack" xml:space="preserve"><value>日本嘅 Sony Store 喺2019年9月12日至12月25日期間接受訂購，配合 Persona 5 The Royal 推出。Sony 嘅保養並唔包括雕刻部分。</value></data>
+  <data name="ColorwayStory_DS4_Persona5RoyalWhite" xml:space="preserve"><value>佢喺2019年10月31日起送貨，即係 Persona 5 The Royal 喺日本推出嗰日。Sony Store 首批發售嘅雕刻版 PlayStation 4 Pro，盒入面附嘅亦係同一款控制器。</value></data>
   <data name="ColorwayStory_DualSense_AlpineGreen" xml:space="preserve"><value>2025年7月10日喺沙特阿拉伯利雅得舉行嘅電競世界盃開售。Sony公布時話只喺當地發售，不過科威特同阿曼嘅舖頭都有賣過。</value></data>
   <data name="ColorwayStory_DualSense_Anniversary30th" xml:space="preserve"><value>為紀念PlayStation 30週年而製作，2024年11月21日起發售。灰色機身同彩色標誌，源自1994年12月3日面世嘅第一代PlayStation主機。</value></data>
   <data name="ColorwayStory_DualSense_AstroBot" xml:space="preserve"><value>2024年9月6日推出，同遊戲Astro Bot同一日。喺遊戲入面，一個DualSense活咗過嚟，幫Astro完成任務。</value></data>
@@ -1385,6 +1392,9 @@
   <data name="ColorwayStory_DualSense_WolverineAdamantium" xml:space="preserve"><value>金屬質感塗層代表亞德曼合金，即係狼人骨骼同利爪上嘅金屬。控制器喺2026年9月15日推出，同PlayStation 5遊戲Marvel’s Wolverine同一日。</value></data>
   <data name="ColorwayStory_DualSense_WolverineYellow" xml:space="preserve"><value>一道道劃痕代表狼人嘅利爪。至今仍然全部手繪嘅蘇格蘭平面藝術家Jock參與咗呢個設計，2026年9月15日同遊戲一齊推出。</value></data>
   <data name="ColorwayStory_DualSense_GenshinImpact" xml:space="preserve"><value>Sony 喺 2025 年 12 月 1 日公開呢款設計，2026 年 1 月 21 日喺日本發售。上面嘅圖案印有遊戲中雙子空同熒，以及佢哋嘅嚮導派蒙嘅徽記。</value></data>
+  <data name="ColorwayStory_DualSense_PlayHasNoLimits2022" xml:space="preserve"><value>呢款控制器係送畀 PlayStation 員工嘅禮物，紀念2022年完結，從來冇公開發售。佢附有一個寫住2022嘅黑色座枱架。</value></data>
+  <data name="ColorwayStory_DualSense_PS5LaunchTeam" xml:space="preserve"><value>PlayStation 將呢款控制器送畀喺2020年11月將 PlayStation 5 推出市面嘅團隊。玩家喺2021年1月先知道有呢件事，當時 PlayStation App 嘅一位設計師貼出咗相片。</value></data>
+  <data name="ColorwayStory_DualSense_TeamAsobi2021" xml:space="preserve"><value>2021年8月，東京 Team Asobi 嘅新成員收到呢款控制器，連同T恤、明信片同水樽組成迎新禮包。呢間工作室就係製作 Astro Bot 系列遊戲嘅公司。</value></data>
   <data name="ColorwayStory_DualSenseEdge_Anniversary30th" xml:space="preserve"><value>2024年11月21日起發售，可以單買，亦有同週年版PlayStation 5 Pro一齊嘅組合。該主機限量12,300部，呢個數字代表12月3日，即係第一代PlayStation面世嘅日子。</value></data>
   <data name="ColorwayStory_DualSenseEdge_Midnight" xml:space="preserve"><value>屬於2025年2月20日推出嘅Midnight Black Collection，系列仲包括同色嘅PlayStation Portal、頭戴式耳機同入耳式耳機。呢隻黑色源自Sony嘅銀河色系。</value></data>
   <data name="ColorwayStory_Xbox360_Black" xml:space="preserve"><value>Xbox 360控制器嘅首隻新顏色。佢喺2007年4月隨Xbox 360 Elite推出，呢部黑色主機配備HDMI同120 GB硬碟。</value></data>
@@ -1497,11 +1507,56 @@
   <data name="ColorwayStory_XboxSeries_Porsche917Hippie" xml:space="preserve"><value>掛住 3 號嘅長尾 Porsche 917 喺 1970 年嘅利曼賽事奪得第 2 名。車身噴漆用咗超過 1,000 罐噴漆，而綠色部分係比賽前一日先加上去。</value></data>
   <data name="ColorwayStory_XboxSeries_NBA2K20" xml:space="preserve"><value>2019 年 9 月 6 日起喺舖頭有售，同 NBA 2K20 同捆裝嘅 Xbox One X 一齊推出。呢款設計名為 Hyperspace，係一片青色同洋紅色嘅夜空。</value></data>
   <data name="ColorwayStory_XboxSeries_ProjectScorpio" xml:space="preserve"><value>隨 Xbox One X Project Scorpio Edition 附送，呢個版本喺 2017 年 11 月主機推出之前先可以訂購。Project Scorpio 係部主機嘅開發代號。</value></data>
+  <data name="ColorwayStory_XboxSeries_BarbieKen" xml:space="preserve"><value>呢款控制器喺2023年7月製作，靈感嚟自 Ken 喺電影《芭比》入面着嘅西部牛仔套裝。服裝設計師積琪蓮杜倫事後先知道，原來以前有個舊版 Ken 公仔着過一套非常相似嘅衫。</value></data>
+  <data name="ColorwayStory_XboxSeries_BarbiePink" xml:space="preserve"><value>Xbox 為2023年7月上映嘅電影《芭比》舉辦抽獎送出呢款控制器，連同一部藏喺芭比 DreamHouse 模型入面嘅主機。另外仲附送4塊面板，每塊都取材自戲中一套服裝。</value></data>
+  <data name="ColorwayStory_XboxSeries_BarbieSwimsuit" xml:space="preserve"><value>呢塊面板上面係芭比喺1959年第一次亮相時着嘅衫，Xbox 喺2023年7月將佢送出。電影《芭比》開場亦係用同一件泳衣，因為佢好啱向《2001太空漫遊》借鏡嘅開場。</value></data>
+  <data name="ColorwayStory_XboxSeries_BattlefieldVGoldRush" xml:space="preserve"><value>呢款控制器喺2018年11月9日隨 Xbox One X 嘅 Battlefield V 版本推出。部主機由深灰色漸變成金色，控制器就襯返佢深灰色嗰邊。</value></data>
+  <data name="ColorwayStory_XboxSeries_Fortnite2019" xml:space="preserve"><value>起初佢只係隨一部為 Fortnite 而設嘅紫色 Xbox One S 附送。由2019年9月起佢獨立發售，仲附送遊戲嘅 Dark Vertex 造型。</value></data>
+  <data name="ColorwayStory_XboxSeries_ForzaMotorsport6" xml:space="preserve"><value>呢款控制器為紀念 Forza Motorsport 系列10週年，以及 Forza Motorsport 6 喺2015年9月15日推出而製作。佢同首部以賽車為主題嘅 Xbox 主機相襯，Microsoft Store 亦有單獨發售。</value></data>
+  <data name="ColorwayStory_XboxSeries_GalaxyBlack" xml:space="preserve"><value>呢款控制器喺2024年10月15日隨 Galaxy Black 配色嘅 2 TB Xbox Series X 推出，而且只可以隨該主機購買。星空圖案象徵數以千計嘅遊戲同數以百萬計嘅玩家。</value></data>
+  <data name="ColorwayStory_XboxSeries_Gamescom2017" xml:space="preserve"><value>呢款控制器只可以喺科隆展覽舉行期間訂購，即係2017年8月22至26日。買家可以自選按鈕顏色，而每個控制器都有自己嘅編號，總數3000。</value></data>
+  <data name="ColorwayStory_XboxSeries_Gears4JDFenix" xml:space="preserve"><value>《戰爭機器》第4集即 Gears of War 4 入面 JD Fenix 嘅盔甲，就係呢款控制器嘅藍本，喺2016年9月13日起發售。喺美國只有 Microsoft Store 同 GameStop 有售，上面印有代表 COG 嘅 Phoenix Omen 徽號。</value></data>
+  <data name="ColorwayStory_XboxSeries_Gucci" xml:space="preserve"><value>佢喺2021年11月17日起發售，當年呢個時裝品牌100週年，而 Xbox 就20週年。條紋源自固定馬鞍嘅帶，全球100套每套都有獨立編號。</value></data>
+  <data name="ColorwayStory_XboxSeries_MetaQuest3S" xml:space="preserve"><value>佢喺2025年6月24日同 Meta Quest 3S Xbox Edition 同盒推出，呢個係首款限量版 Quest 頭戴式裝置。玩家一開盒，控制器就已經同頭戴式裝置配對好。</value></data>
+  <data name="ColorwayStory_XboxSeries_MidnightForces" xml:space="preserve"><value>Armed Forces 控制器喺2014年7月亮相，兩個月後佢嘅迷彩以藍色版本回歸。呢個版本喺9月28日發售時，只有 Best Buy 一間店有得賣。</value></data>
+  <data name="ColorwayStory_XboxSeries_NinjaGaiden4" xml:space="preserve"><value>紅色劍柄嗰把係隼龍嘅 Red Dragon Katana，藍色劍柄嗰把就由遊戲新主角八雲使用。兩把刀中間係八雲嘅鬼面具，以印刷漫畫嘅風格呈現。</value></data>
+  <data name="ColorwayStory_XboxSeries_Porsche911GT1" xml:space="preserve"><value>編號26嘅賽車喺1998年6月贏得利曼大賽，當年正值 Porsche 50週年，而佢嘅姊妹車就得第2名。佢係首部採用碳纖維底盤嘅 Porsche。</value></data>
+  <data name="ColorwayStory_XboxSeries_RedfallBiteBack" xml:space="preserve"><value>Xbox Design Lab 喺2023年4月推出呢個設計，比吸血鬼射擊遊戲 Redfall 面世早一個星期。兩側分別展示 Redfall 小鎮被吸血鬼佔領之前同之後嘅面貌。</value></data>
+  <data name="ColorwayStory_XboxSeries_RedfallLayla" xml:space="preserve"><value>呢款係2023年4月為蕾拉·艾利森推出嘅 Design Lab 控制器，佢係 Redfall 4位主角之一。佢自願參加一項出咗事嘅醫學試驗，之後可以用意念移動物件。</value></data>
+  <data name="ColorwayStory_XboxSeries_E32017" xml:space="preserve"><value>呢款控制器嚟自2017年6月喺洛杉磯舉行嘅 E3 展覽，嗰屆係首次向公眾開放嘅 E3。Xbox FanFest 喺當地招待500位來賓，每個控制器都有自己嘅編號，總數1000。</value></data>
+  <data name="ColorwayStory_XboxSeries_ArmedForces2" xml:space="preserve"><value>玩家一直要求重推呢個圖案，由2018年8月14日起，新版本隨 Xbox One 付運到所有國家。喺美國就只有 Walmart 同 Microsoft 嘅商店有售。</value></data>
+  <data name="ColorwayStory_XboxSeries_BarbieCowgirl" xml:space="preserve"><value>Xbox 喺2023年7月送出呢塊面板，靈感嚟自芭比喺現實世界換上嘅西部牛仔套裝。電影嘅服裝團隊為此買咗彈性布料，再喺上面印出牛仔布嘅效果。</value></data>
+  <data name="ColorwayStory_XboxSeries_BarbieRollerblade" xml:space="preserve"><value>呢塊2023年7月嘅面板，參照咗芭比同 Ken 喺電影《芭比》入面踩滾軸溜冰鞋時嘅打扮。為咗嗰套戲服，電影團隊重新印製咗1994年公仔 Hot Skatin’ Barbie 嘅布料。</value></data>
+  <data name="ColorwayStory_XboxSeries_CallOfDutyBlackOps6" xml:space="preserve"><value>由2024年10月16日起，玩家可以喺 Xbox Design Lab 自選按鈕、扳機同握把嘅顏色。遊戲喺9日後推出，係一款以1990年代初為背景嘅間諜驚險作品。</value></data>
+  <data name="ColorwayStory_XboxSeries_DPMX019" xml:space="preserve"><value>呢款控制器限量1000個，由2019年11月14日起喺倫敦嘅 X019 展覽同網上發售。迷彩參照1950年代嘅筆觸圖案同泰晤士河，當中暗藏倫敦地標同一條龍。</value></data>
+  <data name="ColorwayStory_XboxSeries_FalloutSpecial" xml:space="preserve"><value>呢款控制器喺2024年3月登陸 Xbox Design Lab。上面嘅 Vault Boy 插畫係 Fallout 系列遊戲歷來嘅技能圖示，當中仲收藏咗幾個小驚喜。</value></data>
+  <data name="ColorwayStory_XboxSeries_JuiceWrld" xml:space="preserve"><value>佢喺2024年11月於 Xbox Design Lab 亮相，比饒舌歌手 Juice WRLD 嘅最後一張專輯 The Party Never Ends 早兩日。對佢嚟講，999呢個數字代表將壞事化成好事。</value></data>
+  <data name="ColorwayStory_XboxSeries_JuiceWrldElite" xml:space="preserve"><value>呢款控制器以 Xbox Elite 控制器為基礎，由2024年11月27日起喺 Xbox Design Lab 提供。同一日，Xbox 亦公布遊戲 Fortnite 入面會有一個播放 Juice WRLD 歌曲嘅島嶼，當中包括 Lucid Dreams。</value></data>
+  <data name="ColorwayStory_XboxSeries_LaunchTeam2020" xml:space="preserve"><value>呢款控制器喺2020年11月送畀 Xbox 團隊，並冇公開發售。Project Scarlett 係 Series X 同 Series S 嘅開發代號，上面嘅數字就係推出日期，例如111501代表首部 Xbox 喺2001年11月15日面世。</value></data>
+  <data name="ColorwayStory_XboxSeries_MidnightForces2" xml:space="preserve"><value>呢款控制器喺2019年9月10日於美國、加拿大同墨西哥發售。佢係 Forces 系列一個舊設計嘅新版本，呢個系列喺2014年以軍事圖案起步。</value></data>
+  <data name="ColorwayStory_XboxSeries_RedfallDevinder" xml:space="preserve"><value>戴雲達·克勞斯利喺 Redfall 入面專門追捕神秘生物，呢個設計喺遊戲推出前嗰個星期面世。上面潦草嘅筆記同貼紙，都係佢喺追捕途中留低嘅。</value></data>
+  <data name="ColorwayStory_XboxSeries_RedfallJacob" xml:space="preserve"><value>呢款控制器喺2023年4月為 Redfall 嘅神槍手雅各·博耶製作。佢跟隨私人保安部隊 Bellwether 嚟到小鎮，左邊握把上就係呢支部隊嘅徽號。</value></data>
+  <data name="ColorwayStory_XboxSeries_RedfallRemi" xml:space="preserve"><value>Xbox Design Lab 喺2023年4月為 Redfall 嘅戰鬥工程師雷米·迪拉羅莎製作咗呢款控制器。橙色係佢架無人機布里邦嘅顏色。</value></data>
+  <data name="ColorwayStory_XboxSeries_RoadRunner" xml:space="preserve"><value>呢款控制器喺2021年7月於 Nike 嘅 SNKRS 應用程式，連同一對 LeBron 18 Low 波鞋發售，配合電影《怪物奇兵：全新世代》。佢呈現一場追逐過後剩低嘅景象，有滾滾沙塵同大笨狼懷爾失敗咗嘅陷阱。</value></data>
+  <data name="ColorwayStory_XboxSeries_SpongeBobSquarePants" xml:space="preserve"><value>佢同遊戲 Nickelodeon All-Star Brawl 2，以及一部印住海綿寶寶笑容同蟹堡王制服嘅 Xbox Series X 組合發售。呢個組合喺2024年3月推出，只限美國。</value></data>
   <data name="ColorwayStory_DS3_Standard" xml:space="preserve"><value>2007年11月11日喺日本開售，2008年4月登陸北美。佢取代咗SIXAXIS控制器，喺體感感應功能之上加入震動。</value></data>
   <data name="ColorwayStory_DS3_GunMetalGray" xml:space="preserve"><value>為一款喺 2008 年 6 月同遊戲 Metal Gear Solid 4 一齊推出嘅 PlayStation 3 而製作。喺日本，呢隻顏色叫做「鋼」，讀音係 hagane，源自打造日本刀劍所用嘅鋼材。</value></data>
   <data name="ColorwayStory_DS3_MLB11TheShow" xml:space="preserve"><value>2011 年 3 月 8 日推出，同棒球遊戲 MLB 11 The Show 同一日登場。上面嘅紅色縫線就係棒球嘅縫線，Sony 喺美國限時發售呢個控制器。</value></data>
   <data name="ColorwayStory_DS3_NiNoKuni" xml:space="preserve"><value>Sony 將呢隻顏色叫做 Magical Gold，係一種帶少少珍珠光澤嘅白色。佢收錄喺為遊戲 Ni no Kuni 而推出嘅 PlayStation 3 套裝入面，2011 年 11 月 17 日起喺日本發售。</value></data>
   <data name="ColorwayStory_DS3_Uncharted3" xml:space="preserve"><value>2011 年 11 月 2 日起喺日本發售，同遊戲 Uncharted 3: Drake’s Deception 裝喺同一盒。上面嘅圖畫仿照故事中出現嘅一張古地圖，而右邊握把上嘅戒指就係內森·德雷克嗰隻。</value></data>
+  <data name="ColorwayStory_DS3_AzuriteBlue" xml:space="preserve"><value>日本推出嘅一款限量版 PlayStation 3 就係用呢隻深藍色，發售日定喺2013年2月28日。遊戲網站 4Gamer 形容呢個色調深邃而沉穩。</value></data>
+  <data name="ColorwayStory_DS3_CloudBlack" xml:space="preserve"><value>呢款控制器收錄喺電影 Final Fantasy VII Advent Children Complete 嘅 PlayStation 3 套裝入面，由2009年4月16日起喺日本發售。套裝嘅主機印有 Cloudy Wolf 徽章。</value></data>
+  <data name="ColorwayStory_DS3_FistOfTheNorthStar" xml:space="preserve"><value>7個爆裂痕跡組成北斗七星，就好似漫畫主角健次郎胸口嘅7道傷疤。佢收錄喺為遊戲 Shin Hokuto Musou 而設嘅 PlayStation 3 盒入面，由2012年12月20日起喺日本發售。</value></data>
+  <data name="ColorwayStory_DS3_GarnetRed" xml:space="preserve"><value>佢隨一款限量版 PlayStation 3 附送，Sony 喺2013年1月21日宣布喺日本推出呢款主機。喺英國，每部主機都配兩個呢隻顏色嘅控制器發售。</value></data>
+  <data name="ColorwayStory_DS3_LightningReturns" xml:space="preserve"><value>呢款控制器為遊戲 Lightning Returns 而製作，只喺亞洲發售，例如香港、馬來西亞、新加坡同台灣。佢喺2013年11月21日推出，同當地遊戲發售日一樣，可以單買或者買連遊戲嘅套裝。</value></data>
+  <data name="ColorwayStory_DS3_MetalGearRising" xml:space="preserve"><value>Zan-Datsu 意思係斬同奪，係主角雷電喺戰鬥途中用嚟回復能量嘅招式。以此命名嘅 PlayStation 3 套裝喺2013年2月21日同遊戲一齊喺日本推出。</value></data>
+  <data name="ColorwayStory_DS3_OnePieceGold" xml:space="preserve"><value>呢個套裝嘅金色代表遊戲 One Piece: Pirate Warriors 嘅世界。主機上面有主角路飛同一幅航海圖，套裝喺2012年3月1日喺日本推出。</value></data>
+  <data name="ColorwayStory_DS3_ScarletRed" xml:space="preserve"><value>呢隻金屬紅色嘅構思源自太陽同火焰。佢隨一款喺2011年11月17日於日本限量發售嘅 PlayStation 3 附送。</value></data>
+  <data name="ColorwayStory_DS3_SplashBlue" xml:space="preserve"><value>日本喺2011年11月17日同時推出佢同一款紅色版本，兩款各自配一部 320 GB 嘅 PlayStation 3。Sony 希望呢隻顏色令人聯想起飛濺嘅水花同大海。</value></data>
+  <data name="ColorwayStory_DS3_TitaniumBlue" xml:space="preserve"><value>鈦金屬排氣管受熱後呈現嘅藍色，就係呢隻顏色嘅藍本。佢隨 Gran Turismo 5 嘅 Racing Pack 附送，由2010年11月25日起喺日本發售。</value></data>
+  <data name="ColorwayStory_DS3_Yakuza5" xml:space="preserve"><value>呢款控制器嘅盒入面附有貼紙，圖案係主角桐生背上嘅升龍。佢喺2012年12月6日喺日本推出，同時附送嘅 PlayStation 3 印有遊戲入面各幫會嘅徽章。</value></data>
+  <data name="ColorwayStory_DS3_FinalFantasyXIII" xml:space="preserve"><value>佢喺2010年4月公布，喺香港同台灣連同遊戲 Final Fantasy XIII 以套裝形式推出。嗰個版本係系列首款中文版遊戲，喺2010年5月27日喺台灣上市。</value></data>
+  <data name="ColorwayStory_DS3_TalesOfXillia2" xml:space="preserve"><value>呢款控制器同遊戲 Tales of Xillia 2 一盒發售，由2012年11月1日起喺日本限量推出。套裝名入面嘅字母X讀作「交叉」，而控制器並冇單獨發售。</value></data>
   <data name="ColorwayStory_Xbox360_Standard" xml:space="preserve"><value>2005年11月22日隨Xbox 360推出。中間嘅Guide按鈕可以直達遊戲、朋友同音樂。</value></data>
   <data name="ColorwayStory_Xbox360_ArcticCamouflage" xml:space="preserve"><value>2014 年 6 月 26 日推出，當時 Xbox 360 面世已經差唔多 10 年，圖案靈感嚟自雪地景色。佢係呢部主機最後一款單獨發售嘅控制器。</value></data>
   <data name="ColorwayStory_Xbox360_DarkBlue" xml:space="preserve"><value>美國玩家喺 2007 年 10 月 2 日買到，澳洲玩家就喺 10 月 18 日。Microsoft 當時嘅網頁形容呢啲係充滿節日氣氛嘅新顏色。</value></data>
@@ -1513,13 +1568,30 @@
   <data name="ColorwayStory_Xbox360_ModernWarfare3" xml:space="preserve"><value>Microsoft 喺 2011 年 9 月 2 日喺洛杉磯舉行嘅 Call of Duty XP 活動上公布呢款控制器。美術圖案係同 Infinity Ward 和 Sledgehammer Games 一齊設計，而 11 月推出嘅 Modern Warfare 3 主機就附有 2 個。</value></data>
   <data name="ColorwayStory_Xbox360_SpecialEditionBlue" xml:space="preserve"><value>Walmart 由 2014 年 10 月 7 日起發售，只會連同款式相襯嘅主機同兩款 Call of Duty 遊戲一齊賣。佢係 Xbox 360 有史以來推出嘅最後一款控制器版本。</value></data>
   <data name="ColorwayStory_Xbox360_TombRaider" xml:space="preserve"><value>2013 年 3 月 5 日同 Tomb Raider 一齊發售。Crystal Dynamics 嘅美術人員有份參與設計，上面嘅激光蝕刻紋路令人想起羅拉·卡芙特嘅攀山斧，以及佢喺首次冒險中纏住嘅繃帶。</value></data>
+  <data name="ColorwayStory_Xbox360_FableIII" xml:space="preserve"><value>Lionhead Studios 嘅美術師參照阿爾比恩嘅金皇冠設計咗佢。佢喺2010年10月5日上市，比 Fable III 早3個星期，仲附有遊戲內紋身嘅兌換碼。</value></data>
+  <data name="ColorwayStory_Xbox360_Halo4Unsc" xml:space="preserve"><value>佢由2012年11月 Halo 4 推出起單獨發售。上面嘅鷹係 United Nations Space Command 嘅徽號，因為淨係將顏色反轉會令隻鷹望落好高傲，所以為咗呢個淺色印刷重新畫過。</value></data>
+  <data name="ColorwayStory_Xbox360_BlackTransforming" xml:space="preserve"><value>佢喺2012年6月21日於日本推出，7月20日登陸歐洲，8月15日登陸美國，每次都附送 Play and Charge Kit。只要一扭，佢嘅十字鍵就會由十字形變成圓盤形。</value></data>
+  <data name="ColorwayStory_Xbox360_Dragon" xml:space="preserve"><value>Walmart 同 Sam’s Club 喺2008年10月28日開始將佢連同耳機一齊發售。Engadget 當時就好奇，一隻孤零零嘅眼同一部舊電話點解會走咗入幅圖度。</value></data>
+  <data name="ColorwayStory_Xbox360_Halo3Odst" xml:space="preserve"><value>呢款控制器喺2009年9月隨 Halo 3: ODST 嘅 Collector’s Pack 附送。右邊嘅 KIKOWANI 字樣係 New Mombasa 一個火車站嘅名，呢座城市就係遊戲嘅故事舞台。</value></data>
+  <data name="ColorwayStory_Xbox360_Radioactive" xml:space="preserve"><value>Microsoft 同 GameStop 合作設計咗佢，GameStop 喺2009年10月起將佢連同 Play and Charge Kit 一齊發售。上面嘅警告標誌係1946年喺加州柏克萊一間實驗室畫出嚟嘅。</value></data>
+  <data name="ColorwayStory_Xbox360_SilverTrim" xml:space="preserve"><value>Xbox 360 喺2005年11月22日推出時，配嘅就係呢個版本嘅控制器。2006年初，Microsoft 將光面銀色飾邊改為啞灰色，令刮痕冇咁顯眼。</value></data>
+  <data name="ColorwayStory_Xbox360_WhiteS" xml:space="preserve"><value>佢喺2012年2月28日於美國上市，同日 Microsoft 亦推出咗一部亮白色嘅 Xbox 360。喺日本，呢隻顏色叫做 Pure White，喺3月8日跟住推出。</value></data>
   <data name="ColorwayStory_SwitchPro_Standard" xml:space="preserve"><value>2017年3月3日隨Nintendo Switch推出。Nintendo喺右搖桿下面收埋咗一句多謝粉絲嘅說話：THX2ALLGAMEFANS!</value></data>
   <data name="ColorwayStory_SwitchPro_MonsterHunterRise" xml:space="preserve"><value>怨虎龍係 Monster Hunter Rise 嘅招牌魔物，食其他魔物嗰陣會放出一種叫做鬼火嘅氣體。控制器同遊戲喺 2021 年 3 月 26 日同一日發售。</value></data>
   <data name="ColorwayStory_SwitchPro_SmashBrosUltimate" xml:space="preserve"><value>正面交叉嘅線條代表嚟自多款遊戲嘅角色齊聚一堂，而 4 個部分就代表 4 位玩家。喺日本，呢個控制器喺 2018 年 11 月 16 日推出，比遊戲早 3 個星期。</value></data>
   <data name="ColorwayStory_SwitchPro_Splatoon2" xml:space="preserve"><value>2017 年 7 月 21 日推出，同遊戲同一日。2019 年，贏得 Splatoon 2 北美公開賽嘅 5 位玩家，每人獲贈一個特製版本，握把由綠色同粉紅色換成金色。</value></data>
   <data name="ColorwayStory_SwitchPro_XenobladeChronicles2" xml:space="preserve"><value>佢喺 2017 年 12 月 1 日推出，同遊戲同一日。設計以故事女主角焰為藍本，佢係一件名為天之聖杯嘅活武器。</value></data>
   <data name="ColorwayStory_SwitchPro_ZeldaTearsOfTheKingdom" xml:space="preserve"><value>2023 年 5 月 12 日推出，同遊戲同一日。正面印有海利亞紋章，以及遊戲標誌上嘅圓環，睇落好似一條咬住自己條尾嘅蛇。</value></data>
+  <data name="ColorwayStory_SwitchPro_MonsterHunterRiseSunbreak" xml:space="preserve"><value>爵銀龍係一條長有銀鱗嘅古龍，喺 Monster Hunter Rise: Sunbreak 入面會吸取其他生物嘅生命力。呢款控制器喺2022年6月30日同呢個擴充內容一齊發售。</value></data>
+  <data name="ColorwayStory_SwitchPro_SmashBrosGold" xml:space="preserve"><value>喺波士頓 PAX East 舉行嘅 Super Smash Bros. Ultimate 比賽中，3位優勝者喺2019年3月各得到一個呢款控制器。2020年1月，EVO Japan 嘅冠軍亦贏得一個。</value></data>
+  <data name="ColorwayStory_SwitchPro_Splatoon3" xml:space="preserve"><value>佢喺2022年9月9日於美國同英國發售，同遊戲推出日期一樣。嗰款遊戲喺日本3日內賣出超過345萬套，超越之前任何一款 Switch 遊戲。</value></data>
+  <data name="ColorwayStory_SwitchPro_Splatoon2EuropeanChampionship" xml:space="preserve"><value>法國隊伍 Alliance Rogue 嘅4位玩家喺2019年3月10日於巴黎舉行嘅歐洲錦標賽贏得呢款控制器。佢哋喺決賽擊敗咗上屆冠軍、德國嘅 BackSquids。</value></data>
+  <data name="ColorwayStory_SwitchPro_Splatoon2InklingOpen2019" xml:space="preserve"><value>呢款控制器送畀 FTWIN 隊嘅5位玩家，佢哋喺2019年3月30日贏得 PAX East 嘅 Inkling Open。呢場勝利亦令佢哋取得同年6月 Splatoon 2 世界錦標賽嘅參賽資格。</value></data>
+  <data name="ColorwayStory_SwitchPro_Splatoon3Championship2023" xml:space="preserve"><value>佢係2023年9月喺西雅圖 Nintendo Live 一項比賽嘅優勝獎品，另外仲有一座飾有裁判貓同細裁判貓金色人像嘅獎盃。台上4支隊伍都係經網上賽事取得資格。</value></data>
   <data name="ColorwayStory_Switch2Pro_Standard" xml:space="preserve"><value>2025年6月5日隨Nintendo Switch 2推出。新增功能包括用於GameChat嘅C按鈕、背面兩個按鈕同一個耳機插孔。</value></data>
+  <data name="ColorwayStory_Switch2Pro_ResidentEvilRequiem" xml:space="preserve"><value>佢喺2026年2月27日同遊戲一齊推出，呢款遊戲係首個喺 Switch 2 上擁有專屬 Pro Controller 嘅作品。正面嘅圖案由遊戲入面嘅報紙報道組成。</value></data>
+  <data name="ColorwayStory_Switch2Pro_Zelda40thAnniversary" xml:space="preserve"><value>背面嘅細小林克從劍中射出光束，就同原版遊戲一樣。任天堂喺2026年10月29日推出呢款控制器，適逢 The Legend of Zelda 40週年。</value></data>
+  <data name="ColorwayStory_Switch2Pro_BiohazardRequiem" xml:space="preserve"><value>佢喺2026年2月27日於日本發售，同 Biohazard Requiem 推出日期一樣。Resident Evil 系列由1996年第一集起，喺日本一直叫做 Biohazard。</value></data>
   <data name="ColorwayStory_SteamController_Standard" xml:space="preserve"><value>Valve喺2015年11月10日推出，配備兩塊觸控板，方便喺客廳玩電腦遊戲。首6個月賣出超過500,000個。</value></data>
   <data name="ColorwayStory_SteamController2_Standard" xml:space="preserve"><value>2026年5月4日開售，半個鐘就賣晒。盒入面嘅細小接收圓盤可以無線連接控制器，亦可以為佢充電。</value></data>
   <data name="ColorwayStory_SteamDeck_Standard" xml:space="preserve"><value>Valve喺2022年2月28日開始出貨。公司掌舵人紐維爾親自將首批產品送到西雅圖附近嘅顧客手上。</value></data>
@@ -5988,7 +6060,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   </data>
   <data name="About_ColoreDesc" xml:space="preserve"><value>用作印證 Razer 燈光所用的 Razer Chroma REST API 封裝格式，由 Adam Hellberg 和 Brandon Scott 編寫。只作參考文件，並無隨附任何程式碼。</value></data>
   <data name="About_Colorways" xml:space="preserve"><value>配色</value></data>
-  <data name="About_ColorwaysDesc" xml:space="preserve"><value>Microsoft, Nintendo, Sony Interactive Entertainment, 20th Century Studios, 2K, 343 Industries, Activision, Armor Project, Arrowhead Game Studios, Bandai Namco, Bethesda, Bird Studio, Bungie, Capcom, CD PROJEKT RED, Crystal Dynamics, Danjaq, DC Comics, Disney, Electronic Arts, Epic Games, Firewalk Studios, HoYoverse, id Software, Insomniac Games, IO Interactive, Kojima Productions, Konami, LeBron James, LEVEL-5, LISA, Lucasfilm, Major League Baseball, Marvel, Mojang Studios, Monolith Soft, Naughty Dog, Nickelodeon, Obsidian Entertainment, OPI, Paramount, Pawprint Studio, Playground Games, Polyphony Digital, Porsche, PUBG Corporation, Rare, Razer, Rebel Wolves, Respawn Entertainment, Rockstar Games, Santa Monica Studio, SEGA, Sledgehammer Games, Square Enix, Sucker Punch Productions, Team Asobi, The Coalition, Viacom, Warner Bros.</value></data>
+  <data name="About_ColorwaysDesc" xml:space="preserve"><value>Microsoft, Nintendo, Sony Interactive Entertainment, 20th Century Studios, 2K, 343 Industries, Activision, Armor Project, Arrowhead Game Studios, Atlus, Bandai Namco, Bethesda, Bird Studio, Bungie, Buronson, Capcom, CD PROJEKT RED, Coamix, Crystal Dynamics, Danjaq, DC Comics, Disney, Eiichiro Oda, Electronic Arts, Epic Games, Firewalk Studios, Fuji Television, gamescom, GameStop, Gucci, HoYoverse, id Software, Insomniac Games, IO Interactive, Juice WRLD, Koei Tecmo, Kojima Productions, Konami, LeBron James, LEVEL-5, Lionhead Studios, LISA, Lucasfilm, Major League Baseball, Marvel, Mattel, Meta, Mojang Studios, Monolith Soft, Naughty Dog, Nickelodeon, Nike, Obsidian Entertainment, OPI, Paramount, Pawprint Studio, Playground Games, Polyphony Digital, Porsche, PUBG Corporation, Rare, Razer, Rebel Wolves, Respawn Entertainment, Rockstar Games, Santa Monica Studio, SCUF Gaming, SEGA, Shueisha, Sledgehammer Games, Square Enix, Sucker Punch Productions, Team Asobi, Team Ninja, Tetsuo Hara, The Coalition, Toei Animation, Treyarch, Turn 10 Studios, Viacom, Warner Bros.</value></data>
   <data name="About_LogitechLedRefs" xml:space="preserve">
     <value>Logitech LED SDK 參考資料</value>
   </data>

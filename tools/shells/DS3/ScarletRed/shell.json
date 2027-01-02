@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Scarlet Red",
+  "author": "PadForge",
+  "credits": "Sony sold this limited color in Japan from November 17, 2011. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.2,
+  "colors": {
+    "shell": "#9C1923",
+    "back": "#9C1923",
+    "signs": "#B6B9C1",
+    "backsigns": "#2050B6"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

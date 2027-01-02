@@ -3,3 +3,4 @@ https://media.gamestop.com/i/gamestop/10151488_ALT01.jpg and _ALT02.jpg  angles
 https://media.gamestop.com/i/gamestop/10151488_ALT03.jpg  back
 https://news.xbox.com/en-us/2017/08/01/xbox-wireless-controllers-new-designs/  announcement
 Flat colors, the four dots and the stick shafts are drawn.
+How the directional pad was drawn: a cross in its dish, with the outline of the real part. Its light and its edges are smooth gradients fitted to the measured colors, and the dish has the color of the front shell in the measured shade. No pixel of a photo is in it.

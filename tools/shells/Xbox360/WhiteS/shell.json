@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "White S",
+  "author": "PadForge",
+  "credits": "Microsoft design for the Xbox 360, 2012, sold with the white console and on its own. Name and marks belong to Microsoft.",
+  "colors": {
+    "shell": "#F4F4F3",
+    "back": "#F4F4F3",
+    "middle": "#F4F4F3",
+    "sticks": "#A7AEA9",
+    "dpad": "#A8B0AC",
+    "bumpers": "#F4F4F3",
+    "triggers": "#F4F4F3",
+    "small": "#F4F4F3",
+    "signs": "#BEBFBC"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "middle"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  }
+}

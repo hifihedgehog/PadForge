@@ -4,3 +4,4 @@ https://www.gtplanet.net/wp-content/uploads/2021/08/fh5-custom-controller-002.jp
 https://www.microsoft.com/en-AU/store/d/pdp/94cz2b1vpcr7 Microsoft Store page of the controller
 https://www.gtplanet.net/fh5-limited-edition-controller-20210824 article on the announcement of August 24, 2021
 How the art was made: the maker's pictures were laid on the frame only to measure them. Every shape, line, letter and color of the front and the rear was then drawn again as clean outlines with flat colors or even color courses. No pixel of a photo or a render is in these files.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

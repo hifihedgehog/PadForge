@@ -1,4 +1,12 @@
-https://media.gamestop.com/i/gamestop/11010056.jpg  straight front, 1104 pixels
+https://c1.neweggimages.com/ProductImageCompressAll1280/74-103-512-10.jpg  a real one in a studio photo, straight front, 1280 pixels: places of the fields, colors
+https://c1.neweggimages.com/ProductImageCompressAll1280/74-103-512-12.jpg  the same one, straight rear: places of the fields on the rear side panels
+https://c1.neweggimages.com/ProductImageCompressAll1280/74-103-512-13.jpg  the same one, left side
+https://c1.neweggimages.com/ProductImageCompressAll1280/74-103-512-11.jpg  the same one, right side
+https://www.newegg.ca/microsoft-gk4-00001-controller/p/N82E16874103512  the page of these photos, with 20 turning views
+https://i.ebayimg.com/images/g/l04AAeSwCctqFxa0/s-l1600.jpg  another real one from behind and above: the same fields
+https://i.ebayimg.com/images/g/7t0AAeSwpmFnsoXV/s-l1600.jpg  another real one, straight rear: the same fields
+https://i.ebayimg.com/images/g/GuwAAeSwskFqjIfh/s-l1600.jpg  another real one, rear: the same fields
 https://news.xbox.com/en-us/2015/06/09/xbox-one-new-hardware/  announcement
-The art is drawn: each field is a polygon in one flat ink, its corners were read from the front photo.
-No photo of the back was found. The rear grips carry the fields of Winter Forces, the same series, in the inks of Covert Forces.
+The art is drawn: each field is a shape with straight edges in one flat ink. Its corners were read from the four straight studio photos and carried to this body by their place beside the buttons, the seam and the outline.
+The four inks are a silver, a light gray, a middle gray and a near black, measured in the straight front photo.
+How the directional pad was drawn: a cross in its dish, with the outline of the real part. Its light and its edges are smooth gradients fitted to the measured colors, and the dish has the color of the front shell in the measured shade. No pixel of a photo is in it.

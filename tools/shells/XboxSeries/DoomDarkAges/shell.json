@@ -18,7 +18,8 @@
     "letterY": "#4A5D31",
     "mark": "#FFFFFF",
     "signs": "#2A2B2C",
-    "backsigns": "#4B4C4E"
+    "backsigns": "#4B4C4E",
+    "dpad": "#647E40"
   },
   "front": {
     "picture": "front.jpg",

@@ -1,0 +1,14 @@
+https://xboxdesignlab.xbox.com/media/wysiwyg/croydon/character-slider/211408_Char-Rotator-1084_Devinder_1920x1725_02.jpg the Design Lab's front view, 1920 x 1725
+https://xboxwire.thesourcemediaassets.com/sites/2/2023/04/211408_Controller-Lockup_Family_16x9_1920x1080_02-5f7aba6fe7a921756dc7.jpg Microsoft's picture of all five
+https://xboxdesignlab.xbox.com/media/wysiwyg/croydon/image-priority-features/211408_Image-Priority-Image-0_2_1248x1128_02.jpg the Design Lab's close view of the rear
+https://cdn.spectrumcustomizer.com/webgl/client/xbox/xbox-pro-controller-croydon/textures/4k/devinder-4k.png the whole print as the Design Lab shows it, to measure the shapes of the front, also those under the buttons
+https://cdn.spectrumcustomizer.com/webgl/client/xbox/xbox-pro-controller-croydon/textures/2k/devinder-2k.png the same print in its second version, to measure the shapes of the side caps, the stripes and the tape at the edges of the front, and the colors of the worn paint
+https://api.spectrumcustomizer.com/api/assets/generated/recipeset/readable/Y9V9ZEWJ/view/east the Design Lab's own view of the left side, for the places on the side cap
+https://api.spectrumcustomizer.com/api/assets/generated/recipeset/readable/Y9V9ZEWJ/view/west the Design Lab's own view of the right side, for the places on the side cap
+https://api.spectrumcustomizer.com/api/assets/generated/recipeset/readable/Y9V9ZEWJ/view/south the Design Lab's own rear view
+https://cdn.spectrumcustomizer.com/webgl/client/xbox/xbox-pro-controller-croydon/textures/engraving/redfall-1k.png the outline of the REDFALL engraving
+https://news.xbox.com/en-us/2023/04/26/redfall-limited-edition-controllers-xbox-design-lab/ Xbox Wire, April 26, 2023
+https://xboxdesignlab.xbox.com/controllers/xbox-wireless-controller-redfall-limited-edition page of the Design Lab
+https://bethesda.net/en-US/news/limited-edition-redfall-controllers page of Bethesda
+How the art was made: the maker's pictures were laid on the frame only to measure them. The front was cut into 28 inks and its stickers and signs into inks of their own. The even color course of the worn paint, the stripes at the left edge and the tape at the right edge were drawn from the second version of the print in 26 inks, the glow around the guide button as one round course, and the side caps in 14 and 22. Every shape was cleaned and its edge drawn again, and each was filled with its ink or an even color course. The engraving is its outline filled with one color. The colors were set to the front picture with the light on the surface taken out. No pixel of a photo or a render is in these files.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

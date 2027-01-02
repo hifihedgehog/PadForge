@@ -1,0 +1,20 @@
+https://www.nintendo.com/jp/hardware/switch2/accessories/controller-special01.html Nintendo of Japan's page with the release date and its straight pictures of front and rear, 1198 x 853, the base of the front art, its colors and its places
+https://store-jp.nintendo.com/item/hardware-accessory/BEE_A_FSSKD Nintendo's own store in Japan, the box, the controller at an angle, front and rear, 990 x 990, the upper edge and the parts of the title that reflections cover in the front picture
+https://game.watch.impress.co.jp/docs/news/2059231.html the announcement in Japan, on sale the same day as the game
+https://auctions.yahoo.co.jp/jp/auction/m1252669191 eight photos of a real one, the front in two halves, the whole rear, the rear print from close up and the upper edge, the main source of the rear print and of the Umbrella label
+https://auctions.yahoo.co.jp/jp/auction/1251406761 photos of a real one, front, rear and rear print
+https://auctions.yahoo.co.jp/jp/auction/h1255273826 photos of a real one, front, rear, upper edge and box
+https://auctions.yahoo.co.jp/jp/auction/b1246905827 photos of a real one, front, rear and upper edge
+https://auctions.yahoo.co.jp/jp/auction/t1247163740 photos of a real one, front and rear
+https://auctions.yahoo.co.jp/jp/auction/f1248562539 photos of a real one
+https://auctions.yahoo.co.jp/jp/auction/l1250719920 photos of a real one
+https://auctions.yahoo.co.jp/jp/auction/x1252854326 photos of a real one
+https://auctions.yahoo.co.jp/jp/auction/n1256829079 photos of a real one
+https://www.nintendo.com/en-gb/Support/Troubleshooting/Battery-replacement/How-to-identify-whether-your-Nintendo-Switch-2-Pro-Controller-contains-a-user-replaceable-battery-3230528.html Nintendo's own close photos of the rear of a plain controller, the exact shapes of CE, UKCA, the crossed-out bin and the mark of a headset
+https://www.nintendolife.com/news/2026/02/gallery-check-out-these-close-up-shots-of-the-resident-evil-switch-2-controller close photos of the edition of the other regions, whose print is the same outside the upper band: the last line at the lower edge, the speckled ground and the height marks around the face
+https://media.gamestop.com/i/gamestop/20029354 Nintendo's front picture of the edition of the other regions, 2412 pixels wide as used here, for the columns, the station and the face, which both editions share
+
+How the art was made: both of Nintendo's pictures were laid on the model's frame, their light was divided out, and they became one measure of how much ink lies where. The title BIOHAZARD, its rule, the Umbrella label, "resident evil" and the five small lines under it, the boxes and the marks between the Home and the Y button were drawn for this edition. The letters of the title are polygons from their measured corners, and their worn places were traced into closed shapes. The small lines are set in type word by word, each word moved and stretched until it lies on the real one. The columns, the station, the two fingerprints, the face and the last line at the lower edge are the same print as on the edition of the other regions and come from its drawing. The Switch 2 logo and the Nintendo sign are the outlines of the model's own signs.
+back.png holds the sign, the line of Capcom, the two lines of type, CE, UKCA, VCCI, the crossed-out bin with its bar and the mark of a headset, all at the places measured in the photos of real ones. The serial number of the single controller is left out.
+The grays of buttons, sticks and shoulder buttons are set by their share of the shell beside them, measured in eight of the photos above, in one photo of Nintendo Life and in Nintendo's own picture. Plate, grips and rear are one paint, as both sides of the seam are equally bright in the photos.
+No pixel of a picture is in front.png or back.png. The model's own signs are switched off in shell.json because front.png and back.png hold them.

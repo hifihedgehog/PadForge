@@ -1,0 +1,28 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Juice WRLD Elite",
+  "author": "PadForge",
+  "credits": "Design by Microsoft for the Xbox Design Lab, 2024, inspired by Juice WRLD and the album The Party Never Ends. The real one is an Xbox Elite Wireless Controller Series 2. The Xbox marks belong to Microsoft.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#2E2E2F",
+    "back": "#242425",
+    "grips": "#242425",
+    "middle": "#242425",
+    "bumpers": "#262627",
+    "triggers": "#262627",
+    "sticks": "#A6AAB0",
+    "dpad": "#CFCFCE",
+    "buttons": "#0F0F10",
+    "letters": "#5E5E60",
+    "small": "#111112",
+    "signs": "#B4B7BC",
+    "guide": "#6F6F70",
+    "mark": "#F0F0F0",
+    "backsigns": "#A6AAB0"
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

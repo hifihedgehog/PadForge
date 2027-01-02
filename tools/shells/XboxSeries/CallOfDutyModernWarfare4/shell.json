@@ -9,7 +9,7 @@
     "bumpers": "#D9CE52",
     "triggers": "#D9CE52",
     "middle": "#CDBE48",
-    "dpad": "#D6C440",
+    "dpad": "#DFD454",
     "letters": "#E9E9E7",
     "guide": "#1B1B1B",
     "mark": "#E9E9E8",
@@ -23,5 +23,6 @@
       "back"
     ]
   },
+  "layout": "layout.png",
   "edition": true
 }

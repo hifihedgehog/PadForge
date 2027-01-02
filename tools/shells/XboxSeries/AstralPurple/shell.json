@@ -13,12 +13,14 @@
     "small": "#4B3163",
     "signs": "#8F73AA",
     "backsigns": "#C6C6CA",
-    "buttons": "#101010"
+    "buttons": "#101010",
+    "dpad": "#2F2F2F"
   },
   "front": {
     "picture": "front.png",
     "on": [
       "shell"
     ]
-  }
+  },
+  "layout": "layout.png"
 }

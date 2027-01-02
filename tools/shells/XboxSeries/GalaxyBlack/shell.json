@@ -1,0 +1,22 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Galaxy Black",
+  "author": "PadForge",
+  "credits": "Design, name and marks: Microsoft, Xbox Wireless Controller of the Xbox Series X Galaxy Black Special Edition, 2024.",
+  "colors": {
+    "back": "#3DB950",
+    "backsigns": "#35A647",
+    "buttons": "#060607",
+    "letters": "#2A2A2C",
+    "dpad": "#2D2D2D"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "layout": "layout.png"
+}

@@ -1,0 +1,13 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Fist of the North Star: Ken’s Rage 2",
+  "author": "PadForge",
+  "credits": "Made by Sony and Koei Tecmo for the game Shin Hokuto Musou. Fist of the North Star belongs to Buronson, Tetsuo Hara and Coamix. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "colors": {
+    "shell": "#2B2B2F",
+    "back": "#2B2B2F"
+  },
+  "layout": "layout.png",
+  "edition": true
+}

@@ -1,0 +1,18 @@
+https://c1.neweggimages.com/productimage/nb1280/74-103-618-V01.jpg  Microsoft's store picture of the front, the template of the front
+https://c1.neweggimages.com/productimage/nb1280/74-103-618-V02.jpg  store picture at an angle, the template of the front part of the left handle
+https://c1.neweggimages.com/productimage/nb1280/74-103-618-V03.jpg  store picture of the rear, the template of the rear part of both handles and of the sign on the battery door
+https://media.gamestop.com/i/gamestop/10132277?w=2048&fmt=png  store picture of the front, larger, the second template of the front
+https://vamers.com/wp-content/uploads/2016/06/Vamers-FYI-Gaming-Microsoft-is-Releasing-a-Gears-of-War-4-Custom-Xbox-One-S-Console-JD-Fenix-Controller-01.jpg  four store pictures in one, the template of the front part of the right handle
+https://static.egynewtech.com/image/cache/catalog/Accessories/XBO%20Accessories/XB1%20Controllers/Gears%20of%20War%204%20JD%20Fenix%20Limited%20Edition/Gears%20of%20War%204%20JD%20Fenix%20Limited%20Edition_3-1100x1100w.jpg  store picture from the right, the worn corner under the line on the right handle
+https://i.ebayimg.com/images/g/aiMAAeSwXRFqcsPU/s-l1600.jpg  close real photo of the sign on the front, the template of the sign
+https://dogghead.co.uk/cdn/shop/files/20231011-135830.jpg?v=1697029453  real photo from above, colors and stripes
+https://i.ebayimg.com/images/g/fV0AAOSwA~NmXNDk/s-l1600.jpg  real photo of the right half of the front, colors and stripes
+https://i.ebayimg.com/images/g/ye8AAOSwYKVmXNDi/s-l1600.jpg  real photo from above, colors and stripes
+https://i.ebayimg.com/images/g/JnkAAOSwaVRmXNDg/s-l1600.jpg  real photo of the front
+https://i.ebayimg.com/images/g/VCwAAOSwm35mXNDm/s-l1600.jpg  real photo from the right
+https://i.ebayimg.com/images/g/b4oAAeSwfVNqcsPN/s-l1600.jpg  real photo of the left half of the front
+https://i.ebayimg.com/images/g/aZEAAeSwT-hqlEG-/s-l1600.jpg  real photo of the rear and the right handle
+https://news.xbox.com/en-us/2016/07/14/introducing-gears-war-4-limited-edition-2tb-bundle-first-custom-xbox-one-s/  the announcement
+
+How the art was made: the pictures of the front, of both sides and of the rear were straightened to this body and used as templates only. Their light was taken out, the blue panels, the dark marks, the worn places and the stripes were cut into shapes by ink, the outlines were smoothed at three and four times the size, and each shape was filled with one color. The steep side walls of the front shell were drawn from the two pictures at an angle. The sign, the lines, the screws and the sign on the battery door were drawn from their real shapes. The grays and the blue were measured in the real photos. In those the stripes beside the guide button are lighter than the gray around them, in the store pictures a little darker, and the real photos were followed. No photo pixels are in the pictures.
+How the directional pad was drawn: a cross in its dish, with the outline of the real part. Its light and its edges are smooth gradients fitted to the measured colors, and the dish has the color of the front shell in the measured shade. No pixel of a photo is in it.

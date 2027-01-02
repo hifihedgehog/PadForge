@@ -1,0 +1,12 @@
+https://xboxdesignlab.xbox.com/media/wysiwyg/croydon/character-slider/211408_Char-Rotator-1084_Layla_1920x1725_02.jpg the Design Lab's front view, 1920 x 1725
+https://xboxwire.thesourcemediaassets.com/sites/2/2023/04/Layla-Back-af9488ecb167a0d29f4f.jpg Microsoft's straight rear view, 1920 x 1080
+https://xboxwire.thesourcemediaassets.com/sites/2/2023/04/211408_Controller-Lockup_Family_16x9_1920x1080_02-5f7aba6fe7a921756dc7.jpg Microsoft's picture of all five
+https://xboxdesignlab.xbox.com/media/wysiwyg/croydon/image-priority-features/211408_Image-Priority-Image-0_3_1248x1128_02.jpg the Design Lab's close view of the right half
+https://cdn.spectrumcustomizer.com/webgl/client/xbox/xbox-pro-controller-croydon/textures/4k/layla-4k.png the whole print as the Design Lab shows it, to measure the shapes of the front, also those under the buttons
+https://cdn.spectrumcustomizer.com/webgl/client/xbox/xbox-pro-controller-croydon/textures/2k/layla-2k.png the same print in its second version, to measure the shapes of the side caps
+https://cdn.spectrumcustomizer.com/webgl/client/xbox/xbox-pro-controller-croydon/textures/engraving/town-seal-2k.png the outline of the town seal engraved on the battery door
+https://news.xbox.com/en-us/2023/04/26/redfall-limited-edition-controllers-xbox-design-lab/ Xbox Wire, April 26, 2023
+https://xboxdesignlab.xbox.com/controllers/xbox-wireless-controller-redfall-limited-edition page of the Design Lab
+https://bethesda.net/en-US/news/limited-edition-redfall-controllers page of Bethesda
+How the art was made: the maker's pictures were laid on the frame only to measure them. The front was cut into 24 inks, its three stickers into 14 to 20 inks of their own, and each side cap into 18, all of them mixed from black, purple and white. The places on the side caps were measured on Microsoft's rear view. Every shape was cleaned and its edge drawn again, and each was filled with its ink or an even color course. The engraving is its outline filled with one color. The colors were set to the front picture with the light on the surface taken out. No pixel of a photo or a render is in these files.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

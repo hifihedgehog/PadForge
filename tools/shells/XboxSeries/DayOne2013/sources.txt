@@ -2,3 +2,4 @@ https://images.purexbox.com/24dccfbab8daf/day-one.large.jpg  Microsoft's product
 https://www.gamersky.com/news/201409/471551_5.shtml  the China Day One controller with the same chrome cross, straight from above
 https://www.purexbox.com/guides/every-official-xbox-one-controller-colour-option-to-date  list of all official Xbox One controllers
 How the art was made: drawn by script. Flat colors measured on the picture, fades drawn as smooth gradients, words set in their real letters. No pixel of a photo is in it.
+How the directional pad was drawn: a cross in its dish, with the outline of the real part. Its light and its edges are smooth gradients fitted to the measured colors, and the dish has the color of the front shell in the measured shade. No pixel of a photo is in it.

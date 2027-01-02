@@ -5,3 +5,4 @@ https://assets.xboxservices.com/assets/fa/92/fa928984-0605-4d3c-9093-a3052da25da
 https://web.archive.org/web/20241214064911/https://www.xbox.com/en-US/accessories/controllers/stormcloud-vapor-special-edition  the product page these photos stand on
 https://news.xbox.com/en-us/2024/01/31/vapor-xbox-wireless-controller-collection/  the announcement
 How the art was made: the swirl is drawn anew. Contour lines of brightness and hue were traced over the straightened photo, smoothed as curves, and the bands between them filled with even gradients. No part of a photo is in front.jpg or back.jpg.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

@@ -2,3 +2,5 @@ https://xboxwire.thesourcemediaassets.com/sites/2/2024/01/Vapor-Series-fe6e5a54e
 https://news.xbox.com/en-us/2024/01/31/vapor-xbox-wireless-controller-collection/  the announcement
 The photo does not show the outer part of the left handle and the rear. The swirl is carried on there from the right handle.
 How the art was made: the swirl is drawn anew. Contour lines of brightness and hue were traced over the straightened photo, smoothed as curves, and the bands between them filled with even gradients. No part of a photo is in front.jpg or back.jpg.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.
+How the metal triggers were drawn: a smooth gradient around the finger and along the outer side, fitted to the light on a picture of such a metal trigger by the Xbox Design Lab, in the dark, the middle and the bright tone of this metal. No pixel of a photo is in it.

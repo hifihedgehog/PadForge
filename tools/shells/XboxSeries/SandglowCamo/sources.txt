@@ -2,3 +2,5 @@ https://xboxdesignlab.xbox.com/en-us/controllers/xbox-wireless-controller Micros
 https://elitedaily.com/news/xbox-design-lab-new-color-controller article with Microsoft's press picture
 https://imgix.bustle.com/uploads/image/2022/6/10/757a353e-c759-4afe-9548-9ea3b12c25a4-xbox2022_xdlcntlr_sndglwcmo_anr_rgb.png Microsoft's press picture, at an angle
 How the art was made: the shapes are those of the Daystrike Camo design that PadForge already has, cut into a clean map of five inks with smoothed outlines. The spot at the right stick is drawn as curves. Each shape is filled with one flat ink, measured on Microsoft's picture. No pixel of a photo is in layout.png.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.
+How the metal triggers were drawn: a smooth gradient around the finger and along the outer side, fitted to the light on a picture of such a metal trigger by the Xbox Design Lab, in the dark, the middle and the bright tone of this metal. No pixel of a photo is in it.

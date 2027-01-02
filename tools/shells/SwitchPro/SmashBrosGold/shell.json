@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "SwitchPro",
+  "name": "Super Smash Bros. Gold",
+  "author": "PadForge",
+  "credits": "Design by Nintendo (March 2019), a prize of its Super Smash Bros. Ultimate tournaments. Nintendo Switch and Super Smash Bros. are trademarks of Nintendo.",
+  "gloss": 0.6,
+  "colors": {
+    "shell": "#090A0D",
+    "back": "#090A0D",
+    "middle": "#090A0D",
+    "grips": "#090A0D",
+    "rings": "#090A0D",
+    "mark": "#13151A",
+    "backsigns": "#15161A",
+    "letters": "#727479",
+    "arrows": "#8E9298"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "edition": true
+}

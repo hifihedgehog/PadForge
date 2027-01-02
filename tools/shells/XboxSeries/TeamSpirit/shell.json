@@ -11,7 +11,7 @@
     "middle": "#29292B",
     "bumpers": "#2C2C2E",
     "triggers": "#EDEDED",
-    "dpad": "#262628",
+    "dpad": "#424242",
     "small": "#1E1E20",
     "mark": "#232325",
     "guide": "#F2F2F2",
@@ -26,5 +26,6 @@
       "shell"
     ]
   },
+  "layout": "layout.png",
   "edition": true
 }

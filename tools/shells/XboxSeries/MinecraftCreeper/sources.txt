@@ -3,3 +3,4 @@ https://i5.walmartimages.com/asr/4765e961-a957-42a9-bed6-354f2b18e893_1.0d514a64
 https://i5.walmartimages.com/asr/085d9942-c3a4-4fba-8a61-fe8032a1b653_1.d6bdaa1447d9176df131b42252d42123.jpeg Microsoft's product photo, at an angle
 https://news.xbox.com/en-us/2017/08/20/minecraft-limited-edition-xbox-one-s-bundle-and-xbox-controllers-are-now-available-for-pre-order/ Xbox Wire, the announcement
 How the art was made: every block, letter and sign was drawn new from positions and colors measured on the photos. No photo pixels are in the pictures.
+How the directional pad was drawn: a cross in its dish, with the outline of the real part. Its light and its edges are smooth gradients fitted to the measured colors, and the dish has the color of the front shell in the measured shade. No pixel of a photo is in it.

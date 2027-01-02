@@ -4,3 +4,4 @@ https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Lunar_16x9-d87feaa6eb8
 purexbox.com, news of the same day (rear at an angle, close view of View, Menu and Share)
 How the art was made: the leaf shapes are those of the print that all four Breaker controllers share. Which ink each shape carries, red, maroon or gold, was measured in Microsoft's picture after laying it on the frame. The outlines were smoothed at four times the size and each shape filled with its flat ink. The gold pad and the back were drawn from their real shapes and measured colors. No pixel of a photo is in the pictures.
 No straight front photo and no straight back photo were found. The left handle is seen at a steep angle in the picture, so its inks follow the shared print.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

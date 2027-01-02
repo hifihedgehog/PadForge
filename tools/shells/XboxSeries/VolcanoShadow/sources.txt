@@ -3,3 +3,4 @@ https://static.bhphoto.com/images/multiple_images/images2500x2500/1502285437_IMG
 https://static.bhphoto.com/images/images2500x2500/1502285799_1353767.jpg  angle
 https://www.bhphotovideo.com/c/product/1353767-REG/microsoft_wl3_00068_xbox_wireless_controller.html  shop page
 The art is drawn: a fade by height and the four dots. No pixel of a photo is in it.
+How the directional pad was drawn: a cross in its dish, with the outline of the real part. Its light and its edges are smooth gradients fitted to the measured colors, and the dish has the color of the front shell in the measured shade. No pixel of a photo is in it.

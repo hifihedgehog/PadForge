@@ -1,0 +1,14 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Garnet Red",
+  "author": "PadForge",
+  "credits": "Sony announced this color in Japan for February 28, 2013. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.2,
+  "colors": {
+    "shell": "#8A2530",
+    "back": "#8A2530",
+    "signs": "#C4C5CA",
+    "backsigns": "#2050B6"
+  }
+}

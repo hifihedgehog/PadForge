@@ -1,0 +1,27 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Fallout S.P.E.C.I.A.L.",
+  "author": "PadForge",
+  "credits": "Design by Microsoft with Bethesda, Xbox Design Lab, 2024. Fallout and Vault Boy are marks of Bethesda.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#F2F2F2",
+    "back": "#A0A4A7",
+    "grips": "#F2F2F2",
+    "middle": "#4C79F3",
+    "bumpers": "#4C79F3",
+    "triggers": "#2A57CF",
+    "dpad": "#A69436",
+    "sticks": "#D0D1D2",
+    "buttons": "#EAEAEA",
+    "letters": "#949495",
+    "small": "#F4F4F4",
+    "guide": "#F0E057",
+    "mark": "#484849",
+    "signs": "#A6A6A7",
+    "backsigns": "#A0A4A7"
+  },
+  "layout": "layout.png",
+  "edition": true
+}

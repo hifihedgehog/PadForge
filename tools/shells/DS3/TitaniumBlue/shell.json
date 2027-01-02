@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Titanium Blue",
+  "author": "PadForge",
+  "credits": "Sony made this color for the PlayStation 3 of Gran Turismo 5, Japan 2010. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.2,
+  "colors": {
+    "shell": "#1F398C",
+    "back": "#1F398C",
+    "signs": "#A6A8AA",
+    "backsigns": "#3F93D8"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

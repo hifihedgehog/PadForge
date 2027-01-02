@@ -1,0 +1,32 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Battlefield V Gold Rush",
+  "author": "PadForge",
+  "credits": "Controller of the Xbox One X Gold Rush Special Edition Battlefield V bundle (2018). Design and marks: Microsoft and Xbox. Battlefield belongs to Electronic Arts.",
+  "colors": {
+    "shell": "#3A3C40",
+    "grips": "#3A3C40",
+    "back": "#37393D",
+    "middle": "#3A3C3F",
+    "bumpers": "#3D3E41",
+    "triggers": "#3A3C3F",
+    "sticks": "#383A3D",
+    "dpad": "#3D3D3D",
+    "buttons": "#333538",
+    "letters": "#090A0B",
+    "small": "#3A3C3F",
+    "signs": "#0B0C0D",
+    "guide": "#303235",
+    "backsigns": "#212225"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

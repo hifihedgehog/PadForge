@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Splash Blue",
+  "author": "PadForge",
+  "credits": "Sony sold this limited color in Japan from November 17, 2011. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.15,
+  "colors": {
+    "shell": "#1D55A8",
+    "back": "#1D55A8",
+    "signs": "#A7ACB6",
+    "backsigns": "#0C4390"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

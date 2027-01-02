@@ -3,3 +3,4 @@ https://media.gamestop.com/i/gamestop/11108369-11185985_ALT01?w=2600&h=2600&fmt=
 https://media.gamestop.com/i/gamestop/11108369-11185985_ALT02?w=2600&h=2600&fmt=png Microsoft's straight rear view
 https://news.xbox.com/en-us/2021/06/23/xbox-first-look-space-jam-a-new-legacy-the-game/ announcement of June 23, 2021 with all three controllers
 How the art was made: the maker's pictures were laid on the frame only to measure them. Every shape, line, letter and color of the front and the rear was then drawn again as clean outlines with flat colors or even color courses. No pixel of a photo or a render is in these files.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

@@ -4,3 +4,4 @@ https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/66778309-C_Hero-0_Si
 https://www.microsoft.com/en-us/d/xbox-wireless-controller-the-spongebob-movie-limited-edition/8mzbmmcjzph9 : product page
 https://news.xbox.com/en-us/2025/11/18/spongebob-movie-limited-edition-xbox-controllers/ : announcement
 How the art was made: the straight front was laid on the frame as a template, every place sorted to one of eight inks, the outlines smoothed at three times the size and filled with flat inks. Eyes, nose, teeth, mouth and spots under the buttons and sticks are drawn as curves. No pixel of the photo is in the picture.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

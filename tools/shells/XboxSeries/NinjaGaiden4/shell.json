@@ -1,0 +1,27 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Ninja Gaiden 4",
+  "author": "PadForge",
+  "credits": "Design by Microsoft with Koei Tecmo and Team Ninja, Xbox Design Lab, 2025. Ninja Gaiden is a mark of Koei Tecmo.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#151617",
+    "back": "#1E1F20",
+    "grips": "#151617",
+    "middle": "#1E1F20",
+    "bumpers": "#1E1F20",
+    "triggers": "#1E1F20",
+    "dpad": "#2F2F2F",
+    "sticks": "#1C1D1E",
+    "buttons": "#101112",
+    "letters": "#4B4D50",
+    "small": "#151617",
+    "guide": "#8D9094",
+    "mark": "#F4F4F5",
+    "signs": "#3C3E40",
+    "backsigns": "#3C3E40"
+  },
+  "layout": "layout.png",
+  "edition": true
+}

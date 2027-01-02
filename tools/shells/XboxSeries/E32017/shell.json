@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "E3 2017",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Xbox Design Lab controller made for Xbox FanFest at E3 2017, one of 1,000 with the words MADE AT E3 2017.",
+  "colors": {
+    "shell": "#DEE0E2",
+    "grips": "#DEE0E2",
+    "back": "#1B77C0",
+    "middle": "#1B77C0",
+    "bumpers": "#1B77C0",
+    "triggers": "#1B77C0",
+    "sticks": "#1873BE",
+    "dpad": "#2B4370",
+    "buttons": "#DADDE0",
+    "letters": "#8E979F",
+    "small": "#D5D9DC",
+    "signs": "#8A9299",
+    "guide": "#D8DCE0",
+    "mark": "#646B71",
+    "backsigns": "#155C95"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

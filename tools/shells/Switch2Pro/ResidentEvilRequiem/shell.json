@@ -1,0 +1,36 @@
+{
+  "padforgeShell": 1,
+  "family": "Switch2Pro",
+  "name": "Resident Evil Requiem",
+  "author": "PadForge",
+  "credits": "Nintendo Switch 2 Pro Controller Resident Evil Requiem Edition (2026). Design and marks: Nintendo and Capcom.",
+  "colors": {
+    "shell": "#464748",
+    "grips": "#464748",
+    "back": "#464748",
+    "middle": "#333537",
+    "bumpers": "#343638",
+    "triggers": "#323436",
+    "buttons": "#333638",
+    "letters": "#CDD1D5",
+    "dpad": "#303234",
+    "arrows": "#888D92",
+    "sticks": "#313234",
+    "small": "#353739",
+    "guide": "#353739",
+    "mark": "none"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

@@ -1,0 +1,14 @@
+Call of Duty: Black Ops 6, Xbox Wireless Controller of the Xbox Design Lab, October 16, 2024
+
+Front, straight, 5000 pixels wide, the maker's picture: https://api.spectrumcustomizer.com/api/assets/generated/recipeset/readable/QSNAY727/view/north?width=5000
+Rear, straight: https://api.spectrumcustomizer.com/api/assets/generated/recipeset/readable/QSNAY727/view/south?width=5000
+Side with the map and the wolf: https://api.spectrumcustomizer.com/api/assets/generated/recipeset/readable/QSNAY727/view/west?width=4000
+Side with the shield: https://api.spectrumcustomizer.com/api/assets/generated/recipeset/readable/QSNAY727/view/east?width=4000
+Front at two angles, the Xbox button with its black fields, and the console wrap with the same Russian text: https://xboxdesignlab.xbox.com/accessories/call-of-duty-black-ops-6-accessories
+What it is: https://news.xbox.com/en-us/2024/10/16/call-of-duty-black-ops-6-accessories-controller-console-wrap/
+
+How the art was made: cameras were fitted to the four pictures, so that every point of the front shell and of both side caps could be read in the layout of the model. The print was traced there as shapes of flat black and orange: the three-headed wolf, the shield with the pyramid and the stars, the machine, the map lines, the bars, the stamps, the handwriting and the typewriter headings after their own outlines. The long typewriter paragraphs, the Russian paragraphs and the small labels were read and set in matching typefaces, letter by letter on the line of the real print. Where a stick, a button, the pad or the edge covers a word, a bar or a line, it is carried on beneath. The Russian text beneath the letter buttons follows the console wrap, which carries the same lines.
+
+Not as on the real one: the black rubber at the rear has a raised pattern that the model does not have. The print beneath the shoulder buttons and at the lowest tip of both grips is not seen in any picture and was left white.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.
+How the metal triggers were drawn: a smooth gradient around the finger and along the outer side, fitted to the light on a picture of such a metal trigger by the Xbox Design Lab, in the dark, the middle and the bright tone of this metal. No pixel of a photo is in it.

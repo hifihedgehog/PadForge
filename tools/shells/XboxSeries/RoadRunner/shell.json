@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Road Runner",
+  "author": "PadForge",
+  "credits": "Design by Microsoft with Nike and Warner Bros. for the film of 2021. Road Runner, Wile E. Coyote, Looney Tunes and Space Jam are marks of Warner Bros.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#CFBEAA",
+    "back": "#1F4BB4",
+    "grips": "#F1A564",
+    "middle": "#1F4BB4",
+    "bumpers": "#1F4BB4",
+    "dpad": "#BC2A2C",
+    "buttons": "#141416",
+    "letters": "#D9DADC",
+    "small": "#ECEDEF",
+    "guide": "#F4F4F4",
+    "mark": "#141416",
+    "signs": "#3A3A3C",
+    "backsigns": "#193D9C"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

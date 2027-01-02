@@ -11,7 +11,7 @@
     "middle": "#AF8F80",
     "bumpers": "#AF8F80",
     "triggers": "#A98778",
-    "dpad": "#A87D6C",
+    "dpad": "#AA8B7C",
     "sticks": "#6B6B4C",
     "small": "#222223",
     "mark": "#F2F2F2",
@@ -33,5 +33,6 @@
       "back"
     ]
   },
+  "layout": "layout.png",
   "edition": true
 }

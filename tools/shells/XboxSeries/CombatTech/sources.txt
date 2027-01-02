@@ -4,3 +4,4 @@ https://news.xbox.com/en-us/2018/03/01/xbox-wireless-controller-combat-tech-spec
 https://www.purexbox.com/guides/every-official-xbox-one-controller-colour-option-to-date  list of all official Xbox One controllers
 How the art was made: drawn by script. Flat colors measured on the picture, fades drawn as smooth gradients, words set in their real letters. No pixel of a photo is in it.
 The black rubber on the rear is a drawn shape with a fine square pattern. Its outline follows the rubber of the 20th Anniversary pad.
+How the directional pad was drawn: a cross in its dish, with the outline of the real part. Its light and its edges are smooth gradients fitted to the measured colors, and the dish has the color of the front shell in the measured shade. No pixel of a photo is in it.

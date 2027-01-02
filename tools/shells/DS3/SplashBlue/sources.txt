@@ -1,0 +1,11 @@
+Splash Blue, DualShock 3, Japan from November 17, 2011
+
+Sony's press pictures: 1200 x 997, https://pbs.twimg.com/media/GIhjr-UXkAA3IMI.jpg and 560 x 371, https://www.unfinishedman.com/scarlet-red-splash-blue-320-gb-ps3-slim-consoles/
+Front of a real one: 1200 x 900, https://auctions.yahoo.co.jp/jp/auction/m1216190438
+Rear with the word SIXAXIS: 1200 x 900, https://auctions.yahoo.co.jp/jp/auction/r1227571924
+Front, rear and top edge of another: 1200 x 1200, https://auctions.yahoo.co.jp/jp/auction/w1109779300
+Fronts of three more: https://jp.mercari.com/item/m39075780534 and https://jp.mercari.com/item/m89230215870 and https://auctions.yahoo.co.jp/jp/auction/u1076221812
+Another rear: 1200 x 1200, https://auctions.yahoo.co.jp/jp/auction/j1209020400
+What it is: https://www.4gamer.net/games/000/G000000/20110914042/
+
+How the art was made: The paint holds metal flakes and turns from royal blue in the shade to a blue near cyan in the light. front.jpg and back.jpg are drawn: three tones lie over the curvature of PadForge's model, light where a face looks at the viewer and dark where it turns away, and a formula sets fine bright flakes into them. The tones and the strength of the flakes were measured in eight photos and in the press pictures. The print is a darker silver than on the plain colors, the words on the top edge are deep blue, both as measured. No pixel of a photo is in the files.

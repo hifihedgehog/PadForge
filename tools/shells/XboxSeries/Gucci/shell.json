@@ -1,0 +1,27 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Gucci",
+  "author": "PadForge",
+  "credits": "Design and marks by Gucci and Microsoft. Controller of the Xbox by Gucci set of 100, sold from November 2021.",
+  "colors": {
+    "shell": "#2D2D2D",
+    "grips": "#2D2D2D",
+    "back": "#2D2D2D",
+    "dpad": "#2D2E30"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

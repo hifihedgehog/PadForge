@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Persona 5 The Royal White",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment and Atlus for Persona 5 The Royal, Japan, 2019. Persona and Morgana are marks of Atlus and SEGA.",
+  "colors": {
+    "shell": "#E2E3E5",
+    "back": "#D4D5D7",
+    "middle": "#E1E2E3",
+    "buttons": "#4A4B50",
+    "dpad": "#4C4D52",
+    "sticks": "#48494E",
+    "bumpers": "#45464B",
+    "triggers": "#45464B",
+    "small": "#3E3F44",
+    "arrows": "#C9CACC",
+    "backsigns": "#A9AAAC",
+    "letterA": "#8FB4E3",
+    "letterB": "#F0787F",
+    "letterX": "#D3A9D3",
+    "letterY": "#45C6D2"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "signs": "signs.png",
+  "edition": true
+}

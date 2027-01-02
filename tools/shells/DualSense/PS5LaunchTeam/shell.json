@@ -1,0 +1,15 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "PS5 Launch Team",
+  "author": "PadForge",
+  "credits": "Sony gave this controller to the team that brought out the PlayStation 5. The DualSense and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.2,
+  "colors": {
+    "middle": "#E0C389",
+    "mute": "#A79F88",
+    "mark": "#AC9D94"
+  },
+  "layout": "layout.png",
+  "edition": true
+}

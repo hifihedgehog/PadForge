@@ -18,7 +18,8 @@
   "front": {
     "picture": "front.png",
     "on": [
-      "signs"
+      "signs",
+      "middle"
     ]
   },
   "back": {

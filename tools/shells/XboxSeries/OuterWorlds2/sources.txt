@@ -4,3 +4,5 @@ https://cms-assets.xboxservices.com/assets/91/58/91589162-9f42-423f-93a4-766d952
 https://www.xbox.com/en-US/accessories/controllers/the-outer-worlds-2-XBOX-controllers product page
 https://news.xbox.com/en-us/2025/10/08/the-outer-worlds-2-xbox-design-lab-controllers announcement
 How the art was made: drawn over the straightened photo as areas of 24 inks with smoothed outlines, each filled with a coarse color gradient. Hidden places under the sticks and buttons and at the outer edge carry the drawing on. No pixel of a photo is in the pictures.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.
+How the metal triggers were drawn: a smooth gradient around the finger and along the outer side, fitted to the light on a picture of such a metal trigger by the Xbox Design Lab, in the dark, the middle and the bright tone of this metal. No pixel of a photo is in it.

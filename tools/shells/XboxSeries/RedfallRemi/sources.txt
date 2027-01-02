@@ -1,0 +1,15 @@
+https://xboxdesignlab.xbox.com/media/wysiwyg/croydon/character-slider/211408_Char-Rotator-1084_Remi_1920x1725_02.jpg the Design Lab's front view, 1920 x 1725
+https://xboxwire.thesourcemediaassets.com/sites/2/2023/04/211408_Controller-Lockup_Family_16x9_1920x1080_02-5f7aba6fe7a921756dc7.jpg Microsoft's picture of all five
+https://xboxdesignlab.xbox.com/media/wysiwyg/croydon/image-priority-features/211408_Image-Priority-Image-0_1_1248x1128_02.jpg the Design Lab's close view of the front
+https://cdn.spectrumcustomizer.com/webgl/client/xbox/xbox-pro-controller-croydon/textures/4k/remi-4k.png the whole print as the Design Lab shows it, to measure the shapes of the front, also those under the buttons
+https://cdn.spectrumcustomizer.com/webgl/client/xbox/xbox-pro-controller-croydon/textures/2k/remi-2k.png the same print in its second version, to measure the shapes of the side caps
+https://api.spectrumcustomizer.com/api/assets/generated/recipeset/readable/677LQ52C/view/east the Design Lab's own view of the left side, for the places on the side cap
+https://api.spectrumcustomizer.com/api/assets/generated/recipeset/readable/677LQ52C/view/west the Design Lab's own view of the right side, for the places on the side cap
+https://api.spectrumcustomizer.com/api/assets/generated/recipeset/readable/677LQ52C/view/south the Design Lab's own rear view: gray rear, orange triggers, the town seal on the battery door
+https://cdn.spectrumcustomizer.com/webgl/client/xbox/xbox-pro-controller-croydon/textures/engraving/town-seal-2k.png the outline of the town seal engraved on the battery door
+https://news.xbox.com/en-us/2023/04/26/redfall-limited-edition-controllers-xbox-design-lab/ Xbox Wire, April 26, 2023
+https://xboxdesignlab.xbox.com/controllers/xbox-wireless-controller-redfall-limited-edition page of the Design Lab
+https://bethesda.net/en-US/news/limited-edition-redfall-controllers page of Bethesda
+How the art was made: the maker's pictures were laid on the frame only to measure them. The front was cut into 26 inks, its stickers and signs into inks of their own, and each side cap into 24. Every shape was cleaned and its edge drawn again, and each was filled with its ink or an even color course. The engraving is its outline filled with one color. The colors were set to the front picture with the light on the surface taken out. No pixel of a photo or a render is in these files.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.
+How the metal triggers were drawn: a smooth gradient around the finger and along the outer side, fitted to the light on a picture of such a metal trigger by the Xbox Design Lab, in the dark, the middle and the bright tone of this metal. No pixel of a photo is in it.

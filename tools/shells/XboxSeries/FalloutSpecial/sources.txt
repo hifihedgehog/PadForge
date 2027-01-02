@@ -1,0 +1,15 @@
+Fallout S.P.E.C.I.A.L., Xbox Wireless Controller of the Xbox Design Lab, March 5, 2024
+
+Front, straight, the maker's picture: https://xboxwire.thesourcemediaassets.com/sites/2/2024/03/Fallout-Special-Front-Render-aaf3ce5f26086867542c.png
+At an angle with the right side grip, other colors of the small parts: https://xboxwire.thesourcemediaassets.com/sites/2/2024/03/Fallout-Special-Side-Render-5a1c4c35ab5b8cead813.png
+Print of the front and of both side grips, laid flat, from the Design Lab: https://cdn.spectrumcustomizer.com/webgl/client/xbox/xbox-pro-controller-wirelessv3/textures/webp/fallout.webp
+The same print on the Elite controller, larger: https://cdn.spectrumcustomizer.com/webgl/client/xbox/xbox-pro-elite-busanv3/textures/webp/fallout.webp
+Front, the same look again on the store page: https://xboxdesignlab.xbox.com/en-us/controllers/xbox-fallout-controllers
+Color samples of the Design Lab for the rear (Ash Gray) and the triggers (Photon Blue, metallic): https://cdn.spectrumcustomizer.com/assets/client/xbox/thumbnails/ash-gray.png and https://cdn.spectrumcustomizer.com/assets/client/xbox/thumbnails/metallic-photon-blue.png
+What it is: https://news.xbox.com/en-us/2024/03/05/new-xbox-wireless-controller-fallout-with-xbox-design-lab/
+
+How the art was made: a camera was fitted to the front picture and to the angle picture, so that every point of them could be read in the layout of the model. The collage stands in the pictures a little differently from the flat print, so every figure was placed where the pictures show it. The flat print fills only what no picture shows. All lines were then drawn anew as strokes of the measured width and all dark places as shapes with smooth outlines, in one gray. The blue Vault-Tec sign is a figure of geometry, a ring and six bars with pointed ends. The Vault Boy in color has five flat colors under black strokes. The title of the survival guide was drawn after the larger Elite print. Colors were measured in the front picture.
+
+Not as on the real one: no picture shows the rear or the left side grip. The left grip follows the flat print of the Design Lab, and the rear has the color of the Design Lab's sample. The metal of the directional pad and of the triggers is one plain color each, without its reflections. The fine dots on top of the console in the collage are shown as a light gray.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.
+How the metal triggers were drawn: a smooth gradient around the finger and along the outer side, fitted to the light on a picture of such a metal trigger by the Xbox Design Lab, in the dark, the middle and the bright tone of this metal. No pixel of a photo is in it.

@@ -1,0 +1,13 @@
+https://vmagazine.com/article/take-a-peek-at-the-gucci-x-xbox-collaboration/ : V Magazine, November 2021, press photos of the set
+https://vman.com/wp-content/uploads/sites/2/2021/11/693083_UI7BA_8957_006_100_0000_Light.jpg : Gucci's own straight photo of the front, 2400 pixels, the main reference for the stripe, the word and the colors
+https://hypebeast.com/2021/11/gucci-xbox-kojey-radical-emerald-gucci-stream-episode-12 : Hypebeast, both controllers in their case seen from an angle
+https://takeoffstudios.com/portfolio/gucci-custom-xbox-and-controllers/ : Takeoff Studios, who built the sets, with photos from the workshop
+https://takeoffstudios.com/wp-content/uploads/2022/01/TO_GUCCI_Consoles_09.jpg : Takeoff Studios, the bare front shell with stripe and word, and the rear of the first controller with its number 001/100
+https://images2026.mobilesyrup.com/uploads/2021/11/xbox-gucci-1.jpg : Gucci's close photo of the number on the console, which gave the green its tone
+https://www.itsnicethat.com/news/gucci-xbox-fashion-161121 : It's Nice That, 100 numbered sets, stripe in red and blue
+https://dailyhive.com/toronto/gucci-xbox-collaboration : Daily Hive, two controllers in Carbon Black with the stripe in red and blue
+https://commons.wikimedia.org/wiki/File:Gucci_Logo.svg : the outline of the GUCCI lettering
+How the art was made: a camera was fitted to the ten controls in the straight photo, which then lies on the straight front with a miss of about two of its pixels. The three borders of the stripe were measured in it row by row and drawn as smooth lines, with a rest of less than one pixel. The lettering is the outline of the word mark, laid over the letters in the photo. The finished front was held against the case photo through a second camera and agrees there too.
+The number on the rear is written by hand in green on the real ones. Its strokes were fitted to the workshop photo of the first controller, and its place is given by the edge of the battery cover and the slot below it.
+Limit: the color of the number comes from the console's close photo, the workshop photo is too bright for it. Each of the 100 sets has its own number, this one has the number of the first.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

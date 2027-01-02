@@ -1,0 +1,9 @@
+One Piece: Pirate Warriors (in Japan One Piece Kaizoku Musou), DualShock 3 of the PlayStation 3 One Piece: Pirate Warriors GOLD EDITION, CEJH-10021, Japan, March 1, 2012
+
+Real ones, front, rear, top edge, from below, handles, up to 1200 x 900: https://auctions.yahoo.co.jp/jp/auction/f1253968238, https://auctions.yahoo.co.jp/jp/auction/g1239724805, https://auctions.yahoo.co.jp/jp/auction/u1244954529, https://auctions.yahoo.co.jp/jp/auction/c1238499443, https://auctions.yahoo.co.jp/jp/auction/w1240086083
+The whole set: https://www.retros.ae/cdn/shop/articles/ps3-one-piece-gold-cib.webp?v=1765956144
+What it is: https://game.watch.impress.co.jp/docs/news/498897.html and https://id.nl/huis-en-entertainment/computer-en-gaming/desktops-en-monitoren/one-piece-pirate-warriors-playstation-3-gold-edition
+
+How the art was made: the copper gold is a drawn gradient for front and rear (front.jpg, back.jpg) from the curvature of the model, satin metal with a bright band along each handle, colors measured on the photos. Nothing but the marks of the DualShock 3 is printed on the real one. layout.png gives the strip below the rim of each stick collar, which the model lays on the same texels as the upper wall, the color of the lower wall. No pixel of a photo is in the files.
+
+Not as on the real one: the label on the rear is the American one of the base.

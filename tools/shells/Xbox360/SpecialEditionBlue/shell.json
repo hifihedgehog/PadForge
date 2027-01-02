@@ -15,6 +15,12 @@
     "small": "#1E4575",
     "signs": "#10294E"
   },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "middle"
+    ]
+  },
   "back": {
     "picture": "back.png",
     "on": [

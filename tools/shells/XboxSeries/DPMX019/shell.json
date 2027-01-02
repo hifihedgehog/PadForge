@@ -1,0 +1,34 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "DPM X019",
+  "author": "PadForge",
+  "credits": "Xbox Wireless Controller DPM X019 Exclusive Edition (2019). Design and marks: DPM Studio (maharishi), Microsoft and Xbox.",
+  "colors": {
+    "shell": "#E9E9E8",
+    "grips": "#8E8F8F",
+    "back": "#8E8F8F",
+    "middle": "#F1F1F0",
+    "bumpers": "#F1F1F0",
+    "triggers": "#A7A9A9",
+    "sticks": "#F0F0EF",
+    "dpad": "#5FB12D",
+    "buttons": "#DCDDDE",
+    "letters": "#8F9397",
+    "small": "#EBEBEA",
+    "signs": "#8A8B8E",
+    "guide": "#EFEFEE",
+    "mark": "#5A5C64",
+    "backsigns": "#77787B"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad",
+      "small"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

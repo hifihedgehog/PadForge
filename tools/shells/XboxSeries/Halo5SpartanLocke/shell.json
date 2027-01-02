@@ -11,8 +11,8 @@
     "middle": "#36393D",
     "bumpers": "#36393D",
     "triggers": "#8A8C8F",
-    "sticks": "#4B4C4E",
-    "dpad": "#1795BF",
+    "sticks": "#3A3D3F",
+    "dpad": "#004A5E",
     "buttons": "#77797C",
     "letters": "#3C3E41",
     "small": "#77797C",
@@ -26,5 +26,6 @@
       "shell"
     ]
   },
+  "layout": "layout.png",
   "edition": true
 }

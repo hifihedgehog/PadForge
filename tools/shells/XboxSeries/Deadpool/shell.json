@@ -14,7 +14,7 @@
     "triggers": "#232427",
     "sticks": "#CC1B1E",
     "rings": "#D22226",
-    "dpad": "#232427",
+    "dpad": "#3C3C3C",
     "buttons": "#131315",
     "letters": "#C01E22",
     "small": "#1E1F22",
@@ -34,6 +34,7 @@
       "grips"
     ]
   },
+  "layout": "layout.png",
   "signs": "signs.png",
   "edition": true
 }

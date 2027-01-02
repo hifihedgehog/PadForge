@@ -1,0 +1,22 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Lightning Returns: Final Fantasy XIII",
+  "author": "PadForge",
+  "credits": "Made by Sony for the game Lightning Returns: Final Fantasy XIII. Final Fantasy belongs to Square Enix. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.12,
+  "colors": {
+    "shell": "#313133",
+    "back": "#313133",
+    "signs": "#C6C7C8",
+    "backsigns": "#1467AE"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

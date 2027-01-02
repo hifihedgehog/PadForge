@@ -1,0 +1,34 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Days of Play 2019",
+  "author": "PadForge",
+  "credits": "Design, names and marks: Sony Interactive Entertainment, 2019",
+  "gloss": 0.4,
+  "colors": {
+    "shell": "#5A5859",
+    "back": "#1F2227",
+    "middle": "#9E9C9D",
+    "buttons": "#494A4F",
+    "dpad": "#494A50",
+    "sticks": "#46474D",
+    "bumpers": "#45464B",
+    "triggers": "#45464B",
+    "touchpad": "#101216",
+    "small": "#3D3E43",
+    "arrows": "#5B595A",
+    "backsigns": "#5A5B5E",
+    "letters": "#D5D9DE",
+    "guide": "#2F3036"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "middle"
+    ]
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

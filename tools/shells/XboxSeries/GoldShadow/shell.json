@@ -7,7 +7,7 @@
   "gloss": 0.2,
   "colors": {
     "shell": "#B7A271",
-    "dpad": "#A08B5E",
+    "dpad": "#8D7A54",
     "letters": "#4E4E50",
     "guide": "#3B3B3D",
     "signs": "#58585A",
@@ -20,5 +20,6 @@
       "shell",
       "dpad"
     ]
-  }
+  },
+  "layout": "layout.png"
 }

@@ -1,4 +1,15 @@
-https://media.gamestop.com/i/gamestop/10138632.jpg  straight front, 3029 pixels
-The art is drawn: each field is a polygon in one flat ink, its corners were read from the front photo.
-The light of the photo falls off toward the grips, so the inks are those of the well lit top.
-No photo of the back was found. The rear grips carry the fields of Winter Forces, the same series, in the inks of Armed Forces.
+https://media.gamestop.com/i/gamestop/10138632?w=3200&fmt=jpg  a real one in a studio photo, straight front, 3200 pixels: the course of every border on the front
+https://i.ebayimg.com/images/g/wgcAAOSw9T9iNkyJ/s-l1600.jpg  another real one, front, 1600 x 1200 pixels: second reading, above all where the borders end at both outer sides
+https://cdn.shopify.com/s/files/1/0590/0363/3731/files/IMG_20250725_153858.jpg  a real one of the later make (model 1697), straight front, 3456 pixels, evenly lit: the inks, both grips down to their tips, third reading
+https://i.ebayimg.com/00/s/MTIwMFgxNjAw/z/n0AAAOSwxc1jWz1j/$_57.JPG?set_id=880000500F  another real one, seen from below: the fields of the grips
+https://i.ytimg.com/vi/5tp7Oi_cAjg/maxres2.jpg  another real one in an unboxing film, at an angle: the pad of black chrome
+https://m.media-amazon.com/images/I/61kk0kMTsBL._SL1500_.jpg  the maker's picture from the left: the inks of the left rear side panel
+https://d2e6ccujb3mkqf.cloudfront.net/385463d3-6835-453e-8f4f-7fd2998173b6-1_e98203c5-659c-433a-97c3-d23344469a28.jpg  a real Midnight Forces of the same year, which has the same pattern in blue, right side: how the fields run around the edge to the seam
+https://i.ebayimg.com/images/g/lEgAAOSwiHVfxIYa/s-l1600.jpg  a real Midnight Forces II from behind, the same pattern: places of the fields on both rear side panels
+https://i.ebayimg.com/images/g/DxcAAOSwNhNfxIYc/s-l1200.jpg  the same one, left side
+https://i.ebayimg.com/images/g/hx4AAOSwGLVfxIYd/s-l1600.jpg  the same one, right side
+https://news.xbox.com/en-us/2014/07/15/xbox-one-special-edition-armed-forces-wireless-controller-stereo-headset/  the maker's announcement: name, month of sale, the chrome pad
+The art is drawn: each field is a shape in one flat ink. Its borders were read from the large studio photo and carried to this body by their place beside the buttons, the lower edge, the seam and the outline.
+The four inks are a gray green, a dark slate, an olive and a dark green. They were measured in three photos at places where several fields meet, so that the light is the same on all of them.
+No photo of one from behind was found. The fields of the rear side panels have the places of its blue sibling. Those of the left panel have the inks of the maker's picture, those of the right panel are inferred: the same exchange of inks that turns the blue left panel into the green one.
+How the directional pad was drawn: a cross in its dish, with the outline of the real part. Its light and its edges are smooth gradients fitted to the measured colors, and the dish has the color of the front shell in the measured shade. No pixel of a photo is in it.

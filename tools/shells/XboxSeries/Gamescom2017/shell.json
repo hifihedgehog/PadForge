@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Gamescom 2017",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft and gamescom. Xbox Design Lab controller that visitors of the fair in Cologne could order in August 2017.",
+  "colors": {
+    "shell": "#DEE0E2",
+    "grips": "#DEE0E2",
+    "back": "#1E1E20",
+    "middle": "#103A6C",
+    "bumpers": "#103A6C",
+    "triggers": "#103A6C",
+    "sticks": "#F0670E",
+    "dpad": "#0E1A33",
+    "buttons": "#131517",
+    "letters": "#72797B",
+    "small": "#0F1011",
+    "signs": "#70777A",
+    "guide": "#DADCDE",
+    "mark": "#55595C",
+    "backsigns": "#0D0D0E"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

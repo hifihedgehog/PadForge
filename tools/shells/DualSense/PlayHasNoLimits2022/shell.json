@@ -1,0 +1,21 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Play Has No Limits 2022",
+  "author": "PadForge",
+  "credits": "Sony gave this controller to its PlayStation employees as the holiday gift of 2022. The DualSense and its marks belong to Sony Interactive Entertainment.",
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

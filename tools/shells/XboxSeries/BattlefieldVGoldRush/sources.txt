@@ -1,0 +1,6 @@
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6289/6289140cv12d.jpg  Microsoft's product picture, front at an angle, 1586 pixels (b12.jpg)
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6289/6289140cv13d.jpg  Microsoft's product picture, back straight, 1711 pixels (b13.jpg)
+https://www.pawnamerica.com/Product/Id/324797  photos of a used one with its console: front (p3.jpg) and back (p1.jpg)
+https://consolevariations.com/collectibles/microsoft-xbox-one-s-gold-rush-battlefield-v-controller  the same product picture
+How the art was made: the only thing drawn is the cross with its dark outline, from its measures. Everything else is a plain color, measured on the photos. No pixel of a photo is in it.
+How the directional pad was drawn: a cross in its dish, with the outline of the real part. Its light and its edges are smooth gradients fitted to the measured colors, and the dish has the color of the front shell in the measured shade. No pixel of a photo is in it.

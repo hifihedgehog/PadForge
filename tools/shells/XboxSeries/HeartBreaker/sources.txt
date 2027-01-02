@@ -3,3 +3,4 @@ https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/257427_Image-Buy-Box
 https://www.xbox.com/en-US/accessories/controllers/breaker-series-special-edition  product page, front and back together in the gallery (257427_Gallery-0_8)
 https://news.xbox.com/en-us/2025/09/03/xbox-wireless-controller-breaker-special-edition-series/  announcement of September 3, 2025
 How the art was made: the maker's photo was laid on the frame and its light taken out. That template gave the shapes of the leaves and the inks. The shapes were cut ink by ink, their outlines smoothed at four times the size and each filled with its ink or a smooth color run. The back was drawn from its real shapes and measured colors, the pad has one plain color. No pixel of a photo is in the pictures.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

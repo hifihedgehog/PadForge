@@ -6,10 +6,10 @@
   "credits": "A camouflage design of the DualShock 3. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
   "gloss": 0.1,
   "colors": {
-    "shell": "#8E8B80",
-    "back": "#8E8B80",
+    "shell": "#86856B",
+    "back": "#86856B",
     "signs": "#C9CBD0",
-    "backsigns": "#1467AE"
+    "backsigns": "#2C6AA0"
   },
   "front": {
     "picture": "front.png",
@@ -22,5 +22,6 @@
     "on": [
       "back"
     ]
-  }
+  },
+  "layout": "layout.png"
 }

@@ -1,0 +1,9 @@
+https://www.4gamer.net/games/999/G999903/20140901037/SS/021.jpg  Sony's straight front photo of September 1, 2014, 1280 x 853: the reference, every color of the front, the slime and the small sign
+https://www.4gamer.net/games/999/G999903/20140901037/SS/022.jpg  Sony's photo from the right, the slime and the sign a second time
+https://www.4gamer.net/games/999/G999903/20140901037/SS/023.jpg  Sony's photo of the top edge: white rear, bumpers, triggers, SONY
+https://www.4gamer.net/games/999/G999903/20140901037/SS/024.jpg  Sony's photo from behind the left grip: where silver ends and white begins
+https://kunkoku.jp/wp-content/uploads/2014/12/1211n.jpg  photo of the real one's rear with its light label, from a Sony dealer
+https://kunkoku.jp/?p=19465  the dealer's page of December 2014 with the real one from all sides
+https://av.watch.impress.co.jp/docs/news/673428.html  release day and the story behind the set
+https://game.watch.impress.co.jp/docs/news/20141028_673444.html  what came in the box
+How the art was made: front.png is drawn. The light of the front photo was read as medians at 34 x 20 points for the shell, 8 x 8 points for each round plate and 18 x 4 points for each ring around a stick, and a smooth surface goes through the points. The slime is one smooth outline drawn over the photo, its eyes are ellipses and its mouth is one stroke with round ends. The sign beside it, a C in a ring with S and E, is made of strokes laid over the photo. layout.png holds the small dark holes of the first touchpad, drawn in 17 rows of 37. signs.png is the base's own sheet of signs with SHARE, OPTIONS, EXT and the headset in two grays and the label of the rear light with gray letters and black bars, as on the photo of the real one. The light strip of the later touchpad is painted over, since this one has none. No pixel of a photo is in it.

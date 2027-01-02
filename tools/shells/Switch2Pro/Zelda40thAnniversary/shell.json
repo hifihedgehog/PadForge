@@ -1,0 +1,29 @@
+{
+  "padforgeShell": 1,
+  "family": "Switch2Pro",
+  "name": "The Legend of Zelda 40th Anniversary",
+  "author": "PadForge",
+  "credits": "Design by Nintendo, 2026. The Legend of Zelda and Nintendo Switch are marks of Nintendo.",
+  "colors": {
+    "mark": "none",
+    "letters": "#B3B6BB",
+    "bumpers": "#B3A56E",
+    "triggers": "#B3A56E",
+    "middle": "#B3A26C"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

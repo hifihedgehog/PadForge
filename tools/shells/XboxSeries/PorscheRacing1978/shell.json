@@ -13,7 +13,7 @@
     "bumpers": "#232527",
     "triggers": "#232527",
     "sticks": "#26282A",
-    "dpad": "#1A1C1E",
+    "dpad": "#3A3A3A",
     "buttons": "#161718",
     "letterA": "#6CC24A",
     "letterB": "#E8432E",
@@ -26,10 +26,11 @@
     "backsigns": "#C9CBCD"
   },
   "front": {
-    "picture": "front.jpg",
+    "picture": "front.png",
     "on": [
       "shell"
     ]
   },
+  "layout": "layout.png",
   "edition": true
 }

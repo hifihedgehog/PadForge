@@ -6,24 +6,25 @@
   "credits": "Design and marks by Microsoft. Military Green Xbox Wireless Controller, sold for Xbox One from October 2016.",
   "colors": {
     "shell": "#514E3A",
-    "back": "#2B2620",
-    "middle": "#2F2620",
+    "back": "#29201B",
+    "middle": "#352C24",
     "bumpers": "#4B4038",
     "triggers": "#3A302A",
     "sticks": "#382F29",
-    "dpad": "#312823",
+    "dpad": "#3F3731",
     "buttons": "#43462C",
     "letters": "#221D13",
     "small": "#555241",
     "signs": "#27231A",
-    "backsigns": "#191511",
+    "backsigns": "#1F1711",
     "guide": "#4A4636",
-    "grips": "#514E3A"
+    "grips": "#504D3C"
   },
   "front": {
     "picture": "front.png",
     "on": [
       "shell"
     ]
-  }
+  },
+  "layout": "layout.png"
 }

@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Redfall: Remi De La Rosa",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft and Bethesda. Xbox Design Lab, April 2023.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#B27F2C",
+    "back": "#B4B5B9",
+    "grips": "#2E323D",
+    "middle": "#E17836",
+    "bumpers": "#E17836",
+    "triggers": "#D0622F",
+    "dpad": "#E37242",
+    "sticks": "#B7B8BA",
+    "small": "#D8D9D9",
+    "guide": "#97CB86",
+    "mark": "#37383A",
+    "signs": "#403E3C",
+    "buttons": "#3C3C3B",
+    "letters": "#060606",
+    "backsigns": "#8D8E92"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

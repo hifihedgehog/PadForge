@@ -1,0 +1,28 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "One Piece: Pirate Warriors Gold",
+  "author": "PadForge",
+  "credits": "From the PlayStation 3 One Piece: Pirate Warriors GOLD EDITION, Japan, 2012. One Piece belongs to Eiichiro Oda, Shueisha, Fuji Television and Toei Animation, the game to Bandai Namco. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.25,
+  "colors": {
+    "shell": "#A67A42",
+    "back": "#A67A42",
+    "signs": "#696A70",
+    "backsigns": "#1F4290"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

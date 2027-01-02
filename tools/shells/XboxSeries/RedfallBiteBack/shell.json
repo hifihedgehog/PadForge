@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Redfall: Bite Back",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft and Bethesda. Xbox Design Lab, April 2023.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#1E1617",
+    "back": "#252527",
+    "grips": "#8A161B",
+    "middle": "#BC3A35",
+    "bumpers": "#BC3A35",
+    "triggers": "#BC3A35",
+    "dpad": "#494949",
+    "sticks": "#BE3F3A",
+    "small": "#1A1A1C",
+    "guide": "#EF5A58",
+    "mark": "#2A2A2C",
+    "signs": "#D0D0D0",
+    "buttons": "#151516",
+    "letters": "#F0F0F0",
+    "backsigns": "#1A1A1C"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

@@ -3,3 +3,4 @@ https://cms-assets.xboxservices.com/assets/94/90/9490627d-0438-4f9e-9edd-1bfd4a3
 https://www.xbox.com/en-au/accessories/controllers/xbox-wireless-controller-team-spirit-limited-edition-with-xbox-design-lab product page
 https://news.xbox.com/en-us/2026/05/26/xbox-design-lab-team-spirit-wireless-controller/ announcement
 How the art was made: every stripe is a filled area with smoothed outlines, traced over the straightened photo. The arcs, the red bands and the bands from green to blue are drawn curves. At the outer edge and under the buttons each stripe runs on in its own direction. The colored bands carry a coarse color gradient. No pixel of a photo is in the picture.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

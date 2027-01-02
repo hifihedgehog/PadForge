@@ -1,0 +1,12 @@
+PS5 Launch Team, DualSense, the gift to the team that brought out the PlayStation 5 in November 2020
+
+The photo of the real one: 1108 x 1478, the whole picture with the left half of the controller in the hand, https://static1.srcdn.com/wordpress/wp-content/uploads/2021/01/PS5-Launch-Team-Gold-and-White-DualSense.jpg
+The same photo on another page: https://images.mein-mmo.de/medien/2021/01/PS5-gold-weiss-controller-ps5-launch-team.jpg
+The same photo with black sides: 2159 x 1214, https://cdn.mos.cms.futurecdn.net/k48JfMXVCdcwkiSfPWxMfY.jpg
+What it is: https://screenrant.com/ps5-dualsense-controller-gold-white-exclusive-launch-team/
+What it is: https://www.tomsguide.com/news/white-gold-ps5-controllers-exist-but-theres-a-catch
+What else is on it, a standard controller but for the gold plate and its label: https://www.gamesradar.com/these-snazzy-gold-and-white-ps5-controllers-are-only-for-playstation-employees/
+More pages with the same photo: https://www.thegamer.com/white-gold-ps5-dualsense/ and https://www.psu.com/news/this-gold-ps5-dualsense-controller-looks-stunning-but-sadly-you-cant-buy-it/
+The letters, SST in the Roman weight, Sony's own typeface: https://www.myfonts.com/collections/sst-font-monotype-imaging
+
+How the art was made: the camera of the photo was worked out from the borders of the gold part, which lie within one pixel of the photo on the left grip. The words were set in the Roman weight of SST and each of the thirteen letters was laid on its own place in the photo. The weight was told by the width and the darkness of the stems. From there the letters went onto the model as flat shapes in one gray. The gray was measured as a share of the gold beside it. The gold is the tone that the photo shows at middle brightness. No pixel of a photo is in the files.

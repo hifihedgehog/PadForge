@@ -4,3 +4,4 @@ https://media.gamestop.com/i/gamestop/10152388_SCR03?w=2048&fmt=png Microsoft's 
 https://media.gamestop.com/i/gamestop/10152388_SCR04?w=2048&fmt=png Microsoft's product photo, front and back together
 https://news.xbox.com/en-us/2017/08/20/minecraft-limited-edition-xbox-one-s-bundle-and-xbox-controllers-are-now-available-for-pre-order/ Xbox Wire, the announcement
 How the art was made: every block, letter and sign was drawn new from positions and colors measured on the photos. No photo pixels are in the pictures.
+How the directional pad was drawn: a cross in its dish, with the outline of the real part. Its light and its edges are smooth gradients fitted to the measured colors, and the dish has the color of the front shell in the measured shade. No pixel of a photo is in it.

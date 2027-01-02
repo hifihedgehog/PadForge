@@ -1,0 +1,32 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Dragon",
+  "author": "PadForge",
+  "credits": "Microsoft design for the Xbox 360, 2008, sold at Walmart and Sam's Club. Name and marks belong to Microsoft.",
+  "colors": {
+    "shell": "#E4E5E2",
+    "back": "#19191B",
+    "middle": "#1B1D1F",
+    "sticks": "#1D1E20",
+    "dpad": "#E4E5E2",
+    "bumpers": "#19191B",
+    "triggers": "#E4E5E2",
+    "small": "#151517",
+    "signs": "#1B1B1D"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "small",
+      "signs"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  }
+}

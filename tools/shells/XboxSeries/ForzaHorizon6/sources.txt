@@ -4,3 +4,4 @@ https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/394587762-B_Image-Bu
 https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/394587762-B_Body-Content-Tile_Controller-Detail-01_3000x1682 the back close up
 https://news.xbox.com/en-us/2026/04/20/forza-horizon-6-limited-edition-xbox-controller-and-headset/ announcement
 How the art was made: the triangles are drawn polygons in the measured inks. The parts inside the clear upper shell are drawn over the straightened photo as areas of 18 inks with smoothed outlines, each filled with a coarse color gradient. The lime roads, the Forza sign and the Horizon Festival sign are filled outlines. No pixel of a photo is in the pictures.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it.

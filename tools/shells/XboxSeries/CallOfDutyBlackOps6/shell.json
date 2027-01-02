@@ -1,0 +1,27 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Call of Duty: Black Ops 6",
+  "author": "PadForge",
+  "credits": "Design by Microsoft Xbox Design Lab with Activision and Treyarch, October 2024. Name and marks: Activision and Microsoft.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#E7E7E8",
+    "grips": "#E7E7E8",
+    "back": "#212223",
+    "middle": "#E9E9EA",
+    "bumpers": "#E9E9EA",
+    "triggers": "#DC5718",
+    "dpad": "#FA8C29",
+    "sticks": "#232425",
+    "buttons": "#EDEDEE",
+    "letters": "#17181A",
+    "small": "#EDEDEE",
+    "signs": "#98999B",
+    "guide": "#F4F4F5",
+    "mark": "#1A1B1C",
+    "backsigns": "#0D0E0F"
+  },
+  "layout": "layout.png",
+  "edition": true
+}

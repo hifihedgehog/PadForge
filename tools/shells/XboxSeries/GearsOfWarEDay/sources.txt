@@ -4,3 +4,4 @@ https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/532604798_MS-Store_C
 https://www.xbox.com/accessories/controllers/gears-of-war-eday-le-xbox-wireless-controllers product page
 https://news.xbox.com/en-us/2026/08/12/gears-of-war-eday-xbox-controllers/ announcement
 How the art was made: drawn over the straightened photo as areas of 24 inks with smoothed outlines, each filled with a coarse color gradient. The gear and the dashed route on the battery cover are filled outlines. No pixel of a photo is in the pictures.
+How the directional pad was drawn: nine facets on the edges of the model, each with an even gradient fitted to its measured color, and the mean color across each edge. No pixel of a photo is in it. What shows through its clear plastic, the round carrier, the stem with its notches and the plus sign, is drawn as plain shapes in the measured steps.

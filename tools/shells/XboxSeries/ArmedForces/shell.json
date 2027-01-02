@@ -5,30 +5,25 @@
   "author": "PadForge",
   "credits": "Design and marks by Microsoft. Armed Forces Special Edition, sold for Xbox One from October 2014.",
   "colors": {
-    "shell": "#667063",
-    "grips": "#667063",
-    "back": "#1F2122",
-    "middle": "#383C3E",
-    "bumpers": "#303336",
-    "triggers": "#232526",
-    "sticks": "#2E3134",
-    "dpad": "#151618",
-    "buttons": "#17191A",
-    "small": "#1B1E21",
-    "guide": "#4A5053",
-    "signs": "#A2A6A8",
-    "backsigns": "#101112"
+    "shell": "#727254",
+    "grips": "#727254",
+    "back": "#1C1C1E",
+    "middle": "#121214",
+    "bumpers": "#121214",
+    "triggers": "#121214",
+    "sticks": "#2A2A2C",
+    "dpad": "#0D0D0D",
+    "buttons": "#111113",
+    "small": "#111113",
+    "guide": "#4A4A4C",
+    "signs": "#9C9C9E",
+    "backsigns": "#0D0D0E"
   },
   "front": {
-    "picture": "front.jpg",
+    "picture": "front.png",
     "on": [
       "shell"
     ]
   },
-  "back": {
-    "picture": "back.jpg",
-    "on": [
-      "grips"
-    ]
-  }
+  "layout": "layout.png"
 }

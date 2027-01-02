@@ -12,7 +12,7 @@
     "bumpers": "#121213",
     "triggers": "#151516",
     "sticks": "#1F1F20",
-    "dpad": "#DADCDC",
+    "dpad": "#131211",
     "buttons": "#101011",
     "letterA": "#84C23D",
     "letterB": "#D04A42",
@@ -29,5 +29,6 @@
       "shell",
       "dpad"
     ]
-  }
+  },
+  "layout": "layout.png"
 }
